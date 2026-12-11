@@ -64,39 +64,28 @@ var GOOGLE_MAPS_API_KEY = "COLLE_ICI_TA_CLE_API_GOOGLE_MAPS";
 /* ============================================================
    CONFIGURATION — CLOUD GOOGLE GRATUIT (FIREBASE)
    ------------------------------------------------------------
-   Colle ici l'objet firebaseConfig donné par la console Firebase
-   (Paramètres du projet → Tes applications → application Web).
-   Exemple de forme, avec tes vraies valeurs :
-   var FIREBASE_CONFIG = {
-     apiKey: "AIza...",
-     authDomain: "portail-me.firebaseapp.com",
-     projectId: "portail-me",
-     storageBucket: "portail-me.firebasestorage.app",
-     messagingSenderId: "123456789012",
-     appId: "1:123456789012:web:abcdef..."
-   };
+   Configuration du projet « portail-me » (formule Spark gratuite,
+   Authentication Google activée, Firestore Europe eur3 en mode
+   production), insérée le 11 décembre 2026 : le cloud est actif.
    Ces identifiants Web sont publics : ce n'est pas un mot de
    passe. La protection vient des règles Firestore (chaque compte
    ne peut lire et écrire que son propre document), à publier
    dans la console Firebase — le mode d'emploi complet est dans
    le compte développeur, section « Cloud Google gratuit
    (Firebase) ».
-   Tant que les valeurs ci-dessous sont vides, le portail
-   fonctionne exactement comme avant, en local sur l'appareil,
-   sans erreur et sans rien envoyer. Dès que la configuration
-   est collée et le fichier republié, chaque compte connecté
-   (Google ou e-mail) retrouve son suivi, ses statuts, ses
-   rendez-vous, ses relances, ses refus, ses favoris, ses notes,
-   ses lieux de départ, ses réglages et son thème sur tous ses
-   appareils, avec la sauvegarde locale toujours en secours.
+   Chaque compte connecté (Google ou e-mail) retrouve son suivi,
+   ses statuts, ses rendez-vous, ses relances, ses refus, ses
+   favoris, ses notes, ses lieux de départ, ses réglages et son
+   thème sur tous ses appareils, avec la sauvegarde locale
+   toujours en secours.
    ============================================================ */
 var FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyD0CfmpUQLFpNJCOJkesAl8rlNSA2Y8ymY",
+  authDomain: "portail-me.firebaseapp.com",
+  projectId: "portail-me",
+  storageBucket: "portail-me.firebasestorage.app",
+  messagingSenderId: "770350267640",
+  appId: "1:770350267640:web:a12c99959aa20293cb8f0d"
 };
 window.onGoogleLibraryLoad = function () {
   window.__gisLoaded = true;
@@ -984,7 +973,13 @@ nav.tabs button{
 .cal-day.today .cal-day-num{background:var(--btn);color:#ffffff;box-shadow:0 3px 10px rgba(37,99,235,.4)}
 .cal-dots{display:flex;gap:3px;justify-content:center;min-height:8px}
 .cal-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
-.dot-rdv{background:#7c3aed}.dot-stage{background:#16a34a}.dot-relance{background:#f59e0b}
+.dot-rdv{background:#7c3aed}.dot-stage{background:#16a34a}.dot-relance{background:#f59e0b}.dot-moodle{background:#0284c7}
+.chip-moodle{background:rgba(2,132,199,.18);color:var(--text)}
+.moodle-urgent{border:1.5px solid #0284c7}
+.tab-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+  padding:0 6px;margin-left:.4rem;border-radius:999px;background:#0284c7;color:#fff;
+  font-size:.78rem;font-weight:900;vertical-align:middle;box-shadow:0 6px 16px rgba(2,132,199,.45)}
+nav.tabs button[aria-selected="true"] .tab-badge{background:#ffffff;color:#0369a1}
 .cal-chips{display:grid;gap:2px;width:100%}
 .cal-chip{display:block;border-radius:6px;padding:.08rem .3rem;font-size:.68rem;font-weight:700;line-height:1.3;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip-rdv{background:rgba(124,58,237,.18);color:var(--text)}
@@ -1395,17 +1390,200 @@ nav.tabs button:active{transform:scale(.97)}
 .account-big .who-big{min-width:0;flex:1 1 210px}
 
 
-/* Carte 3D globe (même fonction que le portail Muse) */
-#mapGlobe{position:absolute;inset:0;z-index:1;background:var(--surface2)}
-#mapGlobe.hidden{display:none}
-.map-shell.globe-on #map{visibility:hidden}
+
+/* Vraie carte 3D (bâtiments extrudés + relief), chargée au clic */
+#map3d{position:absolute;inset:0;z-index:1;background:var(--surface2)}
+#map3d.hidden{display:none}
+.map-shell.map3d-on #map{visibility:hidden}
 .map-dim-toggle{position:absolute;top:4.35rem;right:.7rem;z-index:850;display:flex;gap:2px;padding:4px;border-radius:999px;background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass-strong);border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
 .map-dim-toggle button{border:none;background:transparent;color:var(--dim);font:inherit;font-weight:800;font-size:.88rem;padding:.5rem 1rem;border-radius:999px;cursor:pointer;min-height:44px;white-space:nowrap;transition:background .35s cubic-bezier(.34,1.56,.64,1),color .25s}
 .map-dim-toggle button[aria-pressed="true"]{background:var(--btn);color:#ffffff}
 .map-dim-toggle button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.globe-note{position:absolute;left:.7rem;top:.7rem;z-index:840;max-width:min(70vw,340px);padding:.55rem .8rem;border-radius:16px;font-size:.85rem;font-weight:700;background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass-strong);border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
-#mapGlobe .maplibregl-ctrl-group{border-radius:14px;overflow:hidden}
-@media (max-width:720px){.map-dim-toggle{top:4.1rem;right:.6rem}.globe-note{display:none}}
+.map3d-note{position:absolute;left:.7rem;top:.7rem;z-index:840;max-width:min(70vw,340px);padding:.55rem .8rem;border-radius:16px;font-size:.85rem;font-weight:700;background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass-strong);border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+#map3d .maplibregl-ctrl-group{border-radius:14px;overflow:hidden}
+@media (max-width:720px){.map-dim-toggle{top:4.1rem;right:.6rem}.map3d-note{display:none}}
+
+/* ---------- Assistant IA intégré (liquid glass) ---------- */
+.reminders.pos-bas-droite{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#aiFab{
+  position:fixed;right:16px;z-index:2350;
+  bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:inline-flex;align-items:center;gap:.55rem;min-height:56px;
+  padding:.7rem 1.15rem .7rem .95rem;border-radius:999px;cursor:pointer;
+  font:inherit;font-weight:800;font-size:1rem;color:#ffffff;
+  background:linear-gradient(140deg,rgba(255,255,255,.45),transparent 45%),
+    linear-gradient(135deg,#4f9cf9 0%,#2563eb 55%,#7c3aed 130%);
+  border:1px solid rgba(255,255,255,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 18px 42px rgba(37,99,235,.42);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  transition:transform .26s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease;
+}
+#aiFab:hover{transform:translateY(-2px)}
+#aiFab:active{transform:scale(.96)}
+#aiFab .ai-spark{font-size:1.25rem;line-height:1}
+#aiFab .ai-dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.3);flex:none}
+#asstPanel{
+  position:fixed;right:16px;z-index:2360;width:min(420px,calc(100vw - 24px));
+  bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  height:min(640px,calc(100dvh - 120px));min-height:min(480px,calc(100dvh - 120px));
+  display:flex;flex-direction:column;overflow:hidden;border-radius:30px;
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 42%),var(--glass-strong);
+  border:1px solid var(--glass-line);box-shadow:0 30px 70px rgba(0,0,0,.38),inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(24px) saturate(165%);
+  animation:aiIn .34s cubic-bezier(.34,1.3,.64,1) both;
+}
+@keyframes aiIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.ai-head{display:flex;align-items:center;gap:.7rem;padding:.95rem 1rem .8rem;border-bottom:1px solid var(--glass-line)}
+.ai-avatar{
+  width:44px;height:44px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;
+  font-size:1.35rem;color:#fff;
+  background:linear-gradient(140deg,rgba(255,255,255,.45),transparent 45%),linear-gradient(135deg,#4f9cf9,#2563eb 55%,#7c3aed 130%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 24px rgba(37,99,235,.35);
+}
+.ai-head-txt{flex:1;min-width:0;line-height:1.25}
+.ai-head-txt b{font-size:1.08rem;display:block}
+.ai-head-txt span{font-size:.82rem;color:var(--dim);font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-head .icon-btn{border-radius:14px}
+#aiMessages{flex:1;overflow-y:auto;padding:1rem .95rem .6rem;display:flex;flex-direction:column;gap:.65rem;scroll-behavior:smooth}
+.ai-msg{max-width:88%;padding:.68rem .85rem;border-radius:20px;line-height:1.5;font-size:.96rem;overflow-wrap:anywhere;animation:aiIn .28s ease both}
+.ai-msg.bot{align-self:flex-start;background:linear-gradient(150deg,var(--glass-highlight),transparent 45%),var(--surface2);border:1px solid var(--glass-line);border-bottom-left-radius:7px}
+.ai-msg.me{align-self:flex-end;color:#fff;border-bottom-right-radius:7px;
+  background:linear-gradient(140deg,rgba(255,255,255,.35),transparent 45%),linear-gradient(135deg,#4f9cf9,#2563eb 60%,#1d4ed8);
+  box-shadow:0 10px 24px rgba(37,99,235,.3)}
+.ai-msg .ai-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}
+.ai-msg .ai-actions button{
+  font:inherit;font-weight:800;font-size:.88rem;min-height:2.5rem;cursor:pointer;
+  padding:.45rem .8rem;border-radius:999px;color:var(--text);
+  background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass-strong);
+  border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-highlight);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1);
+}
+.ai-msg .ai-actions button:active{transform:scale(.96)}
+.ai-msg .ai-actions button.primary{background:linear-gradient(135deg,#4f9cf9,#2563eb);color:#fff;border-color:rgba(255,255,255,.45)}
+.ai-msg .ai-actions button:disabled{opacity:.45;cursor:default}
+.ai-msg textarea.ai-draft{
+  width:100%;margin-top:.6rem;border:1px solid var(--glass-line);border-radius:14px;
+  background:var(--input);color:var(--text);padding:.65rem .75rem;font:inherit;font-size:.9rem;line-height:1.5;resize:vertical;
+}
+.ai-msg .ai-warn-line{display:block;margin-top:.55rem;font-size:.8rem;font-weight:700;color:var(--warn)}
+.ai-typing{align-self:flex-start;display:inline-flex;gap:5px;padding:.8rem .95rem;border-radius:20px;border-bottom-left-radius:7px;
+  background:var(--surface2);border:1px solid var(--glass-line)}
+.ai-typing i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:aiBlink 1.1s infinite}
+.ai-typing i:nth-child(2){animation-delay:.18s}.ai-typing i:nth-child(3){animation-delay:.36s}
+@keyframes aiBlink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+#aiChips{display:flex;flex-wrap:wrap;gap:.45rem;padding:.55rem .95rem .2rem}
+#aiChips button{
+  font:inherit;font-weight:700;font-size:.85rem;min-height:2.4rem;cursor:pointer;
+  padding:.4rem .75rem;border-radius:999px;color:var(--text);
+  background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass);
+  border:1px solid var(--glass-line);
+}
+#aiChips button:active{transform:scale(.96)}
+#asstForm{display:flex;gap:.55rem;align-items:flex-end;padding:.65rem .95rem .45rem}
+#aiInput{
+  flex:1;min-width:0;border:1px solid var(--glass-line);border-radius:22px;background:var(--input);
+  color:var(--text);padding:.72rem 1rem;font:inherit;resize:none;max-height:120px;outline:none;
+}
+#aiInput:focus{border-color:var(--accent)}
+#aiSendBtn{
+  width:48px;height:48px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.45);cursor:pointer;
+  color:#fff;font-size:1.15rem;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,rgba(255,255,255,.4),transparent 45%),linear-gradient(135deg,#4f9cf9,#2563eb 60%,#7c3aed 135%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 26px rgba(37,99,235,.38);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1);
+}
+#aiSendBtn:active{transform:scale(.93)}
+#aiSendBtn:disabled{opacity:.5}
+.ai-foot{padding:0 1rem calc(.7rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:.76rem;line-height:1.45;color:var(--dim);font-weight:600}
+@media (max-width:720px){
+  #aiFab{right:12px;min-height:54px;padding:.65rem 1rem .65rem .85rem}
+  #asstPanel{right:10px;left:10px;width:auto;height:min(82dvh,720px);min-height:0;border-radius:28px;
+    bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .ai-msg{max-width:92%}
+}
+@media (prefers-reduced-motion:reduce){
+  #asstPanel,.ai-msg{animation:none}
+  #aiFab,#aiSendBtn,.ai-msg .ai-actions button{transition:none}
+  .ai-typing i{animation:none;opacity:.7}
+}
+
+/* ---------- Paramètres aérés : sections repliables, peu de texte ---------- */
+#view-parametres{display:grid;grid-template-columns:minmax(0,1fr);gap:1.15rem;align-items:start;padding-bottom:1rem}
+#view-parametres>h2{margin:.4rem 0 0}
+.settings-intro{margin:0;color:var(--dim);font-weight:700;font-size:1rem}
+#view-parametres>.panel{margin:0;padding:1.35rem 1.4rem;border-radius:28px}
+#view-parametres .panel p{max-width:68ch;line-height:1.65;margin:.55rem 0}
+#view-parametres .form-grid{gap:.4rem 1.1rem;margin-top:.6rem}
+#view-parametres .row-btns{gap:.7rem;margin-top:1rem}
+#view-parametres .field{margin-bottom:1rem}
+#accountPanel{padding:1.6rem 1.5rem}
+#accountPanel .avatar-big{width:96px;height:96px;font-size:2.5rem}
+#accountPanel .who-big b{font-size:1.75rem}
+#accountPanel .who-big span{font-size:1rem;margin-top:.3rem}
+.settings-head{
+  width:100%;display:flex;align-items:center;gap:1rem;text-align:left;cursor:pointer;
+  background:none;border:none;padding:.15rem 0;color:var(--text);font:inherit;min-height:3.2rem;
+}
+.settings-head-txt{flex:1;min-width:0}
+.settings-head-txt b{display:block;font-size:1.22rem;line-height:1.25;letter-spacing:-.01em}
+.settings-head-txt span{display:block;color:var(--dim);font-weight:600;font-size:.94rem;line-height:1.45;margin-top:.25rem}
+.settings-chevron{
+  flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:1.05rem;color:var(--accent);border:1px solid var(--glass-line);
+  background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass);
+  transition:transform .3s cubic-bezier(.34,1.4,.64,1);
+}
+.panel.settings-open .settings-chevron{transform:rotate(180deg)}
+.settings-body{padding-top:.9rem;margin-top:.9rem;border-top:1px solid var(--glass-line)}
+.settings-body>*:first-child{margin-top:0}
+#view-parametres details.more{margin:.7rem 0}
+#view-parametres details.more>summary{min-height:2.6rem;display:flex;align-items:center}
+@media (min-width:1180px){
+  #view-parametres{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+  #view-parametres>h2,#view-parametres>.settings-intro,#view-parametres>#accountPanel,
+  #view-parametres>.panel.settings-open,#view-parametres>.dev-entry{grid-column:1 / -1}
+}
+@media (max-width:720px){
+  #view-parametres{gap:1rem}
+  #view-parametres>.panel{padding:1.15rem 1.1rem;border-radius:26px}
+  #accountPanel{padding:1.3rem 1.15rem}
+  #accountPanel .avatar-big{width:72px;height:72px;font-size:1.9rem}
+  #accountPanel .who-big b{font-size:1.45rem}
+  .settings-head-txt b{font-size:1.12rem}
+}
+@media (prefers-reduced-motion:reduce){.settings-chevron{transition:none}}
+
+/* ---------- Bouton Google : pilule nette, aucun carré visible ----------
+   Le bouton maison et le vrai bouton Google (iframe) partagent la même
+   forme ronde liquid glass ; le conteneur de l'iframe est clippé en
+   pilule pour que ses coins rectangulaires ne dépassent jamais. */
+.g-btn{
+  -webkit-appearance:none;appearance:none;overflow:hidden;background-clip:padding-box;
+  background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.82) 55%,rgba(237,244,252,.92));
+  color:#17233b;border:1px solid rgba(148,176,214,.55);border-radius:999px;
+  box-shadow:inset 0 1px 0 #ffffff,0 14px 32px rgba(20,50,110,.18);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+}
+.g-btn svg{flex:none;display:block}
+#googleBtnBox,#landingGoogleBtnBox{
+  display:flex;justify-content:center;align-items:center;
+  width:min(340px,100%);min-height:44px;margin:0 auto;
+  border-radius:999px;overflow:hidden;background:#ffffff;line-height:0;
+  border:1px solid rgba(148,176,214,.55);
+  box-shadow:inset 0 1px 0 #ffffff,0 14px 32px rgba(20,50,110,.18);
+  -webkit-clip-path:inset(0 round 999px);clip-path:inset(0 round 999px);
+}
+#googleBtnBox.hidden,#landingGoogleBtnBox.hidden{display:none}
+#googleBtnBox>div,#landingGoogleBtnBox>div{border-radius:999px;overflow:hidden;line-height:0}
+#googleBtnBox iframe,#landingGoogleBtnBox iframe{
+  display:block;border:none;border-radius:999px;overflow:hidden;background:transparent;
+}
+.landing-google{border-radius:999px}
+.google-zone{border-radius:999px}
+@media (max-width:720px){
+  .g-btn{min-height:3.4rem;font-size:1rem;padding:.8rem .9rem}
+  #googleBtnBox,#landingGoogleBtnBox{width:min(340px,100%)}
+}
 </style>
 </head>
 <body>
@@ -1456,13 +1634,19 @@ nav.tabs button:active{transform:scale(.97)}
       </ul>
       <p>Tu peux aussi introduire une réclamation auprès de la CNIL (Commission nationale de l'informatique et des libertés) si tu estimes que tes droits ne sont pas respectés.</p>
 
-      <h2>6. Sécurité</h2>
+      <h2>6. Assistant IA et intelligence artificielle</h2>
+      <p>Le portail intègre un assistant IA (bouton « ✨ Assistant IA »). Les actions qu'il fait dans le portail — chercher, filtrer, ouvrir une fiche, changer un statut après ta confirmation, ajouter un rendez-vous, préparer un brouillon, résumer ton suivi — sont traitées <strong>sur ton appareil</strong>, sans envoi extérieur, et la conversation n'est pas enregistrée.</p>
+      <p>Pour les questions générales, deux cas : sans clé, seul le texte de ta question est envoyé à l'IA gratuite en ligne pour obtenir la réponse ; avec ta clé personnelle (Paramètres → Intelligence artificielle), ton texte part chez le fournisseur que tu as choisi (OpenAI, Anthropic, Mistral, Gemini…). Ta clé reste sur ton appareil et ne part jamais dans le cloud. L'IA peut se tromper : relis toujours ses réponses et ses brouillons avant de les utiliser ou de les envoyer.</p>
+
+      <p>Si tu relies ton Moodle APRADIS, le portail ne demande et ne stocke <strong>jamais ton mot de passe Moodle</strong> : tu colles le lien privé d'export de ton calendrier Moodle, qui reste sur ton appareil comme ta clé IA. Les devoirs et échéances récupérés sont propres à ton compte et synchronisés dans ton espace cloud privé comme le reste de ton suivi.</p>
+
+      <h2>7. Sécurité</h2>
       <p>Tes données étant stockées dans ton navigateur, leur sécurité dépend aussi de celle de ton appareil : protège-le par un code de verrouillage et ne partage pas ton compte. Le mot de passe d'un compte créé sur l'appareil n'est jamais conservé en clair.</p>
 
-      <h2>7. Contact</h2>
+      <h2>8. Contact</h2>
       <p>Le Portail ME est édité par Marius Cavallié. Pour toute question sur ces règles de confidentialité ou sur tes données, tu peux le contacter via l'adresse e-mail indiquée sur l'écran de consentement Google du Portail ME. Pour voir, corriger, exporter ou supprimer tes données, les Paramètres du portail suffisent.</p>
 
-      <h2>8. Modification de ces règles</h2>
+      <h2>9. Modification de ces règles</h2>
       <p>Ces règles peuvent évoluer avec le portail. La version affichée sur cette page est celle qui s'applique, avec sa date de mise à jour en haut de la page.</p>
 
       <p class="privacy-back"><a class="btn" id="privacyBackLink" href="#accueil">← Retour à l'accueil</a></p>
@@ -1476,7 +1660,7 @@ nav.tabs button:active{transform:scale(.97)}
     <div class="landing-hero">
       <p class="landing-kicker">Hauts-de-France · Stage de moniteur-éducateur</p>
       <h1 class="font-display">Portail <span>ME</span></h1>
-      <p class="landing-lead">Le Portail ME t'aide à trouver ton stage de moniteur-éducateur dans les Hauts-de-France : tous les établissements sociaux et médico-sociaux de la région sur une carte interactive, une fiche détaillée pour chacun, et ton suivi de candidatures personnel, avec tes dates de stage au même endroit.</p>
+      <p class="landing-lead">Le Portail ME t'aide à trouver ton stage de moniteur-éducateur dans les Hauts-de-France : tous les établissements sociaux et médico-sociaux de la région sur une carte interactive, une fiche détaillée pour chacun, et ton suivi de candidatures personnel, avec tes dates de stage au même endroit. Un assistant IA intégré t'aide aussi à chercher, filtrer, préparer tes mails et suivre tes candidatures, gratuitement et sans clé.</p>
       <div class="counters home-stats">
         <div class="counter"><b id="landingCountTotal">–</b><span>Établissements au total</span><div class="bar" style="background:var(--btn)"></div></div>
         <div class="counter"><b id="landingCountHandicap" style="color:#7c3aed">–</b><span>● Handicap</span><div class="bar" style="background:#7c3aed"></div></div>
@@ -1495,32 +1679,9 @@ nav.tabs button:active{transform:scale(.97)}
       </div>
       <div class="google-msg hidden" id="landingGoogleMsg" role="alert"></div>
       <p class="landing-hello hidden" id="landingHello"></p>
-      <p class="landing-note">Choisis une page ci-dessous pour entrer dans le portail : si tu n'es pas encore connecté, on te demandera de te connecter, puis tu arriveras directement sur la page choisie.</p>
+      <p class="landing-note">Connecte-toi pour entrer dans le portail : tu retrouveras ensuite les 4 onglets — Carte, Établissements, Mon suivi et Calendrier.</p>
     </div>
 
-    <h2 class="font-display landing-pages-title">Les pages du portail</h2>
-    <div class="home-cards">
-      <button type="button" class="home-card landing-card" data-go="carte">
-        <span class="home-ico" aria-hidden="true">🗺</span>
-        <span class="home-txt"><h3>Carte interactive</h3><p>Vois tous les établissements sur la carte des Hauts-de-France, en Plan, en Satellite ou en globe 3D. Zoome, filtre par secteur, et touche un point pour ouvrir sa fiche.</p></span>
-        <span class="home-go" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="home-card landing-card" data-go="etablissements">
-        <span class="home-ico" style="background:#7c3aed" aria-hidden="true">🏢</span>
-        <span class="home-txt"><h3>Établissements</h3><p>Le catalogue complet en liste, filtrable par secteur, département et type, avec recherche par nom, ville ou association.</p></span>
-        <span class="home-go" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="home-card landing-card" data-go="suivi">
-        <span class="home-ico" style="background:#15803d" aria-hidden="true">🎯</span>
-        <span class="home-txt"><h3>Mon suivi des candidatures</h3><p>Tes établissements suivis, tes statuts, favoris, rendez-vous et relances à prévoir, avec les compteurs de ta recherche de stage.</p></span>
-        <span class="home-go" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="home-card landing-card" data-go="calendrier">
-        <span class="home-ico" style="background:#1d4ed8" aria-hidden="true">📅</span>
-        <span class="home-txt"><h3>Calendrier</h3><p>Tes dates de stage APRADIS, tes rendez-vous et le PDF de ton calendrier, repris automatiquement dans tes mails de candidature.</p></span>
-        <span class="home-go" aria-hidden="true">→</span>
-      </button>
-    </div>
     <p class="landing-privacy"><a href="#confidentialite">Règles de confidentialité du Portail ME</a></p>
   </div>
 </div>
@@ -1681,9 +1842,9 @@ nav.tabs button:active{transform:scale(.97)}
       <p class="map-note dev-only hidden" id="mapModeNote">🗺 Carte gratuite active : Plan clair ou Satellite avec le bouton sur la carte, sans clé API ni compte de facturation.</p>
       <div class="map-shell">
         <div id="map" aria-label="Carte des établissements"></div>
-        <div id="mapGlobe" class="hidden" aria-label="Globe 3D des établissements"></div>
-        <p class="globe-note glass hidden" id="globeNote">🌍 Globe 3D : la Terre en relief, les mêmes points colorés dessus. Zoome pour approcher les Hauts-de-France, touche un point pour ouvrir sa fiche.</p>
-        <div class="map-dim-toggle glass" role="group" aria-label="Carte 2D ou globe 3D">
+        <div id="map3d" class="hidden" aria-label="Carte 3D des établissements, bâtiments en relief"></div>
+        <p class="map3d-note glass hidden" id="map3dNote"></p>
+        <div class="map-dim-toggle glass" role="group" aria-label="Carte normale ou carte 3D">
           <button type="button" id="map2dBtn" aria-pressed="true">2D</button>
           <button type="button" id="map3dBtn" aria-pressed="false">3D</button>
         </div>
@@ -1779,6 +1940,7 @@ nav.tabs button:active{transform:scale(.97)}
     <!-- Vue paramètres -->
     <section id="view-parametres" class="hidden">
       <h2 class="section font-display">Paramètres</h2>
+      <p class="settings-intro">Touche une section pour l'ouvrir. Tout est rangé, rien n'est supprimé.</p>
 
       <div class="panel" id="accountPanel">
         <div class="account-big">
@@ -1889,6 +2051,47 @@ nav.tabs button:active{transform:scale(.97)}
         </div>
       </div>
 
+      <div class="panel" id="moodlePanel">
+        <h3 class="font-display">🎓 Moodle APRADIS</h3>
+        <p>Tes devoirs et dates limites Moodle, directement ici. <strong>Aucun mot de passe demandé</strong> : juste le lien privé d'export de ton calendrier Moodle.</p>
+        <div id="moodleStatus" role="status" aria-live="polite"></div>
+        <form id="moodleForm">
+          <div class="form-grid">
+            <div class="field"><label for="moodleUrl">Adresse de ton Moodle</label>
+              <input id="moodleUrl" type="url" autocomplete="off" placeholder="https://moodle.apradis.eu/">
+            </div>
+            <div class="field"><label for="moodleFeedUrl">Lien privé d'export du calendrier Moodle</label>
+              <input id="moodleFeedUrl" type="password" autocomplete="off" placeholder="Colle ici le lien privé d'export de ton calendrier Moodle">
+            </div>
+          </div>
+          <p class="hidden" id="moodleError" style="color:var(--danger);font-weight:700"></p>
+          <div class="row-btns">
+            <a class="btn" id="moodleOpenBtn" href="https://moodle.apradis.eu/" target="_blank" rel="noopener">🎓 Ouvrir mon Moodle APRADIS ↗</a>
+            <button class="btn" type="submit">Enregistrer et synchroniser</button>
+            <button class="btn" type="button" id="moodleSyncBtn">↻ Synchroniser maintenant</button>
+            <label class="btn" for="moodleIcsFile" style="cursor:pointer">⬆ Importer le fichier .ics de Moodle</label>
+            <input id="moodleIcsFile" type="file" accept="text/calendar,.ics" class="hidden">
+            <button class="btn btn-danger hidden" type="button" id="moodleRemoveBtn">Retirer Moodle</button>
+          </div>
+        </form>
+        <details class="more">
+          <summary>En savoir plus : récupérer mon lien calendrier dans Moodle</summary>
+          <div class="more-body">
+            <p><strong>1.</strong> Ouvre ton Moodle APRADIS avec le bouton ci-dessus et connecte-toi là-bas, comme d'habitude. Ton mot de passe ne vient jamais dans ce portail.</p>
+            <p><strong>2.</strong> Dans Moodle, ouvre le <strong>Calendrier</strong> (menu du haut ou bloc Calendrier du tableau de bord).</p>
+            <p><strong>3.</strong> Clique <strong>Exporter le calendrier</strong> (en bas du calendrier, ou l'engrenage puis « Exporter »).</p>
+            <p><strong>4.</strong> Choisis <strong>Tous les événements</strong> et la période la plus longue proposée, puis clique <strong>Obtenir l'URL du calendrier</strong>.</p>
+            <p><strong>5.</strong> Copie le lien affiché et colle-le ci-dessus, puis « Enregistrer et synchroniser ». Tes devoirs et échéances apparaissent dans Mon suivi, le Calendrier et en rappels.</p>
+            <p>Ce lien est privé, comme un mot de passe : ne le partage avec personne. Il reste enregistré <strong>sur cet appareil uniquement</strong>, comme ta clé IA ; les devoirs récupérés, eux, sont propres à ton compte et synchronisés dans ton cloud privé comme le reste. Sur un autre appareil, recolle le lien une fois.</p>
+            <p>Si la synchronisation directe est bloquée par Moodle, télécharge le fichier <strong>.ics</strong> depuis la même page d'export et importe-le avec le bouton ci-dessus : même résultat.</p>
+            <div class="field"><label for="moodlePaste">Ou colle le contenu du fichier .ics</label>
+              <textarea id="moodlePaste" rows="4" placeholder="BEGIN:VCALENDAR…"></textarea>
+            </div>
+            <div class="row-btns"><button class="btn" type="button" id="moodlePasteBtn">Importer ce contenu</button></div>
+          </div>
+        </details>
+      </div>
+
       <div class="panel">
         <h3 class="font-display">Affichage</h3>
         <div class="row-btns">
@@ -1921,8 +2124,18 @@ nav.tabs button:active{transform:scale(.97)}
 
       <div class="panel" id="aiPanel">
         <h3 class="font-display">Intelligence artificielle</h3>
-        <p>L’IA t’aide à générer des mails de candidature adaptés à chaque établissement et à compléter et placer les informations des établissements sur la carte. Pour tes mails de stage (lus automatiquement si tu autorises Gmail en lecture seule, ou importés à la main), l’analyse est gratuite et automatique sur l’appareil, sans clé et sans envoi extérieur ; si tu renseignes ta clé personnelle, c’est ton IA qui analyse et le texte des mails part alors chez ton fournisseur. Les brouillons sont gratuits par défaut sans clé ; ta clé personnelle sert seulement à choisir un modèle précis, et il faut toujours relire ce qu’elle génère avant de l’envoyer.</p>
-        <p><strong>Gratuit, sans clé — actif par défaut.</strong> Les brouillons de mail de candidature et les avatars sont générés gratuitement, sans rien à configurer. Si tu as ta propre IA (GPT, Claude, Mistral, Gemini…), tu peux brancher ta clé API en option : elle servira alors aux mails, à l'analyse de tes mails de stage (leur texte part alors chez ton fournisseur) et aux avatars, et elle reste enregistrée uniquement sur cet appareil, affichée masquée.</p>
+        <p><strong>Gratuit, sans clé — actif par défaut.</strong> L'assistant IA (bouton ✨ en bas à droite), les brouillons de mail et les avatars marchent sans rien configurer.</p>
+        <div class="row-btns" style="margin-top:.4rem">
+          <button class="btn" type="button" id="aiOpenBtn">✨ Ouvrir l'assistant IA</button>
+        </div>
+        <details class="more">
+          <summary>En savoir plus</summary>
+          <div class="more-body">
+            <p>L'assistant t'aide dans le portail : chercher un établissement, filtrer, ouvrir une fiche, changer un statut, ajouter un rendez-vous, préparer une relance ou un mail, résumer ton suivi. Ces actions restent sur ton appareil, et les actions sensibles te demandent toujours confirmation.</p>
+            <p>Pour tes questions générales, l'IA gratuite en ligne répond sans clé : seul le texte de ta question lui est envoyé. Si tu renseignes ta clé personnelle ci-dessous, c'est ton modèle choisi (GPT, Claude, Mistral, Gemini…) qui répond à la place, pour l'assistant, les mails, l'analyse de tes mails de stage et les avatars.</p>
+            <p>Ta clé reste enregistrée uniquement sur cet appareil, affichée masquée, et ne part jamais dans le cloud. L'IA peut se tromper : relis toujours ce qu'elle génère avant de l'envoyer.</p>
+          </div>
+        </details>
         <div id="aiKeyStatus"></div>
         <form id="aiForm">
           <div class="form-grid">
@@ -2331,6 +2544,29 @@ service cloud.firestore {
   </div>
 </div>
 
+<!-- Assistant IA intégré : bouton flottant + discussion liquid glass -->
+<button type="button" id="aiFab" class="hidden" aria-expanded="false" aria-controls="asstPanel" aria-label="Ouvrir l'assistant IA">
+  <span class="ai-spark" aria-hidden="true">✨</span> Assistant IA <span class="ai-dot" aria-hidden="true"></span>
+</button>
+<section id="asstPanel" class="hidden" role="dialog" aria-label="Assistant IA du Portail ME">
+  <div class="ai-head">
+    <div class="ai-avatar" aria-hidden="true">✨</div>
+    <div class="ai-head-txt">
+      <b>Assistant IA</b>
+      <span id="aiModeLine">IA gratuite, sans clé</span>
+    </div>
+    <button type="button" class="icon-btn" id="aiClearBtn" title="Nouvelle conversation" aria-label="Nouvelle conversation">↺</button>
+    <button type="button" class="icon-btn" id="aiCloseBtn" title="Fermer l'assistant" aria-label="Fermer l'assistant">✕</button>
+  </div>
+  <div id="aiMessages" aria-live="polite"></div>
+  <div id="aiChips" aria-label="Suggestions"></div>
+  <form id="asstForm">
+    <textarea id="aiInput" rows="1" placeholder="Demande-moi quelque chose… Ex. : cherche les IME à Amiens" aria-label="Ton message à l'assistant IA"></textarea>
+    <button type="submit" id="aiSendBtn" aria-label="Envoyer">➤</button>
+  </form>
+  <p class="ai-foot">L'IA peut se tromper : relis toujours avant d'envoyer un mail ou de valider une action. Les actions dans le portail restent sur ton appareil ; seules tes questions générales partent vers l'IA (gratuite sans clé, ou ton modèle si tu as renseigné ta clé). Conversation non enregistrée.</p>
+</section>
+
 <div class="toast hidden" id="toast" role="status"></div>
 
 <script>
@@ -2433,6 +2669,7 @@ function newAccount(name, email, pass) {
     remindersOn: true, mailConsent: "unknown", gmail: "", gcal: "", lastLogin: Date.now(),
     mailAuto: { enabled: false, authorizedAt: null, lastCheckAt: null, lastError: "", lastSummary: "", processed: {} },
     mailUpdates: [],
+    moodle: { url: "https://moodle.apradis.eu/", feedUrl: "", events: [], lastSyncAt: null, lastError: "", updatedAt: 0 },
     lastSeenVersion: typeof PORTAL_VERSION === "string" ? PORTAL_VERSION : "",
     updatedAt: Date.now(), fieldUpdatedAt: {}, cloudTombstones: {},
     cloud: { uid: null, lastSyncAt: null, lastRevision: "" },
@@ -2653,6 +2890,7 @@ function persist() { if (me) saveStore(); }
      conflit, la modification la plus récente gagne, et les
      suppressions sont mémorisées pour ne pas réapparaître.
    - Jamais synchronisés : mot de passe local, clé API d'IA,
+     lien privé d'export Moodle (les devoirs récupérés, oui),
      PDF du calendrier et sauvegardes locales (ils restent sur
      l'appareil, par sécurité et pour la taille).
    ============================================================ */
@@ -2661,7 +2899,7 @@ var CLOUD_COLLECTIONS = ["departures", "customs", "calendar", "appointments",
   "history", "mailUpdates", "calDocs"];
 var CLOUD_SCALARS = ["name", "email", "phone", "formation", "theme", "picture",
   "googleSub", "activeDeparture", "modeDefault", "reminderPos", "remindersOn",
-  "mailConsent", "gmail", "gcal", "mailAuto", "ai", "tutorialDone", "lastSeenVersion"];
+  "mailConsent", "gmail", "gcal", "mailAuto", "ai", "moodle", "tutorialDone", "lastSeenVersion"];
 var cloudState = {
   status: "waiting", message: "", uid: null, revision: "", chunkCount: 0,
   dirty: false, authReady: false, connecting: null, uploading: null,
@@ -2731,6 +2969,10 @@ function cloudPayloadFromAccount(acc) {
     remindersOn: acc.remindersOn !== false,
     mailConsent: acc.mailConsent || "unknown", gmail: acc.gmail || "", gcal: acc.gcal || "",
     mailAuto: acc.mailAuto || {}, mailUpdates: acc.mailUpdates || [],
+    moodle: { url: (acc.moodle && acc.moodle.url) || "https://moodle.apradis.eu/",
+      events: (acc.moodle && acc.moodle.events) || [],
+      lastSyncAt: (acc.moodle && acc.moodle.lastSyncAt) || null,
+      updatedAt: (acc.moodle && acc.moodle.updatedAt) || 0 },
     ai: { provider: (acc.ai && acc.ai.provider) || "openai",
       model: (acc.ai && acc.ai.model) || "gpt-4o-mini",
       baseUrl: (acc.ai && acc.ai.baseUrl) || "https://api.openai.com/v1" },
@@ -3135,6 +3377,8 @@ function cloudRefreshUi() {
 function cloudApplyPayload(payload) {
   if (!me) return;
   var localAiKey = me.ai && me.ai.key ? me.ai.key : "";
+  var localMoodleFeed = me.moodle && me.moodle.feedUrl ? me.moodle.feedUrl : "";
+  var localMoodleError = me.moodle && me.moodle.lastError ? me.moodle.lastError : "";
   var localPicture = me.picture || "";
   var localDocs = {};
   (me.calDocs || []).forEach(function (d) { localDocs[d.id] = d; });
@@ -3142,12 +3386,14 @@ function cloudApplyPayload(payload) {
    "createdAt", "lastLogin", "tutorialDone", "lastSeenVersion", "departures",
    "activeDeparture", "states", "customs", "hidden", "history", "calendar",
    "appointments", "modeDefault", "reminderPos", "remindersOn", "mailConsent",
-   "gmail", "gcal", "mailAuto", "mailUpdates", "updatedAt", "fieldUpdatedAt",
+   "gmail", "gcal", "mailAuto", "mailUpdates", "moodle", "updatedAt", "fieldUpdatedAt",
    "cloudTombstones"].forEach(function (field) {
     if (payload[field] !== undefined) me[field] = cloudClone(payload[field]);
   });
   if (!me.picture && localPicture) me.picture = localPicture;
   me.ai = Object.assign({}, payload.ai || {}, { key: localAiKey });
+  me.moodle = Object.assign({ url: "https://moodle.apradis.eu/", events: [], lastSyncAt: null },
+    payload.moodle || {}, { feedUrl: localMoodleFeed, lastError: localMoodleError });
   me.calDocs = (payload.calDocs || []).map(function (d) {
     var copy = cloudClone(d);
     copy.dataUrl = localDocs[d.id] && localDocs[d.id].dataUrl ? localDocs[d.id].dataUrl : "";
@@ -3809,12 +4055,12 @@ function setMapView(view) {
   var planBtn = $("mapPlanBtn"), satBtn = $("mapSatBtn");
   if (planBtn) planBtn.setAttribute("aria-pressed", mapView === "plan" ? "true" : "false");
   if (satBtn) satBtn.setAttribute("aria-pressed", mapView === "satellite" ? "true" : "false");
+  if (typeof mapDimension !== "undefined" && mapDimension === "3d") map3dApplyBase();
   if (mapMode === "google" && gmap) {
     gmap.setMapTypeId(mapView === "satellite" ? "satellite" : "roadmap");
     gmap.setOptions({ styles: googleMapStyles() });
     return;
   }
-  if (mapDimension === "3d") globeApplyBase();
   if (!map) return;
   makeBaseLayers();
   if (!planLayer) return;
@@ -3876,7 +4122,7 @@ function poiIcon(sector, isSel, count, fill) {
   });
 }
 function renderMarkers() {
-  if (mapDimension === "3d") globeRefreshData();
+  if (typeof mapDimension !== "undefined" && mapDimension === "3d") map3dRefresh();
   if (mapMode === "google") { renderGoogleMarkers(); return; }
   if (!map || !markerLayer) return;
   markerLayer.clearLayers();
@@ -3939,109 +4185,82 @@ function renderDeparturesOnMap() {
 }
 
 
-/* ---- Carte 3D : globe terrestre (même fonction que le portail
-   Muse) — mêmes établissements, mêmes points colorés par secteur
-   et par statut, mêmes fiches au clic, lieux de départ en noir.
-   Moteur MapLibre GL gratuit chargé seulement au premier passage
-   en 3D, fonds Plan OpenStreetMap / Satellite Esri sans clé. ---- */
-var mapDimension = "2d", globeMap = null, globeReady = false, globeLoading = null;
-function globeStyle() {
-  var dark = !me || me.theme !== "light";
-  var sat = mapView === "satellite";
-  var sources = {
-    base: { type: "raster", tileSize: 256, maxzoom: 19,
-      tiles: [sat
-        ? "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-        : "https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-      attribution: sat ? "Imagerie © Esri, Maxar, Earthstar Geographics"
-                       : "© contributeurs OpenStreetMap" }
+
+/* ---- Vraie carte 3D : bâtiments extrudés + relief ----
+   Chargée seulement au clic sur « 3D » pour ne pas ralentir le
+   site : moteur MapLibre GL gratuit, tuiles vectorielles
+   OpenFreeMap (bâtiments en relief dès le zoom 14) et terrain
+   AWS Terrarium, sans clé. Mêmes points, mêmes fiches au clic.
+   Retour 2D immédiat (moteur 3D libéré), repli propre si
+   l'appareil ou le réseau ne suit pas. */
+var mapDimension = "2d", map3d = null, map3dReady = false, map3dLoading = null;
+function map3dFeatures() {
+  var dep = activeDeparture();
+  return {
+    type: "FeatureCollection",
+    features: groupFiltered().map(function (group) {
+      var e = group[0];
+      var st = stateOf(e.finess);
+      return {
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [e.lng, e.lat] },
+        properties: {
+          finess: e.finess, count: group.length,
+          color: st.status !== "a_contacter" ? STATUS_META[st.status].color : SECTORS[e.sector].color,
+          selected: selected && group.some(function (x) { return x.finess === selected.finess; }) ? 1 : 0
+        }
+      };
+    })
   };
-  var layers = [{ id: "base", type: "raster", source: "base",
-    paint: (!sat && dark) ? { "raster-saturation": -1, "raster-brightness-min": 0.05, "raster-brightness-max": 0.42 } : {} }];
-  if (sat) {
-    sources.labels = { type: "raster", tileSize: 256, maxzoom: 19,
-      tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"],
-      attribution: "Noms © Esri, Garmin, FAO, NOAA, USGS" };
-    layers.push({ id: "labels", type: "raster", source: "labels" });
+}
+function map3dDepFeatures() {
+  return {
+    type: "FeatureCollection",
+    features: (me ? me.departures : []).map(function (d) {
+      return { type: "Feature",
+        geometry: { type: "Point", coordinates: [d.lng, d.lat] },
+        properties: { name: d.name } };
+    })
+  };
+}
+function map3dRefresh() {
+  if (!map3d || !map3dReady) return;
+  var src = map3d.getSource("etabs3d"), dep = map3d.getSource("deps3d");
+  if (src) src.setData(map3dFeatures());
+  if (dep) dep.setData(map3dDepFeatures());
+}
+function map3dApplyBase() {
+  if (!map3d || !map3dReady) return;
+  var sat = mapView === "satellite";
+  if (sat && !map3d.getSource("sat3d")) {
+    map3d.addSource("sat3d", { type: "raster", tileSize: 256, maxzoom: 18,
+      tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+      attribution: "Esri World Imagery" });
+    map3d.addLayer({ id: "sat3d-layer", type: "raster", source: "sat3d" },
+      map3d.getLayer("building-3d") ? "building-3d" : undefined);
   }
-  return { version: 8, projection: { type: "globe" }, sources: sources, layers: layers };
+  if (map3d.getLayer("sat3d-layer")) {
+    map3d.setLayoutProperty("sat3d-layer", "visibility", sat ? "visible" : "none");
+  }
 }
-function globeFeatures() {
-  var feats = [];
-  groupFiltered().forEach(function (group) {
-    var e = group[0], st = stateOf(e.finess);
-    var tracked = group.some(function (x) { return stateOf(x.finess).status !== "a_contacter"; });
-    var isSel = !!(selected && group.some(function (x) { return x.finess === selected.finess; }));
-    feats.push({ type: "Feature",
-      geometry: { type: "Point", coordinates: [e.lng, e.lat] },
-      properties: {
-        finess: e.finess, count: group.length, sel: isSel ? 1 : 0,
-        color: tracked ? STATUS_META[st.status].color : SECTORS[e.sector].color,
-        opacity: st.status === "refuse" ? 0.45 : 0.95
-      } });
-  });
-  return { type: "FeatureCollection", features: feats };
-}
-function globeDepFeatures() {
-  var feats = [];
-  if (me) me.departures.forEach(function (d) {
-    feats.push({ type: "Feature",
-      geometry: { type: "Point", coordinates: [d.lng, d.lat] },
-      properties: { name: d.name, active: activeDeparture() && activeDeparture().id === d.id ? 1 : 0 } });
-  });
-  return { type: "FeatureCollection", features: feats };
-}
-function globeAddLayers() {
-  if (!globeMap || globeMap.getSource("etabs")) return;
-  globeMap.addSource("etabs", { type: "geojson", data: globeFeatures() });
-  globeMap.addSource("deps", { type: "geojson", data: globeDepFeatures() });
-  globeMap.addLayer({ id: "etabs-points", type: "circle", source: "etabs",
-    paint: {
-      "circle-color": ["get", "color"],
-      "circle-opacity": ["get", "opacity"],
-      "circle-radius": ["interpolate", ["linear"], ["zoom"],
-        2, ["case", ["==", ["get", "sel"], 1], 6, 3],
-        8, ["case", ["==", ["get", "sel"], 1], 9, 5],
-        13, ["case", ["==", ["get", "sel"], 1], 11, 7]],
-      "circle-stroke-color": "#ffffff",
-      "circle-stroke-width": ["case", ["==", ["get", "sel"], 1], 2.5, 1.4]
-    } });
-  globeMap.addLayer({ id: "deps-points", type: "circle", source: "deps",
-    paint: {
-      "circle-color": "#111111",
-      "circle-radius": ["case", ["==", ["get", "active"], 1], 9, 7],
-      "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5
-    } });
-}
-function globeRefreshData() {
-  if (!globeMap || !globeReady) return;
-  var src = globeMap.getSource("etabs"), dep = globeMap.getSource("deps");
-  if (src) src.setData(globeFeatures());
-  if (dep) dep.setData(globeDepFeatures());
-}
-function globeApplyBase() {
-  if (!globeMap || !globeReady) return;
-  globeMap.setStyle(globeStyle());
-  globeMap.once("styledata", function () {
-    try { globeMap.setProjection({ type: "globe" }); } catch (e) {}
-    globeAddLayers(); globeRefreshData();
-  });
-}
-function globeLoadLib() {
+function map3dLoadLib() {
   if (window.maplibregl) return Promise.resolve();
-  if (globeLoading) return globeLoading;
-  globeLoading = new Promise(function (resolve, reject) {
+  if (map3dLoading) return map3dLoading;
+  map3dLoading = new Promise(function (resolve, reject) {
     var css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css";
+    css.href = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css";
     document.head.appendChild(css);
     var js = document.createElement("script");
-    js.src = "https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js";
+    js.src = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js";
     js.onload = function () { resolve(); };
-    js.onerror = function () { globeLoading = null; reject(new Error("globe-load")); };
+    js.onerror = function () { map3dLoading = null; reject(new Error("3d-load")); };
     document.head.appendChild(js);
+    setTimeout(function () {
+      if (!window.maplibregl) { map3dLoading = null; reject(new Error("3d-timeout")); }
+    }, 15000);
   });
-  return globeLoading;
+  return map3dLoading;
 }
 function setMapDimension(dim) {
   mapDimension = dim === "3d" ? "3d" : "2d";
@@ -4049,50 +4268,93 @@ function setMapDimension(dim) {
   if (b2) b2.setAttribute("aria-pressed", mapDimension === "2d" ? "true" : "false");
   if (b3) b3.setAttribute("aria-pressed", mapDimension === "3d" ? "true" : "false");
   var shell = document.querySelector(".map-shell");
-  var globeEl = $("mapGlobe"), note = $("globeNote");
+  var el = $("map3d"), note = $("map3dNote");
   if (mapDimension === "2d") {
-    if (shell) shell.classList.remove("globe-on");
-    if (globeEl) globeEl.classList.add("hidden");
+    if (shell) shell.classList.remove("map3d-on");
+    if (el) el.classList.add("hidden");
     if (note) note.classList.add("hidden");
-    if (map) setTimeout(function () { map.invalidateSize(); renderMarkers(); }, 80);
+    if (map3d) { try { map3d.remove(); } catch (e) {} map3d = null; map3dReady = false; }
+    if (map) setTimeout(function () { map.invalidateSize(); renderMarkers(); }, 60);
     return;
   }
-  if (shell) shell.classList.add("globe-on");
-  if (globeEl) globeEl.classList.remove("hidden");
-  if (note) note.classList.remove("hidden");
-  globeLoadLib().then(function () {
-    if (mapDimension !== "3d") return;
-    if (!globeMap) {
-      globeMap = new maplibregl.Map({
-        container: "mapGlobe", style: globeStyle(),
-        center: [2.85, 50.05], zoom: 3.4, pitch: 0,
-        attributionControl: { compact: true }
-      });
-      globeMap.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
-      globeMap.on("load", function () {
-        globeReady = true;
-        try { globeMap.setProjection({ type: "globe" }); } catch (e) {}
-        globeAddLayers(); globeRefreshData();
-        globeMap.flyTo({ center: [2.85, 50.05], zoom: 5.2, duration: 1600, essential: true });
-      });
-      globeMap.on("click", "etabs-points", function (ev) {
+  var gl = document.createElement("canvas").getContext("webgl2") ||
+    document.createElement("canvas").getContext("webgl");
+  if (!gl) {
+    toast("La carte 3D n'est pas possible sur cet appareil : la carte normale reste affichée.");
+    setMapDimension("2d");
+    return;
+  }
+  if (shell) shell.classList.add("map3d-on");
+  if (el) el.classList.remove("hidden");
+  if (note) {
+    note.textContent = "🏙 Carte 3D : bâtiments en relief et terrain. Zoome dans une ville pour voir les bâtiments, touche un point pour ouvrir sa fiche.";
+    note.classList.remove("hidden");
+  }
+  toast("Chargement de la carte 3D…");
+  map3dLoadLib().then(function () {
+    if (mapDimension !== "3d" || map3d) return;
+    var dep = activeDeparture();
+    map3d = new maplibregl.Map({
+      container: "map3d",
+      style: "https://tiles.openfreemap.org/styles/liberty",
+      center: dep ? [dep.lng, dep.lat] : [2.302, 49.894],
+      zoom: 14.2, pitch: 55, bearing: -15, maxPitch: 70,
+      attributionControl: { compact: true }
+    });
+    map3d.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-left");
+    var loadTimer = setTimeout(function () {
+      if (!map3dReady && mapDimension === "3d") {
+        toast("La carte 3D met trop de temps à charger : retour à la carte normale.");
+        setMapDimension("2d");
+      }
+    }, 20000);
+    map3d.on("load", function () {
+      clearTimeout(loadTimer);
+      try {
+        map3d.addSource("terrain3d", { type: "raster-dem", encoding: "terrarium",
+          tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+          tileSize: 256, maxzoom: 15, attribution: "Terrain : AWS / Mapzen" });
+        map3d.setTerrain({ source: "terrain3d", exaggeration: 1.3 });
+        map3d.addLayer({ id: "hillshade3d", type: "hillshade", source: "terrain3d",
+          paint: { "hillshade-shadow-color": "#334155", "hillshade-exaggeration": 0.35 } },
+          map3d.getLayer("building") ? "building" : undefined);
+      } catch (e) { /* relief indisponible : bâtiments 3D quand même */ }
+      if (map3d.getLayer("building-3d")) {
+        map3d.setPaintProperty("building-3d", "fill-extrusion-opacity", 0.92);
+      }
+      map3d.addSource("etabs3d", { type: "geojson", data: map3dFeatures() });
+      map3d.addSource("deps3d", { type: "geojson", data: map3dDepFeatures() });
+      map3d.addLayer({ id: "deps3d-points", type: "circle", source: "deps3d",
+        paint: { "circle-radius": 8, "circle-color": "#111111",
+          "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 } });
+      map3d.addLayer({ id: "etabs3d-points", type: "circle", source: "etabs3d",
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 4, 13, 7, 16, 10],
+          "circle-color": ["get", "color"],
+          "circle-stroke-color": "#ffffff", "circle-stroke-width": 2,
+          "circle-opacity": 0.95
+        } });
+      map3dReady = true;
+      map3dApplyBase();
+      map3d.on("click", "etabs3d-points", function (ev) {
         var f = ev.features && ev.features[0];
         if (!f) return;
         var e = byId(f.properties.finess);
         if (!e) return;
-        var group = sameAddressEtabs(e).filter(function (x) {
-          return filtered.some(function (y) { return y.finess === x.finess; });
-        });
-        openGroup(group.length ? group : [e]);
-        globeRefreshData();
+        var group = sameAddressEtabs(e);
+        if (group.length > 1) openGroup(group); else openFiche(e, false);
+        map3dRefresh();
       });
-      globeMap.on("mouseenter", "etabs-points", function () { globeMap.getCanvas().style.cursor = "pointer"; });
-      globeMap.on("mouseleave", "etabs-points", function () { globeMap.getCanvas().style.cursor = ""; });
-    } else {
-      globeMap.resize(); globeRefreshData();
-    }
+      map3d.on("mouseenter", "etabs3d-points", function () {
+        map3d.getCanvas().style.cursor = "pointer";
+      });
+      map3d.on("mouseleave", "etabs3d-points", function () {
+        map3d.getCanvas().style.cursor = "";
+      });
+      toast("Carte 3D prête 🏙 Bâtiments en relief et terrain, mêmes points et fiches.");
+    });
   }).catch(function () {
-    toast("Le globe 3D n'a pas pu se charger (réseau). La carte 2D reste disponible.");
+    toast("La carte 3D n'a pas pu se charger (réseau ou appareil). La carte normale reste disponible.");
     setMapDimension("2d");
   });
 }
@@ -4518,6 +4780,12 @@ function generateMail(e) {
   });
 }
 function callAiChat(prompt) {
+  return callAiChatMessages([{ role: "user", content: prompt }]);
+}
+/* Même appel, avec un fil de discussion complet : utilisé par
+   l'assistant IA quand une clé personnelle est renseignée dans
+   les Paramètres (fournisseur et modèle choisis par l'utilisateur). */
+function callAiChatMessages(messages) {
   var ai = me.ai;
   var headers = { "Content-Type": "application/json", "Authorization": "Bearer " + ai.key };
   if (ai.provider === "anthropic") {
@@ -4527,7 +4795,7 @@ function callAiChat(prompt) {
   }
   return fetch(ai.baseUrl.replace(/\/$/, "") + "/chat/completions", {
     method: "POST", headers: headers,
-    body: JSON.stringify({ model: ai.model, messages: [{ role: "user", content: prompt }], temperature: 0.7 })
+    body: JSON.stringify({ model: ai.model, messages: messages, temperature: 0.7 })
   }).then(function (r) {
     if (!r.ok) throw new Error("erreur " + r.status);
     return r.json();
@@ -4679,6 +4947,7 @@ function renderSuivi() {
     extra += "</div>";
   }
   extra += "</div>";
+  extra += "<div class='subpanel'>" + moodlePanelHtml("suivi") + "</div>";
   var loop = loopOrdered();
   if (loop.length) {
     var dep = activeDeparture();
@@ -4706,6 +4975,7 @@ function renderSuivi() {
   $("suiviExtra").innerHTML = extra;
   bindCards($("suiviExtra"));
   bindRdvButtons($("suiviExtra"));
+  bindMoodleButtons($("suiviExtra"));
   $("suiviExtra").querySelectorAll("[data-open-fiche]").forEach(function (b) {
     b.addEventListener("click", function () {
       var e = byId(b.getAttribute("data-open-fiche"));
@@ -4893,7 +5163,7 @@ function renderLanding() {
   var hello = $("landingHello");
   if (acc) {
     var first = acc.name ? String(acc.name).trim().split(/\s+/)[0] : "";
-    hello.textContent = "Bon retour" + (first ? ", " + first : "") + " 👋 Tu es déjà connecté sur cet appareil : choisis une page, tu y arriveras directement.";
+    hello.textContent = "Bon retour" + (first ? ", " + first : "") + " 👋 Tu es déjà connecté sur cet appareil : touche « Entrer dans le portail ».";
     hello.classList.remove("hidden");
     $("landingLoginBtn").textContent = "Entrer dans le portail";
   } else {
@@ -5007,6 +5277,7 @@ function renderSettings() {
   $("reminderPosSelect").value = me.reminderPos;
   $("remindersOnCheck").checked = !!me.remindersOn;
   renderAi();
+  if (typeof renderMoodleSettings === "function") renderMoodleSettings();
   renderLinked();
   renderMailSync();
   renderBackups();
@@ -5909,7 +6180,7 @@ document.addEventListener("keydown", function (ev) {
    l'autorisation Google de l'utilisateur (lecture seule) quand
    il l'active ; la synchronisation Google Agenda est remplacée
    par l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-cloud-firebase-liquid-glass";
+var PORTAL_VERSION = "2026-12-11-assistant-ia-moodle-cloud";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -5937,6 +6208,12 @@ function ensureAccount(acc) {
   }
   if (!acc.mailAuto.processed || typeof acc.mailAuto.processed !== "object") acc.mailAuto.processed = {};
   if (!Array.isArray(acc.mailUpdates)) acc.mailUpdates = [];
+  if (!acc.moodle || typeof acc.moodle !== "object") {
+    acc.moodle = { url: "https://moodle.apradis.eu/", feedUrl: "", events: [],
+      lastSyncAt: null, lastError: "", updatedAt: 0 };
+  }
+  if (!Array.isArray(acc.moodle.events)) acc.moodle.events = [];
+  if (!acc.moodle.url) acc.moodle.url = "https://moodle.apradis.eu/";
   if (!acc.createdAt) acc.createdAt = Date.now();
   if (!acc.lastLogin) acc.lastLogin = acc.createdAt;
   if (!acc.updatedAt) acc.updatedAt = acc.lastLogin || acc.createdAt;
@@ -6867,7 +7144,8 @@ function calEventsOn(dateStr) {
       rdvLocalDateStr(new Date(st.relanceAt)) === dateStr &&
       (st.status === "envoye" || st.status === "contacte");
   });
-  return { rdvs: rdvs, apradis: apradis, relances: relances };
+  var moodle = moodleEvents().filter(function (ev) { return ev.date === dateStr; });
+  return { rdvs: rdvs, apradis: apradis, relances: relances, moodle: moodle };
 }
 function calMonthHtml() {
   var todayStr = rdvLocalDateStr(new Date());
@@ -6900,12 +7178,15 @@ function calMonthHtml() {
     if (ev.rdvs.length) dots += "<i class='cal-dot dot-rdv' title='Rendez-vous'></i>";
     if (ev.apradis.length) dots += "<i class='cal-dot dot-stage' title='Stage APRADIS'></i>";
     if (ev.relances.length) dots += "<i class='cal-dot dot-relance' title='Relance'></i>";
+    if (ev.moodle.length) dots += "<i class='cal-dot dot-moodle' title='Devoir Moodle'></i>";
     var labels = ev.rdvs.slice(0, 2).map(function (r) {
       return "<span class='cal-chip chip-rdv'>" + esc(String(r.start).replace(":", "h")) + " " + esc(rdvTitleOf(r)) + "</span>";
+    }).join("") + ev.moodle.slice(0, 1).map(function (ev2) {
+      return "<span class='cal-chip chip-moodle'>🎓 " + esc(ev2.title) + "</span>";
     }).join("") + ev.apradis.slice(0, 1).map(function (c) {
       return "<span class='cal-chip chip-stage'>" + esc(c.label) + "</span>";
     }).join("");
-    var count = ev.rdvs.length + ev.apradis.length + ev.relances.length;
+    var count = ev.rdvs.length + ev.apradis.length + ev.relances.length + ev.moodle.length;
     html += "<button type='button' class='cal-day" + (inMonth ? "" : " other-month") +
       (isToday ? " today" : "") + (isSel ? " selected" : "") + "' data-cal-day='" + ds + "'" +
       " aria-pressed='" + isSel + "' aria-label='" +
@@ -6920,7 +7201,8 @@ function calMonthHtml() {
   html += "</div>";
   html += "<p class='cal-legend'><span><i class='cal-dot dot-rdv'></i> Rendez-vous</span>" +
     "<span><i class='cal-dot dot-stage'></i> Stage / date APRADIS</span>" +
-    "<span><i class='cal-dot dot-relance'></i> Relance à prévoir</span></p>";
+    "<span><i class='cal-dot dot-relance'></i> Relance à prévoir</span>" +
+    "<span><i class='cal-dot dot-moodle'></i> Devoir / échéance Moodle</span></p>";
   /* Jour choisi : ses rendez-vous, dates APRADIS et relances */
   var sel = calEventsOn(calSelectedDate);
   var selDate = new Date(calSelectedDate + "T12:00:00");
@@ -6930,7 +7212,7 @@ function calMonthHtml() {
     esc(selLabel) + (calSelectedDate === todayStr ? " · aujourd'hui" : "") + "</h3>" +
     "<button type='button' class='btn rdv-add-btn' data-add-rdv-date='" + calSelectedDate +
     "'>📅 ＋ Ajouter un rendez-vous</button></div>";
-  if (!sel.rdvs.length && !sel.apradis.length && !sel.relances.length) {
+  if (!sel.rdvs.length && !sel.apradis.length && !sel.relances.length && !sel.moodle.length) {
     html += "<p>Rien ce jour-là pour le moment. Touche « Ajouter un rendez-vous » : la date du " +
       esc(fmtDateFr(selDate.getTime())) + " sera déjà remplie.</p>";
   }
@@ -6941,6 +7223,9 @@ function calMonthHtml() {
         esc(selDate.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })) + "</div>" +
         "<div class='grow'><b>🎓 " + esc(c.label) + "</b><span>Calendrier APRADIS</span></div></div>";
     }).join("") + "</div>";
+  }
+  if (sel.moodle.length) {
+    html += "<div class='list-rows'>" + sel.moodle.map(moodleEventHtml).join("") + "</div>";
   }
   if (sel.relances.length) {
     html += "<div class='list-rows'>" + sel.relances.map(function (e) {
@@ -6964,6 +7249,7 @@ function calendarHtml(compact) {
     html += upcoming.length ? rdvListHtml(upcoming, false)
       : "<p>Aucun rendez-vous à venir. Ajoute ton premier rendez-vous avec le bouton ci-dessus, ou touche un jour du calendrier.</p>";
     html += "</div>";
+    html += "<div class='subpanel'>" + moodlePanelHtml("calendrier") + "</div>";
     html += "<h3 class='font-display' style='font-size:1.25rem;margin:1.3rem 0 .5rem'>🎓 Dates de stage APRADIS</h3>";
   }
   if (!entries.length) html += "<p>Aucune date APRADIS renseignée pour le moment.</p>";
@@ -7016,6 +7302,7 @@ function calendarHtml(compact) {
 function bindCalendar(container) {
   if (!container) return;
   bindRdvButtons(container);
+  bindMoodleButtons(container);
   container.querySelectorAll("[data-cal-nav]").forEach(function (b) {
     b.addEventListener("click", function () {
       calCursor = new Date(calCursor.getFullYear(),
@@ -7225,8 +7512,8 @@ function renderAi() {
   $("aiKeyStatus").innerHTML = ai.key
     ? "<p>Clé API enregistrée, affichée masquée : <span class='masked-key'>••••••••" + esc(ai.key.slice(-4)) + "</span><br>" +
       "Fournisseur : <strong>" + esc(aiProvider(ai.provider) ? aiProvider(ai.provider).label : "Personnalisé") +
-      "</strong> · Modèle : <strong>" + esc(ai.model) + "</strong>. Elle sert aux mails de candidature et aux avatars, et reste sur cet appareil.</p>"
-    : "<p><strong>Mode gratuit actif, sans clé.</strong> Rien à payer, rien à configurer. La clé ci-dessous est optionnelle, seulement si tu veux ton modèle précis (Claude, Gemini…).</p>";
+      "</strong> · Modèle : <strong>" + esc(ai.model) + "</strong>. Elle sert à l'assistant IA, aux mails de candidature et aux avatars, et reste sur cet appareil.</p>"
+    : "<p><strong>Mode gratuit actif, sans clé.</strong> L'assistant IA, les mails et les avatars marchent gratuitement. La clé ci-dessous est optionnelle, seulement si tu veux ton modèle précis (Claude, Gemini…).</p>";
   $("aiProvider").value = ai.provider || "openai";
   refreshAiModels();
   $("aiBaseUrl").value = ai.baseUrl || "";
@@ -9504,6 +9791,16 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Assistant IA intégré et Paramètres aérés",
+    changes: [
+      "Vraie carte 3D : bouton 2D/3D sur la carte, bâtiments en relief extrudés et terrain, gratuitement et sans clé. La 3D se charge seulement quand tu cliques dessus, pour ne pas ralentir le site ; mêmes points colorés et mêmes fiches au clic, retour 2D immédiat, et repli propre sur la carte normale si l'appareil ou le réseau ne suit pas.",
+      "Moodle APRADIS dans le portail : nouvelle section « 🎓 Moodle APRADIS » dans les Paramètres, avec l'adresse https://moodle.apradis.eu/ par défaut et un bouton pour ouvrir ton Moodle et t'y connecter là-bas. Colle le lien privé d'export de ton calendrier Moodle (Calendrier → Exporter le calendrier → Obtenir l'URL du calendrier) : tes devoirs, cours et dates limites s'affichent dans Mon suivi, dans l'onglet Calendrier (pastilles bleues) et en rappels avant l'échéance. Aucun mot de passe Moodle n'est demandé ni stocké, et aucune fausse connexion n'est simulée : si Moodle bloque la lecture directe du flux, l'import du fichier .ics téléchargé depuis Moodle donne le même résultat. Le lien privé reste sur ton appareil, les devoirs récupérés sont propres à ton compte et synchronisés dans ton cloud.",
+      "Cloud Google activé : la configuration Firebase du projet « portail-me » (formule Spark gratuite, Authentication Google, Firestore Europe eur3) est insérée dans le site. Chaque compte connecté retrouve son suivi, ses statuts, rendez-vous, relances, favoris, notes, lieux de départ, devoirs Moodle, réglages et thème sur son téléphone et son PC, avec la sauvegarde locale toujours en secours.",
+      "Nouvel assistant IA, comme sur les sites modernes : bouton flottant « ✨ Assistant IA » en bas à droite, bien visible, et fenêtre de discussion liquid glass. Demande-lui en français de chercher un établissement, filtrer par secteur ou par ville, ouvrir une fiche, changer un statut, ajouter un rendez-vous, préparer une relance ou un mail de candidature, résumer ton suivi ou expliquer une fonctionnalité : il le fait directement dans le portail.",
+      "Les actions dans le portail sont comprises et exécutées sur ton appareil, gratuitement et sans envoi extérieur. Les actions sensibles (changement de statut, rendez-vous, relance notée comme envoyée) te demandent toujours confirmation avant d'être appliquées. Pour les questions générales, l'IA gratuite répond sans clé ; si tu renseignes ta clé personnelle et ton modèle dans les Paramètres, c'est ton IA qui répond. Si l'IA en ligne ne répond pas, l'assistant le dit et continue avec ce qu'il sait faire ici. L'IA peut se tromper : relis toujours avant d'envoyer.",
+      "Page d'accueil épurée : les raccourcis vers les pages sont retirés, il reste la présentation, les compteurs et les boutons de connexion, avec le bouton « Se connecter avec Google » en pilule bien ronde, bordures propres sans carré visible derrière. Une fois connecté, les 4 onglets Carte, Établissements, Mon suivi et Calendrier donnent accès à tout.",
+      "Paramètres aérés et moins prise de tête : ton compte connecté reste en gros en haut, puis chaque section devient une carte liquid glass bien séparée, repliable, avec un titre clair et une phrase courte. Les longs textes passent sous « En savoir plus », les espacements sont grands, et c'est lisible sur mobile comme sur PC. Aucune fonctionnalité n'est retirée : touche une section pour l'ouvrir et retrouver tous ses réglages."
+    ] },
   { date: "2026-12-11", title: "Cloud Google, design liquid glass, mobile et PC optimisés",
     changes: [
       "Le site est prêt pour le cloud Google gratuit Firebase : dès que sa configuration sera collée dans le fichier et le site republié sur GitHub Pages, chaque compte connecté avec Google ou par e-mail retrouvera son suivi de candidatures, ses statuts, ses rendez-vous, ses relances, ses refus, ses favoris, ses notes, ses lieux de départ, ses réglages et son thème sur son téléphone et son PC. Chaque compte ne voit que ses données, la sauvegarde locale reste en secours même sans réseau, et la fusion à la connexion garde les informations des deux appareils pour ne rien perdre. Ta clé API d'IA ne part jamais dans le cloud.",
@@ -9671,7 +9968,7 @@ function renderTerms() {
     ["2. Fonctionnement au quotidien", "La carte et la liste montrent les mêmes établissements, filtrables par secteur, département, type et statut. Chaque fiche donne les coordonnées, le trajet depuis ton point de départ et tes actions de suivi : appeler, écrire, mettre un statut, un favori, une priorité, une note ou un rendez-vous."],
     ["3. Comptes, connexion Google et cloud", "Le portail est multi-utilisateurs : chacun crée son compte, par la connexion Google ou par un compte e-mail. Les données sont toujours sauvegardées dans le navigateur de l'appareil. Si la synchronisation cloud Google Firebase est activée dans cette version, elles sont aussi synchronisées dans l'espace privé du compte pour être retrouvées sur ses différents appareils, avec une fusion qui garde les informations des deux côtés. Chaque compte ne peut accéder qu'à ses propres données. Sans cloud configuré, tout reste uniquement sur l'appareil, avec export puis import du suivi en secours."],
     ["4. Suivi de candidature", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Tu peux aussi importer ton tableau de suivi Excel ou CSV : l'analyse se fait sur l'appareil (ou avec ta propre clé d'IA si tu en as renseigné une), un résumé est montré avant application, et l'import peut être annulé. Ces données sont privées : aucun autre compte ne les voit, rien n'est partagé entre comptes, et la copie cloud éventuelle est réservée au compte par les règles de sécurité Firebase. Si tu actives l'analyse automatique de tes mails de stage, le portail lit en lecture seule, après ton autorisation Google explicite, tes mails récents liés aux stages pour mettre à jour ce suivi (statuts, rendez-vous, relances, refus, notes et contacts), avec pop-up, historique et annulation possible ; il n'envoie jamais de mail et l'accès est révocable à tout moment. Sans cette autorisation, aucun mail n'est lu et l'import manuel d'un mail reste possible."],
-    ["5. Mails de candidature générés par IA", "Le portail peut générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé d'IA externe si tu en enregistres une). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie. De même, l'analyse automatique des mails peut se tromper d'établissement ou de statut : vérifie les mises à jour dans Mon suivi, où chacune peut être annulée."],
+    ["5. Assistant IA et mails générés par IA", "Le portail intègre un assistant IA qui peut agir dans le portail (recherche, filtres, fiches, statuts et rendez-vous après ta confirmation, brouillons, résumé du suivi) sur ton appareil, et répondre à des questions générales via l'IA gratuite en ligne sans clé ou via ta propre clé d'IA externe si tu en enregistres une. Le portail peut aussi générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie. De même, l'analyse automatique des mails peut se tromper d'établissement ou de statut : vérifie les mises à jour dans Mon suivi, où chacune peut être annulée."],
     ["6. Rappels automatiques", "En mode automatique, le portail affiche des rappels quand une candidature reste sans réponse depuis quatorze jours. Ces rappels sont des aides-mémoire : ils ne contactent jamais un établissement à ta place."],
     ["7. Invitation et QR code", "Tu peux inviter un ami avec un lien ou un QR code qui ouvrent directement ce portail, sur sa page de connexion. L'ami crée son propre compte : tes données et les siennes restent totalement séparées."],
     ["8. Exactitude et responsabilités", "Les informations d'établissements viennent de l'Annuaire de l'action sociale et de FINESS : données à titre indicatif, elles peuvent contenir des erreurs ou des retards de mise à jour. Vérifie les coordonnées auprès de l'établissement. Le portail ne garantit pas l'obtention d'un stage ; chaque utilisateur reste responsable de ses candidatures."],
@@ -9735,9 +10032,19 @@ function renderReminders() {
   var due = relancesList().filter(function (r) {
     return modeOf(r.etab) === "automatique" && !remindersDismissed[r.etab.finess];
   }).slice(0, 3);
-  if (!due.length) { box.innerHTML = ""; box.classList.add("hidden"); return; }
+  var moodleDue = moodleUpcoming(2).filter(function (ev) {
+    return !remindersDismissed["moodle-" + ev.id];
+  }).slice(0, 2);
+  if (!due.length && !moodleDue.length) { box.innerHTML = ""; box.classList.add("hidden"); return; }
   box.className = "reminders pos-" + (me.reminderPos || "bas-droite");
-  box.innerHTML = due.map(function (r) {
+  box.innerHTML = moodleDue.map(function (ev) {
+    return "<div class='reminder' role='alert'><b>🎓 Devoir Moodle bientôt</b>" +
+      "<p>« " + esc(ev.title) + " » — " + esc(moodleWhenText(ev)) + " (" + esc(moodleDueLabel(ev)) + ").</p>" +
+      "<div class='row-btns'>" +
+      (ev.url ? "<a class='btn main' href='" + esc(ev.url) + "' target='_blank' rel='noopener'>Ouvrir dans Moodle ↗</a>" : "") +
+      "<button type='button' class='btn' data-reminder-moodle-hide='" + esc(ev.id) + "' aria-label='Masquer ce rappel'>✕</button>" +
+      "</div></div>";
+  }).join("") + due.map(function (r) {
     var mailto = relanceMailto(r.etab, r.since);
     return "<div class='reminder' role='alert'><b>🔔 Relance à prévoir</b>" +
       "<p>« " + esc(r.etab.name) + " » n'a pas répondu depuis " + r.days + " jours (envoyée le " + esc(fmtDateFr(r.since)) + ").</p>" +
@@ -9758,6 +10065,12 @@ function renderReminders() {
     b.addEventListener("click", function () {
       var e = byId(b.getAttribute("data-reminder-open"));
       if (e) openFiche(e, true);
+    });
+  });
+  box.querySelectorAll("[data-reminder-moodle-hide]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      remindersDismissed["moodle-" + b.getAttribute("data-reminder-moodle-hide")] = true;
+      renderReminders();
     });
   });
   box.querySelectorAll("[data-reminder-hide]").forEach(function (b) {
@@ -9939,8 +10252,8 @@ function retentionWarning() {
     closePatchNote();
     switchView("parametres");
     setTimeout(function () {
-      var p = $("updatesPanel");
-      if (p) p.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (typeof openSettingsPanel === "function") openSettingsPanel("updatesPanel");
+      else { var p = $("updatesPanel"); if (p) p.scrollIntoView({ behavior: "smooth", block: "start" }); }
     }, 80);
   });
   document.addEventListener("keydown", function (ev) {
@@ -10148,6 +10461,1497 @@ $("devChangeForm").addEventListener("submit", function (ev) {
 });
 applyDevVisibility();
 
+
+
+/* ============================================================
+   MOODLE APRADIS — devoirs et échéances dans le portail
+   ------------------------------------------------------------
+   Aucun mot de passe Moodle n'est demandé ni stocké, et aucune
+   fausse connexion n'est simulée : l'utilisateur colle le lien
+   privé d'export du calendrier Moodle (généré dans Moodle,
+   Calendrier → Exporter le calendrier). Le portail lit ce
+   flux iCalendar quand le navigateur l'autorise ; sinon,
+   l'import du fichier .ics téléchargé depuis Moodle prend le
+   relais, avec le même résultat.
+   Le lien privé (jeton personnel) reste sur l'appareil, comme
+   la clé IA. Les devoirs récupérés sont propres au compte et
+   synchronisés dans le cloud comme le reste du suivi.
+   ============================================================ */
+function moodleState() {
+  if (!me) return { url: "https://moodle.apradis.eu/", feedUrl: "", events: [], lastSyncAt: null, lastError: "" };
+  if (!me.moodle || typeof me.moodle !== "object") {
+    me.moodle = { url: "https://moodle.apradis.eu/", feedUrl: "", events: [], lastSyncAt: null, lastError: "", updatedAt: 0 };
+  }
+  if (!Array.isArray(me.moodle.events)) me.moodle.events = [];
+  return me.moodle;
+}
+function moodleBaseUrl() {
+  var m = moodleState();
+  if (m.url) return m.url;
+  if (m.feedUrl) {
+    var i = m.feedUrl.indexOf("/calendar/");
+    if (i > 0) return m.feedUrl.slice(0, i) + "/";
+    try { return new URL(m.feedUrl).origin + "/"; } catch (e) { return ""; }
+  }
+  return "https://moodle.apradis.eu/";
+}
+function moodleEvents() {
+  return moodleState().events.slice().sort(function (a, b) {
+    return String(a.date + " " + (a.start || "")) < String(b.date + " " + (b.start || "")) ? -1 : 1;
+  });
+}
+function moodleUpcoming(days) {
+  var now = Date.now();
+  var limit = days ? now + days * 24 * 3600 * 1000 : Infinity;
+  return moodleEvents().filter(function (ev) {
+    var ts = new Date(ev.date + "T" + (ev.start || "23:59") + ":00").getTime();
+    return ts >= now - 3600 * 1000 && ts <= limit;
+  });
+}
+function moodleWhenText(ev) {
+  var d = new Date(ev.date + "T12:00:00");
+  var label = d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  label = label.charAt(0).toUpperCase() + label.slice(1);
+  return label + (ev.start ? " · " + String(ev.start).replace(":", " h ") : " · toute la journée");
+}
+function moodleDueLabel(ev) {
+  var ts = new Date(ev.date + "T" + (ev.start || "23:59") + ":00").getTime();
+  var diff = ts - Date.now();
+  if (diff < 0) return "échéance passée";
+  var hours = Math.floor(diff / 3600000);
+  if (hours < 1) return "dans moins d'1 h";
+  if (hours < 24) return "dans " + hours + " h";
+  var days = Math.floor(hours / 24);
+  return days === 1 ? "demain" : "dans " + days + " jours";
+}
+function moodleEventHtml(ev) {
+  var d = new Date(ev.date + "T12:00:00");
+  var urgent = new Date(ev.date + "T" + (ev.start || "23:59") + ":00").getTime() - Date.now() < 48 * 3600 * 1000;
+  var html = "<div class='cal-entry moodle-entry" + (urgent ? " moodle-urgent" : "") + "'>" +
+    "<div class='date-badge' style='background:#0284c7'>" +
+    esc(d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })) +
+    "<br>" + d.getFullYear() + "</div><div class='grow'>" +
+    "<b>🎓 " + esc(ev.title) + "</b>" +
+    "<span class='rdv-meta'>" + esc(moodleWhenText(ev)) + " · <strong>" + esc(moodleDueLabel(ev)) + "</strong></span>";
+  if (ev.course) html += "<span class='rdv-meta'>📚 " + esc(ev.course) + "</span>";
+  if (ev.location) html += "<span class='rdv-meta'>📍 " + esc(ev.location) + "</span>";
+  html += "</div>";
+  var direct = ev.url || (moodleBaseUrl() + "calendar/view.php?view=day&time=" +
+    Math.floor(new Date(ev.date + "T12:00:00").getTime() / 1000));
+  html += "<a class='btn' href='" + esc(direct) + "' target='_blank' rel='noopener'>" +
+    (ev.url ? "Ouvrir le devoir ↗" : "Voir dans Moodle ↗") + "</a>";
+  return html + "</div>";
+}
+function moodlePanelHtml(context) {
+  if (typeof updateMoodleBadge === "function") updateMoodleBadge();
+  var m = moodleState();
+  var base = moodleBaseUrl();
+  var upcoming = moodleUpcoming(21);
+  var html = "<div class='rdv-panel-head'><h3 class='font-display'>🎓 Moodle APRADIS — devoirs et échéances" +
+    (upcoming.length ? " (" + upcoming.length + " à venir)" : "") + "</h3>" +
+    "<div class='row-btns' style='margin-top:0'>" +
+    (base ? "<a class='btn' href='" + esc(base) + "' target='_blank' rel='noopener'>Ouvrir Moodle ↗</a>" : "") +
+    (m.feedUrl ? "<button type='button' class='btn' data-moodle-sync>↻ Synchroniser</button>" : "") +
+    "<button type='button' class='btn' data-moodle-config>⚙ Configurer</button>" +
+    "</div></div>";
+  if (!m.feedUrl && !m.events.length) {
+    html += "<p>Relie ton Moodle APRADIS pour voir tes devoirs, cours et dates limites ici, " +
+      "dans le Calendrier et en rappels. Sans mot de passe : juste le lien privé d'export de ton " +
+      "calendrier Moodle, à coller une fois dans les Paramètres.</p>";
+  } else if (!upcoming.length) {
+    html += "<p>Aucune échéance Moodle dans les 21 prochains jours" +
+      (m.lastSyncAt ? " (dernière synchronisation le " + esc(fmtDateFr(m.lastSyncAt)) + ")" : "") +
+      ". Pense à resynchroniser après un nouveau devoir.</p>";
+  } else {
+    var urgent = upcoming.filter(function (ev) {
+      return new Date(ev.date + "T" + (ev.start || "23:59") + ":00").getTime() - Date.now() < 48 * 3600 * 1000;
+    });
+    if (urgent.length) {
+      html += "<p style='color:var(--warn);font-weight:800'>⚠ " + urgent.length +
+        " devoir(s) à rendre dans moins de 48 h — ne rate pas l'échéance !</p>";
+    }
+    html += "<div class='list-rows'>" + upcoming.slice(0, context === "suivi" ? 8 : 12)
+      .map(moodleEventHtml).join("") + "</div>";
+    if (m.lastSyncAt) {
+      html += "<p class='fiche-meta'>Dernière synchronisation Moodle : " +
+        esc(fmtDateTimeFr(m.lastSyncAt)) + ".</p>";
+    }
+  }
+  if (m.lastError) html += "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(m.lastError) + "</p>";
+  return html;
+}
+function updateMoodleBadge() {
+  var btn = document.querySelector("nav.tabs button[data-view='calendrier']");
+  if (!btn || !me) return;
+  var n = moodleUpcoming(7).length;
+  var badge = btn.querySelector(".tab-badge");
+  if (!n) { if (badge) badge.remove(); return; }
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.className = "tab-badge";
+    btn.appendChild(badge);
+  }
+  badge.textContent = String(n);
+  badge.title = n + " devoir(s) Moodle à rendre dans les 7 prochains jours";
+  badge.setAttribute("aria-label", badge.title);
+}
+function bindMoodleButtons(container) {
+  if (!container) return;
+  container.querySelectorAll("[data-moodle-sync]").forEach(function (b) {
+    b.addEventListener("click", function () { moodleSync(); });
+  });
+  container.querySelectorAll("[data-moodle-config]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      switchView("parametres");
+      setTimeout(function () { openSettingsPanel("moodlePanel"); }, 60);
+    });
+  });
+}
+function moodleParseIcs(text) {
+  var unfolded = String(text || "").replace(/\r\n[ \t]/g, "").replace(/\n[ \t]/g, "");
+  var blocks = unfolded.split(/BEGIN:VEVENT/i).slice(1);
+  var events = [];
+  function field(block, name) {
+    var m = block.match(new RegExp("^" + name + "(?:;[^:\\n]*)?:(.*)$", "im"));
+    return m ? m[1].trim() : "";
+  }
+  function clean(v) {
+    return String(v || "").replace(/\\n/gi, "\n").replace(/\\,/g, ",")
+      .replace(/\\;/g, ";").replace(/\\\\/g, "\\").trim();
+  }
+  function parseDate(v) {
+    v = String(v || "").trim();
+    var m = v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?/);
+    if (!m) return null;
+    if (!m[4]) return { date: m[1] + "-" + m[2] + "-" + m[3], start: "", allDay: true };
+    var d = m[7]
+      ? new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]),
+          Number(m[4]), Number(m[5]), Number(m[6] || 0)))
+      : new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]),
+          Number(m[4]), Number(m[5]), Number(m[6] || 0));
+    return { date: rdvLocalDateStr(d),
+      start: String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"),
+      allDay: false };
+  }
+  blocks.forEach(function (block) {
+    var title = clean(field(block, "SUMMARY"));
+    var start = parseDate(field(block, "DTSTART"));
+    if (!title || !start) return;
+    var end = parseDate(field(block, "DTEND"));
+    var desc = clean(field(block, "DESCRIPTION"));
+    var url = clean(field(block, "URL"));
+    if (!url) {
+      var um = desc.match(/https?:\/\/[^\s"'<>]+/);
+      if (um) url = um[0];
+    }
+    var course = clean(field(block, "CATEGORIES")).split(",")[0].trim();
+    var uidv = clean(field(block, "UID")) || (title + "|" + start.date + "|" + start.start);
+    events.push({
+      id: "moodle-" + cloudHash(uidv + "|" + start.date + "|" + start.start),
+      title: title, course: course, date: start.date, start: start.start,
+      end: end ? end.start : "", allDay: !!start.allDay,
+      location: clean(field(block, "LOCATION")),
+      description: desc.slice(0, 500), url: url,
+      updatedAt: Date.now()
+    });
+  });
+  var min = Date.now() - 7 * 24 * 3600 * 1000;
+  var max = Date.now() + 240 * 24 * 3600 * 1000;
+  var seen = {};
+  return events.filter(function (ev) {
+    var ts = new Date(ev.date + "T" + (ev.start || "12:00") + ":00").getTime();
+    if (ts < min || ts > max || seen[ev.id]) return false;
+    seen[ev.id] = true;
+    return true;
+  }).sort(function (a, b) {
+    return String(a.date + a.start) < String(b.date + b.start) ? -1 : 1;
+  }).slice(0, 300);
+}
+function moodleApplyIcs(text, sourceLabel) {
+  var events = moodleParseIcs(text);
+  if (!events.length) {
+    throw new Error("Aucun événement lisible dans ce calendrier Moodle. Vérifie le lien d'export " +
+      "(Calendrier → Exporter le calendrier → Tous les événements), ou importe le fichier .ics téléchargé depuis Moodle.");
+  }
+  var m = moodleState();
+  m.events = events;
+  m.lastSyncAt = Date.now();
+  m.lastError = "";
+  m.updatedAt = Date.now();
+  persist();
+  renderMoodleSettings();
+  renderSuivi();
+  renderCalendar();
+  renderReminders();
+  updateMoodleBadge();
+  toast("Moodle synchronisé 🎓 " + events.length + " événement(s) récupéré(s)" +
+    (sourceLabel ? " (" + sourceLabel + ")" : "") + ".");
+  return events;
+}
+function moodleSync() {
+  var m = moodleState();
+  if (!m.feedUrl) {
+    toast("Colle d'abord ton lien privé d'export du calendrier Moodle dans les Paramètres.");
+    switchView("parametres");
+    setTimeout(function () { openSettingsPanel("moodlePanel"); }, 60);
+    return Promise.resolve(false);
+  }
+  toast("Synchronisation Moodle en cours…");
+  var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+  return fetch(m.feedUrl, { signal: ctrl ? ctrl.signal : undefined })
+    .then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error("Moodle a répondu « erreur " + r.status + " »");
+      return r.text();
+    })
+    .then(function (text) {
+      if (!/BEGIN:VCALENDAR/i.test(text)) {
+        throw new Error("Ce lien ne renvoie pas un calendrier (page de connexion ?). " +
+          "Récupère le lien d'export dans Moodle : Calendrier → Exporter le calendrier.");
+      }
+      moodleApplyIcs(text, "lien privé");
+      return true;
+    })
+    .catch(function (err) {
+      if (timer) clearTimeout(timer);
+      var m2 = moodleState();
+      m2.lastError = "Synchronisation directe bloquée (" + err.message + "). " +
+        "C'est fréquent : Moodle empêche souvent les autres sites de lire le flux. " +
+        "Télécharge le fichier .ics depuis Moodle (Calendrier → Exporter le calendrier) " +
+        "et importe-le ci-dessous : même résultat, sans mot de passe.";
+      m2.updatedAt = Date.now();
+      persist();
+      renderMoodleSettings();
+      renderSuivi();
+      toast("Moodle : lecture directe bloquée, import du fichier .ics possible dans les Paramètres.");
+      return false;
+    });
+}
+function renderMoodleSettings() {
+  var status = $("moodleStatus");
+  if (!status || !me) return;
+  var m = moodleState();
+  var upcoming = moodleUpcoming(21);
+  $("moodleUrl").value = m.url || "https://moodle.apradis.eu/";
+  $("moodleFeedUrl").value = "";
+  $("moodleFeedUrl").placeholder = m.feedUrl
+    ? "Lien privé enregistré sur cet appareil (colle-en un nouveau pour le remplacer)"
+    : "Colle ici le lien privé d'export de ton calendrier Moodle";
+  var base = moodleBaseUrl();
+  var openBtn = $("moodleOpenBtn");
+  if (base) { openBtn.href = base; openBtn.classList.remove("hidden"); }
+  else openBtn.classList.add("hidden");
+  $("moodleRemoveBtn").classList.toggle("hidden", !m.feedUrl && !m.events.length && !m.url);
+  status.innerHTML =
+    (m.events.length
+      ? "<p><strong>Moodle relié ✓</strong> " + m.events.length + " événement(s) récupéré(s), " +
+        upcoming.length + " échéance(s) dans les 21 prochains jours" +
+        (m.lastSyncAt ? ", dernière synchronisation le " + esc(fmtDateTimeFr(m.lastSyncAt)) : "") + ".</p>"
+      : "<p><strong>Pas encore relié.</strong> Colle ton lien privé d'export du calendrier Moodle ci-dessous : " +
+        "tes devoirs et dates limites apparaîtront dans Mon suivi, le Calendrier et en rappels.</p>") +
+    (m.lastError ? "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(m.lastError) + "</p>" : "") +
+    (upcoming.length
+      ? "<div class='list-rows'>" + upcoming.slice(0, 6).map(moodleEventHtml).join("") + "</div>"
+      : "");
+}
+(function wireMoodle() {
+  var form = $("moodleForm");
+  if (!form) return;
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!me) return;
+    var err = $("moodleError");
+    function fail(msg) { err.textContent = msg; err.classList.remove("hidden"); }
+    err.classList.add("hidden");
+    var url = $("moodleUrl").value.trim();
+    var feed = $("moodleFeedUrl").value.trim();
+    var m = moodleState();
+    if (url && !/^https?:\/\//i.test(url)) { fail("L'adresse de ton Moodle doit commencer par https://"); return; }
+    if (feed && !/^https?:\/\//i.test(feed)) { fail("Le lien d'export doit commencer par https://"); return; }
+    if (feed && /login|connexion/i.test(feed) && !/export|authtoken|\.ics/i.test(feed)) {
+      fail("Ce lien ressemble à la page de connexion, pas au lien d'export du calendrier. " +
+        "Dans Moodle : Calendrier → Exporter le calendrier → Obtenir l'URL du calendrier.");
+      return;
+    }
+    if (url) m.url = url.replace(/\/?$/, "/");
+    if (feed) m.feedUrl = feed;
+    if (!m.url && m.feedUrl) m.url = moodleBaseUrl();
+    m.updatedAt = Date.now();
+    persist();
+    renderMoodleSettings();
+    renderSuivi();
+    if (m.feedUrl) moodleSync();
+    else toast("Adresse Moodle enregistrée 🎓 Colle aussi ton lien d'export pour voir tes devoirs ici.");
+  });
+  $("moodleSyncBtn").addEventListener("click", function () { moodleSync(); });
+  $("moodleIcsFile").addEventListener("change", function (ev) {
+    var file = ev.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try { moodleApplyIcs(String(reader.result || ""), "fichier .ics importé"); }
+      catch (e) {
+        var err = $("moodleError");
+        err.textContent = e.message;
+        err.classList.remove("hidden");
+      }
+    };
+    reader.onerror = function () { toast("L'import du fichier Moodle a échoué. Réessaye."); };
+    reader.readAsText(file);
+    ev.target.value = "";
+  });
+  $("moodlePasteBtn").addEventListener("click", function () {
+    var text = $("moodlePaste").value;
+    var err = $("moodleError");
+    try {
+      moodleApplyIcs(text, "contenu collé");
+      $("moodlePaste").value = "";
+      err.classList.add("hidden");
+    } catch (e) {
+      err.textContent = e.message;
+      err.classList.remove("hidden");
+    }
+  });
+  $("moodleRemoveBtn").addEventListener("click", function () {
+    confirmAction("Retirer Moodle de ce compte ?",
+      "Le lien privé, l'adresse Moodle et les devoirs récupérés seront effacés de ce compte. " +
+      "Ton compte Moodle lui-même n'est pas touché.",
+      "Retirer Moodle", function () {
+        me.moodle = { url: "https://moodle.apradis.eu/", feedUrl: "", events: [], lastSyncAt: null, lastError: "", updatedAt: Date.now() };
+        persist();
+        renderMoodleSettings(); renderSuivi(); renderCalendar(); renderReminders();
+        toast("Moodle retiré de ce compte.");
+      });
+  });
+})();
+
+/* ============================================================
+   ASSISTANT IA INTÉGRÉ + PARAMÈTRES AÉRÉS
+   ------------------------------------------------------------
+   Assistant : bouton flottant liquid glass + discussion.
+   - Actions dans le portail (chercher, filtrer, ouvrir une
+     fiche, statut, rendez-vous, relance, mail, résumé) :
+     comprises et exécutées sur l'appareil, gratuitement,
+     sans envoi extérieur. Actions sensibles (statut,
+     rendez-vous, relance notée) : confirmation obligatoire
+     avant application.
+   - Questions générales : IA gratuite en ligne sans clé par
+     défaut (ou IA intégrée au navigateur si elle est prête) ;
+     si une clé personnelle est renseignée dans Paramètres →
+     Intelligence artificielle, c'est le fournisseur et le
+     modèle choisis qui répondent.
+   - Repli propre : si l'IA en ligne ne répond pas, l'assistant
+     le dit clairement et propose ce qu'il sait faire ici.
+   La conversation n'est pas enregistrée : session uniquement,
+   propre au compte connecté.
+   Paramètres : sections repliables aérées, phrases courtes,
+   longs textes sous « En savoir plus », rien de retiré.
+   ============================================================ */
+
+/* ---------- Paramètres aérés ---------- */
+var SETTINGS_SUBTITLES = {
+  cloudPanel: "Retrouver ton suivi sur ton téléphone et ton PC.",
+  privacyPanel: "Tes données restent privées. Tes droits, en clair.",
+  depPanel: "Domicile, école… pour les distances et les trajets.",
+  calPanel: "Tes dates de stage, reprises dans tes mails.",
+  moodlePanel: "Tes devoirs et échéances, sans mot de passe.",
+  modePanel: "Rappels automatiques ou gestion manuelle.",
+  aiPanel: "Assistant, mails et avatars. Gratuit sans clé.",
+  linkedPanel: "Gmail et calendrier, en un toucher.",
+  mailSyncPanel: "Statuts et rendez-vous mis à jour depuis tes mails.",
+  excelImportPanel: "Ton tableau de suivi, ajouté à ton compte.",
+  backupsPanel: "Copies de sécurité et export de ton suivi.",
+  updatesPanel: "Ce qui a changé, version par version.",
+  devPanel: "Outils réservés au compte développeur.",
+  codePanel: "Le code du site, en lecture seule.",
+  publishPanel: "Télécharger le site en un seul fichier.",
+  firebasePanel: "Mode d'emploi du cloud gratuit.",
+  gmapsPanel: "Plan et Satellite gratuits, sans clé."
+};
+function settingsSubtitle(panel, title) {
+  if (panel.id && SETTINGS_SUBTITLES[panel.id]) return SETTINGS_SUBTITLES[panel.id];
+  var t = norm(title);
+  if (t.indexOf("mon compte") !== -1) return "Nom, téléphone, formation et avatar.";
+  if (t.indexOf("affichage") !== -1) return "Thème jour ou nuit, enregistré pour ton compte.";
+  if (t.indexOf("aide") !== -1) return "Tutoriel guidé et partage du portail.";
+  if (t.indexOf("zone sensible") !== -1) return "Déconnexion et suppression du compte.";
+  return "";
+}
+function openSettingsPanel(id) {
+  var panel = $(id);
+  if (!panel) return;
+  if (!panel.classList.contains("settings-open")) {
+    var head = panel.querySelector(".settings-head");
+    if (head) head.click();
+  }
+  setTimeout(function () { panel.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+}
+(function enhanceSettings() {
+  var view = $("view-parametres");
+  if (!view) return;
+  /* Longs paragraphes → « En savoir plus » replié (texte conservé). */
+  view.querySelectorAll(".panel p").forEach(function (p) {
+    if (p.closest("details") || p.closest("#accountPanel")) return;
+    if (p.querySelector("button,input,select,textarea")) return;
+    if ((p.textContent || "").trim().length < 170) return;
+    var det = document.createElement("details");
+    det.className = "more";
+    det.innerHTML = "<summary>En savoir plus</summary><div class='more-body'></div>";
+    p.parentNode.insertBefore(det, p);
+    det.querySelector(".more-body").appendChild(p);
+  });
+  /* Chaque section devient repliable, fermée au départ. */
+  view.querySelectorAll(":scope > .panel").forEach(function (panel) {
+    if (panel.id === "accountPanel") return;
+    var h3 = panel.querySelector(":scope > h3");
+    if (!h3) return;
+    var title = h3.textContent.trim();
+    var body = document.createElement("div");
+    body.className = "settings-body hidden";
+    var node = h3.nextSibling;
+    while (node) {
+      var next = node.nextSibling;
+      body.appendChild(node);
+      node = next;
+    }
+    var head = document.createElement("button");
+    head.type = "button";
+    head.className = "settings-head";
+    head.setAttribute("aria-expanded", "false");
+    head.innerHTML = "<span class='settings-head-txt'><b></b><span></span></span>" +
+      "<span class='settings-chevron' aria-hidden='true'>▾</span>";
+    head.querySelector("b").textContent = title;
+    var sub = settingsSubtitle(panel, title);
+    var subEl = head.querySelector(".settings-head-txt span");
+    if (sub) subEl.textContent = sub; else subEl.remove();
+    panel.replaceChild(head, h3);
+    panel.appendChild(body);
+    head.addEventListener("click", function () {
+      var open = panel.classList.toggle("settings-open");
+      body.classList.toggle("hidden", !open);
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+})();
+
+/* ---------- Assistant IA : état et affichage ---------- */
+var asst = { open: false, busy: false, greeted: false, accountId: null,
+  history: [], pending: null, lastResults: [], lastEtab: null };
+var ASST_CHIPS = ["Résume mon suivi", "Quelles relances je dois faire ?",
+  "Cherche les IME à Amiens", "Que peux-tu faire ?"];
+
+function asstModeLabel() {
+  return me && me.ai && me.ai.key
+    ? "Ton modèle : " + me.ai.model + " · actions sur l'appareil"
+    : "IA gratuite, sans clé · actions sur l'appareil";
+}
+function asstSyncVisibility() {
+  var show = !!me && !$("app").classList.contains("hidden");
+  $("aiFab").classList.toggle("hidden", !show);
+  if (!show && asst.open) asstClose();
+  if (me && asst.accountId !== me.id) {
+    asst.accountId = me.id;
+    asst.history = []; asst.pending = null; asst.lastResults = [];
+    asst.lastEtab = null; asst.greeted = false;
+    $("aiMessages").innerHTML = "";
+  }
+  $("aiModeLine").textContent = asstModeLabel();
+}
+function asstOpen() {
+  if (!me) return;
+  asstSyncVisibility();
+  asst.open = true;
+  $("asstPanel").classList.remove("hidden");
+  $("aiFab").setAttribute("aria-expanded", "true");
+  $("aiModeLine").textContent = asstModeLabel();
+  if (!asst.greeted) {
+    asst.greeted = true;
+    var first = me.name ? String(me.name).trim().split(/\s+/)[0] : "";
+    asstBot("Bonjour" + (first ? " " + first : "") + " 👋 Je suis l'assistant IA du Portail ME. " +
+      "Je peux **chercher un établissement**, **filtrer** par secteur ou ville, **ouvrir une fiche**, " +
+      "**changer un statut**, **ajouter un rendez-vous**, **préparer une relance ou un mail de candidature**, " +
+      "et **résumer ton suivi**. Demande-moi, par exemple : « Cherche les IME à Amiens ».");
+  }
+  asstRenderChips();
+  setTimeout(function () { $("aiInput").focus(); }, 60);
+  asstScroll();
+}
+function asstClose() {
+  asst.open = false;
+  $("asstPanel").classList.add("hidden");
+  $("aiFab").setAttribute("aria-expanded", "false");
+}
+function asstScroll() {
+  var box = $("aiMessages");
+  box.scrollTop = box.scrollHeight;
+}
+function asstFormat(text) {
+  return esc(text)
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\n/g, "<br>");
+}
+function asstAddMsg(role, text, actions) {
+  var box = $("aiMessages");
+  var div = document.createElement("div");
+  div.className = "ai-msg " + (role === "me" ? "me" : "bot");
+  div.innerHTML = asstFormat(text);
+  if (actions && actions.length) {
+    var row = document.createElement("div");
+    row.className = "ai-actions";
+    actions.forEach(function (a) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = a.label;
+      if (a.primary) b.className = "primary";
+      b.addEventListener("click", function () {
+        if (a.once) row.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+        a.fn();
+      });
+      row.appendChild(b);
+    });
+    div.appendChild(row);
+  }
+  box.appendChild(div);
+  asstScroll();
+  return div;
+}
+function asstBot(text, actions) { return asstAddMsg("bot", text, actions); }
+function asstTyping(show) {
+  var old = $("aiTyping");
+  if (old) old.remove();
+  if (!show) return;
+  var div = document.createElement("div");
+  div.className = "ai-typing"; div.id = "aiTyping";
+  div.setAttribute("aria-label", "L'assistant réfléchit");
+  div.innerHTML = "<i></i><i></i><i></i>";
+  $("aiMessages").appendChild(div);
+  asstScroll();
+}
+function asstRenderChips() {
+  var box = $("aiChips");
+  box.innerHTML = "";
+  var chips = ASST_CHIPS.slice();
+  if (selected) chips.splice(2, 0, "Génère un mail pour " + selected.name);
+  chips.forEach(function (label) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = label;
+    b.addEventListener("click", function () { asstSend(label); });
+    box.appendChild(b);
+  });
+}
+function asstAskConfirm(text, okLabel, applyFn) {
+  asst.pending = { apply: applyFn };
+  asstBot(text, [
+    { label: "✓ " + okLabel, primary: true, once: true, fn: function () {
+        asst.pending = null; applyFn();
+      } },
+    { label: "Annuler", once: true, fn: function () {
+        asst.pending = null;
+        asstBot("D'accord, je n'ai rien changé. Autre chose ?");
+      } }
+  ]);
+}
+
+/* ---------- Assistant IA : comprendre les établissements ---------- */
+var ASST_STOP = {};
+("le la les de des du un une et a au aux en dans sur pour par avec chez est je tu il elle on nous vous " +
+ "mon ma mes ton ta tes son sa ses ce cet cette ces qui que quoi ou quand comment pourquoi faire fais " +
+ "moi lui leur y s l d j n c sont etre avoir ai as avons avez ont etablissement etablissements fiche " +
+ "ouvre ouvrir montre montrer affiche afficher cherche chercher trouve trouver liste lister filtre filtrer " +
+ "veux voudrais peux peut merci bonjour salut stage candidature candidatures").split(" ")
+ .forEach(function (w) { ASST_STOP[w] = true; });
+function asstTokens(text) {
+  return norm(text).replace(/[^a-z0-9]+/g, " ").split(/\s+/)
+    .filter(function (w) { return w && !ASST_STOP[w]; });
+}
+var asstHayCache = null;
+function asstHay(e) {
+  if (e.custom) return norm(e.name + " " + e.commune + " " + e.category + " " + (e.gestionnaire || ""));
+  if (!asstHayCache) {
+    asstHayCache = {};
+    ETABS.forEach(function (x) {
+      asstHayCache[x.finess] = {
+        name: norm(x.name), commune: norm(x.commune),
+        rest: norm(x.category + " " + (x.gestionnaire || "") + " " + x.postal)
+      };
+    });
+  }
+  return asstHayCache[e.finess];
+}
+function asstFindEtabs(text, limit) {
+  var tokens = asstTokens(text).filter(function (w) { return w.length >= 3; });
+  if (!tokens.length) return [];
+  var phrase = tokens.join(" ");
+  var scored = [];
+  allEtabs().forEach(function (e) {
+    if (isHidden(e)) return;
+    var hay = asstHay(e);
+    var name = e.custom ? norm(e.name) : hay.name;
+    var commune = e.custom ? norm(e.commune) : hay.commune;
+    var rest = e.custom ? hay : hay.rest;
+    var score = 0, hits = 0;
+    if (phrase.length >= 5 && name.indexOf(phrase) !== -1) score += 60;
+    tokens.forEach(function (w) {
+      if (name.indexOf(w) !== -1) { score += 12; hits++; }
+      else if (commune.indexOf(w) !== -1) { score += 8; hits++; }
+      else if (rest.indexOf(w) !== -1) { score += 5; hits++; }
+    });
+    if (hits && score >= 10) scored.push({ e: e, score: score, hits: hits });
+  });
+  scored.sort(function (a, b) {
+    return b.score - a.score || b.hits - a.hits || a.e.name.localeCompare(b.e.name, "fr");
+  });
+  return scored.slice(0, limit || 6);
+}
+/* Résout l'établissement visé ; en cas de doute, propose des boutons
+   et continue l'action demandée sur celui choisi. */
+function asstResolveEtab(text, actionFn, askText) {
+  var t = norm(text);
+  if (selected && /\b(cet etablissement|cette fiche|celui ci|celle ci|ici|lui|elle)\b/.test(t)) {
+    actionFn(selected); return true;
+  }
+  var ord = t.match(/\b(premier|premiere|deuxieme|troisieme|quatrieme|cinquieme)\b/);
+  if (ord && asst.lastResults.length) {
+    var idx = { premier: 0, premiere: 0, deuxieme: 1, troisieme: 2, quatrieme: 3, cinquieme: 4 }[ord[1]];
+    if (asst.lastResults[idx]) { actionFn(asst.lastResults[idx]); return true; }
+  }
+  if (!asstTokens(text).length && asst.lastEtab) { actionFn(asst.lastEtab); return true; }
+  var found = asstFindEtabs(text, 6);
+  if (!found.length) {
+    if (selected && !asstTokens(text).length) { actionFn(selected); return true; }
+    asstBot(askText || "Je n'ai pas trouvé cet établissement. Donne-moi son nom, ou sa ville, et je réessaie.");
+    return false;
+  }
+  var top = found[0], second = found[1];
+  if (!second || top.score >= second.score + 10 || top.score >= 60) {
+    asst.lastEtab = top.e;
+    actionFn(top.e);
+    return true;
+  }
+  asstBot("J'ai plusieurs possibilités. Lequel ?", found.slice(0, 5).map(function (x) {
+    return { label: x.e.name + (x.e.commune ? " · " + x.e.commune : ""), once: true,
+      fn: function () { asst.lastEtab = x.e; actionFn(x.e); } };
+  }));
+  return true;
+}
+function asstOpenFiche(e) {
+  asst.lastEtab = e;
+  asstClose();
+  openFiche(e, true);
+}
+function asstEtabLine(e) {
+  var st = stateOf(e.finess);
+  return "**" + e.name + "**\n" + e.category + (e.commune ? " · " + e.commune : "") +
+    (e.postal ? " (" + e.postal + ")" : "") + "\nStatut : " + STATUS_META[st.status].label;
+}
+
+/* ---------- Assistant IA : dates en français ---------- */
+var ASST_MONTHS = { janvier: 0, fevrier: 1, mars: 2, avril: 3, mai: 4, juin: 5,
+  juillet: 6, aout: 7, septembre: 8, octobre: 9, novembre: 10, decembre: 11 };
+var ASST_DAYS = { dimanche: 0, lundi: 1, mardi: 2, mercredi: 3, jeudi: 4, vendredi: 5, samedi: 6 };
+function asstParseDateTime(text) {
+  var t = norm(text);
+  var now = new Date();
+  var date = null, m;
+  if (/\bapres demain\b/.test(t)) { date = new Date(now); date.setDate(date.getDate() + 2); }
+  else if (/\bdemain\b/.test(t)) { date = new Date(now); date.setDate(date.getDate() + 1); }
+  else if (/\baujourd hui\b/.test(t)) { date = new Date(now); }
+  else if ((m = t.match(/\bdans (\d{1,2}) jours?\b/))) {
+    date = new Date(now); date.setDate(date.getDate() + Number(m[1]));
+  } else if ((m = t.match(/\b(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.](\d{2,4}))?\b/))) {
+    var y = m[3] ? Number(m[3]) : now.getFullYear();
+    if (y < 100) y += 2000;
+    date = new Date(y, Number(m[2]) - 1, Number(m[1]));
+    if (!m[3] && date < new Date(now.getFullYear(), now.getMonth(), now.getDate())) {
+      date.setFullYear(date.getFullYear() + 1);
+    }
+  } else if ((m = t.match(/\b(\d{1,2})(?:er)?\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)(?:\s+(\d{4}))?\b/))) {
+    date = new Date(m[3] ? Number(m[3]) : now.getFullYear(), ASST_MONTHS[m[2]], Number(m[1]));
+    if (!m[3] && date < new Date(now.getFullYear(), now.getMonth(), now.getDate())) {
+      date.setFullYear(date.getFullYear() + 1);
+    }
+  } else {
+    var dayName = Object.keys(ASST_DAYS).filter(function (d) {
+      return new RegExp("\\b" + d + "\\b").test(t);
+    })[0];
+    if (dayName) {
+      date = new Date(now);
+      var diff = (ASST_DAYS[dayName] - now.getDay() + 7) % 7;
+      if (diff === 0 || /\bprochain\b/.test(t)) diff = diff === 0 ? 7 : diff;
+      date.setDate(date.getDate() + diff);
+    }
+  }
+  var start = null;
+  var tm = t.match(/\b(\d{1,2})\s*h\s*(\d{2})?\b/) || t.match(/\b(\d{1,2}):(\d{2})\b/);
+  if (tm && Number(tm[1]) <= 23) {
+    start = String(Number(tm[1])).padStart(2, "0") + ":" + (tm[2] || "00");
+  }
+  return { date: date ? rdvLocalDateStr(date) : null, start: start };
+}
+
+/* ---------- Assistant IA : actions du portail ---------- */
+function asstRefreshAll(e) {
+  renderMarkers(); renderSuivi(); renderList(); renderRefus(); renderReminders();
+  if (e && selected && selected.finess === e.finess &&
+      !$("fiche").classList.contains("hidden")) openFiche(e, false);
+}
+function asstSummary() {
+  var tracked = trackedEtabs();
+  var counts = {};
+  STATUSES.forEach(function (s) { counts[s[0]] = 0; });
+  var fav = 0;
+  tracked.forEach(function (e) {
+    var st = stateOf(e.finess);
+    counts[st.status] = (counts[st.status] || 0) + 1;
+    if (st.fav) fav++;
+  });
+  var relances = relancesList();
+  var upcoming = sortedAppointments().filter(function (r) { return rdvEndTs(r) >= Date.now(); });
+  if (!tracked.length && !upcoming.length) {
+    asstBot("Ton suivi est encore vide. Ouvre la fiche d'un établissement sur la carte et choisis un statut, " +
+      "par exemple « Envoyé » après ta candidature. Je peux aussi te chercher des établissements : " +
+      "« Cherche les IME à Amiens ».");
+    return;
+  }
+  var lines = ["**Ton suivi en résumé**", tracked.length + " établissement(s) suivi(s)" +
+    (fav ? ", dont " + fav + " favori(s) ★" : "") + "."];
+  STATUSES.forEach(function (s) {
+    if (counts[s[0]] && s[0] !== "a_contacter") lines.push("- " + s[1] + " : " + counts[s[0]]);
+  });
+  if (counts.a_contacter) lines.push("- À contacter : " + counts.a_contacter);
+  if (relances.length) {
+    lines.push("\n🔔 **" + relances.length + " relance(s) à faire** : " +
+      relances.slice(0, 3).map(function (r) {
+        return r.etab.name + " (sans réponse depuis " + r.days + " jours)";
+      }).join(", ") + (relances.length > 3 ? "…" : "") + ".");
+  } else {
+    lines.push("\n🔔 Aucune relance en retard.");
+  }
+  var moodleSoon = moodleUpcoming(14);
+  if (moodleSoon.length) {
+    lines.push("\n🎓 **Échéances Moodle (14 jours)** : " + moodleSoon.slice(0, 3).map(function (ev) {
+      return ev.title + " (" + moodleDueLabel(ev) + ")";
+    }).join(", ") + ".");
+  }
+  if (upcoming.length) {
+    lines.push("\n📅 **Prochains rendez-vous** :");
+    upcoming.slice(0, 3).forEach(function (r) {
+      lines.push("- " + rdvTitleOf(r) + " — " + rdvWhenText(r));
+    });
+  }
+  var actions = [{ label: "Ouvrir Mon suivi", fn: function () { asstClose(); switchView("suivi"); } }];
+  if (relances.length) {
+    actions.push({ label: "Préparer la 1re relance", primary: true, fn: function () {
+      asstRelanceDraft(relances[0].etab);
+    } });
+  }
+  asstBot(lines.join("\n"), actions);
+}
+function asstRelances() {
+  var relances = relancesList();
+  var upcoming = upcomingRelances();
+  if (!relances.length && !upcoming.length) {
+    asstBot("Aucune relance à prévoir pour le moment 🎉 Les candidatures « Envoyé » ou « Contacté » " +
+      "sans réponse depuis plus de 14 jours apparaîtront ici.");
+    return;
+  }
+  var lines = [];
+  if (relances.length) {
+    lines.push("🔔 **Relances à faire (" + relances.length + ")** :");
+    relances.slice(0, 6).forEach(function (r) {
+      lines.push("- " + r.etab.name + (r.etab.commune ? " (" + r.etab.commune + ")" : "") +
+        " — sans réponse depuis " + r.days + " jours");
+    });
+  }
+  if (upcoming.length) {
+    lines.push("\nRelances prévues plus tard : " + upcoming.slice(0, 4).map(function (e) {
+      return e.name + " le " + fmtDateFr(stateOf(e.finess).relanceAt);
+    }).join(", ") + ".");
+  }
+  var actions = relances.slice(0, 3).map(function (r) {
+    return { label: "Relancer " + r.etab.name, fn: function () { asstRelanceDraft(r.etab); } };
+  });
+  asstBot(lines.join("\n"), actions);
+}
+function asstDraftBox(title, text, e, kind) {
+  var div = asstBot(title);
+  var ta = document.createElement("textarea");
+  ta.className = "ai-draft"; ta.rows = 10; ta.value = text;
+  ta.setAttribute("aria-label", "Brouillon généré par IA, à relire avant envoi");
+  div.appendChild(ta);
+  var warn = document.createElement("span");
+  warn.className = "ai-warn-line";
+  warn.textContent = "Ce texte est généré par IA. Il peut contenir des erreurs. Relisez-le avant tout envoi.";
+  div.appendChild(warn);
+  var row = document.createElement("div");
+  row.className = "ai-actions";
+  function btn(label, primary, fn) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = label;
+    if (primary) b.className = "primary";
+    b.addEventListener("click", fn);
+    row.appendChild(b);
+  }
+  btn("📋 Copier", true, function () { copyText(ta.value, "Brouillon copié 📋"); });
+  var email = e ? effEmail(e) : "";
+  if (email) {
+    btn("✉ Ouvrir dans mon mail", false, function () {
+      var subject = mailSubject(ta.value, e);
+      var body = ta.value.replace(/^Objet :.*\n\n?/, "");
+      var a = document.createElement("a");
+      a.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+    btn("Ouvrir dans Gmail", false, function () {
+      window.open(gmailComposeUrl(e, mailSubject(ta.value, e),
+        ta.value.replace(/^Objet :.*\n\n?/, "")), "_blank", "noopener");
+    });
+  }
+  if (kind === "relance" && e) {
+    btn("✓ Noter la relance comme envoyée", false, function () {
+      asstAskConfirm("Je note la relance de **" + e.name + "** comme envoyée ? " +
+        "Le prochain rappel sera dans 14 jours si tu n'as pas de réponse.",
+        "Noter la relance", function () {
+          markRelaunched(e);
+          asstBot("C'est noté ✓ Relance de **" + e.name + "** enregistrée.");
+        });
+    });
+  }
+  if (e) btn("Ouvrir la fiche", false, function () { asstOpenFiche(e); });
+  div.appendChild(row);
+  asstScroll();
+}
+function asstMailPrompt(e) {
+  var cal = calendarLines();
+  return "Rédige un mail de candidature de stage en français, poli et professionnel, prêt à envoyer.\n" +
+    "Expéditeur : " + me.name + (me.formation ? ", " + me.formation : ", en formation de moniteur-éducateur") +
+    (me.phone ? ", téléphone " + me.phone : "") + ", mail " + me.email + ".\n" +
+    "Établissement : " + e.name + " (" + e.category + ", secteur " + UNIVERS_LABEL[e.univers] +
+    (effGestionnaire(e) ? ", association gestionnaire " + effGestionnaire(e) : "") + ", " + addrOf(e) + ").\n" +
+    "Le mail doit mentionner le domaine de l'établissement et le public accompagné (" + mailDomain(e) + ").\n" +
+    (cal.length ? "Calendrier détaillé des stages APRADIS à inclure tel quel :\n" + cal.join("\n") + "\n"
+                : "Aucune date de calendrier fournie : laisse un emplacement [dates du calendrier détaillé du stage à compléter].\n") +
+    "Le mail doit contenir la phrase : « Je reste à votre disposition et je vous transmets mon CV, ma lettre de motivation et le calendrier détaillé du stage. »\n" +
+    "Commence par une ligne « Objet : … », puis le corps du mail, signé avec le nom, le téléphone et le mail de l'expéditeur. N'invente aucune date ni aucun diplôme.";
+}
+function asstMailDraft(e) {
+  asst.lastEtab = e;
+  if (!me.ai || !me.ai.key) {
+    asstDraftBox("Voici un brouillon de mail de candidature pour **" + e.name + "** " +
+      "(IA gratuite sur l'appareil, avec ton calendrier APRADIS) :", mailTemplate(e), e, "mail");
+    return;
+  }
+  asstTyping(true);
+  callAiChat(asstMailPrompt(e)).then(function (text) {
+    asstTyping(false);
+    asstDraftBox("Voici un brouillon de mail de candidature pour **" + e.name + "** " +
+      "(généré avec ton modèle " + me.ai.model + ") :", text.trim(), e, "mail");
+  }).catch(function (err) {
+    asstTyping(false);
+    asstDraftBox("Ton IA n'a pas répondu (" + err.message + ") : voici le brouillon gratuit " +
+      "généré sur l'appareil pour **" + e.name + "** :", mailTemplate(e), e, "mail");
+  });
+}
+function asstRelanceText(e) {
+  var st = stateOf(e.finess);
+  var since = st.statusSince || st.updatedAt || Date.now();
+  var lines = [
+    "Objet : Relance — demande de stage — " + e.name, "",
+    "Madame, Monsieur,", "",
+    "Je me permets de revenir vers vous au sujet de ma demande de stage envoyée le " +
+      fmtDateFr(since) + ", pour laquelle je n'ai pas encore eu de retour.",
+    "Je suis " + (me.formation || "en formation de moniteur-éducateur") +
+      " et je recherche un stage pratique ; votre établissement (" + e.category.toLowerCase() +
+      ") m'intéresse tout particulièrement.",
+    "Je reste à votre disposition et je vous transmets mon CV, ma lettre de motivation et le calendrier détaillé du stage, ou pour convenir d'un rendez-vous.",
+    "Je vous remercie par avance pour votre réponse.", "",
+    "Cordialement,", me.name
+  ];
+  if (me.phone) lines.push(me.phone);
+  if (me.email) lines.push(me.email);
+  return lines.join("\n");
+}
+function asstRelanceDraft(e) {
+  asst.lastEtab = e;
+  asstDraftBox("Voici une relance prête pour **" + e.name + "** :", asstRelanceText(e), e, "relance");
+}
+function asstChangeStatus(e, status) {
+  var cur = stateOf(e.finess).status;
+  if (cur === status) {
+    asstBot("**" + e.name + "** est déjà au statut « " + STATUS_META[status].label + " ». Rien à changer.");
+    return;
+  }
+  asstAskConfirm("Je passe **" + e.name + "**" + (e.commune ? " (" + e.commune + ")" : "") +
+    " du statut « " + STATUS_META[cur].label + " » à « **" + STATUS_META[status].label + "** » ?",
+    "Changer le statut", function () {
+      setState(e.finess, { status: status }, "assistant", "Via l'assistant IA");
+      asst.lastEtab = e;
+      asstRefreshAll(e);
+      asstBot("C'est fait ✓ **" + e.name + "** est maintenant « " + STATUS_META[status].label + " ».",
+        [{ label: "Ouvrir la fiche", fn: function () { asstOpenFiche(e); } },
+         { label: "Voir Mon suivi", fn: function () { asstClose(); switchView("suivi"); } }]);
+    });
+}
+function asstAddRdv(text, e, isEntretien) {
+  var when = asstParseDateTime(text);
+  if (!when.date) {
+    asstBot("Pour quel jour ? Donne-moi une date, par exemple « le 21 décembre à 14h »" +
+      (e ? " pour **" + e.name + "**" : "") + ", ou remplis le formulaire.",
+      [{ label: "📅 Ouvrir le formulaire", primary: true, fn: function () {
+          asstClose(); openRdvForm(e ? { finess: e.finess } : {});
+        } }]);
+    return;
+  }
+  var start = when.start || "09:00";
+  var rdv = {
+    id: uid(), title: isEntretien && !e ? "Entretien" : "",
+    finess: e ? e.finess : null, date: when.date, start: start,
+    end: rdvPlusHour(start), location: e ? addrOf(e) : "",
+    notes: "Ajouté via l'assistant IA",
+    status: e ? (isEntretien ? "entretien" : "rendez_vous") : "",
+    source: "assistant", createdAt: Date.now(), updatedAt: Date.now()
+  };
+  var past = rdvStartTs(rdv) < Date.now();
+  asstAskConfirm("J'ajoute ce rendez-vous ?\n📅 **" + rdvWhenText(rdv) + "**" +
+    (e ? "\n🏫 " + e.name + (e.commune ? " · " + e.commune : "") +
+      "\nLe statut passera à « " + STATUS_META[rdv.status].label + " »." : "") +
+    (when.start ? "" : "\nHeure non précisée : je mets 9 h 00, modifiable ensuite dans le Calendrier.") +
+    (past ? "\n⚠ Cette date est déjà passée." : ""),
+    "Ajouter le rendez-vous", function () {
+      if (!Array.isArray(me.appointments)) me.appointments = [];
+      me.appointments.push(rdv);
+      if (e && rdv.status) {
+        setState(e.finess, { status: rdv.status }, "assistant",
+          "Rendez-vous ajouté via l'assistant IA : " + rdvWhenText(rdv));
+        syncLegacyAppointment(e.finess);
+        asst.lastEtab = e;
+      }
+      calSelectedDate = rdv.date;
+      calCursor = new Date(Number(rdv.date.slice(0, 4)), Number(rdv.date.slice(5, 7)) - 1, 1);
+      refreshAfterRdv();
+      asstBot("Rendez-vous enregistré 📅 **" + rdvWhenText(rdv) + "**" +
+        (e ? " avec **" + e.name + "**" : "") + ". Il est dans le Calendrier et Mon suivi.",
+        [{ label: "Voir le Calendrier", primary: true, fn: function () { asstClose(); switchView("calendrier"); } }]);
+    });
+}
+function asstSyncFilterUi() {
+  $("searchInput").value = filters.q;
+  $("deptSelect").value = filters.dept;
+  var typeSel = $("typeSelect");
+  typeSel.value = filters.type;
+  if (typeSel.value !== filters.type) { filters.type = ""; typeSel.value = ""; }
+  $("statusSelect").value = filters.status;
+  $("sortSelect").value = filters.sort;
+  $("favToggle").setAttribute("aria-pressed", filters.favOnly ? "true" : "false");
+  $("mineToggle").setAttribute("aria-pressed", filters.mineOnly ? "true" : "false");
+  document.querySelectorAll("#sectorChips .chip").forEach(function (c) {
+    c.setAttribute("aria-pressed", filters.sectors[c.getAttribute("data-sector")] ? "true" : "false");
+  });
+}
+var asstCommuneCache = null;
+function asstFindCommune(t) {
+  if (!asstCommuneCache) {
+    var seen = {};
+    asstCommuneCache = [];
+    ETABS.forEach(function (e) {
+      var c = norm(e.commune).replace(/\s+cedex.*$/, "").trim();
+      if (c.length >= 4 && !seen[c]) { seen[c] = true; asstCommuneCache.push(c); }
+    });
+    asstCommuneCache.sort(function (a, b) { return b.length - a.length; });
+  }
+  var padded = " " + t.replace(/[^a-z0-9]+/g, " ") + " ";
+  for (var i = 0; i < asstCommuneCache.length; i++) {
+    if (padded.indexOf(" " + asstCommuneCache[i] + " ") !== -1) return asstCommuneCache[i];
+  }
+  return null;
+}
+function asstSearch(text) {
+  var t = norm(text);
+  var sector = null;
+  if (/protection de l enfance|\benfance\b/.test(t)) sector = "enfance";
+  else if (/handicap/.test(t)) sector = "handicap";
+  else if (/personnes agees|ehpad/.test(t)) sector = "autres";
+  else if (/\bautres\b/.test(t)) sector = "autres";
+  var dept = "";
+  var deptNames = [["aisne", "02"], ["pas de calais", "62"], ["somme", "80"], ["oise", "60"], ["nord", "59"]];
+  deptNames.forEach(function (d) { if (new RegExp("\\b" + d[0] + "\\b").test(t)) dept = d[1]; });
+  var dm = t.match(/\b(02|59|60|62|80)\b/);
+  if (dm) dept = dm[1];
+  var type = "";
+  var cats = {};
+  ETABS.forEach(function (e) { cats[e.category] = true; });
+  Object.keys(cats).forEach(function (cat) {
+    var acro = cat.match(/\(([A-Z]{2,})\)/);
+    if (acro && new RegExp("\\b" + acro[1].toLowerCase() + "\\b").test(t)) type = cat;
+  });
+  if (/\behpad\b/.test(t)) type = "Etablissement d'Hébergement pour Personnes Agées Dépendantes";
+  if (/maison d enfants/.test(t)) type = "Maison d'enfants à caractère social (MECS)";
+  if (/foyer de l enfance/.test(t)) type = "Foyer de l'enfance";
+  var commune = asstFindCommune(t);
+  var status = "";
+  if (/mes refus|refuses|refus de stage/.test(t)) status = "refuse";
+  else if (/mes entretiens|entretiens decroches/.test(t)) status = "entretien";
+  else if (/mes favoris/.test(t)) filters.favOnly = true;
+  var consumed = {};
+  ("handicap enfance protection autres personnes agees ehpad aisne somme oise nord pas calais " +
+   "carte liste pres proche autour secteur ville commune departement").split(" ")
+   .forEach(function (w) { consumed[w] = true; });
+  if (commune) commune.split(" ").forEach(function (w) { consumed[w] = true; });
+  if (type) norm(type).replace(/[^a-z0-9]+/g, " ").split(/\s+/)
+    .forEach(function (w) { consumed[w] = true; });
+  var leftover = asstTokens(text).filter(function (w) {
+    return !consumed[w] && !/^\d+$/.test(w) && w.length >= 3;
+  });
+  filters.sectors = { handicap: !sector || sector === "handicap",
+    enfance: !sector || sector === "enfance", autres: !sector || sector === "autres" };
+  filters.dept = dept;
+  filters.type = type;
+  filters.status = status;
+  if (!/mes favoris/.test(t)) filters.favOnly = false;
+  filters.mineOnly = false;
+  filters.q = commune || leftover.join(" ");
+  if (commune && leftover.length) filters.q = commune + " " + leftover.join(" ");
+  asstSyncFilterUi();
+  applyFilters();
+  if (!filtered.length && filters.q) {
+    filters.q = commune || "";
+    asstSyncFilterUi();
+    applyFilters();
+  }
+  var onMap = /\bcarte\b/.test(t);
+  switchView(onMap ? "carte" : "etablissements");
+  asst.lastResults = filtered.slice(0, 6);
+  var desc = [];
+  if (type) desc.push(type);
+  else if (sector) desc.push(SECTORS[sector].label.replace(" *", ""));
+  if (commune) desc.push("à " + commune.replace(/\b\w/g, function (c) { return c.toUpperCase(); }));
+  if (dept && !commune) desc.push("dans le département " + dept);
+  if (status) desc.push("au statut « " + STATUS_META[status].label + " »");
+  if (!filtered.length) {
+    asstBot("Je n'ai trouvé aucun établissement" + (desc.length ? " (" + desc.join(", ") + ")" : "") +
+      ". Essaie une autre ville ou élargis le secteur.",
+      [{ label: "↺ Tout réinitialiser", fn: function () { asstResetFilters(); } }]);
+    return;
+  }
+  var lines = ["J'ai filtré" + (desc.length ? " : **" + desc.join(", ") + "**" : "") +
+    " — **" + filtered.length.toLocaleString("fr-FR") + " établissement(s)** " +
+    (onMap ? "sur la carte." : "dans la liste."), "Les premiers :"];
+  filtered.slice(0, 5).forEach(function (e) {
+    lines.push("- " + e.name + (e.commune ? " · " + e.commune : "") + " — " + e.category);
+  });
+  lines.push("Touche un nom pour ouvrir sa fiche, ou dis « ouvre le premier ».");
+  var actions = filtered.slice(0, 3).map(function (e) {
+    return { label: e.name, fn: function () { asstOpenFiche(e); } };
+  });
+  actions.push({ label: onMap ? "Voir la carte" : "Voir la liste", primary: true,
+    fn: function () { asstClose(); } });
+  asstBot(lines.join("\n"), actions);
+}
+function asstResetFilters() {
+  filters.q = ""; filters.dept = ""; filters.type = ""; filters.status = "";
+  filters.favOnly = false; filters.mineOnly = false; filters.sort = "name";
+  filters.sectors = { handicap: true, enfance: true, autres: true };
+  asstSyncFilterUi();
+  if (typeof reportFilter !== "undefined" && reportFilter) setReportFilter(reportFilter, false);
+  else applyFilters();
+  asstBot("Filtres réinitialisés ✓ Tous les établissements sont de nouveau affichés.");
+}
+var ASST_FEATURES = [
+  [/moodle|devoir|echeance/, "🎓 **Moodle APRADIS** : Paramètres → Moodle APRADIS. Ouvre ton Moodle (https://moodle.apradis.eu/), connecte-toi là-bas, puis Calendrier → Exporter le calendrier → Obtenir l'URL du calendrier, et colle ce lien privé dans le portail. Tes devoirs et dates limites apparaissent dans Mon suivi, le Calendrier et en rappels. Aucun mot de passe n'est demandé ni stocké ici.", "parametres"],
+  [/carte|point|satellite|plan|3d|batiment|relief/, "🗺 **La carte** : tous les établissements des Hauts-de-France, en Plan ou Satellite, et en vraie 3D avec bâtiments en relief et terrain (bouton 2D/3D sur la carte, chargé seulement au clic pour rester fluide). Points violets = handicap, rouges = protection de l'enfance, gris = autres, noirs = tes lieux de départ. Touche un point pour ouvrir sa fiche.", "carte"],
+  [/filtre|secteur|departement|type/, "⚙ **Les filtres** : bouton « Filtres » au-dessus de la carte ou de la liste — secteur, département, type, tes statuts, favoris. Ou demande-moi : « Cherche les IME à Amiens ».", "etablissements"],
+  [/suivi|candidature|statut/, "🎯 **Mon suivi** : tes candidatures, statuts colorés, favoris, priorités, rendez-vous, relances et refus, avec les compteurs. Le statut se change sur chaque fiche, ou demande-moi : « Passe l'IME d'Ercheu en envoyé ».", "suivi"],
+  [/calendrier|apradis|pdf|date de stage/, "📅 **Le Calendrier** : grille du mois, tes rendez-vous, tes dates de stage APRADIS (à la main ou par import PDF), export/import .ics. Tes dates sont reprises dans tes mails de candidature.", "calendrier"],
+  [/excel|tableau|csv|import/, "📥 **Import Excel / CSV** : dans Mon suivi et les Paramètres. Ton tableau est analysé, un résumé s'affiche avant, rien n'est appliqué sans ta confirmation, et tu peux annuler.", "suivi"],
+  [/mail.*automatique|gmail|analyser.*mail/, "📧 **Analyse des mails de stage** : option dans Mon suivi et les Paramètres, seulement après ton autorisation Google (lecture seule). Les statuts et rendez-vous se mettent à jour tout seuls, avec historique et annulation possible.", "suivi"],
+  [/parametre|reglage|theme|nuit|jour|avatar|profil/, "⚙ **Les Paramètres** (engrenage en haut) : compte en gros, cloud, profil et avatar, confidentialité, lieux de départ, calendrier APRADIS, thème jour/nuit, rappels, intelligence artificielle, sauvegardes et patch notes. Sections repliables : touche un titre pour l'ouvrir.", "parametres"],
+  [/cloud|synchronis|telephone et.*pc|plusieurs appareils/, "☁️ **Le cloud Google** : quand Firebase est configuré, ton suivi te suit sur ton téléphone et ton PC avec le même compte. L'état et le bouton « Synchroniser maintenant » sont dans Paramètres → Synchronisation cloud Google.", "parametres"],
+  [/partag|qr|ami|invit/, "🔗 **Partager** : dans Paramètres → Aide et partage. Le lien et le QR code ouvrent la page de connexion ; chacun se connecte à son propre compte, ton suivi n'est pas partagé.", "parametres"],
+  [/tutoriel|guide|apprendre/, "🎓 **Le tutoriel guidé** : Paramètres → Aide et partage → « Revoir le tutoriel ». Des bulles te montrent chaque fonctionnalité sur l'écran.", "parametres"],
+  [/relance|rappel/, "🔔 **Les relances** : après 14 jours sans réponse à une candidature « Envoyé » ou « Contacté », une bulle te rappelle de relancer (position réglable dans les Paramètres). Demande-moi « Quelles relances je dois faire ? ».", "suivi"],
+  [/lieu de depart|distance|trajet|domicile/, "⌂ **Les lieux de départ** : Paramètres → Mes lieux de départ (domicile, école…). Point noir sur la carte, distances et trajets calculés depuis le lieu actif.", "parametres"],
+  [/sauvegarde|export|rgpd|confidentialite|supprimer mon compte/, "🔒 **Données et sauvegardes** : Paramètres → Sauvegardes (copies locales, export) et Confidentialité (RGPD). Tu peux voir, corriger, exporter ou supprimer tes données à tout moment.", "parametres"]
+];
+function asstHelp(text) {
+  var t = norm(text || "");
+  for (var i = 0; i < ASST_FEATURES.length; i++) {
+    if (ASST_FEATURES[i][0].test(t) && !/que peux|que sais|fonctionnalites|aide moi|a quoi/.test(t)) {
+      var f = ASST_FEATURES[i];
+      asstBot(f[1], [{ label: "Y aller", primary: true, fn: function () { asstClose(); switchView(f[2]); } }]);
+      return;
+    }
+  }
+  asstBot("Voici ce que je sais faire, directement dans le portail :\n" +
+    "- **Chercher et filtrer** : « Cherche les IME à Amiens », « Montre la protection de l'enfance dans l'Aisne »\n" +
+    "- **Ouvrir une fiche** : « Ouvre la fiche de l'IME d'Ercheu »\n" +
+    "- **Changer un statut** : « Passe-le en envoyé », « Il m'a refusé » (je demande confirmation)\n" +
+    "- **Ajouter un rendez-vous** : « Ajoute un entretien le 21 décembre à 14h à Saint-Quentin »\n" +
+    "- **Préparer un mail ou une relance** : « Génère un mail pour cet établissement »\n" +
+    "- **Résumer ton suivi** : « Où j'en suis ? », « Quelles relances je dois faire ? »\n" +
+    "- **Expliquer le portail** : « Comment marche l'import Excel ? », « C'est quoi le cloud ? »\n" +
+    "Et pour le reste, pose-moi ta question : " +
+    (me.ai && me.ai.key ? "ton modèle " + me.ai.model + " répond."
+                        : "l'IA gratuite répond, sans clé."));
+}
+
+/* ---------- Assistant IA : questions générales (IA en ligne) ---------- */
+function asstSystemPrompt() {
+  var tracked = trackedEtabs();
+  var counts = {};
+  tracked.forEach(function (e) {
+    var s = stateOf(e.finess).status;
+    counts[s] = (counts[s] || 0) + 1;
+  });
+  var first = me.name ? String(me.name).trim().split(/\s+/)[0] : "";
+  return "Tu es l'assistant IA intégré au Portail ME, un site qui aide les étudiants en formation " +
+    "de moniteur-éducateur à trouver un stage dans les établissements sociaux et médico-sociaux " +
+    "des Hauts-de-France (carte interactive, fiches, suivi de candidatures, calendrier, relances). " +
+    "Réponds en français, en tutoyant, de façon claire, courte et concrète. " +
+    "N'invente jamais un établissement, une adresse, une date ou un fait : si tu ne sais pas, dis-le. " +
+    "Pour les actions dans le portail (chercher, filtrer, statut, rendez-vous, relance, mail), " +
+    "explique que l'utilisateur peut te les demander directement ici, en une phrase. " +
+    "Rappelle de relire tout texte généré avant envoi. " +
+    (first ? "L'utilisateur s'appelle " + first + ". " : "") +
+    "Contexte actuel : page « " + (VIEW_LABELS[currentView] || currentView) + " », " +
+    tracked.length + " candidature(s) suivie(s)" +
+    (Object.keys(counts).length ? " (" + Object.keys(counts).map(function (k) {
+      return STATUS_META[k].label + " : " + counts[k];
+    }).join(", ") + ")" : "") +
+    ", " + relancesList().length + " relance(s) en retard" +
+    (selected ? ", fiche ouverte : " + selected.name + " (" + selected.category +
+      (selected.commune ? ", " + selected.commune : "") + ")" : "") + ".";
+}
+function asstFreeAi(messages) {
+  /* IA intégrée au navigateur (Chrome), si elle est déjà prête :
+     gratuite, sur l'appareil, sans clé. */
+  var onDevice = (typeof window !== "undefined" && window.LanguageModel)
+    ? Promise.resolve(window.LanguageModel.availability()).then(function (state) {
+        if (state !== "available") throw new Error("indisponible");
+        return window.LanguageModel.create({ initialPrompts: messages.slice(0, -1) });
+      }).then(function (session) {
+        var last = messages[messages.length - 1].content;
+        return Promise.race([
+          session["prompt"](last),
+          new Promise(function (_, reject) {
+            setTimeout(function () { reject(new Error("trop lent")); }, 20000);
+          })
+        ]).then(function (text) {
+          if (session.destroy) session.destroy();
+          if (!text || !String(text).trim()) throw new Error("réponse vide");
+          return String(text).trim();
+        });
+      })
+    : Promise.reject(new Error("indisponible"));
+  return onDevice.catch(function () {
+    /* IA gratuite en ligne, sans clé (limite quotidienne possible). */
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
+    return fetch("https://text.pollinations.ai/openai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model: "openai", messages: messages }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error("erreur " + r.status);
+      return r.json();
+    }).then(function (j) {
+      var text = j && j.choices && j.choices[0] && j.choices[0].message &&
+        j.choices[0].message.content;
+      if (!text) throw new Error("réponse vide");
+      return String(text).trim();
+    });
+  });
+}
+function asstAskAi(text) {
+  asstTyping(true);
+  var messages = [{ role: "system", content: asstSystemPrompt() }]
+    .concat(asst.history.slice(-10));
+  var call = me.ai && me.ai.key ? callAiChatMessages(messages) : asstFreeAi(messages);
+  call.then(function (reply) {
+    asstTyping(false);
+    asst.history.push({ role: "assistant", content: reply });
+    asstBot(reply);
+  }).catch(function (err) {
+    asstTyping(false);
+    asstBot("Je n'ai pas pu joindre l'IA en ligne pour le moment (" + err.message + "). " +
+      "Ça arrive quand la limite gratuite du jour est atteinte ou sans réseau. " +
+      "En attendant, je sais faire plein de choses directement ici, sans IA en ligne : " +
+      "chercher, filtrer, ouvrir une fiche, changer un statut, ajouter un rendez-vous, " +
+      "préparer un mail ou une relance, résumer ton suivi. " +
+      (me.ai && me.ai.key ? "Vérifie aussi ta clé dans Paramètres → Intelligence artificielle."
+        : "Tu peux aussi brancher ta propre clé dans Paramètres → Intelligence artificielle."),
+      [{ label: "Que peux-tu faire ?", primary: true, fn: function () { asstHelp(""); } },
+       { label: "Résume mon suivi", fn: function () { asstSummary(); } }]);
+  });
+}
+
+/* ---------- Assistant IA : aiguillage des demandes ---------- */
+var ASST_STATUS_PATTERNS = [
+  ["confirme", /stage confirme|confirme|accepte|pris en stage/],
+  ["refuse", /refuse|refus/],
+  ["semi_positif", /semi[- ]positif/],
+  ["entretien", /entretien/],
+  ["en_attente", /en attente/],
+  ["envoye", /envoye|postule|candidature partie/],
+  ["contacte", /contacte|appele|telephone/],
+  ["a_contacter", /a contacter/],
+  ["rendez_vous", /rendez[- ]vous/]
+];
+function asstHandle(text) {
+  var t = norm(text);
+  /* Confirmation en attente */
+  if (asst.pending) {
+    if (/^(oui|ok|vas y|confirme|d accord|bien sur|parfait|allez)\b/.test(t)) {
+      var apply = asst.pending.apply;
+      asst.pending = null;
+      apply();
+      return;
+    }
+    if (/^(non|annule|pas|stop|laisse)\b/.test(t)) {
+      asst.pending = null;
+      asstBot("D'accord, je n'ai rien changé. Autre chose ?");
+      return;
+    }
+  }
+  if (/^(bonjour|salut|hello|coucou)\b/.test(t) && t.length < 30) {
+    asstBot("Bonjour 👋 Dis-moi ce que tu veux faire : chercher un établissement, résumer ton suivi, " +
+      "préparer un mail… Ou touche une suggestion ci-dessous.");
+    return;
+  }
+  if (/^merci\b/.test(t) && t.length < 40) {
+    asstBot("Avec plaisir 😊 Autre chose pour ta recherche de stage ?");
+    return;
+  }
+  /* Aide et fonctionnalités */
+  if (/que peux|que sais|fonctionnalite|a quoi tu sers|comment (ca|sa) marche|comment utiliser|aide/.test(t) &&
+      !/aide moi a (chercher|trouver|ecrire|preparer)/.test(t)) {
+    asstHelp(text);
+    return;
+  }
+  if (/^comment\b/.test(t) && ASST_FEATURES.some(function (f) { return f[0].test(t); })) {
+    asstHelp(text);
+    return;
+  }
+  /* Moodle : devoirs et échéances */
+  if (/moodle|devoir|echeance/.test(t) && !/comment|configurer|relier|connecter|lier/.test(t)) {
+    var mUp = moodleUpcoming(21);
+    if (!moodleState().events.length) {
+      asstBot("Ton Moodle n'est pas encore relié. Va dans Paramètres → 🎓 Moodle APRADIS : " +
+        "ouvre ton Moodle, connecte-toi là-bas, puis Calendrier → Exporter le calendrier → " +
+        "Obtenir l'URL du calendrier, et colle ce lien privé. Aucun mot de passe ici.",
+        [{ label: "Configurer Moodle", primary: true, fn: function () {
+            asstClose(); switchView("parametres");
+            setTimeout(function () { openSettingsPanel("moodlePanel"); }, 60);
+          } },
+         { label: "Ouvrir Moodle ↗", fn: function () {
+            window.open(moodleBaseUrl() || "https://moodle.apradis.eu/", "_blank", "noopener");
+          } }]);
+    } else if (!mUp.length) {
+      asstBot("Aucune échéance Moodle dans les 21 prochains jours 🎉 Pense à resynchroniser après un nouveau devoir.",
+        [{ label: "↻ Synchroniser Moodle", primary: true, fn: function () { moodleSync(); } }]);
+    } else {
+      asstBot("🎓 **Tes prochaines échéances Moodle** :\n" + mUp.slice(0, 6).map(function (ev) {
+        return "- " + ev.title + " — " + moodleWhenText(ev) + " (" + moodleDueLabel(ev) + ")";
+      }).join("\n"),
+      [{ label: "Voir le Calendrier", primary: true, fn: function () { asstClose(); switchView("calendrier"); } },
+       { label: "Ouvrir Moodle ↗", fn: function () {
+           window.open(moodleBaseUrl() || "https://moodle.apradis.eu/", "_blank", "noopener");
+         } }]);
+    }
+    return;
+  }
+  /* Résumé et relances */
+  if (/resume|ou j en suis|mon suivi|mes candidatures|combien de candidature|bilan/.test(t) &&
+      !/ouvre|va sur|aller/.test(t)) {
+    asstSummary();
+    return;
+  }
+  if (/relance/.test(t) && !/prepare|ecris|genere|redige/.test(t)) {
+    asstRelances();
+    return;
+  }
+  if (/prochains? rendez|mes rendez|agenda/.test(t) && !/ajoute|cree|note/.test(t)) {
+    var upcoming = sortedAppointments().filter(function (r) { return rdvEndTs(r) >= Date.now(); });
+    if (!upcoming.length) {
+      asstBot("Aucun rendez-vous à venir. Dis-moi par exemple : « Ajoute un entretien le 21 décembre à 14h ».");
+    } else {
+      asstBot("📅 **Tes prochains rendez-vous** :\n" + upcoming.slice(0, 5).map(function (r) {
+        return "- " + rdvTitleOf(r) + " — " + rdvWhenText(r);
+      }).join("\n"),
+      [{ label: "Voir le Calendrier", primary: true, fn: function () { asstClose(); switchView("calendrier"); } }]);
+    }
+    return;
+  }
+  /* Réinitialiser les filtres */
+  if (/reinitialise|tout afficher|enleve les filtres|supprime les filtres/.test(t)) {
+    asstResetFilters();
+    return;
+  }
+  /* Rendez-vous à ajouter */
+  var when = asstParseDateTime(text);
+  if (/(ajoute|cree|note|programme|planifie|mets|inscris)/.test(t) &&
+      /(rendez|entretien|visite)/.test(t) ||
+      /j ai un (entretien|rendez)/.test(t) && when.date) {
+    var isEntretien = /entretien/.test(t);
+    var cleaned = text.replace(/\b(ajoute|crée|cree|note|programme|planifie|mets|inscris|un|une|le|la|rdv|rendez-vous|rendez vous|entretien|visite|demain|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre|prochain)\b|\d{1,2}\s*h\s*\d{0,2}|\d{1,2}[\/\-.]\d{1,2}([\/\-.]\d{2,4})?|\d+/gi, " ");
+    if (asstTokens(cleaned).length >= 2 || selected) {
+      asstResolveEtab(cleaned, function (e) { asstAddRdv(text, e, isEntretien); },
+        "Avec quel établissement ? Donne-moi son nom, par exemple : « Ajoute un entretien le 21 décembre à 14h à l'IME d'Ercheu ».");
+    } else {
+      asstAddRdv(text, null, isEntretien);
+    }
+    return;
+  }
+  /* Mail ou relance à préparer */
+  if (/relance/.test(t) && /prepare|ecris|genere|redige/.test(t)) {
+    asstResolveEtab(text.replace(/\b(prepare|prépare|ecris|écris|genere|génère|redige|rédige|relance|mail)\b/gi, " "),
+      asstRelanceDraft, "Relancer quel établissement ? Donne-moi son nom.");
+    return;
+  }
+  if (/(mail|courrier|lettre)/.test(t) && /genere|ecris|prepare|redige|fais/.test(t)) {
+    var mailClean = text.replace(/\b(genere|génère|ecris|écris|prepare|prépare|redige|rédige|fais|mail|courrier|lettre|de candidature|candidature)\b/gi, " ");
+    if (asstTokens(mailClean).length || selected || asst.lastEtab) {
+      asstResolveEtab(mailClean, asstMailDraft,
+        "Un mail pour quel établissement ? Donne-moi son nom, ou ouvre d'abord sa fiche.");
+    } else {
+      var tracked = trackedEtabs().slice(0, 4);
+      asstBot("Un mail de candidature pour quel établissement ? Donne-moi son nom" +
+        (tracked.length ? ", ou choisis dans ton suivi :" : "."),
+        tracked.map(function (e) {
+          return { label: e.name, fn: function () { asstMailDraft(e); } };
+        }));
+    }
+    return;
+  }
+  /* Changement de statut */
+  var statusHit = null;
+  ASST_STATUS_PATTERNS.forEach(function (p) { if (!statusHit && p[1].test(t)) statusHit = p[0]; });
+  if (statusHit && /(passe|mets|marque|change|note|statut|j ai|m a|on m a|ils m ont|elle m a|il m a)/.test(t)) {
+    var stClean = text.replace(/\b(passe|mets|marque|change|note|statut|envoyé|envoye|refusé|refuse|refus|entretien|confirmé|confirme|accepté|accepte|contacté|contacte|appelé|appele|semi-positif|semi|positif|attente|rendez-vous|rendez|vous|postulé|postule|en|à|a|le|la|les|il|elle|ils)\b|m'a|j'ai/gi, " ");
+    asstResolveEtab(stClean, function (e) { asstChangeStatus(e, statusHit); },
+      "Changer le statut de quel établissement ? Donne-moi son nom.");
+    return;
+  }
+  /* Favori */
+  if (/favori/.test(t) && /ajoute|mets|marque|retire|enleve/.test(t)) {
+    asstResolveEtab(text.replace(/\b(ajoute|mets|marque|retire|enleve|enlève|favoris?|aux|des)\b/gi, " "),
+      function (e) {
+        var fav = !stateOf(e.finess).fav;
+        setState(e.finess, { fav: fav }, "assistant", "Via l'assistant IA");
+        asst.lastEtab = e;
+        asstRefreshAll(e);
+        asstBot(fav ? "★ **" + e.name + "** ajouté à tes favoris."
+                    : "**" + e.name + "** retiré de tes favoris.");
+      }, "Quel établissement mettre en favori ? Donne-moi son nom.");
+    return;
+  }
+  /* Thème */
+  if (/mode nuit|theme nuit|theme sombre/.test(t)) {
+    if (me.theme !== "dark") toggleTheme();
+    asstBot("Thème nuit activé 🌙");
+    return;
+  }
+  if (/mode jour|theme jour|theme clair/.test(t)) {
+    if (me.theme !== "light") toggleTheme();
+    asstBot("Thème jour activé ☀️");
+    return;
+  }
+  /* Recherche / filtres */
+  var looksSearch = /(cherche|trouve|montre|affiche|liste|filtre|quels|quelles|combien d|pres de|autour de)/.test(t) &&
+    /(ime|mecs|esat|ehpad|aemo|pjj|handicap|enfance|etablissement|foyer|maison|institut|centre|service|refus|favori|amiens|saint|calais|arras|lens|lille|beauvais|compiegne|dunkerque|boulogne|abbeville|laon|soissons|valenciennes|douai|cambrai|roye|clermont|ercheu)/.test(t) ||
+    /(ime|mecs|esat|aemo)\b.*\b(a|dans|pres)\b/.test(t);
+  if (looksSearch) { asstSearch(text); return; }
+  /* Ouvrir une fiche */
+  if (/(ouvre|montre|affiche|voir)/.test(t) && !/(carte|suivi|calendrier|parametre|liste|etablissements)/.test(t)) {
+    asstResolveEtab(text.replace(/\b(ouvre|montre|affiche|voir|fiche)\b/gi, " "),
+      function (e) {
+        asstBot(asstEtabLine(e), [
+          { label: "Ouvrir la fiche", primary: true, fn: function () { asstOpenFiche(e); } },
+          { label: "Générer un mail", fn: function () { asstMailDraft(e); } }
+        ]);
+      }, "Ouvrir la fiche de quel établissement ? Donne-moi son nom ou sa ville.");
+    return;
+  }
+  /* Navigation */
+  var nav = null;
+  if (/(carte)/.test(t)) nav = "carte";
+  else if (/etablissements|liste/.test(t)) nav = "etablissements";
+  else if (/suivi/.test(t)) nav = "suivi";
+  else if (/calendrier|agenda/.test(t)) nav = "calendrier";
+  else if (/parametre|reglage/.test(t)) nav = "parametres";
+  if (nav && /(va|ouvre|affiche|montre|aller|emmene)/.test(t)) {
+    asstClose();
+    switchView(nav);
+    toast("Page ouverte : " + (VIEW_LABELS[nav] || nav));
+    return;
+  }
+  /* Nom d'établissement seul : proposer sa fiche */
+  var found = asstFindEtabs(text, 3);
+  if (found.length && found[0].score >= 24 && asstTokens(text).length <= 6) {
+    var e0 = found[0].e;
+    asst.lastEtab = e0;
+    asstBot(asstEtabLine(e0), [
+      { label: "Ouvrir la fiche", primary: true, fn: function () { asstOpenFiche(e0); } },
+      { label: "Générer un mail", fn: function () { asstMailDraft(e0); } },
+      { label: "Préparer une relance", fn: function () { asstRelanceDraft(e0); } }
+    ]);
+    return;
+  }
+  /* Question générale : IA */
+  asstAskAi(text);
+}
+function asstSend(text) {
+  text = String(text || "").trim();
+  if (!text || asst.busy) return;
+  if (!me) { toast("Connecte-toi d'abord à ton compte."); return; }
+  asstAddMsg("me", text);
+  asst.history.push({ role: "user", content: text });
+  $("aiInput").value = "";
+  $("aiInput").style.height = "auto";
+  asstHandle(text);
+  asstRenderChips();
+}
+(function wireAssistant() {
+  $("aiFab").addEventListener("click", function () {
+    if (asst.open) asstClose(); else asstOpen();
+  });
+  $("aiCloseBtn").addEventListener("click", asstClose);
+  $("aiClearBtn").addEventListener("click", function () {
+    asst.history = []; asst.pending = null; asst.greeted = false;
+    $("aiMessages").innerHTML = "";
+    asstOpen();
+  });
+  var openBtn = $("aiOpenBtn");
+  if (openBtn) openBtn.addEventListener("click", asstOpen);
+  $("asstForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    asstSend($("aiInput").value);
+  });
+  $("aiInput").addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter" && !ev.shiftKey) {
+      ev.preventDefault();
+      asstSend($("aiInput").value);
+    }
+  });
+  $("aiInput").addEventListener("input", function (ev) {
+    ev.target.style.height = "auto";
+    ev.target.style.height = Math.min(ev.target.scrollHeight, 120) + "px";
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && asst.open) asstClose();
+  });
+  /* Bouton visible seulement dans le portail, compte connecté. */
+  var app = $("app");
+  if (window.MutationObserver) {
+    new MutationObserver(asstSyncVisibility).observe(app, { attributes: true, attributeFilter: ["class"] });
+  }
+  setInterval(asstSyncVisibility, 1500);
+  asstSyncVisibility();
+})();
+
 /* ================= Démarrage ================= */
 buildFilterUi();
 renderAutresInfo();
@@ -10156,8 +11960,8 @@ $("authModeNote").textContent = cloudConfigured()
   : "Plusieurs comptes peuvent être créés sur cet appareil : chacun garde son propre suivi de candidatures, ses favoris, ses lieux de départ et ses réglages, sans se mélanger. Le cloud Google est prêt dans le site et attend sa configuration Firebase : en attendant, les données restent sur cet appareil.";
 var modeBannerEl = $("modeBanner");
 if (modeBannerEl) modeBannerEl.textContent = cloudConfigured()
-  ? "🔒 Ton compte et ton suivi sont sauvegardés sur cet appareil et synchronisés dans ton espace cloud privé : connecte-toi avec le même compte Google ou e-mail sur ton téléphone et ton PC pour retrouver tes informations partout. Seuls les services que tu utilises envoient ce qu'il faut pour répondre : adresse tapée pour les suggestions, coordonnées pour le trajet réel, fond de carte, et ton texte si tu branches ta propre clé IA."
-  : "🔒 Ton compte et ton suivi sont enregistrés sur cet appareil, dans ce navigateur : le cloud Google est prêt dans le site et attend sa configuration Firebase, donc rien n'est encore envoyé sur un serveur. Seuls les services que tu utilises envoient ce qu'il faut pour répondre : adresse tapée pour les suggestions, coordonnées pour le trajet réel, fond de carte, et ton texte si tu branches ta propre clé IA.";
+  ? "🔒 Ton compte et ton suivi sont sauvegardés sur cet appareil et synchronisés dans ton espace cloud privé : connecte-toi avec le même compte Google ou e-mail sur ton téléphone et ton PC pour retrouver tes informations partout. Seuls les services que tu utilises envoient ce qu'il faut pour répondre : adresse tapée pour les suggestions, coordonnées pour le trajet réel, fond de carte, et le texte de tes questions à l'assistant IA (IA gratuite sans clé, ou ton modèle si tu branches ta propre clé)."
+  : "🔒 Ton compte et ton suivi sont enregistrés sur cet appareil, dans ce navigateur : le cloud Google est prêt dans le site et attend sa configuration Firebase, donc rien n'est encore envoyé sur un serveur. Seuls les services que tu utilises envoient ce qu'il faut pour répondre : adresse tapée pour les suggestions, coordonnées pour le trajet réel, fond de carte, et le texte de tes questions à l'assistant IA (IA gratuite sans clé, ou ton modèle si tu branches ta propre clé).";
 $("footerModeText").textContent = cloudConfigured()
   ? "Comptes et suivi sauvegardés sur l'appareil et synchronisés dans l'espace cloud privé de chaque compte."
   : "Comptes et suivi enregistrés sur l'appareil de chaque visiteur, cloud Google en attente de configuration.";
