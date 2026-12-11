@@ -95,7 +95,7 @@ window.onGoogleLibraryLoad = function () {
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="icon" href="data:,">
 <title>Mon Stage en carte — Établissements sociaux et médico-sociaux des Hauts-de-France</title>
-<meta name="description" content="Pour toutes les personnes du domaine social et médico-social : carte interactive des établissements sociaux et médico-sociaux des Hauts-de-France, handicap, protection de l'enfance et autres secteurs. Suivi de candidatures par compte, synchronisable entre appareils via le cloud Google Firebase quand il est configuré, avec sauvegarde locale en secours.">
+<meta name="description" content="Pour les étudiants en formation dans le secteur social et médico-social : carte interactive des établissements sociaux et médico-sociaux des Hauts-de-France, handicap, protection de l'enfance et autres secteurs. Suivi de candidatures par compte, synchronisable entre appareils via le cloud Google Firebase quand il est configuré, avec sauvegarde locale en secours.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
@@ -1970,18 +1970,309 @@ details.moodle-course>summary .mc-count{font-size:.74rem;font-weight:900;color:#
 details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var(--dim)}
 @media (prefers-reduced-motion:reduce){.landing-entry,.moodle-folder{transition:none}}
 @media (max-width:720px){.moodle-wrap{padding:.8rem .7rem 2.2rem}.moodle-hero{border-radius:22px;padding:.9rem .9rem .85rem}}
+
+/* ============================================================
+   HIVER + LIQUID GLASS TRANSLUCIDE (maquette validée, mobile)
+   Fond hiver pour la saison, deux encarts d'accueil
+   translucides de même taille empilés — plus de bleu ni de
+   violet plein — et surfaces en verre translucide sur tout
+   le site, jour et nuit. Couleurs des points de la carte,
+   des secteurs et des statuts inchangées. Ambiance
+   printemps prévue en janvier/février, pas maintenant.
+   ============================================================ */
+:root[data-theme="light"]{
+  --bg:#dcebf3;--surface:rgba(255,255,255,.58);--surface2:rgba(255,255,255,.42);
+  --text:#12242f;--dim:#385263;--border:rgba(255,255,255,.78);
+  --accent:#0d6b5f;--accent-soft:rgba(204,242,235,.68);--input:rgba(255,255,255,.8);
+  --glass:rgba(255,255,255,.46);--glass-strong:rgba(255,255,255,.74);
+  --glass-border:rgba(255,255,255,.92);--glass-line:rgba(255,255,255,.82);
+  --glass-highlight:rgba(255,255,255,.95);
+  --glass-shadow:0 22px 50px rgba(38,74,96,.18),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(140,180,200,.25);
+  --shadow:0 24px 58px rgba(38,74,96,.22);
+  --entry-glass:rgba(255,255,255,.42);--pine:#0d5c52;--btn:#0d6b5f;
+}
+:root[data-theme="dark"]{
+  --bg:#07141e;--surface:rgba(17,36,49,.58);--surface2:rgba(26,50,66,.5);
+  --text:#f4f9fb;--dim:#bcd2df;--border:rgba(190,225,240,.36);
+  --accent:#7fd8c9;--accent-soft:rgba(18,78,72,.58);--input:rgba(8,23,33,.8);
+  --glass:rgba(16,36,50,.52);--glass-strong:rgba(14,32,45,.8);
+  --glass-border:rgba(205,235,248,.5);--glass-line:rgba(196,231,245,.42);
+  --glass-highlight:rgba(222,243,255,.3);
+  --glass-shadow:0 22px 50px rgba(0,0,0,.52),inset 0 1px 0 rgba(222,243,255,.32),inset 0 -1px 0 rgba(120,190,205,.18);
+  --shadow:0 24px 58px rgba(0,0,0,.62);
+  --entry-glass:rgba(18,40,56,.46);--pine:#127a6c;--btn:#127a6c;
+}
+/* Ciel d'hiver derrière tout le site */
+body{background:var(--bg)}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(720px 460px at 88% -8%,rgba(255,236,200,.55),transparent 62%),
+    radial-gradient(900px 560px at 8% 0%,rgba(255,255,255,.65),transparent 60%),
+    linear-gradient(180deg,#aecfe2 0%,#d9eaf3 42%,#eef6fa 72%,#fbfdfe 100%);
+}
+:root[data-theme="dark"] body::before{
+  background:
+    radial-gradient(640px 420px at 88% -8%,rgba(220,242,255,.28),transparent 60%),
+    radial-gradient(900px 560px at 6% -4%,rgba(45,140,140,.3),transparent 62%),
+    radial-gradient(760px 520px at 55% 112%,rgba(70,130,160,.22),transparent 62%),
+    linear-gradient(180deg,#050f18 0%,#0a2031 48%,#10303f 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,rgba(255,255,255,.95) 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 90px 80px,rgba(255,255,255,.85) 50%,transparent 51%),
+    radial-gradient(2.4px 2.4px at 150px 45px,rgba(255,255,255,.9) 50%,transparent 51%),
+    radial-gradient(1.4px 1.4px at 60px 140px,rgba(255,255,255,.8) 50%,transparent 51%);
+  background-size:210px 190px;
+  animation:winterSnowFall 26s linear infinite;
+}
+:root[data-theme="dark"] body::after{opacity:.8}
+@keyframes winterSnowFall{from{background-position:0 -190px}to{background-position:36px 0}}
+
+/* Surfaces translucides sur tout le site */
+header.topbar .topbar-in,nav.tabs,#fiche,.modal-card,.filters-panel,.legend,
+.toast,.reminder,#asstPanel,.map-dim-toggle,.map3d-note,.map-view-toggle,
+.panel,.subpanel,.home-card,.auth-card,.card,.list-row,.cal-entry,.counter,
+.privacy-card,.google-setup,.moodle-hero,.moodle-folder,details.moodle-course,.auth-hero{
+  background:linear-gradient(155deg,var(--glass-highlight),transparent 42%),var(--glass);
+  border:1px solid var(--glass-line);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(24px) saturate(165%);
+  backdrop-filter:blur(24px) saturate(165%);
+}
+#fiche,.modal-card,#asstPanel,.privacy-card,.auth-card{
+  background:linear-gradient(155deg,var(--glass-highlight),transparent 38%),var(--glass-strong);
+}
+.auth-hero{border-left:none;border-right:none;border-top:none;border-radius:0}
+.btn,.chip,.toggle-btn,.icon-btn,.settings-btn,.home-btn,.filters-toggle,.tuto-btn{
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass-strong);
+  border:1px solid var(--glass-line);color:var(--text);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 8px 22px rgba(30,60,80,.12);
+  -webkit-backdrop-filter:blur(16px) saturate(155%);backdrop-filter:blur(16px) saturate(155%);
+}
+/* Actions principales : verre teinté pin d'hiver, jamais bleu/violet plein */
+.btn-primary,.landing-login-btn,.excel-import-btn,.rdv-add-btn,.share-btn,
+.auth-tabs button[aria-selected="true"],nav.tabs button[aria-selected="true"],
+.filters-toggle[aria-expanded="true"],.map-view-toggle button[aria-pressed="true"],
+.map-dim-toggle button[aria-pressed="true"],.tour-next,.excel-apply,
+.reminder .row-btns .btn.main,.tab-indicator,.settings-btn[aria-current="page"],
+#fiche .fiche-quick .qa-call,#fiche .toggle-row .toggle-btn[aria-pressed="true"],
+#aiFab,#aiSendBtn,.ai-msg .ai-actions button.primary,.avatar,.avatar-big,
+.cal-entry .date-badge,.home-card .home-ico{
+  background:linear-gradient(140deg,rgba(255,255,255,.42),transparent 46%),
+    linear-gradient(135deg,rgba(18,122,108,.92),rgba(11,84,74,.92));
+  color:#ffffff;border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 32px rgba(11,84,74,.32);
+}
+.moodle-hero h1 span{color:var(--accent)}
+details.moodle-course>summary .mc-count{background:var(--pine)}
+/* Assistant IA : même verre teinté pin, fini le dégradé bleu/violet */
+.ai-avatar,.ai-msg.me{
+  background:linear-gradient(140deg,rgba(255,255,255,.42),transparent 46%),
+    linear-gradient(135deg,rgba(18,122,108,.92),rgba(11,84,74,.92));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 12px 26px rgba(11,84,74,.3);
+}
+.cal-day.today .cal-day-num{box-shadow:0 3px 10px rgba(11,84,74,.4)}
+/* Tutoriel : fond plein opaque gardé, lisibilité avant tout */
+.tour-bubble{background:#0d1e2a !important;color:#f2f8fb !important;border-color:rgba(196,231,245,.45)}
+:root[data-theme="light"] .tour-bubble{background:#ffffff !important;color:#12242f !important;border-color:#cfe0ea}
+
+/* ---------- Écran d'accueil hiver ---------- */
+#landingScreen{position:relative;min-height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+.winter-scene{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.winter-orb{
+  position:absolute;top:5%;right:9%;width:92px;height:92px;border-radius:50%;
+  background:radial-gradient(circle at 38% 36%,#fffdf4,#ffeec4 58%,rgba(255,238,196,0) 72%);
+  box-shadow:0 0 70px 34px rgba(255,240,205,.5);
+}
+:root[data-theme="dark"] .winter-orb{
+  background:radial-gradient(circle at 38% 36%,#ffffff,#d9ecf7 58%,rgba(217,236,247,0) 72%);
+  box-shadow:0 0 70px 30px rgba(200,232,250,.38);
+}
+.winter-hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(40dvh,360px);display:block}
+.hill-back{fill:rgba(255,255,255,.62)}
+.hill-front{fill:rgba(255,255,255,.92)}
+.winter-pines{fill:rgba(24,70,78,.78)}
+:root[data-theme="dark"] .hill-back{fill:rgba(120,170,195,.3)}
+:root[data-theme="dark"] .hill-front{fill:rgba(190,222,238,.42)}
+:root[data-theme="dark"] .winter-pines{fill:rgba(6,30,40,.88)}
+.winter-snow{
+  position:absolute;inset:0;opacity:.85;
+  background-image:
+    radial-gradient(2.6px 2.6px at 30px 40px,rgba(255,255,255,.98) 50%,transparent 51%),
+    radial-gradient(1.8px 1.8px at 120px 90px,rgba(255,255,255,.9) 50%,transparent 51%),
+    radial-gradient(3px 3px at 190px 30px,rgba(255,255,255,.95) 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 70px 160px,rgba(255,255,255,.85) 50%,transparent 51%),
+    radial-gradient(2.2px 2.2px at 230px 130px,rgba(255,255,255,.92) 50%,transparent 51%);
+  background-size:260px 230px;
+  animation:winterSnowFall 18s linear infinite;
+}
+.landing-wrap{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}
+.landing-simple{padding:2rem 0 .6rem}
+.landing-title{font-size:clamp(2.5rem,9vw,4.1rem);letter-spacing:-.03em;line-height:1.02;text-shadow:0 2px 24px rgba(255,255,255,.45)}
+:root[data-theme="dark"] .landing-title{text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.landing-title span{color:var(--pine)}
+:root[data-theme="dark"] .landing-title span{color:#7fd8c9}
+.landing-subtitle{
+  margin:.65rem auto 0;max-width:46rem;font-size:1.04rem;line-height:1.5;font-weight:650;color:var(--dim);
+}
+.landing-entries{width:min(720px,100%);gap:1rem;margin-top:1.7rem}
+.landing-entry,.landing-entry-portal,.landing-entry-moodle{
+  color:var(--text);
+  background:linear-gradient(155deg,var(--glass-highlight),transparent 44%),
+    linear-gradient(335deg,transparent 68%,rgba(255,255,255,.28)),var(--entry-glass);
+  border:1px solid var(--glass-border);
+  border-radius:34px;
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(28px) saturate(175%) brightness(1.05);
+  backdrop-filter:blur(28px) saturate(175%) brightness(1.05);
+}
+.landing-entry-icon{
+  width:68px;height:68px;border-radius:50%;color:var(--pine);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 55%),var(--glass-strong);
+  border:1px solid var(--glass-border);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 10px 24px rgba(30,60,80,.16);
+}
+:root[data-theme="dark"] .landing-entry-icon{color:#7fd8c9}
+.landing-entry-icon svg{width:32px;height:32px}
+.landing-entry-text small{color:var(--dim);opacity:1}
+.landing-entry-chev{color:var(--dim)}
+.landing-entry .landing-counts{color:var(--dim)}
+.landing-entry .landing-counts b{color:var(--text)}
+.landing-entry .landing-count-dot{box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+.landing-entry .landing-hello{color:var(--text)}
+.landing-entry-main:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.landing-entry:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (hover:hover){
+  .landing-entry{transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-color .25s ease}
+  .landing-entry:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.98)}
+  .landing-entry-portal:hover{transform:translateY(-3px)}
+}
+.landing-privacy{margin:1.3rem 0 .4rem}
+.landing-privacy a{
+  display:inline-block;padding:.5rem 1rem;border-radius:999px;font-weight:700;text-decoration:none;
+  color:var(--text);background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass);
+  border:1px solid var(--glass-line);
+  -webkit-backdrop-filter:blur(16px) saturate(155%);backdrop-filter:blur(16px) saturate(155%);
+}
+/* ---------- Règles de confidentialité : même design que l'accueil ---------- */
+#privacyScreen{position:relative;min-height:100dvh;overflow:hidden}
+#privacyScreen .winter-scene{position:fixed}
+.privacy-wrap{
+  position:relative;z-index:1;max-width:880px;
+  padding:2.1rem 1rem calc(3.2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.privacy-card{
+  color:var(--text);border-radius:34px;padding:2.1rem 2rem 1.9rem;
+  background:linear-gradient(155deg,var(--glass-highlight),transparent 44%),
+    linear-gradient(335deg,transparent 68%,rgba(255,255,255,.28)),var(--entry-glass);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(28px) saturate(175%) brightness(1.05);
+  backdrop-filter:blur(28px) saturate(175%) brightness(1.05);
+}
+.privacy-card .privacy-date:first-child{
+  display:inline-block;margin:0;padding:.42rem .95rem;border-radius:999px;
+  font-size:.86rem;font-weight:800;color:var(--text);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass);
+  border:1px solid var(--glass-line);
+  -webkit-backdrop-filter:blur(16px) saturate(155%);backdrop-filter:blur(16px) saturate(155%);
+}
+.privacy-card h1{
+  font-size:clamp(2.15rem,6.5vw,3.3rem);letter-spacing:-.03em;line-height:1.04;margin:.9rem 0 .35rem;
+  text-shadow:0 2px 24px rgba(255,255,255,.45);
+}
+:root[data-theme="dark"] .privacy-card h1{text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.privacy-card h1 span{color:var(--pine)}
+:root[data-theme="dark"] .privacy-card h1 span{color:#7fd8c9}
+.privacy-card h1 + .privacy-date{margin:0 0 1.1rem;font-size:.95rem}
+.privacy-card h2{
+  font-size:1.22rem;line-height:1.3;color:var(--pine);
+  margin:2rem 0 .5rem;padding-top:1.35rem;border-top:1px solid var(--glass-line);
+}
+:root[data-theme="dark"] .privacy-card h2{color:#7fd8c9}
+.privacy-card p,.privacy-card li{font-size:1.02rem;line-height:1.72}
+.privacy-card p{margin:.55rem 0}
+.privacy-card ul{margin:.55rem 0;padding-left:1.3rem}
+.privacy-card li{margin-bottom:.45rem}
+.privacy-card li::marker{color:var(--pine)}
+:root[data-theme="dark"] .privacy-card li::marker{color:#7fd8c9}
+.privacy-back{margin-top:2.2rem}
+.privacy-back .btn{
+  width:auto;border-radius:999px;padding:.8rem 1.5rem;font-size:1rem;color:#ffffff;
+  background:linear-gradient(140deg,rgba(255,255,255,.42),transparent 46%),
+    linear-gradient(135deg,rgba(18,122,108,.92),rgba(11,84,74,.92));
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 32px rgba(11,84,74,.32);
+}
+.privacy-back .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (min-width:900px){
+  .privacy-wrap{max-width:920px;padding-top:2.9rem}
+  .privacy-card{border-radius:38px;padding:2.7rem 3rem 2.3rem}
+}
+@media (max-width:520px){
+  .privacy-wrap{padding:.95rem .7rem calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .privacy-card{border-radius:28px;padding:1.5rem 1.15rem 1.35rem}
+  .privacy-card h1{font-size:2rem}
+  .privacy-card h2{font-size:1.12rem;margin-top:1.6rem;padding-top:1.1rem}
+  .privacy-card p,.privacy-card li{font-size:.99rem}
+  .privacy-back .btn{width:100%}
+}
+/* PC : même maquette, plus large et plus d'air */
+@media (min-width:900px){
+  .landing-simple{padding-top:2.6rem}
+  .landing-entries{width:min(860px,100%);gap:1.15rem;margin-top:2rem}
+  .landing-entry{padding:1.7rem 1.9rem;border-radius:38px}
+  .landing-entry-text strong{font-size:1.85rem}
+  .landing-entry-text small{font-size:1.06rem}
+  .winter-orb{width:120px;height:120px}
+}
+@media (max-width:520px){
+  .landing-simple{padding-top:1.4rem}
+  .landing-subtitle{font-size:.98rem;padding:0 .4rem}
+  .landing-entry{border-radius:30px}
+  .landing-entry-icon{width:58px;height:58px}
+  .landing-entry-icon svg{width:27px;height:27px}
+  .winter-orb{width:54px;height:54px;top:6px;right:-16px}
+  .landing-title{font-size:2.35rem}
+  .landing-privacy a{font-size:.92rem;padding:.5rem .85rem}
+}
+@media (prefers-reduced-motion:reduce){
+  body::after,.winter-snow{animation:none}
+  .landing-entry{transition:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .landing-entry,.privacy-card,header.topbar .topbar-in,nav.tabs,#fiche,.modal-card,.legend,.panel,.card,.auth-card{
+    -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-strong);
+  }
+}
 </style>
 </head>
 <body>
 
 <!-- ===================== RÈGLES DE CONFIDENTIALITÉ (page publique, #confidentialite) ===================== -->
 <div id="privacyScreen" class="hidden">
+  <div class="winter-scene" aria-hidden="true">
+    <div class="winter-orb"></div>
+    <svg class="winter-hills" viewBox="0 0 1440 420" preserveAspectRatio="none" focusable="false">
+      <path class="hill-back" d="M0 210 C180 130 330 250 520 190 C700 135 850 235 1030 180 C1210 125 1330 200 1440 165 L1440 420 L0 420 Z"/>
+      <g class="winter-pines">
+        <path d="M118 268 l26-74 26 74 h-16 l20 44 h-60 l20-44 Z"/><path d="M205 292 l20-56 20 56 h-12 l15 34 h-46 l15-34 Z"/>
+        <path d="M1185 275 l25-70 25 70 h-15 l19 42 h-58 l19-42 Z"/><path d="M1278 298 l19-52 19 52 h-11 l14 31 h-44 l14-31 Z"/>
+        <path d="M660 300 l17-48 17 48 h-10 l13 29 h-40 l13-29 Z"/>
+      </g>
+      <path class="hill-front" d="M0 320 C220 255 420 345 680 300 C940 255 1150 350 1440 295 L1440 420 L0 420 Z"/>
+    </svg>
+    <div class="winter-snow"></div>
+  </div>
   <div class="privacy-wrap">
     <article class="privacy-card">
       <p class="privacy-date">Mon Stage en carte — Hauts-de-France</p>
-      <h1 class="font-display">Règles de confidentialité</h1>
+      <h1 class="font-display">Règles de <span>confidentialité</span></h1>
       <p class="privacy-date">Dernière mise à jour : 11 décembre 2026</p>
-      <p>Mon Stage en carte aide tous les étudiants en formation du social et du médico-social (par exemple moniteur-éducateur, TISF, ES — éducateur spécialisé, etc.) à chercher un stage dans les Hauts-de-France : carte des établissements, fiches détaillées, suivi de candidatures personnel et accès à Moodle APRADIS. Cette page explique simplement quelles données personnelles le site utilise, où elles sont conservées et quels sont tes droits. Elle est accessible à tout le monde, sans connexion.</p>
+      <p>Mon Stage en carte aide les étudiants en formation dans le secteur social et médico-social à chercher un stage dans les Hauts-de-France : carte des établissements, fiches détaillées, suivi de candidatures personnel et accès à Moodle APRADIS. Cette page explique simplement quelles données personnelles le site utilise, où elles sont conservées et quels sont tes droits. Elle est accessible à tout le monde, sans connexion.</p>
 
       <h2>1. Les données de ton compte</h2>
       <p>Mon Stage en carte conserve uniquement ce que tu saisis ou génères dans ton compte :</p>
@@ -2038,16 +2329,30 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
 
 <!-- ===================== PAGE D'ACCUEIL SÉPARÉE (avant la carte et la connexion) ===================== -->
 <div id="landingScreen">
+  <div class="winter-scene" aria-hidden="true">
+    <div class="winter-orb"></div>
+    <svg class="winter-hills" viewBox="0 0 1440 420" preserveAspectRatio="none" focusable="false">
+      <path class="hill-back" d="M0 210 C180 130 330 250 520 190 C700 135 850 235 1030 180 C1210 125 1330 200 1440 165 L1440 420 L0 420 Z"/>
+      <g class="winter-pines">
+        <path d="M118 268 l26-74 26 74 h-16 l20 44 h-60 l20-44 Z"/><path d="M205 292 l20-56 20 56 h-12 l15 34 h-46 l15-34 Z"/>
+        <path d="M1185 275 l25-70 25 70 h-15 l19 42 h-58 l19-42 Z"/><path d="M1278 298 l19-52 19 52 h-11 l14 31 h-44 l14-31 Z"/>
+        <path d="M660 300 l17-48 17 48 h-10 l13 29 h-40 l13-29 Z"/>
+      </g>
+      <path class="hill-front" d="M0 320 C220 255 420 345 680 300 C940 255 1150 350 1440 295 L1440 420 L0 420 Z"/>
+    </svg>
+    <div class="winter-snow"></div>
+  </div>
   <div class="landing-wrap">
     <div class="landing-simple">
       <h1 class="font-display landing-title">Mon Stage <span>en carte</span></h1>
+      <p class="landing-subtitle">Pour les étudiants en formation dans le secteur social et médico-social</p>
       <div class="landing-entries">
         <div class="landing-entry landing-entry-portal" id="landingPortalEntry">
           <button type="button" class="landing-entry-main" id="landingLoginBtn">
-            <span class="landing-entry-icon" aria-hidden="true">🗺️</span>
+            <span class="landing-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.4"/></svg></span>
             <span class="landing-entry-text">
               <strong>Mon Stage en carte</strong>
-              <small id="landingLoginSub">Pour tout le social et le médico-social · carte et suivi de candidatures</small>
+              <small id="landingLoginSub">Carte et suivi de candidatures</small>
             </span>
             <span class="landing-entry-chev" aria-hidden="true">›</span>
           </button>
@@ -2075,7 +2380,7 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
           </div>
         </div>
         <button type="button" class="landing-entry landing-entry-moodle" id="landingMoodleBtn">
-          <span class="landing-entry-icon" aria-hidden="true">🎓</span>
+          <span class="landing-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 18V5.5"/><path d="M8 7h8"/></svg></span>
           <span class="landing-entry-text">
             <strong>Accéder à Moodle APRADIS</strong>
             <small>Tes cours, devoirs et échéances</small>
@@ -2093,7 +2398,7 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
 <div id="authScreen" class="hidden">
   <div class="auth-hero">
     <h1 class="font-display">Mon Stage <span>en carte</span></h1>
-    <p>La carte des établissements sociaux et médico-sociaux des Hauts-de-France, pour trouver ton stage dans le social et le médico-social.</p>
+    <p>La carte des établissements sociaux et médico-sociaux des Hauts-de-France, pour les étudiants en formation dans le secteur social et médico-social.</p>
     <div class="auth-stats" id="authStats"></div>
   </div>
   <div class="auth-wrap">
@@ -3226,7 +3531,7 @@ function buildSiteSource() {
     var el = q(sel); if (el) el.textContent = "–";
   });
   var lhello = q("#landingHello"); if (lhello) { lhello.textContent = ""; lhello.classList.add("hidden"); }
-  var llogin = q("#landingLoginSub"); if (llogin) llogin.textContent = "Pour tout le social et le médico-social · carte et suivi de candidatures";
+  var llogin = q("#landingLoginSub"); if (llogin) llogin.textContent = "Carte et suivi de candidatures";
   var lgbox = q("#landingGoogleBtnBox"); if (lgbox) { lgbox.innerHTML = ""; lgbox.classList.add("hidden"); }
   var lgbtn = q("#landingGoogleBtn"); if (lgbtn) lgbtn.classList.remove("hidden");
   var lgmsg = q("#landingGoogleMsg"); if (lgmsg) { lgmsg.classList.add("hidden"); lgmsg.textContent = ""; }
@@ -5713,11 +6018,11 @@ function renderLanding() {
     var first = acc.name ? String(acc.name).trim().split(/\s+/)[0] : "";
     hello.textContent = "Bon retour" + (first ? ", " + first : "") + " 👋 Tu es déjà connecté sur cet appareil : touche « Mon Stage en carte » pour entrer.";
     hello.classList.remove("hidden");
-    $("landingLoginSub").textContent = "Pour tout le social et le médico-social · entrer dans Mon Stage en carte";
+    $("landingLoginSub").textContent = "Entrer dans Mon Stage en carte";
   } else {
     hello.textContent = "";
     hello.classList.add("hidden");
-    $("landingLoginSub").textContent = "Pour tout le social et le médico-social · carte et suivi de candidatures";
+    $("landingLoginSub").textContent = "Carte et suivi de candidatures";
   }
 }
 function showLanding() {
@@ -6776,7 +7081,7 @@ document.addEventListener("keydown", function (ev) {
    l'autorisation Google de l'utilisateur (lecture seule) quand
    il l'active ; la synchronisation Google Agenda est remplacée
    par l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-accueil-google-compteurs-confidentialite";
+var PORTAL_VERSION = "2026-12-11-maquette-hiver-validee";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -10387,9 +10692,25 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
-  { date: "2026-12-11", title: "Pour tout le social et le médico-social",
+  { date: "2026-12-11", title: "Nouveau design hiver translucide sur tout le site",
     changes: [
-      "Mon Stage en carte n'est pas que pour les moniteurs-éducateurs : le site aide tous les étudiants en formation du social et du médico-social (par exemple moniteur-éducateur, TISF, ES — éducateur spécialisé, etc.) à trouver un stage. L'accueil, la présentation, les règles de confidentialité et les conditions générales le disent maintenant simplement.",
+      "Le design de la maquette validée remplace l'ancien design sur tout le site, sur téléphone comme sur PC, en thème jour comme en thème nuit : fond hiver avec neige, collines et sapins, encarts et surfaces translucides en liquid glass, actions principales en verre teinté vert pin — fini les grands aplats bleu et violet.",
+      "Toutes les fonctionnalités restent les mêmes : connexion Google, synchronisation cloud, carte Plan et Satellite, fiches, suivi de candidatures, calendrier, Moodle APRADIS, assistant IA et Paramètres. Tes comptes et tes données ne changent pas, et les couleurs des points de la carte, des secteurs et des statuts sont inchangées."
+    ] },
+  { date: "2026-12-11", title: "Confidentialité dans le même style que l'accueil",
+    changes: [
+      "La page « Règles de confidentialité » reprend le design de l'écran d'accueil : fond hiver avec neige, collines et sapins, et le texte dans un grand encart translucide en liquid glass, en thème jour comme en thème nuit, sur téléphone et sur PC.",
+      "Le contenu des règles ne change pas : mêmes informations, simplement présentées dans le même style que le reste du site, avec le texte toujours bien lisible."
+    ] },
+  { date: "2026-12-11", title: "Nouvel accueil hiver, encarts translucides",
+    changes: [
+      "L'écran d'accueil a un fond hiver (neige, collines et sapins) et les deux encarts « Mon Stage en carte » et « Accéder à Moodle APRADIS » sont translucides, en liquid glass, de la même taille et empilés : plus de fond bleu ni violet plein. Le bouton Google et les petits compteurs restent dans le premier encart.",
+      "Le même verre translucide s'applique à tout le site, en thème jour comme en thème nuit, en gardant le texte lisible et les couleurs des points de la carte inchangées. Une ambiance printemps pourra suivre en janvier ou février.",
+      "Les exemples de métiers sont enlevés partout : le site dit simplement qu'il aide les étudiants en formation dans le secteur social et médico-social. Tes comptes, tes données et toutes les fonctionnalités ne changent pas."
+    ] },
+  { date: "2026-12-11", title: "Pour les étudiants en formation dans le secteur social et médico-social",
+    changes: [
+      "Mon Stage en carte aide les étudiants en formation dans le secteur social et médico-social à trouver un stage. L'accueil, la présentation, les règles de confidentialité et les conditions générales le disent simplement, sans exemples de métiers.",
       "Les mails de candidature générés utilisent ta formation renseignée dans ton profil ; si tu ne l'as pas renseignée, ils parlent d'une formation dans le social et le médico-social. Tout le reste ne change pas : nom du site, bouton Google et compteurs dans l'encart, encart Moodle de la même grandeur, comptes et données."
     ] },
   { date: "2026-12-11", title: "Google et compteurs dans l'encart, confidentialité à jour",
@@ -10612,7 +10933,7 @@ function renderTerms() {
   var box = $("termsBody");
   if (!box || box.innerHTML) return;
   var articles = [
-    ["1. Objet", "Mon Stage en carte aide tous les étudiants en formation du social et du médico-social (par exemple moniteur-éducateur, TISF, ES — éducateur spécialisé, etc.) à chercher un stage dans les Hauts-de-France. Il réunit une carte interactive des établissements sociaux et médico-sociaux de la région (source : Annuaire de l'action sociale et FINESS) et un suivi de candidature personnel."],
+    ["1. Objet", "Mon Stage en carte aide les étudiants en formation dans le secteur social et médico-social à chercher un stage dans les Hauts-de-France. Il réunit une carte interactive des établissements sociaux et médico-sociaux de la région (source : Annuaire de l'action sociale et FINESS) et un suivi de candidature personnel."],
     ["2. Fonctionnement au quotidien", "La carte et la liste montrent les mêmes établissements, filtrables par secteur, département, type et statut. Chaque fiche donne les coordonnées, le trajet depuis ton point de départ et tes actions de suivi : appeler, écrire, mettre un statut, un favori, une priorité, une note ou un rendez-vous."],
     ["3. Comptes, connexion Google et cloud", "Mon Stage en carte est multi-utilisateurs : chacun crée son compte, par la connexion Google ou par un compte e-mail. Les données sont toujours sauvegardées dans le navigateur de l'appareil. Si la synchronisation cloud Google Firebase est activée dans cette version, elles sont aussi synchronisées dans l'espace privé du compte pour être retrouvées sur ses différents appareils, avec une fusion qui garde les informations des deux côtés. Chaque compte ne peut accéder qu'à ses propres données. Sans cloud configuré, tout reste uniquement sur l'appareil, avec export puis import du suivi en secours."],
     ["4. Suivi de candidature et Moodle APRADIS", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Tu peux aussi importer ton tableau de suivi Excel ou CSV : l'analyse se fait sur l'appareil (ou avec ta propre clé d'IA si tu en as renseigné une), un résumé est montré avant application, et l'import peut être annulé. Ces données sont privées : aucun autre compte ne les voit, rien n'est partagé entre comptes, et la copie cloud éventuelle est réservée au compte par les règles de sécurité Firebase. Si tu relies ton Moodle APRADIS, aucun mot de passe Moodle n'est demandé ni stocké : tu colles ton lien personnel d'export iCal ou tu importes ton fichier .ics, le lien privé reste sur ton appareil, et tes cours, devoirs et échéances sont enregistrés dans ton compte seulement. Si tu actives l'analyse automatique de tes mails de stage, Mon Stage en carte lit en lecture seule, après ton autorisation Google explicite, tes mails récents liés aux stages pour mettre à jour ce suivi (statuts, rendez-vous, relances, refus, notes et contacts), avec pop-up, historique et annulation possible ; il n'envoie jamais de mail et l'accès est révocable à tout moment. Sans cette autorisation, aucun mail n'est lu et l'import manuel d'un mail reste possible."],
@@ -12440,7 +12761,7 @@ function asstSystemPrompt() {
     counts[s] = (counts[s] || 0) + 1;
   });
   var first = me.name ? String(me.name).trim().split(/\s+/)[0] : "";
-  return "Tu es l'assistant IA intégré à Mon Stage en carte, un site qui aide toutes les personnes du domaine social et médico-social " +
+  return "Tu es l'assistant IA intégré à Mon Stage en carte, un site qui aide les étudiants en formation dans le secteur social et médico-social " +
     "à trouver un stage dans les établissements sociaux et médico-sociaux " +
     "des Hauts-de-France (carte interactive, fiches, suivi de candidatures, calendrier, relances). " +
     "Réponds en français, en tutoyant, de façon claire, courte et concrète. " +
