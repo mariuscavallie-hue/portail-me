@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="865" height="310" viewBox="0 0 865 310">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9eef4"/><stop offset="1" stop-color="#f2faf7"/></linearGradient>
+<linearGradient id="btn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fae9f"/><stop offset="1" stop-color="#0b5f52"/></linearGradient>
+</defs>
+<rect width="865" height="310" fill="url(#bg)"/>
+<rect x="12" y="10" width="841" height="212" rx="28" fill="#f4fbf9" stroke="#cfe6e2"/>
+<text x="432" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="800" fill="#102a33">Moodle <tspan fill="#0b7a6e">APRADIS</tspan></text>
+<text x="432" y="86" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#33525c">Tes cours, devoirs et échéances, rangés en dossiers.</text>
+<rect x="42" y="106" width="781" height="46" rx="23" fill="url(#btn)"/>
+<text x="432" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Synchroniser</text>
+<rect x="332" y="164" width="201" height="42" rx="21" fill="#ffffff" stroke="#d7e8e4"/>
+<text x="432" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#102a33">Ouvrir Moodle</text>
+<g font-family="Arial, sans-serif" font-size="17" font-weight="800" fill="#102a33">
+<rect x="12" y="232" width="153" height="86" rx="18" fill="#f4fbf9"/><rect x="12" y="232" width="62" height="9" rx="4" fill="#7c3aed"/><text x="28" y="292">Mes cours</text>
+<rect x="180" y="232" width="153" height="86" rx="18" fill="#f4fbf9"/><rect x="180" y="232" width="62" height="9" rx="4" fill="#0284c7"/><text x="196" y="292">Devoirs</text>
+<rect x="348" y="232" width="153" height="86" rx="18" fill="#f4fbf9"/><rect x="348" y="232" width="62" height="9" rx="4" fill="#dc2626"/><text x="364" y="292">Échéances</text>
+<rect x="516" y="232" width="153" height="86" rx="18" fill="#f4fbf9"/><rect x="516" y="232" width="62" height="9" rx="4" fill="#16a34a"/><text x="532" y="292">Calendrier</text>
+<rect x="684" y="232" width="169" height="86" rx="18" fill="#f4fbf9"/><rect x="684" y="232" width="62" height="9" rx="4" fill="#f59e0b"/><text x="700" y="292">Connecter</text>
+</g>
+</svg>
