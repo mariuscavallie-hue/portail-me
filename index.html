@@ -104,7 +104,7 @@ window.onGoogleLibraryLoad = function () {
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 :root{
-  --violet:#7c3aed;--red:#dc2626;--gray:#64748b;--amber:#f59e0b;--green:#15803d;--teal-dark:#0f766e;
+  --violet:#7c3aed;--red:#dc2626;--gray:#64748b;--amber:#f59e0b;--green:#15803d;--teal-dark:#15803d;
   --btn:#2563eb;--btn-text:#ffffff;
   --radius:16px;
 }
@@ -965,7 +965,27 @@ nav.tabs button{
 .rdv-selected .btn{flex:none;padding:.4rem .7rem;min-height:2.4rem;font-size:.88rem}
 .rdv-hint{color:var(--dim);font-size:.88rem;line-height:1.45;margin:-.45rem 0 .9rem}
 .rdv-error{background:rgba(220,38,38,.1);border:1.5px solid var(--red);color:var(--danger);border-radius:12px;padding:.6rem .8rem;font-weight:700;margin-bottom:.9rem}
-.cal-panel{padding:1.1rem 1rem}
+.cal-panel{padding:1.1rem 1rem;position:relative}
+.cal-src-carte .date-badge{background:#15803d;color:#ffffff}
+.cal-src-moodle .date-badge{background:#0284c7;color:#ffffff}
+/* Petite pop-up flottante sous le jour touché : carte en vert,
+   Moodle en bleu, positionnée par positionCalDayPopup(). */
+.cal-day-popup{position:absolute;z-index:30;width:min(340px,calc(100% - 1rem));max-height:min(48dvh,430px);overflow-y:auto;overscroll-behavior:contain;padding:.85rem .95rem;border-radius:18px;text-align:left;color:var(--text);background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%)}
+.cal-day-popup::before{content:"";position:absolute;top:-7px;left:var(--arrow-left,50%);width:14px;height:14px;transform:translateX(-50%) rotate(45deg);background:var(--glass-strong);border-left:1px solid var(--glass-border);border-top:1px solid var(--glass-border)}
+.cal-day-popup-head{display:flex;align-items:flex-start;gap:.6rem}
+.cal-day-popup-head h3{flex:1;margin:0;font-size:1.02rem;line-height:1.3}
+.cal-day-popup-close{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--glass-border);background:var(--surface2);color:var(--text);font-weight:900;cursor:pointer}
+.cal-day-popup h4{margin:.75rem 0 .35rem;font-size:.86rem;display:flex;align-items:center;gap:.45rem}
+.cal-day-popup h4 .cal-dot{width:11px;height:11px}
+.cal-day-popup ul{margin:0;padding:0;list-style:none;display:grid;gap:.4rem}
+.cal-day-popup li{padding:.5rem .65rem;border-radius:12px;line-height:1.4;font-size:.92rem}
+.cal-day-popup li b{display:block}
+.cal-day-popup li span{color:var(--dim);font-size:.85rem}
+.cal-popup-carte li{background:rgba(21,128,61,.16)}
+.cal-popup-moodle li{background:rgba(2,132,199,.16)}
+.cal-day-popup .cal-popup-empty{margin:.6rem 0 0;color:var(--dim);line-height:1.45}
+.cal-day-popup .row-btns{margin-top:.75rem}
+@media (prefers-reduced-motion:reduce){.cal-day-popup{transition:none}}
 .cal-head{display:flex;align-items:center;gap:.55rem;margin-bottom:.7rem}
 .cal-month{flex:1;text-align:center;font-size:1.45rem;margin:0;text-transform:capitalize}
 .cal-nav{width:48px;height:48px;flex:none;border-radius:50%;font-size:1.6rem;line-height:1;padding:0}
@@ -982,17 +1002,25 @@ nav.tabs button{
 .cal-day.today .cal-day-num{background:var(--btn);color:#ffffff;box-shadow:0 3px 10px rgba(37,99,235,.4)}
 .cal-dots{display:flex;gap:3px;justify-content:center;min-height:8px}
 .cal-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
-.dot-rdv{background:#7c3aed}.dot-stage{background:#16a34a}.dot-relance{background:#f59e0b}.dot-moodle{background:#0284c7}
-.chip-moodle{background:rgba(2,132,199,.18);color:var(--text)}
+/* Calendrier, deux familles de couleurs : vert pour les
+   informations de la carte (rendez-vous de stage, relances,
+   dates APRADIS), bleu pour Moodle (devoirs, échéances). */
+.dot-rdv,.dot-stage,.dot-relance,.dot-carte{background:#15803d}.dot-moodle{background:#0284c7}
+.chip-moodle{background:rgba(2,132,199,.22);color:var(--text)}
+.chip-relance{background:rgba(21,128,61,.2);color:var(--text)}
 .moodle-urgent{border:1.5px solid #0284c7}
+.cal-src-tag{display:inline-block;margin-top:.3rem;padding:.12rem .55rem;border-radius:999px;font-size:.72rem;font-weight:900;color:#ffffff}
+.cal-src-carte .cal-src-tag{background:#15803d}
+.cal-src-moodle .cal-src-tag{background:#0284c7}
+.cal-legend .cal-legend-item{padding:.28rem .7rem;border-radius:999px;background:var(--surface2)}
+.cal-legend .cal-dot{width:11px;height:11px}
 .tab-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
   padding:0 6px;margin-left:.4rem;border-radius:999px;background:#0284c7;color:#fff;
   font-size:.78rem;font-weight:900;vertical-align:middle;box-shadow:0 6px 16px rgba(2,132,199,.45)}
 nav.tabs button[aria-selected="true"] .tab-badge{background:#ffffff;color:#0369a1}
 .cal-chips{display:grid;gap:2px;width:100%}
 .cal-chip{display:block;border-radius:6px;padding:.08rem .3rem;font-size:.68rem;font-weight:700;line-height:1.3;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chip-rdv{background:rgba(124,58,237,.18);color:var(--text)}
-.chip-stage{background:rgba(22,163,74,.18);color:var(--text)}
+.chip-rdv,.chip-stage{background:rgba(21,128,61,.2);color:var(--text)}
 .cal-legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:.7rem 0 0;font-weight:700;color:var(--dim);font-size:.88rem}
 .cal-legend span{display:inline-flex;align-items:center;gap:.4rem}
 @media (max-width:720px){
@@ -2385,7 +2413,7 @@ body::after{opacity:.4}
   -webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%);
   transition:border-radius .3s ease;
 }
-.landing-patch.is-open{width:min(340px,calc(100vw - 1.8rem));border-radius:24px}
+.landing-patch.is-open{width:min(384px,calc(100vw - 1.8rem));border-radius:24px}
 .landing-patch-btn{
   display:flex;align-items:center;gap:.5rem;width:100%;border:none;background:none;
   padding:.52rem .85rem;font-weight:900;font-size:.9rem;color:var(--text);border-radius:999px;text-align:left;
@@ -2397,13 +2425,16 @@ body::after{opacity:.4}
 }
 .landing-patch-chev{flex:none;margin-left:auto;font-size:1rem;color:var(--dim);transition:transform .3s ease}
 .landing-patch.is-open .landing-patch-chev{transform:rotate(180deg)}
-.landing-patch-body{display:none;padding:0 1rem .9rem;max-height:min(46dvh,380px);overflow-y:auto}
+.landing-patch-body{display:none;padding:0 1rem .9rem;max-height:min(64dvh,580px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .landing-patch.is-open .landing-patch-body{display:block}
+.landing-patch-hint{position:sticky;top:0;z-index:1;margin:0 -1rem .35rem;padding:.45rem 1rem .5rem;color:var(--dim);font-size:.82rem;font-weight:700;line-height:1.4;background:var(--glass-strong);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+.landing-patch-entry{padding:.7rem 0 .15rem}
+.landing-patch-entry + .landing-patch-entry{border-top:1px solid var(--glass-border);margin-top:.55rem}
 .landing-patch-date{margin:.1rem 0 0;color:var(--accent);font-weight:800;font-size:.82rem}
-.landing-patch-title{margin:.25rem 0 .45rem;font-size:1.05rem;line-height:1.3}
+.landing-patch-title{margin:.25rem 0 .45rem;font-size:1.02rem;line-height:1.3}
 .landing-patch-list{margin:0;padding-left:1.15rem;line-height:1.55;color:var(--dim);font-size:.92rem}
 .landing-patch-list li{margin-bottom:.4rem}
-.landing-patch-more{margin:.55rem 0 0;color:var(--dim);font-size:.82rem;line-height:1.45}
+.landing-patch-end{margin:.8rem 0 .2rem;color:var(--dim);font-size:.82rem;font-weight:700;text-align:center}
 .landing-patch-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   .landing-qr,.landing-qr-box,.landing-qr-more,.landing-patch,.landing-patch-chev{transition:none}
@@ -2576,26 +2607,171 @@ body::before{
   :root.sky-anim .theme-knob,:root.sky-anim .theme-knob::before,:root.sky-anim .theme-knob::after,
   :root.sky-anim .landing-theme-btn .ico-sun,:root.sky-anim .landing-theme-btn .ico-moon{transition:none}
 }
+
+/* ============================================================
+   DESIGN BLANC HIVER SUR TOUT LE SITE (pas seulement l'accueil)
+   Le décor hiver (ciel, soleil/lune, collines, sapins, neige)
+   devient fixe derrière toutes les pages : accueil, connexion,
+   carte, établissements, suivi, calendrier, paramètres, Moodle
+   et confidentialité. Les encarts de toutes les pages reprennent
+   le même blanc translucide liquid glass que l'accueil, et la
+   carte est posée dans un cadre blanc translucide, plan éclairci
+   le jour pour rester dans l'ambiance. Jour et nuit.
+   ============================================================ */
+.winter-scene-global{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#landingScreen,#privacyScreen,#authScreen,#moodleScreen,#app{position:relative;z-index:0}
+header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.card,.list-row,.counter,
+.cal-day,.cal-entry,.dep-row,.empty,.mode-banner,.filters-panel,.legend,
+.auth-card,.auth-hero,.moodle-hero,.moodle-folder,details.moodle-course,
+.privacy-card,.modal-card,#fiche,#asstPanel,.toast,.reminder,.google-setup,
+.home-card,.settings-panel,details.more,.mail-box,.tag,.auth-stats span{
+  background:linear-gradient(155deg,var(--glass-highlight),transparent 44%),
+    linear-gradient(335deg,transparent 68%,rgba(255,255,255,.22)),var(--entry-glass,var(--glass));
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(24px) saturate(165%) brightness(1.04);
+  backdrop-filter:blur(24px) saturate(165%) brightness(1.04);
+}
+#fiche,.modal-card,#asstPanel,.privacy-card,.auth-card,.toast,.reminder{
+  background:linear-gradient(155deg,var(--glass-highlight),transparent 40%),var(--glass-strong);
+}
+.auth-hero{border-left:none;border-right:none;border-top:none;border-radius:0}
+#app input,#app select,#app textarea,#authScreen input,#moodleScreen input,
+#moodleScreen select,#moodleScreen textarea{
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 55%),var(--input);
+  border-color:var(--glass-line);
+}
+footer.site{
+  background:linear-gradient(155deg,var(--glass-highlight),transparent 45%),var(--glass);
+  border:1px solid var(--glass-border);border-radius:24px;
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+}
+.map-shell{
+  padding:10px;border-radius:30px;
+  background:linear-gradient(155deg,var(--glass-highlight),transparent 42%),
+    linear-gradient(335deg,transparent 68%,rgba(255,255,255,.25)),var(--entry-glass,var(--glass));
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(24px) saturate(165%) brightness(1.04);
+  backdrop-filter:blur(24px) saturate(165%) brightness(1.04);
+}
+.map-shell #map,.map-shell #map3d{border-radius:21px;overflow:hidden}
+.map-shell:fullscreen,.map-shell:-webkit-full-screen,.map-shell.map-expanded{padding:0}
+.map-shell:fullscreen #map,.map-shell:-webkit-full-screen #map,
+.map-shell.map-expanded #map{border-radius:0}
+:root[data-theme="light"] .leaflet-tile.plan-tiles{
+  filter:saturate(.68) brightness(1.07) contrast(.93);
+}
+/* ---------- Assistant IA qui parle ---------- */
+#aiVoiceBtn[aria-pressed="true"]{
+  background:linear-gradient(140deg,rgba(255,255,255,.42),transparent 46%),
+    linear-gradient(135deg,rgba(18,122,108,.92),rgba(11,84,74,.92));
+  color:#ffffff;border:1px solid rgba(255,255,255,.55);
+}
+.ai-msg .ai-listen-row{display:flex;margin-top:.55rem}
+.ai-msg .ai-listen-btn{
+  font:inherit;font-weight:800;font-size:.82rem;min-height:2.3rem;cursor:pointer;
+  padding:.35rem .75rem;border-radius:999px;color:var(--text);
+  background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass-strong);
+  border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-highlight);
+}
+.ai-msg .ai-listen-btn:active{transform:scale(.96)}
+#asstPanel.ai-speaking .ai-avatar{animation:aiSpeakPulse 1.1s ease-in-out infinite}
+@keyframes aiSpeakPulse{
+  0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 0 rgba(18,122,108,.45)}
+  50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 9px rgba(18,122,108,0)}
+}
+@media (prefers-reduced-motion:reduce){
+  #asstPanel.ai-speaking .ai-avatar{animation:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .map-shell,footer.site,.panel,.card,.list-row,.counter,.cal-day,.auth-card,
+  .moodle-hero,.moodle-folder,#asstPanel{
+    -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-strong);
+  }
+}
+/* ---------- QR code mobile : la croix replie vraiment ----------
+   Sur tactile, le :hover reste collé après le toucher et gardait
+   le QR déplié malgré la croix. Sans souris, seul .is-open déplie. */
+@media (hover:none){
+  .landing-qr:hover{width:62px;padding:.42rem;border-radius:20px}
+  .landing-qr:hover .landing-qr-box{width:44px;padding:4px;border-radius:10px}
+  .landing-qr:hover .landing-qr-more{max-height:0;opacity:0}
+  .landing-qr.is-open,.landing-qr.is-open:hover{
+    width:min(248px,calc(100vw - 1.8rem));padding:.8rem .85rem .7rem;border-radius:24px;
+  }
+  .landing-qr.is-open .landing-qr-box,.landing-qr.is-open:hover .landing-qr-box{
+    width:168px;padding:8px;border-radius:14px;
+  }
+  .landing-qr.is-open .landing-qr-more,.landing-qr.is-open:hover .landing-qr-more{
+    max-height:190px;opacity:1;
+  }
+}
+/* ---------- Jour / nuit fluide ----------
+   Fini les transitions de background-position sur les grands
+   dégradés plein écran (repeints à chaque image, lag sur mobile) :
+   le ciel fond en opacité, le soleil/la lune et le bouton glissent
+   en transform, tout est composité par le GPU. */
+:root.sky-anim body::before{transition:none}
+:root.sky-anim .sky-day{transition:opacity .6s ease;will-change:opacity}
+:root.sky-anim body{transition:background-color .6s ease,color .45s ease}
+:root.sky-anim body::after{transition:opacity .6s ease}
+:root.sky-anim .winter-orb{transition:transform .65s cubic-bezier(.34,1.15,.64,1),opacity .55s ease;will-change:transform,opacity}
+:root.sky-anim .hill-back,:root.sky-anim .hill-front,:root.sky-anim .winter-pines{transition:fill .6s ease}
+:root.sky-anim .winter-snow{transition:opacity .6s ease}
+:root.sky-anim .landing-theme-btn{transition:background-position .55s ease,transform .18s ease}
+:root.sky-anim .theme-knob{transition:transform .5s cubic-bezier(.34,1.3,.64,1);will-change:transform}
+@media (max-width:720px){
+  /* Téléphone uniquement (le PC marche normalement, on n'y touche pas) :
+     la neige reste visible mais ne défile plus — son animation plein
+     écran repeignait tout à chaque image et faisait laguer le slide
+     jour/nuit — et les flous liquid glass sont allégés. */
+  body::after,.winter-snow{animation:none}
+  .landing-entry,.landing-entry-portal,.landing-entry-moodle{
+    -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  }
+  .landing-qr,.landing-patch,.landing-theme-btn,.landing-qr-close{
+    -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);
+  }
+  header.topbar .topbar-in,nav.tabs,.panel,.card,.list-row,.map-shell{
+    -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  }
+}
+/* ---------- Réglages de voix de l'assistant ---------- */
+.ai-voice-settings{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;
+  padding:.5rem .8rem;border-bottom:1px solid var(--glass-line);
+  font-size:.85rem;font-weight:800;color:var(--dim);
+}
+.ai-voice-settings label{display:inline-flex;align-items:center;gap:.45rem}
+.ai-voice-settings select{
+  font:inherit;font-weight:800;color:var(--text);min-height:2.3rem;
+  border:1px solid var(--glass-line);border-radius:999px;padding:.3rem .7rem;
+  background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass-strong);
+}
+.ai-voice-settings input[type="range"]{width:82px;accent-color:var(--accent);min-height:2.3rem}
+.ai-voice-settings .ai-rate-val{min-width:3.2em;color:var(--text)}
 </style>
 </head>
 <body>
 <div class="sky-day" aria-hidden="true"></div>
+<div class="winter-scene winter-scene-global" aria-hidden="true">
+  <div class="winter-orb"></div>
+  <svg class="winter-hills" viewBox="0 0 1440 420" preserveAspectRatio="none" focusable="false">
+    <path class="hill-back" d="M0 210 C180 130 330 250 520 190 C700 135 850 235 1030 180 C1210 125 1330 200 1440 165 L1440 420 L0 420 Z"/>
+    <g class="winter-pines">
+      <path d="M118 268 l26-74 26 74 h-16 l20 44 h-60 l20-44 Z"/><path d="M205 292 l20-56 20 56 h-12 l15 34 h-46 l15-34 Z"/>
+      <path d="M1185 275 l25-70 25 70 h-15 l19 42 h-58 l19-42 Z"/><path d="M1278 298 l19-52 19 52 h-11 l14 31 h-44 l14-31 Z"/>
+      <path d="M660 300 l17-48 17 48 h-10 l13 29 h-40 l13-29 Z"/>
+    </g>
+    <path class="hill-front" d="M0 320 C220 255 420 345 680 300 C940 255 1150 350 1440 295 L1440 420 L0 420 Z"/>
+  </svg>
+  <div class="winter-snow"></div>
+</div>
 
 <!-- ===================== RÈGLES DE CONFIDENTIALITÉ (page publique, #confidentialite) ===================== -->
 <div id="privacyScreen" class="hidden">
-  <div class="winter-scene" aria-hidden="true">
-    <div class="winter-orb"></div>
-    <svg class="winter-hills" viewBox="0 0 1440 420" preserveAspectRatio="none" focusable="false">
-      <path class="hill-back" d="M0 210 C180 130 330 250 520 190 C700 135 850 235 1030 180 C1210 125 1330 200 1440 165 L1440 420 L0 420 Z"/>
-      <g class="winter-pines">
-        <path d="M118 268 l26-74 26 74 h-16 l20 44 h-60 l20-44 Z"/><path d="M205 292 l20-56 20 56 h-12 l15 34 h-46 l15-34 Z"/>
-        <path d="M1185 275 l25-70 25 70 h-15 l19 42 h-58 l19-42 Z"/><path d="M1278 298 l19-52 19 52 h-11 l14 31 h-44 l14-31 Z"/>
-        <path d="M660 300 l17-48 17 48 h-10 l13 29 h-40 l13-29 Z"/>
-      </g>
-      <path class="hill-front" d="M0 320 C220 255 420 345 680 300 C940 255 1150 350 1440 295 L1440 420 L0 420 Z"/>
-    </svg>
-    <div class="winter-snow"></div>
-  </div>
   <div class="privacy-wrap">
     <article class="privacy-card">
       <p class="privacy-date">Mon Stage en carte — Hauts-de-France</p>
@@ -2608,7 +2784,7 @@ body::before{
       <ul>
         <li>ton profil : nom, adresse e-mail, numéro de téléphone si tu le renseignes, photo ou avatar ;</li>
         <li>ton suivi de candidatures : statuts, favoris, priorités, notes, rendez-vous, relances, refus, historique des modifications, établissements ajoutés ou masqués ;</li>
-        <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (thème jour / nuit, y compris choisi depuis le bouton de l'écran d'accueil et gardé dans ton compte quand tu es connecté, rappels, sauvegardes, lien de partage du QR code si tu le modifies et affichage ou non de ce QR code sur la page d'accueil ; par défaut, ce QR code contient seulement l'adresse du site avec son numéro de version, qui se met à jour à chaque modification du site, sans aucune donnée personnelle) ;</li>
+        <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (thème jour / nuit, y compris choisi depuis le bouton de l'écran d'accueil et gardé dans ton compte quand tu es connecté, rappels, sauvegardes, voix de l'assistant IA (activée ou coupée, femme ou homme, vitesse d'élocution), lien de partage du QR code si tu le modifies et affichage ou non de ce QR code sur la page d'accueil ; par défaut, ce QR code contient seulement l'adresse du site avec son numéro de version, qui se met à jour à chaque modification du site, sans aucune donnée personnelle) ;</li>
         <li>tes cours, devoirs et échéances Moodle récupérés, si tu relies ton Moodle APRADIS ;</li>
         <li>les résultats d'un import Excel ou d'une analyse de mails de stage, si tu utilises ces options.</li>
       </ul>
@@ -2628,7 +2804,7 @@ body::before{
       <p>Si tu importes ton tableau de suivi (.xlsx ou .csv), le fichier est analysé <strong>sur ton appareil</strong> : un résumé te montre ce qui va être ajouté ou mis à jour avant que quoi que ce soit soit appliqué, et tu peux annuler l'import. Seuls les résultats que tu confirmes entrent dans ton compte. Si tu as renseigné ta propre clé d'IA, elle peut être utilisée pour reconnaître les colonnes, et le contenu du tableau part alors chez ton fournisseur d'IA.</p>
 
       <h2>7. Intelligence artificielle</h2>
-      <p>L'IA de Mon Stage en carte est <strong>gratuite par défaut, sans clé</strong> : l'assistant intégré et les brouillons de mail fonctionnent sans que tu aies à payer ni à t'inscrire ailleurs, et les actions dans le site (chercher, filtrer, ouvrir une fiche, changer un statut après ta confirmation, ajouter un rendez-vous, résumer ton suivi) sont traitées sur ton appareil, sans que la conversation soit enregistrée. Si tu le souhaites, tu peux brancher <strong>ta propre clé API</strong> (GPT-4o mini, Claude, Mistral, Gemini ou autre modèle) dans les Paramètres : ta clé reste sur ton appareil, et seuls les textes à traiter partent chez le fournisseur que tu as choisi. L'IA peut se tromper : <strong>relis toujours un mail généré par IA avant de l'envoyer</strong>, et vérifie les mises à jour automatiques de ton suivi.</p>
+      <p>L'IA de Mon Stage en carte est <strong>gratuite par défaut, sans clé</strong> : l'assistant intégré et les brouillons de mail fonctionnent sans que tu aies à payer ni à t'inscrire ailleurs, et les actions dans le site (chercher, filtrer, ouvrir une fiche, changer un statut après ta confirmation, ajouter un rendez-vous, résumer ton suivi) sont traitées sur ton appareil, sans que la conversation soit enregistrée. Si tu le souhaites, tu peux brancher <strong>ta propre clé API</strong> (GPT-4o mini, Claude, Mistral, Gemini ou autre modèle) dans les Paramètres : ta clé reste sur ton appareil, et seuls les textes à traiter partent chez le fournisseur que tu as choisi. L'IA peut se tromper : <strong>relis toujours un mail généré par IA avant de l'envoyer</strong>, et vérifie les mises à jour automatiques de ton suivi. L'assistant peut aussi <strong>lire ses réponses à voix haute</strong> : la voix est celle de ton appareil (synthèse vocale du navigateur), le texte lu ne part vers aucun service de voix, et elle ne parle que lorsque tu l'interroges, tu peux choisir une voix de femme ou d'homme et régler sa vitesse d'élocution dans la discussion, et couper ou remettre la voix à tout moment avec le bouton 🔊 ; ces choix sont gardés dans ton compte.</p>
 
       <h2>8. Aucune donnée vendue ni partagée, pas de publicité</h2>
       <p>Aucune donnée personnelle n'est vendue, louée, partagée ou utilisée pour de la publicité, et il n'y a pas de suivi publicitaire dans Mon Stage en carte. Certains services externes ne reçoivent que le strict nécessaire à ce que tu leur demandes, au moment où tu l'utilises : le fond de carte, l'adresse que tu tapes pour les suggestions d'adresse, les coordonnées de départ et d'arrivée pour calculer un trajet, ton identité Google si tu te connectes avec Google, tes données de compte vers ton espace privé Firebase, tes mails de stage en lecture seule si tu actives toi-même l'analyse Gmail, ton lien iCal vers Moodle APRADIS si tu relies ton Moodle, et les textes à traiter si tu branches ta propre clé d'IA. Ces services appliquent leurs propres règles de confidentialité.</p>
@@ -2663,19 +2839,6 @@ body::before{
       <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg>
     </span>
   </button>
-  <div class="winter-scene" aria-hidden="true">
-    <div class="winter-orb"></div>
-    <svg class="winter-hills" viewBox="0 0 1440 420" preserveAspectRatio="none" focusable="false">
-      <path class="hill-back" d="M0 210 C180 130 330 250 520 190 C700 135 850 235 1030 180 C1210 125 1330 200 1440 165 L1440 420 L0 420 Z"/>
-      <g class="winter-pines">
-        <path d="M118 268 l26-74 26 74 h-16 l20 44 h-60 l20-44 Z"/><path d="M205 292 l20-56 20 56 h-12 l15 34 h-46 l15-34 Z"/>
-        <path d="M1185 275 l25-70 25 70 h-15 l19 42 h-58 l19-42 Z"/><path d="M1278 298 l19-52 19 52 h-11 l14 31 h-44 l14-31 Z"/>
-        <path d="M660 300 l17-48 17 48 h-10 l13 29 h-40 l13-29 Z"/>
-      </g>
-      <path class="hill-front" d="M0 320 C220 255 420 345 680 300 C940 255 1150 350 1440 295 L1440 420 L0 420 Z"/>
-    </svg>
-    <div class="winter-snow"></div>
-  </div>
   <div class="landing-wrap">
     <div class="landing-simple">
       <h1 class="font-display landing-title">Mon Stage <span>en carte</span></h1>
@@ -2732,25 +2895,24 @@ body::before{
         <div class="landing-qr-more">
           <p class="landing-qr-label">Partager le site</p>
           <p class="landing-qr-hint">Fais scanner ce QR code pour ouvrir Mon Stage en carte, toujours sur la dernière version : il se met à jour à chaque modification du site.</p>
-          <p class="landing-qr-url" id="landingQrUrl">https://mariuscavallie-hue.github.io/portail-me/?v=2.1#connexion</p>
+          <p class="landing-qr-url" id="landingQrUrl">https://mariuscavallie-hue.github.io/portail-me/?v=2.2#connexion</p>
         </div>
       </div>
     </div>
 
     <p class="landing-privacy"><a href="#confidentialite">Règles de confidentialité de Mon Stage en carte</a></p>
   </div>
-  <p class="landing-version" id="landingVersion">Version 2.1</p>
+  <p class="landing-version" id="landingVersion">Version 2.3</p>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
       <span aria-hidden="true">✨</span> Patch notes
       <span class="landing-patch-badge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
-    <div class="landing-patch-body" id="landingPatchBody">
-      <p class="landing-patch-date" id="landingPatchDate"></p>
-      <h2 class="landing-patch-title font-display" id="landingPatchTitle"></h2>
-      <ul class="landing-patch-list" id="landingPatchList"></ul>
-      <p class="landing-patch-more">Tout l'historique des mises à jour est dans Paramètres → Mises à jour.</p>
+    <div class="landing-patch-body" id="landingPatchBody" tabindex="0" aria-label="Historique complet des mises à jour, à faire défiler">
+      <p class="landing-patch-hint">Fais défiler vers le bas : tout l'historique du site, de la dernière mise à jour jusqu'à sa création.</p>
+      <div id="landingPatchHistory"></div>
+      <p class="landing-patch-end">— Début de l'histoire de Mon Stage en carte —</p>
     </div>
   </div>
 </div>
@@ -3689,8 +3851,21 @@ service cloud.firestore {
       <b>Assistant IA</b>
       <span id="aiModeLine">IA gratuite, sans clé</span>
     </div>
+    <button type="button" class="icon-btn" id="aiVoiceBtn" aria-pressed="true" title="Couper la voix de l'assistant" aria-label="Couper la voix de l'assistant">🔊</button>
     <button type="button" class="icon-btn" id="aiClearBtn" title="Nouvelle conversation" aria-label="Nouvelle conversation">↺</button>
     <button type="button" class="icon-btn" id="aiCloseBtn" title="Fermer l'assistant" aria-label="Fermer l'assistant">✕</button>
+  </div>
+  <div class="ai-voice-settings" aria-label="Réglages de la voix de l'assistant">
+    <label>Voix
+      <select id="aiVoiceGender" aria-label="Choisir la voix de l'assistant">
+        <option value="femme">Femme</option>
+        <option value="homme">Homme</option>
+      </select>
+    </label>
+    <label>Vitesse
+      <input type="range" id="aiVoiceRate" min="0.7" max="1.4" step="0.05" value="1" aria-label="Vitesse d'élocution de l'assistant">
+      <span class="ai-rate-val" id="aiVoiceRateVal">×1,00</span>
+    </label>
   </div>
   <div id="aiMessages" aria-live="polite"></div>
   <div id="aiChips" aria-label="Suggestions"></div>
@@ -3698,7 +3873,7 @@ service cloud.firestore {
     <textarea id="aiInput" rows="1" placeholder="Demande-moi quelque chose… Ex. : cherche les IME à Amiens" aria-label="Ton message à l'assistant IA"></textarea>
     <button type="submit" id="aiSendBtn" aria-label="Envoyer">➤</button>
   </form>
-  <p class="ai-foot">L'IA peut se tromper : relis toujours avant d'envoyer un mail ou de valider une action. Les actions dans le portail restent sur ton appareil ; seules tes questions générales partent vers l'IA (gratuite sans clé, ou ton modèle si tu as renseigné ta clé). Conversation non enregistrée.</p>
+  <p class="ai-foot">L'IA peut se tromper : relis toujours avant d'envoyer un mail ou de valider une action. Les actions dans le portail restent sur ton appareil ; seules tes questions générales partent vers l'IA (gratuite sans clé, ou ton modèle si tu as renseigné ta clé). Conversation non enregistrée. L'assistant lit sa réponse à voix haute seulement quand tu l'interroges, avec la voix de ton appareil : choisis une voix de femme ou d'homme et sa vitesse ci-dessus, touche 🔊 en haut pour couper ou remettre sa voix, et « Écouter » sous un message pour le réentendre.</p>
 </section>
 
 <div class="toast hidden" id="toast" role="status"></div>
@@ -3865,7 +4040,7 @@ function newAccount(name, email, pass) {
     departures: [], activeDeparture: null, states: {}, createdAt: Date.now(),
     tutorialDone: false, googleSub: null, picture: "", customs: [], hidden: {}, history: [],
     calendar: [], calDocs: [], backups: [], appointments: [], modeDefault: "automatique", reminderPos: "bas-droite",
-    remindersOn: true, mailConsent: "unknown", gmail: "", gcal: "", shareUrl: "", landingQr: true, lastLogin: Date.now(),
+    remindersOn: true, mailConsent: "unknown", gmail: "", gcal: "", shareUrl: "", landingQr: true, aiVoice: true, aiVoiceGender: "femme", aiVoiceRate: 1, lastLogin: Date.now(),
     mailAuto: { enabled: false, authorizedAt: null, lastCheckAt: null, lastError: "", lastSummary: "", processed: {} },
     mailUpdates: [],
     moodle: { url: "https://moodle.apradis.eu/", feedUrl: "", events: [], lastSyncAt: null, lastError: "", updatedAt: 0 },
@@ -4178,7 +4353,7 @@ function cloudPayloadFromAccount(acc) {
     reminderPos: acc.reminderPos || "bas-droite",
     remindersOn: acc.remindersOn !== false,
     mailConsent: acc.mailConsent || "unknown", gmail: acc.gmail || "", gcal: acc.gcal || "",
-    shareUrl: acc.shareUrl || "", landingQr: acc.landingQr !== false,
+    shareUrl: acc.shareUrl || "", landingQr: acc.landingQr !== false, aiVoice: acc.aiVoice !== false, aiVoiceGender: acc.aiVoiceGender === "homme" ? "homme" : "femme", aiVoiceRate: (Number(acc.aiVoiceRate) >= 0.7 && Number(acc.aiVoiceRate) <= 1.4) ? Number(acc.aiVoiceRate) : 1,
     mailAuto: acc.mailAuto || {}, mailUpdates: acc.mailUpdates || [],
     moodle: { url: (acc.moodle && acc.moodle.url) || "https://moodle.apradis.eu/",
       events: (acc.moodle && acc.moodle.events) || [],
@@ -5243,6 +5418,7 @@ function planTileUrl(theme) {
 function makeBaseLayers() {
   if (planLayer || typeof L === "undefined") return;
   planLayer = L.tileLayer(planTileUrl(me ? me.theme : "light"), {
+      className: "plan-tiles",
     maxZoom: 19, className: "plan-tiles",
     attribution: "&copy; <a href='https://www.openstreetmap.org/copyright' target='_blank' rel='noopener'>contributeurs OpenStreetMap</a>"
   });
@@ -6191,8 +6367,8 @@ function countersHtml(tracked) {
   });
   var html = "<div class='counter'><b>" + tracked.length + "</b><span>Dans mon suivi</span><div class='bar' style='background:var(--btn)'></div></div>";
   html += "<div class='counter'><b>" + counts.fav + "</b><span>★ Favoris</span><div class='bar' style='background:#f59e0b'></div></div>";
-  html += "<div class='counter'><b>" + counts.priority + "</b><span>⚑ Priorités</span><div class='bar' style='background:#ea580c'></div></div>";
-  html += "<div class='counter'><b>" + counts.loop + "</b><span>🧭 Boucle CV</span><div class='bar' style='background:#0f766e'></div></div>";
+  html += "<div class='counter'><b>" + counts.priority + "</b><span>⚑ Priorités</span><div class='bar' style='background:#0284c7'></div></div>";
+  html += "<div class='counter'><b>" + counts.loop + "</b><span>🧭 Boucle CV</span><div class='bar' style='background:#15803d'></div></div>";
   STATUSES.forEach(function (s) {
     html += "<div class='counter'><b>" + counts[s[0]] + "</b><span>" + esc(s[1]) + "</span><div class='bar' style='background:" + s[2] + "'></div></div>";
   });
@@ -6429,7 +6605,13 @@ function switchView(view) {
   if (view === "suivi") renderSuivi();
   if (view === "refus") renderRefus();
   if (view === "hautsdefrance") renderReport();
-  if (view === "calendrier") renderCalendar();
+  if (view === "calendrier") {
+    renderCalendar();
+    /* Échéances Moodle à jour dans le Calendrier : resync auto
+       à l'ouverture de l'onglet (au plus toutes les 30 minutes,
+       voir moodleAutoSync), sans rien à toucher. */
+    if (typeof moodleAutoSync === "function") setTimeout(moodleAutoSync, 300);
+  }
   if (view === "parametres") renderSettings();
   if (typeof updateTabIndicator === "function") {
     requestAnimationFrame(updateTabIndicator);
@@ -6510,6 +6692,7 @@ function goToPage(view) {
     $("privacyScreen").classList.add("hidden");
     $("moodleScreen").classList.add("hidden");
     $("app").classList.remove("hidden");
+    applyTheme(document.documentElement.getAttribute("data-theme") || "light");
     switchView(view);
     return;
   }
@@ -6585,7 +6768,7 @@ function applyTheme(theme) {
     landingThemeBtn.setAttribute("title", label);
     landingThemeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
   }
-  if (planLayer) planLayer.setUrl(planTileUrl(theme));
+  if (planLayer && !$("app").classList.contains("hidden")) planLayer.setUrl(planTileUrl(theme));
   if (mapMode === "google" && gmap) gmap.setOptions({ styles: googleMapStyles() });
 }
 function toggleTheme() {
@@ -6594,12 +6777,17 @@ function toggleTheme() {
      (et synchronisé) ; sans compte, le thème change pour la session. */
   var acc = me || sessionAccount();
   var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  if (acc) {
-    acc.theme = next;
-    if (me) persist(); else saveStore();
-  }
+  if (acc) acc.theme = next;
+  /* Le slide d'abord, la sauvegarde ensuite : enregistrer tout le
+     compte (et synchroniser) pendant l'animation la faisait laguer. */
   applyTheme(next);
   toast(next === "dark" ? "Thème nuit 🌙" : "Thème jour ☀️");
+  if (acc) {
+    clearTimeout(toggleTheme._saveTimer);
+    toggleTheme._saveTimer = setTimeout(function () {
+      if (me) persist(); else saveStore();
+    }, 450);
+  }
 }
 $("themeBtn2").addEventListener("click", toggleTheme);
 $("landingThemeBtn").addEventListener("click", toggleTheme);
@@ -6982,7 +7170,8 @@ function enterApp() {
   /* Page choisie depuis la page d'accueil : on y arrive directement,
      le tutoriel attendra une prochaine connexion sans page choisie. */
   if (!hadPendingView) maybeStartTutorial();
-  setTimeout(maybeShowPatchNote, me.tutorialDone ? 700 : 1500);
+  /* Patch notes : seulement la petite pop-up de l'écran d'accueil,
+     jamais de fenêtre par-dessus la carte ou les autres pages. */
   /* Cloud Google : connexion et fusion dès l'entrée, sans bloquer
      l'affichage. Sans configuration Firebase, rien ne part. */
   cloudConnectAfterLogin();
@@ -7464,7 +7653,7 @@ var TOUR_STEPS = [
     prepare: function () { closeFicheSilent(); switchView("carte"); }
   },
   {
-    target: ".filters-bar", color: "#0f766e",
+    target: ".filters-bar", color: "#15803d",
     title: "Cherche et filtre 🔍",
     text: "Tape un nom d'établissement, une ville ou une association. Le bouton « Filtres » ouvre tout le reste : secteur, département, type, statut de candidature, favoris, compteurs détaillés et ajout d'établissement. Un badge rouge indique combien de filtres sont actifs.",
     cheer: "Tu gères ! 🎯",
@@ -7697,7 +7886,7 @@ document.addEventListener("keydown", function (ev) {
    l'autorisation Google de l'utilisateur (lecture seule) quand
    il l'active ; la synchronisation Google Agenda est remplacée
    par l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-slide-lune-soleil-qr-croix-version-auto";
+var PORTAL_VERSION = "2026-12-11-historique-patch-notes-calendrier-moodle-couleurs";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -7720,6 +7909,9 @@ function ensureAccount(acc) {
   if (acc.gmail === undefined) acc.gmail = "";
   if (acc.shareUrl === undefined) acc.shareUrl = "";
   if (acc.landingQr === undefined) acc.landingQr = true;
+  if (acc.aiVoice === undefined) acc.aiVoice = true;
+  if (acc.aiVoiceGender !== "homme") acc.aiVoiceGender = "femme";
+  if (!(Number(acc.aiVoiceRate) >= 0.7 && Number(acc.aiVoiceRate) <= 1.4)) acc.aiVoiceRate = 1;
   if (acc.gcal === undefined) acc.gcal = "";
   if (!acc.mailAuto || typeof acc.mailAuto !== "object") {
     acc.mailAuto = { enabled: false, authorizedAt: null, lastCheckAt: null,
@@ -8336,6 +8528,7 @@ var rdvEditingId = null;
 var rdvSelectedFiness = null;
 var calCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 var calSelectedDate = null;
+var calPopupDate = null; /* jour dont la pop-up flottante est ouverte */
 function rdvLocalDateStr(d) {
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" +
     String(d.getDate()).padStart(2, "0");
@@ -8419,11 +8612,12 @@ function rdvItemHtml(r, hideFicheBtn) {
   var e = rdvEtab(r);
   var d = new Date(r.date + "T12:00:00");
   var past = rdvEndTs(r) < Date.now();
-  var html = "<div class='cal-entry rdv-item" + (past ? " rdv-past" : "") + "'>" +
+  var html = "<div class='cal-entry rdv-item cal-src-carte" + (past ? " rdv-past" : "") + "'>" +
     "<div class='date-badge'>" + esc(d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })) +
     "<br>" + d.getFullYear() + "</div><div class='grow'>" +
     "<b>📅 " + esc(rdvTitleOf(r)) + (past ? " (passé)" : "") + "</b>" +
-    "<span class='rdv-meta'>" + esc(rdvWhenText(r)) + "</span>";
+    "<span class='rdv-meta'>" + esc(rdvWhenText(r)) + "</span>" +
+    "<span class='cal-src-tag'>Carte</span>";
   if (e) {
     html += "<span class='rdv-meta'>🏫 " + esc(e.name) +
       (e.commune ? " · " + esc(e.commune) + (e.postal ? " (" + esc(e.postal) + ")" : "") : "") + "</span>";
@@ -8728,16 +8922,17 @@ function calMonthHtml() {
     var isToday = ds === todayStr;
     var isSel = ds === calSelectedDate;
     var dots = "";
-    if (ev.rdvs.length) dots += "<i class='cal-dot dot-rdv' title='Rendez-vous'></i>";
-    if (ev.apradis.length) dots += "<i class='cal-dot dot-stage' title='Stage APRADIS'></i>";
-    if (ev.relances.length) dots += "<i class='cal-dot dot-relance' title='Relance'></i>";
-    if (ev.moodle.length) dots += "<i class='cal-dot dot-moodle' title='Devoir Moodle'></i>";
+    if (ev.rdvs.length || ev.apradis.length || ev.relances.length)
+      dots += "<i class='cal-dot dot-carte' title='Carte : rendez-vous, relance ou date APRADIS'></i>";
+    if (ev.moodle.length) dots += "<i class='cal-dot dot-moodle' title='Moodle : devoir ou échéance'></i>";
     var labels = ev.rdvs.slice(0, 2).map(function (r) {
       return "<span class='cal-chip chip-rdv'>" + esc(String(r.start).replace(":", "h")) + " " + esc(rdvTitleOf(r)) + "</span>";
     }).join("") + ev.moodle.slice(0, 1).map(function (ev2) {
       return "<span class='cal-chip chip-moodle'>🎓 " + esc(ev2.title) + "</span>";
     }).join("") + ev.apradis.slice(0, 1).map(function (c) {
       return "<span class='cal-chip chip-stage'>" + esc(c.label) + "</span>";
+    }).join("") + ev.relances.slice(0, 1).map(function (e) {
+      return "<span class='cal-chip chip-relance'>🔔 Relance " + esc(e.name) + "</span>";
     }).join("");
     var count = ev.rdvs.length + ev.apradis.length + ev.relances.length + ev.moodle.length;
     html += "<button type='button' class='cal-day" + (inMonth ? "" : " other-month") +
@@ -8752,10 +8947,50 @@ function calMonthHtml() {
       "</button>";
   }
   html += "</div>";
-  html += "<p class='cal-legend'><span><i class='cal-dot dot-rdv'></i> Rendez-vous</span>" +
-    "<span><i class='cal-dot dot-stage'></i> Stage / date APRADIS</span>" +
-    "<span><i class='cal-dot dot-relance'></i> Relance à prévoir</span>" +
-    "<span><i class='cal-dot dot-moodle'></i> Devoir / échéance Moodle</span></p>";
+  html += "<p class='cal-legend' aria-label='Légende des couleurs du calendrier'>" +
+    "<span class='cal-legend-item'><i class='cal-dot dot-carte'></i> Carte : rendez-vous de stage, relances, dates APRADIS</span>" +
+    "<span class='cal-legend-item'><i class='cal-dot dot-moodle'></i> Moodle : devoirs et échéances</span></p>";
+  /* Pop-up flottante du jour touché, juste en dessous du jour :
+     carte en vert, Moodle en bleu (positionnée après affichage). */
+  if (calPopupDate && calPopupDate === calSelectedDate) {
+    var pop = calEventsOn(calPopupDate);
+    var popDate = new Date(calPopupDate + "T12:00:00");
+    var popLabel = popDate.toLocaleDateString("fr-FR",
+      { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    popLabel = popLabel.charAt(0).toUpperCase() + popLabel.slice(1);
+    html += "<div class='cal-day-popup' id='calDayPopup' role='dialog' aria-label='" +
+      esc("Éléments du " + popLabel) + "'>" +
+      "<div class='cal-day-popup-head'><h3 class='font-display'>" + esc(popLabel) +
+      (calPopupDate === todayStr ? " · aujourd'hui" : "") + "</h3>" +
+      "<button type='button' class='cal-day-popup-close' data-cal-popup-close " +
+      "aria-label='Fermer la pop-up du jour'>✕</button></div>";
+    var carteItems = pop.rdvs.map(function (r) {
+      return "<li><b>📅 " + esc(rdvTitleOf(r)) + "</b><span>" +
+        esc(rdvWhenText(r)) + (rdvEtab(r) ? " · " + esc(rdvEtab(r).name) : "") + "</span></li>";
+    }).concat(pop.relances.map(function (e) {
+      return "<li><b>🔔 Relance à prévoir — " + esc(e.name) + "</b><span>" +
+        esc(e.commune || "") + " · candidature sans réponse</span></li>";
+    })).concat(pop.apradis.map(function (c) {
+      return "<li><b>🎓 " + esc(c.label) + "</b><span>Calendrier APRADIS</span></li>";
+    }));
+    if (carteItems.length) {
+      html += "<h4><i class='cal-dot dot-carte'></i> Carte</h4>" +
+        "<ul class='cal-popup-carte'>" + carteItems.join("") + "</ul>";
+    }
+    if (pop.moodle.length) {
+      html += "<h4><i class='cal-dot dot-moodle'></i> Moodle</h4>" +
+        "<ul class='cal-popup-moodle'>" + pop.moodle.map(function (ev) {
+          return "<li><b>🎓 " + esc(ev.title) + "</b><span>" +
+            esc(moodleWhenText(ev)) + (ev.course ? " · " + esc(ev.course) : "") +
+            "</span></li>";
+        }).join("") + "</ul>";
+    }
+    if (!carteItems.length && !pop.moodle.length) {
+      html += "<p class='cal-popup-empty'>Rien d'organisé ce jour-là pour le moment.</p>";
+    }
+    html += "<div class='row-btns'><button type='button' class='btn rdv-add-btn' " +
+      "data-add-rdv-date='" + calPopupDate + "'>📅 ＋ Ajouter un rendez-vous</button></div></div>";
+  }
   /* Jour choisi : ses rendez-vous, dates APRADIS et relances */
   var sel = calEventsOn(calSelectedDate);
   var selDate = new Date(calSelectedDate + "T12:00:00");
@@ -8772,9 +9007,10 @@ function calMonthHtml() {
   if (sel.rdvs.length) html += rdvListHtml(sel.rdvs, false);
   if (sel.apradis.length) {
     html += "<div class='list-rows'>" + sel.apradis.map(function (c) {
-      return "<div class='cal-entry'><div class='date-badge' style='background:#16a34a'>" +
+      return "<div class='cal-entry cal-src-carte'><div class='date-badge' style='background:#15803d'>" +
         esc(selDate.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })) + "</div>" +
-        "<div class='grow'><b>🎓 " + esc(c.label) + "</b><span>Calendrier APRADIS</span></div></div>";
+        "<div class='grow'><b>🎓 " + esc(c.label) + "</b><span>Calendrier APRADIS</span>" +
+        "<span class='cal-src-tag'>Carte</span></div></div>";
     }).join("") + "</div>";
   }
   if (sel.moodle.length) {
@@ -8782,8 +9018,9 @@ function calMonthHtml() {
   }
   if (sel.relances.length) {
     html += "<div class='list-rows'>" + sel.relances.map(function (e) {
-      return "<div class='list-row'><div class='grow'><b>🔔 Relance à prévoir — " + esc(e.name) + "</b>" +
-        "<span>" + esc(e.commune || "") + " · candidature sans réponse, pense à relancer</span></div>" +
+      return "<div class='list-row cal-src-carte'><div class='grow'><b>🔔 Relance à prévoir — " + esc(e.name) + "</b>" +
+        "<span>" + esc(e.commune || "") + " · candidature sans réponse, pense à relancer</span>" +
+        "<span class='cal-src-tag'>Carte</span></div>" +
         "<button type='button' class='btn' data-open-fiche='" + esc(e.finess) + "'>Ouvrir la fiche</button></div>";
     }).join("") + "</div>";
   }
@@ -8810,7 +9047,7 @@ function calendarHtml(compact) {
     html += "<div class='list-rows'>";
     entries.forEach(function (c) {
       var d = new Date(c.date + "T12:00:00");
-      html += "<div class='cal-entry'><div class='date-badge' style='background:#16a34a'>" +
+      html += "<div class='cal-entry cal-src-carte'><div class='date-badge' style='background:#15803d'>" +
         esc(d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })) + "<br>" + d.getFullYear() + "</div>" +
         "<div class='grow'><b>" + esc(c.label) + "</b><span>" + esc(fmtDateFr(d.getTime())) + "</span></div>" +
         "<button type='button' class='btn btn-danger' data-cal-del='" + esc(c.id) + "' aria-label='Supprimer cette date'>🗑</button></div>";
@@ -8852,12 +9089,39 @@ function calendarHtml(compact) {
   }
   return html;
 }
+function positionCalDayPopup(container) {
+  var popup = container && container.querySelector("#calDayPopup");
+  if (!popup || !calPopupDate) return;
+  var panel = popup.parentElement;
+  var day = container.querySelector("[data-cal-day='" + calPopupDate + "']");
+  if (!panel || !day) return;
+  var top = day.offsetTop + day.offsetHeight + 10;
+  var center = day.offsetLeft + day.offsetWidth / 2;
+  var left = Math.max(8, Math.min(center - popup.offsetWidth / 2,
+    panel.clientWidth - popup.offsetWidth - 8));
+  popup.style.top = top + "px";
+  popup.style.left = left + "px";
+  popup.style.setProperty("--arrow-left",
+    Math.max(18, Math.min(center - left, popup.offsetWidth - 18)) + "px");
+}
+window.addEventListener("resize", function () {
+  var box = document.getElementById("calendarContent");
+  if (box && calPopupDate) positionCalDayPopup(box);
+});
 function bindCalendar(container) {
   if (!container) return;
   bindRdvButtons(container);
   bindMoodleButtons(container);
+  positionCalDayPopup(container);
+  container.querySelectorAll("[data-cal-popup-close]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      calPopupDate = null;
+      renderCalendar();
+    });
+  });
   container.querySelectorAll("[data-cal-nav]").forEach(function (b) {
     b.addEventListener("click", function () {
+      calPopupDate = null;
       calCursor = new Date(calCursor.getFullYear(),
         calCursor.getMonth() + Number(b.getAttribute("data-cal-nav")), 1);
       renderCalendar();
@@ -8866,6 +9130,7 @@ function bindCalendar(container) {
   container.querySelectorAll("[data-cal-today]").forEach(function (b) {
     b.addEventListener("click", function () {
       var now = new Date();
+      calPopupDate = null;
       calCursor = new Date(now.getFullYear(), now.getMonth(), 1);
       calSelectedDate = rdvLocalDateStr(now);
       renderCalendar();
@@ -8873,7 +9138,10 @@ function bindCalendar(container) {
   });
   container.querySelectorAll("[data-cal-day]").forEach(function (b) {
     b.addEventListener("click", function () {
-      calSelectedDate = b.getAttribute("data-cal-day");
+      var clicked = b.getAttribute("data-cal-day");
+      /* Retoucher le même jour referme la pop-up flottante. */
+      calPopupDate = (calPopupDate === clicked) ? null : clicked;
+      calSelectedDate = clicked;
       calCursor = new Date(Number(calSelectedDate.slice(0, 4)),
         Number(calSelectedDate.slice(5, 7)) - 1, 1);
       renderCalendar();
@@ -9104,7 +9372,7 @@ function localAvatar(desc) {
   function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
   var palettes = [
     ["#2563eb", "#0369a1", "#7db8ff"], ["#7c3aed", "#5b21b6", "#c4b5fd"],
-    ["#0f766e", "#115e59", "#5eead4"], ["#334155", "#1e3a5f", "#94a3b8"]
+    ["#15803d", "#115e59", "#5eead4"], ["#334155", "#1e3a5f", "#94a3b8"]
   ];
   var pal = palettes[Math.floor(rnd() * palettes.length)];
   var canvas = document.createElement("canvas");
@@ -11723,6 +11991,22 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Version 2.3 : historique complet des patch notes et calendrier Moodle en couleur",
+    changes: [
+      "Sur l'écran d'accueil, la pop-up « Patch notes » contient maintenant tout l'historique du site : touche-la pour la déplier, puis fais défiler vers le bas pour remonter de la dernière mise à jour jusqu'à la création du portail, version par version, sans quitter l'accueil. Le même historique reste aussi dans Paramètres, Mises à jour.",
+      "Ton calendrier Moodle est bien synchronisé avec l'onglet Calendrier du portail : tes devoirs et échéances Moodle apparaissent dans la grille du mois, dans le détail du jour touché et dans l'encart Moodle du Calendrier, sans doublon (chaque devoir n'est affiché qu'une fois, même après un réimport ou une fusion entre appareils). La resynchronisation est automatique : à l'ouverture du site, à l'ouverture de l'onglet Calendrier, quand tu reviens sur l'onglet du navigateur et quand le réseau revient, au plus toutes les 30 minutes. Le bouton « ↻ Synchroniser » reste là pour forcer une mise à jour immédiate, et aucun mot de passe Moodle n'est demandé ni stocké.",
+      "Dans le Calendrier, deux couleurs bien distinctes : vert pour les informations de la carte (rendez-vous de stage, relances à prévoir et dates APRADIS) et bleu pour les informations Moodle (devoirs et échéances). La légende sous la grille du mois l'explique en deux groupes, et chaque rendez-vous, relance ou devoir du détail du jour porte sa petite étiquette « Carte » ou « Moodle » de la même couleur.",
+      "Touche un jour du Calendrier, par exemple le 18 décembre : une petite pop-up flottante apparaît juste en dessous du jour, avec tout ce qui est organisé ce jour-là, rangé en deux groupes, la carte en vert et Moodle en bleu. Touche le même jour ou la croix pour la refermer ; le détail complet du jour reste aussi affiché sous la grille."
+    ] },
+  { date: "2026-12-11", title: "Version 2.2 : le design blanc partout et l'assistant IA qui parle",
+    changes: [
+      "Le design blanc hiver de l'écran d'accueil ne s'arrête plus à l'accueil : le ciel bleu très clair, le soleil ou la lune, les collines enneigées, les sapins et la neige sont maintenant derrière toutes les pages, la carte comprise, et les encarts de la carte, des établissements, du suivi, du calendrier, des paramètres, de la connexion et de Moodle reprennent le même blanc translucide liquid glass que l'accueil, en mode jour comme en mode nuit.",
+      "La carte est posée dans un cadre blanc translucide comme les encarts de l'accueil, et le fond Plan est éclairci le jour dans les tons bleu très clair du design ; le Satellite, les points colorés, les fiches et les filtres ne changent pas.",
+      "L'assistant IA parle, seulement quand tu l'interroges : elle lit sa réponse à voix haute, en français, avec la voix de ton appareil, mais elle ne parle pas toute seule à l'ouverture. Dans la discussion, tu peux choisir une voix de femme ou d'homme et régler sa vitesse d'élocution ; touche le bouton 🔊 en haut pour couper ou remettre sa voix, et le bouton « Écouter » sous chaque message pour le réentendre. Tes choix sont gardés dans ton compte, et la voix s'arrête toute seule quand tu fermes l'assistant ou que tu envoies un nouveau message.",
+      "Le bouton jour / nuit de l'écran d'accueil est fluide sur téléphone : la lune glisse vers le soleil et le ciel change sans lag ni bug quand tu le touches (sur PC, rien ne change, ça marchait déjà normalement).",
+      "Sur mobile, la petite croix du QR code déplié le replie maintenant pour de bon quand tu appuies dessus.",
+      "La pop-up Patch notes n'apparaît plus que sur l'écran d'accueil : elle ne s'ouvre plus par-dessus la carte ni sur les autres pages."
+    ] },
   { date: "2026-12-11", title: "Version 2.1 : la lune glisse vers le soleil, QR repliable sur mobile",
     changes: [
       "Le bouton jour / nuit en haut à droite de l'écran d'accueil devient un interrupteur qui glisse : le soleil est à droite le jour, touche-le et il glisse vers la gauche en devenant la lune pendant que le site passe en mode nuit ; touche la lune et elle reglisse vers la droite en redevenant le soleil. Le petit ciel de l'interrupteur défile en même temps, avec ses étoiles la nuit et son nuage le jour.",
@@ -11992,6 +12276,9 @@ function renderChangelog() {
   "<p>Ce journal fait partie du portail : il se met à jour automatiquement à chaque nouvelle version, sans aucune manipulation à faire ici.</p>";
 }
 function maybeShowPatchNote() {
+  /* Uniquement sur l'écran d'accueil : sur la carte et les autres
+     pages, la pop-up Patch notes ne doit pas apparaître. */
+  if ($("landingScreen").classList.contains("hidden")) return;
   if (!me || me.lastSeenVersion === PORTAL_VERSION) return;
   if (!me.tutorialDone) { me.lastSeenVersion = PORTAL_VERSION; persist(); return; }
   var entry = CHANGELOG[0];
@@ -12542,7 +12829,20 @@ function moodleBaseUrl() {
   return "https://moodle.apradis.eu/";
 }
 function moodleEvents() {
-  return moodleState().events.slice().sort(function (a, b) {
+  /* Sans doublon, quoi qu'il arrive : même identifiant, ou même
+     devoir (titre + date + heure + cours) arrivé deux fois, par
+     exemple après une fusion cloud ou un réimport du .ics, ne
+     s'affiche qu'une seule fois dans le Calendrier. */
+  var seen = {};
+  return moodleState().events.filter(function (ev) {
+    if (!ev || !ev.date || !ev.title) return false;
+    var key = String(ev.title).trim().toLowerCase() + "|" + ev.date + "|" +
+      (ev.start || "") + "|" + String(ev.course || "").trim().toLowerCase();
+    if ((ev.id && seen["id:" + ev.id]) || seen[key]) return false;
+    if (ev.id) seen["id:" + ev.id] = true;
+    seen[key] = true;
+    return true;
+  }).sort(function (a, b) {
     return String(a.date + " " + (a.start || "")) < String(b.date + " " + (b.start || "")) ? -1 : 1;
   });
 }
@@ -12573,12 +12873,13 @@ function moodleDueLabel(ev) {
 function moodleEventHtml(ev) {
   var d = new Date(ev.date + "T12:00:00");
   var urgent = new Date(ev.date + "T" + (ev.start || "23:59") + ":00").getTime() - Date.now() < 48 * 3600 * 1000;
-  var html = "<div class='cal-entry moodle-entry" + (urgent ? " moodle-urgent" : "") + "'>" +
+  var html = "<div class='cal-entry moodle-entry cal-src-moodle" + (urgent ? " moodle-urgent" : "") + "'>" +
     "<div class='date-badge' style='background:#0284c7'>" +
     esc(d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })) +
     "<br>" + d.getFullYear() + "</div><div class='grow'>" +
     "<b>🎓 " + esc(ev.title) + "</b>" +
-    "<span class='rdv-meta'>" + esc(moodleWhenText(ev)) + " · <strong>" + esc(moodleDueLabel(ev)) + "</strong></span>";
+    "<span class='rdv-meta'>" + esc(moodleWhenText(ev)) + " · <strong>" + esc(moodleDueLabel(ev)) + "</strong></span>" +
+    "<span class='cal-src-tag'>Moodle</span>";
   if (ev.course) html += "<span class='rdv-meta'>📚 " + esc(ev.course) + "</span>";
   if (ev.location) html += "<span class='rdv-meta'>📍 " + esc(ev.location) + "</span>";
   html += "</div>";
@@ -12617,7 +12918,9 @@ function moodlePanelHtml(context) {
       .map(moodleEventHtml).join("") + "</div>";
     if (m.lastSyncAt) {
       html += "<p class='fiche-meta'>Synchronisé le " +
-        esc(fmtDateTimeFr(m.lastSyncAt)) + ".</p>";
+        esc(fmtDateTimeFr(m.lastSyncAt)) + "." +
+        (m.feedUrl ? " Resynchronisation automatique à l'ouverture du site et du Calendrier." : "") +
+        "</p>";
     }
   }
   if (m.lastError) html += "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(m.lastError) + "</p>";
@@ -12706,8 +13009,11 @@ function moodleParseIcs(text) {
   var seen = {};
   return events.filter(function (ev) {
     var ts = new Date(ev.date + "T" + (ev.start || "12:00") + ":00").getTime();
-    if (ts < min || ts > max || seen[ev.id]) return false;
+    var key = String(ev.title).trim().toLowerCase() + "|" + ev.date + "|" +
+      (ev.start || "") + "|" + String(ev.course || "").trim().toLowerCase();
+    if (ts < min || ts > max || seen[ev.id] || seen[key]) return false;
     seen[ev.id] = true;
+    seen[key] = true;
     return true;
   }).sort(function (a, b) {
     return String(a.date + a.start) < String(b.date + b.start) ? -1 : 1;
@@ -12799,6 +13105,17 @@ function moodleAutoSync() {
   if (m.lastSyncAt && Date.now() - m.lastSyncAt < 30 * 60 * 1000) return;
   moodleSync({ auto: true });
 }
+/* Resynchronisation automatique en continu, toujours limitée à
+   une lecture toutes les 30 minutes par moodleAutoSync : quand
+   on revient sur l'onglet du navigateur, quand le réseau revient,
+   et toutes les 15 minutes tant que le site reste ouvert. Les
+   échéances récupérées remplacent les anciennes (moodleApplyIcs),
+   donc aucun doublon ne s'accumule dans le Calendrier. */
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden) moodleAutoSync();
+});
+window.addEventListener("online", function () { moodleAutoSync(); });
+setInterval(function () { moodleAutoSync(); }, 15 * 60 * 1000);
 function moodleScrollToConnect(focusFeed) {
   var target = $("moodlePanel");
   if (!target) return;
@@ -13169,7 +13486,7 @@ function openSettingsPanel(id) {
 })();
 
 /* ---------- Assistant IA : état et affichage ---------- */
-var asst = { open: false, busy: false, greeted: false, accountId: null,
+var asst = { open: false, busy: false, greeted: false, accountId: null, voiceReply: false,
   history: [], pending: null, lastResults: [], lastEtab: null };
 var ASST_CHIPS = ["Résume mon suivi", "Quelles relances je dois faire ?",
   "Cherche les IME à Amiens", "Cherche les doublons", "Que peux-tu faire ?"];
@@ -13190,7 +13507,120 @@ function asstSyncVisibility() {
     $("aiMessages").innerHTML = "";
   }
   $("aiModeLine").textContent = asstModeLabel();
+  asstVoiceSyncBtn();
 }
+
+/* ---------- Assistant IA qui parle ----------
+   L'assistant lit ses réponses à voix haute, en français, avec la
+   synthèse vocale de l'appareil (speechSynthesis) : aucun texte
+   n'est envoyé à un service de voix, tout reste sur l'appareil.
+   Voix activée par défaut, réglage gardé dans le compte
+   (me.aiVoice), bouton 🔊 en haut de la discussion pour couper /
+   remettre, bouton « Écouter » sous chaque message pour le
+   réentendre. La voix s'arrête quand on ferme l'assistant, quand
+   on envoie un nouveau message ou quand on la coupe. */
+var asstVoiceToken = 0;
+function asstVoiceSupported() {
+  return typeof window !== "undefined" && "speechSynthesis" in window &&
+    typeof window.SpeechSynthesisUtterance === "function";
+}
+function asstVoiceOn() { return !me || me.aiVoice !== false; }
+function asstVoiceGender() { return me && me.aiVoiceGender === "homme" ? "homme" : "femme"; }
+function asstVoiceRate() {
+  var r = me ? Number(me.aiVoiceRate) : 1;
+  return isFinite(r) && r >= 0.7 && r <= 1.4 ? r : 1;
+}
+function asstVoiceSyncBtn() {
+  var b = $("aiVoiceBtn");
+  if (!b) return;
+  var on = asstVoiceOn() && asstVoiceSupported();
+  b.textContent = on ? "🔊" : "🔇";
+  b.setAttribute("aria-pressed", on ? "true" : "false");
+  var label = !asstVoiceSupported()
+    ? "La voix n'est pas disponible sur cet appareil"
+    : (on ? "Couper la voix de l'assistant" : "Remettre la voix de l'assistant");
+  b.title = label; b.setAttribute("aria-label", label);
+  var g = $("aiVoiceGender"); if (g) g.value = asstVoiceGender();
+  var r = $("aiVoiceRate"); if (r) r.value = String(asstVoiceRate());
+  var rv = $("aiVoiceRateVal");
+  if (rv) rv.textContent = "×" + asstVoiceRate().toFixed(2).replace(".", ",");
+}
+function asstSpeakStop() {
+  asstVoiceToken++;
+  if (asstVoiceSupported()) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  var p = $("asstPanel"); if (p) p.classList.remove("ai-speaking");
+}
+function asstCleanSpeech(text) {
+  var t = String(text || "")
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/[*#`_~>|]/g, " ")
+    .replace(/[•·▪◦]/g, ", ")
+    .replace(/[←→↺✕✓➤›▾✨]/g, " ")
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, " ")
+    .replace(/\s+/g, " ").trim();
+  if (t.length > 1000) {
+    t = t.slice(0, 1000);
+    var cut = Math.max(t.lastIndexOf(". "), t.lastIndexOf("! "), t.lastIndexOf("? "));
+    if (cut > 400) t = t.slice(0, cut + 1);
+    t += " La suite est écrite dans la discussion.";
+  }
+  return t;
+}
+function asstPickVoice() {
+  if (!asstVoiceSupported()) return null;
+  var voices = [];
+  try { voices = window.speechSynthesis.getVoices() || []; } catch (e) {}
+  var fr = voices.filter(function (v) { return /^fr/i.test(v.lang || ""); });
+  if (!fr.length) return null;
+  var pref = asstVoiceGender() === "homme"
+    ? ["paul", "thomas", "henri", "daniel", "nicolas", "antoine", "male", "homme"]
+    : ["aria", "denise", "amélie", "amelie", "audrey", "julie",
+       "marie", "céline", "celine", "hortense", "virginie", "female", "femme"];
+  for (var i = 0; i < pref.length; i++) {
+    var hit = fr.filter(function (v) {
+      return String(v.name || "").toLowerCase().indexOf(pref[i]) >= 0;
+    })[0];
+    if (hit) return hit;
+  }
+  return fr.filter(function (v) { return /fr[-_]FR/i.test(v.lang || ""); })[0] || fr[0];
+}
+function asstSpeak(text, force) {
+  if (!asstVoiceSupported()) return;
+  if (!force && (!asstVoiceOn() || !asst.open)) return;
+  var clean = asstCleanSpeech(text);
+  if (!clean) return;
+  asstSpeakStop();
+  var token = asstVoiceToken;
+  var voice = asstPickVoice();
+  var parts = clean.match(/[^.!?…]+[.!?…]+["»)]?\s*|[^.!?…]+$/g) || [clean];
+  var chunks = [], cur = "";
+  parts.forEach(function (part) {
+    if ((cur + part).length > 190 && cur) { chunks.push(cur); cur = part; }
+    else cur += part;
+  });
+  if (cur.trim()) chunks.push(cur);
+  var panel = $("asstPanel");
+  chunks.forEach(function (chunk, idx) {
+    var u = new window.SpeechSynthesisUtterance(chunk.trim());
+    u.lang = "fr-FR"; u.rate = asstVoiceRate();
+    u.pitch = asstVoiceGender() === "homme" ? 0.85 : 1.05;
+    if (voice) u.voice = voice;
+    u.onstart = function () {
+      if (token === asstVoiceToken && panel) panel.classList.add("ai-speaking");
+    };
+    u.onend = u.onerror = function () {
+      if (token === asstVoiceToken && idx === chunks.length - 1 && panel) {
+        panel.classList.remove("ai-speaking");
+      }
+    };
+    try { window.speechSynthesis.speak(u); } catch (e) {}
+  });
+}
+if (asstVoiceSupported() && window.speechSynthesis.addEventListener) {
+  window.speechSynthesis.addEventListener("voiceschanged", function () { asstPickVoice(); });
+}
+
 function asstOpen() {
   if (!me) return;
   asstSyncVisibility();
@@ -13198,6 +13628,7 @@ function asstOpen() {
   $("asstPanel").classList.remove("hidden");
   $("aiFab").setAttribute("aria-expanded", "true");
   $("aiModeLine").textContent = asstModeLabel();
+  asstVoiceSyncBtn();
   if (!asst.greeted) {
     asst.greeted = true;
     var first = me.name ? String(me.name).trim().split(/\s+/)[0] : "";
@@ -13211,6 +13642,7 @@ function asstOpen() {
   asstScroll();
 }
 function asstClose() {
+  asstSpeakStop();
   asst.open = false;
   $("asstPanel").classList.add("hidden");
   $("aiFab").setAttribute("aria-expanded", "false");
@@ -13229,6 +13661,17 @@ function asstAddMsg(role, text, actions) {
   var div = document.createElement("div");
   div.className = "ai-msg " + (role === "me" ? "me" : "bot");
   div.innerHTML = asstFormat(text);
+  if (role !== "me" && asstVoiceSupported()) {
+    var listenRow = document.createElement("div");
+    listenRow.className = "ai-listen-row";
+    var listenBtn = document.createElement("button");
+    listenBtn.type = "button"; listenBtn.className = "ai-listen-btn";
+    listenBtn.textContent = "🔊 Écouter";
+    listenBtn.setAttribute("aria-label", "Écouter ce message à voix haute");
+    listenBtn.addEventListener("click", function () { asstSpeak(text, true); });
+    listenRow.appendChild(listenBtn);
+    div.appendChild(listenRow);
+  }
   if (actions && actions.length) {
     var row = document.createElement("div");
     row.className = "ai-actions";
@@ -13239,6 +13682,7 @@ function asstAddMsg(role, text, actions) {
       if (a.primary) b.className = "primary";
       b.addEventListener("click", function () {
         if (a.once) row.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+        asst.voiceReply = true;
         a.fn();
       });
       row.appendChild(b);
@@ -13247,6 +13691,7 @@ function asstAddMsg(role, text, actions) {
   }
   box.appendChild(div);
   asstScroll();
+  if (role !== "me" && asst.voiceReply) asstSpeak(text);
   return div;
 }
 function asstBot(text, actions) { return asstAddMsg("bot", text, actions); }
@@ -14322,6 +14767,8 @@ function asstSend(text) {
   text = String(text || "").trim();
   if (!text || asst.busy) return;
   if (!me) { toast("Connecte-toi d'abord à ton compte."); return; }
+  asstSpeakStop();
+  asst.voiceReply = true;
   asstAddMsg("me", text);
   asst.history.push({ role: "user", content: text });
   $("aiInput").value = "";
@@ -14334,11 +14781,40 @@ function asstSend(text) {
     if (asst.open) asstClose(); else asstOpen();
   });
   $("aiCloseBtn").addEventListener("click", asstClose);
+  var voiceBtn = $("aiVoiceBtn");
+  if (voiceBtn) voiceBtn.addEventListener("click", function () {
+    if (!asstVoiceSupported()) { toast("La voix n'est pas disponible sur cet appareil."); return; }
+    if (me) { me.aiVoice = !asstVoiceOn(); persist(); }
+    if (!asstVoiceOn()) asstSpeakStop();
+    asstVoiceSyncBtn();
+    toast(asstVoiceOn() ? "🔊 L'assistant parle à voix haute." : "🔇 Voix de l'assistant coupée.");
+    if (asstVoiceOn()) asstSpeak("D'accord, je parle à voix haute.", true);
+  });
   $("aiClearBtn").addEventListener("click", function () {
+    asstSpeakStop();
+    asst.voiceReply = false;
     asst.history = []; asst.pending = null; asst.greeted = false;
     $("aiMessages").innerHTML = "";
     asstOpen();
   });
+  var genderSel = $("aiVoiceGender");
+  if (genderSel) genderSel.addEventListener("change", function () {
+    if (me) { me.aiVoiceGender = genderSel.value === "homme" ? "homme" : "femme"; persist(); }
+    asstVoiceSyncBtn();
+    if (asstVoiceOn()) asstSpeak("Bonjour, voici ma voix.", true);
+  });
+  var rateInput = $("aiVoiceRate");
+  if (rateInput) {
+    rateInput.addEventListener("input", function () {
+      var rv = $("aiVoiceRateVal");
+      if (rv) rv.textContent = "×" + Number(rateInput.value).toFixed(2).replace(".", ",");
+    });
+    rateInput.addEventListener("change", function () {
+      if (me) { me.aiVoiceRate = Number(rateInput.value) || 1; persist(); }
+      asstVoiceSyncBtn();
+      if (asstVoiceOn()) asstSpeak("Voici ma vitesse d'élocution.", true);
+    });
+  }
   var openBtn = $("aiOpenBtn");
   if (openBtn) openBtn.addEventListener("click", asstOpen);
   $("asstForm").addEventListener("submit", function (ev) {
@@ -14448,27 +14924,47 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
 })();
 
 /* Petite pop-up patch notes de l'accueil : badge « Nouveau »,
-   dépliable / repliable, remplie avec la dernière entrée du
-   journal des mises à jour (CHANGELOG), donc toujours à jour. */
+   dépliable / repliable. Elle contient TOUT l'historique du
+   journal des mises à jour (CHANGELOG), de la dernière version
+   jusqu'à la création du site : on fait défiler vers le bas
+   dans la pop-up pour remonter le temps. Toujours à jour,
+   car remplie depuis le journal à chaque ouverture du site. */
 (function () {
   var box = document.getElementById("landingPatch");
   var btn = document.getElementById("landingPatchBtn");
+  var body = document.getElementById("landingPatchBody");
+  var history = document.getElementById("landingPatchHistory");
   if (!box || !btn) return;
-  var entry = (typeof CHANGELOG !== "undefined" && CHANGELOG && CHANGELOG[0]) || null;
-  if (entry) {
-    var d = document.getElementById("landingPatchDate");
-    var t = document.getElementById("landingPatchTitle");
-    var ul = document.getElementById("landingPatchList");
-    if (d) d.textContent = "Mise à jour du " + (typeof fmtDateFr === "function"
-      ? fmtDateFr(new Date(entry.date + "T12:00:00").getTime()) : entry.date);
-    if (t) t.textContent = entry.title;
-    if (ul) ul.innerHTML = entry.changes.map(function (c) {
-      var li = document.createElement("li"); li.textContent = c; return li.outerHTML;
-    }).join("");
+  var entries = (typeof CHANGELOG !== "undefined" && CHANGELOG) || [];
+  if (history && entries.length) {
+    history.textContent = "";
+    entries.forEach(function (entry) {
+      var section = document.createElement("section");
+      section.className = "landing-patch-entry";
+      var d = document.createElement("p");
+      d.className = "landing-patch-date";
+      d.textContent = "Mise à jour du " + (typeof fmtDateFr === "function"
+        ? fmtDateFr(new Date(entry.date + "T12:00:00").getTime()) : entry.date);
+      var title = document.createElement("h2");
+      title.className = "landing-patch-title font-display";
+      title.textContent = entry.title;
+      var ul = document.createElement("ul");
+      ul.className = "landing-patch-list";
+      (entry.changes || []).forEach(function (c) {
+        var li = document.createElement("li");
+        li.textContent = c;
+        ul.appendChild(li);
+      });
+      section.appendChild(d);
+      section.appendChild(title);
+      section.appendChild(ul);
+      history.appendChild(section);
+    });
   }
   btn.addEventListener("click", function () {
     var open = box.classList.toggle("is-open");
     btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && body) body.scrollTop = 0;
   });
 })();
 
@@ -14494,7 +14990,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ev.stopPropagation();
       qr.classList.remove("is-open");
       qr.setAttribute("aria-expanded", "false");
-      close.blur();
+      close.blur(); qr.blur();
     });
   }
 })();
