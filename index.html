@@ -679,6 +679,34 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
   display:inline-block;margin-top:.55rem;border-radius:999px;padding:.18rem .65rem;
   background:var(--surface2);border:1.5px solid var(--border);font-weight:800;font-size:.82rem;
 }
+/* ---------- Page d'accueil séparée (avant la carte et la connexion) ---------- */
+#landingScreen{min-height:100dvh}
+.landing-wrap{max-width:1100px;margin:0 auto;padding:0 .9rem 2.6rem}
+.landing-hero{
+  text-align:center;padding:2.8rem 1.1rem 1.6rem;margin:.9rem 0 0;border:2px solid var(--border);
+  border-radius:22px;background:linear-gradient(180deg,var(--accent-soft) 0%,var(--surface) 100%);
+}
+.landing-hero .landing-kicker{font-weight:800;color:var(--accent);margin:0}
+.landing-hero h1{font-size:clamp(2.4rem,8vw,4rem);line-height:1.05;margin:.25rem 0 .5rem}
+.landing-hero p.landing-lead{color:var(--dim);line-height:1.65;max-width:46rem;margin:.3rem auto;font-size:1.05rem}
+.landing-actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;align-items:center;margin:1.25rem auto .4rem;max-width:44rem}
+.landing-login-btn{
+  border:none;border-radius:999px;padding:.85rem 1.9rem;font-weight:900;font-size:1.08rem;min-height:3.4rem;
+  background:var(--btn);color:var(--btn-text);box-shadow:0 6px 18px rgba(37,99,235,.35);
+}
+.landing-login-btn:active{transform:scale(.98)}
+.landing-google{flex:1 1 280px;max-width:340px}
+#landingGoogleBtnBox{display:flex;justify-content:center;min-height:44px}
+.landing-hello{font-weight:800;margin:.7rem 0 0}
+.landing-note{color:var(--dim);line-height:1.55;max-width:44rem;margin:.8rem auto 0;font-size:.95rem}
+.landing-pages-title{font-size:1.45rem;margin:1.5rem 0 .2rem}
+.landing-privacy{text-align:center;margin-top:1.2rem}
+.auth-back-row{text-align:left;margin-bottom:.4rem}
+@media (max-width:720px){
+  .landing-hero{padding:1.9rem .9rem 1.2rem}
+  .landing-actions{flex-direction:column;align-items:stretch}
+  .landing-google{max-width:none}
+}
 @media (max-width:720px){
   .home-hero{padding:1.4rem .9rem 1.1rem}
   .home-card{padding:1rem}
@@ -754,13 +782,83 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
       <h2>8. Modification de ces règles</h2>
       <p>Ces règles peuvent évoluer avec le portail. La version affichée sur cette page est celle qui s'applique, avec sa date de mise à jour en haut de la page.</p>
 
-      <p class="privacy-back"><a class="btn" id="privacyBackLink" href="#connexion">← Retour à la connexion</a></p>
+      <p class="privacy-back"><a class="btn" id="privacyBackLink" href="#accueil">← Retour à l'accueil</a></p>
     </article>
   </div>
 </div>
 
+<!-- ===================== PAGE D'ACCUEIL SÉPARÉE (avant la carte et la connexion) ===================== -->
+<div id="landingScreen">
+  <div class="landing-wrap">
+    <div class="landing-hero">
+      <p class="landing-kicker">Hauts-de-France · Stage de moniteur-éducateur</p>
+      <h1 class="font-display">Portail <span>ME</span></h1>
+      <p class="landing-lead">Le Portail ME t'aide à trouver ton stage de moniteur-éducateur dans les Hauts-de-France : tous les établissements sociaux et médico-sociaux de la région sur une carte interactive, une fiche détaillée pour chacun, et ton suivi de candidatures personnel, avec tes dates de stage au même endroit.</p>
+      <div class="counters home-stats">
+        <div class="counter"><b id="landingCountTotal">–</b><span>Établissements au total</span><div class="bar" style="background:var(--btn)"></div></div>
+        <div class="counter"><b id="landingCountHandicap" style="color:#7c3aed">–</b><span>● Handicap</span><div class="bar" style="background:#7c3aed"></div></div>
+        <div class="counter"><b id="landingCountEnfance" style="color:#dc2626">–</b><span>● Protection de l'enfance</span><div class="bar" style="background:#dc2626"></div></div>
+        <div class="counter"><b id="landingCountAutres" style="color:#64748b">–</b><span>● Autres secteurs</span><div class="bar" style="background:#64748b"></div></div>
+      </div>
+      <div class="landing-actions">
+        <button type="button" class="landing-login-btn" id="landingLoginBtn">Se connecter</button>
+        <div class="landing-google">
+          <button type="button" class="g-btn" id="landingGoogleBtn">
+            <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+            Se connecter avec Google
+          </button>
+          <div id="landingGoogleBtnBox" class="hidden"></div>
+        </div>
+      </div>
+      <div class="google-msg hidden" id="landingGoogleMsg" role="alert"></div>
+      <p class="landing-hello hidden" id="landingHello"></p>
+      <p class="landing-note">Choisis une page ci-dessous pour entrer dans le portail : si tu n'es pas encore connecté, on te demandera de te connecter, puis tu arriveras directement sur la page choisie.</p>
+    </div>
+
+    <h2 class="font-display landing-pages-title">Les pages du portail</h2>
+    <div class="home-cards">
+      <button type="button" class="home-card landing-card" data-go="carte">
+        <span class="home-ico" aria-hidden="true">🗺</span>
+        <span class="home-txt"><h3>Carte interactive</h3><p>Vois tous les établissements sur la carte des Hauts-de-France, en Plan ou en Satellite. Zoome, filtre par secteur, et touche un point pour ouvrir sa fiche.</p></span>
+        <span class="home-go" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="home-card landing-card" data-go="etablissements">
+        <span class="home-ico" style="background:#7c3aed" aria-hidden="true">🏢</span>
+        <span class="home-txt"><h3>Établissements</h3><p>Le catalogue complet en liste, filtrable par secteur, département et type, avec recherche par nom, ville ou association.</p></span>
+        <span class="home-go" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="home-card landing-card" data-go="hautsdefrance">
+        <span class="home-ico" style="background:#0369a1" aria-hidden="true">📊</span>
+        <span class="home-txt"><h3>Hauts-de-France en chiffres</h3><p>Les grands chiffres de la région par secteur et par département, et les listes IME, MECS, AEMO et PJJ, cliquables vers la carte.</p></span>
+        <span class="home-go" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="home-card landing-card" data-go="suivi">
+        <span class="home-ico" style="background:#15803d" aria-hidden="true">🎯</span>
+        <span class="home-txt"><h3>Mon suivi des candidatures</h3><p>Tes établissements suivis, tes statuts, favoris, rendez-vous et relances à prévoir, avec les compteurs de ta recherche de stage.</p></span>
+        <span class="home-go" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="home-card landing-card" data-go="refus">
+        <span class="home-ico" style="background:#dc2626" aria-hidden="true">✕</span>
+        <span class="home-txt"><h3>Refus de stage</h3><p>Les établissements qui t'ont répondu non, en rouge et barrés, pour garder une vue claire de ta recherche.</p></span>
+        <span class="home-go" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="home-card landing-card" data-go="calendrier">
+        <span class="home-ico" style="background:#1d4ed8" aria-hidden="true">📅</span>
+        <span class="home-txt"><h3>Calendrier</h3><p>Tes dates de stage APRADIS, tes rendez-vous et le PDF de ton calendrier, repris automatiquement dans tes mails de candidature.</p></span>
+        <span class="home-go" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="home-card landing-card" data-go="parametres">
+        <span class="home-ico" style="background:#334155" aria-hidden="true">⚙</span>
+        <span class="home-txt"><h3>Paramètres</h3><p>Ton compte, ton profil et ton avatar, tes lieux de départ, le thème jour / nuit, les rappels, l'IA et tes sauvegardes.</p></span>
+        <span class="home-go" aria-hidden="true">→</span>
+      </button>
+    </div>
+    <p class="landing-privacy"><a href="#confidentialite">Règles de confidentialité du Portail ME</a></p>
+  </div>
+</div>
+
 <!-- ===================== CONNEXION / CRÉATION DE COMPTE ===================== -->
-<div id="authScreen">
+<div id="authScreen" class="hidden">
   <div class="auth-hero">
     <h1 class="font-display">Portail <span>ME</span></h1>
     <p>La carte des établissements sociaux et médico-sociaux des Hauts-de-France, pour trouver ton stage de moniteur-éducateur.</p>
@@ -768,6 +866,8 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
   </div>
   <div class="auth-wrap">
     <div class="auth-card">
+      <div class="auth-back-row"><button type="button" class="linklike" id="authBackHome">← Retour à l'accueil</button></div>
+      <p class="auth-note hidden" id="authPendingNote" style="margin:0 0 .8rem;font-weight:800"></p>
       <div class="google-zone">
         <button type="button" class="g-btn" id="googleBtn">
           <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
@@ -1661,7 +1761,17 @@ function buildSiteSource() {
   function q(sel) { return root.querySelector(sel); }
   function qa(sel) { return root.querySelectorAll(sel); }
   root.setAttribute("data-theme", "dark");
-  var auth = q("#authScreen"); if (auth) auth.classList.remove("hidden");
+  var landing = q("#landingScreen"); if (landing) landing.classList.remove("hidden");
+  var auth = q("#authScreen"); if (auth) auth.classList.add("hidden");
+  ["#landingCountTotal", "#landingCountHandicap", "#landingCountEnfance", "#landingCountAutres"].forEach(function (sel) {
+    var el = q(sel); if (el) el.textContent = "–";
+  });
+  var lhello = q("#landingHello"); if (lhello) { lhello.textContent = ""; lhello.classList.add("hidden"); }
+  var llogin = q("#landingLoginBtn"); if (llogin) llogin.textContent = "Se connecter";
+  var lgbox = q("#landingGoogleBtnBox"); if (lgbox) { lgbox.innerHTML = ""; lgbox.classList.add("hidden"); }
+  var lgbtn = q("#landingGoogleBtn"); if (lgbtn) lgbtn.classList.remove("hidden");
+  var lgmsg = q("#landingGoogleMsg"); if (lgmsg) { lgmsg.classList.add("hidden"); lgmsg.textContent = ""; }
+  var apn = q("#authPendingNote"); if (apn) { apn.classList.add("hidden"); apn.textContent = ""; }
   var priv = q("#privacyScreen"); if (priv) priv.classList.add("hidden");
   var app = q("#app"); if (app) app.classList.add("hidden");
   var login = q("#loginForm"); if (login) login.classList.remove("hidden");
@@ -1765,6 +1875,7 @@ var filtered = ETABS.slice();
 var listShown = 80;
 var selected = null; /* établissement ouvert en fiche */
 var currentView = "accueil";
+var pendingView = null; /* page choisie sur l'accueil séparé, ouverte après connexion */
 
 function applyFilters() {
   var q = norm(filters.q).trim();
@@ -2863,8 +2974,87 @@ function switchView(view) {
 document.querySelectorAll("nav.tabs button").forEach(function (b) {
   b.addEventListener("click", function () { switchView(b.getAttribute("data-view")); });
 });
-document.querySelectorAll(".home-card[data-go]").forEach(function (card) {
+document.querySelectorAll(".home-card[data-go]:not(.landing-card)").forEach(function (card) {
   card.addEventListener("click", function () { switchView(card.getAttribute("data-go")); });
+});
+
+/* Page d'accueil séparée : première page du site, avant la carte et
+   avant la connexion. Cliquer une page amène à la connexion si la
+   personne n'est pas connectée, puis directement à la page choisie ;
+   si un compte est déjà connecté sur cet appareil, on y va direct. */
+var VIEW_LABELS = { accueil: "l'accueil", carte: "la carte interactive", etablissements: "les Établissements",
+  hautsdefrance: "les Hauts-de-France en chiffres", suivi: "Mon suivi des candidatures",
+  refus: "les Refus de stage", calendrier: "le Calendrier", parametres: "les Paramètres" };
+function sessionAccount() {
+  if (!store.session) return null;
+  return store.accounts.filter(function (a) { return a.id === store.session; })[0] || null;
+}
+function renderLanding() {
+  var counts = { handicap: 0, enfance: 0, autres: 0 };
+  ETABS.forEach(function (e) { counts[e.sector]++; });
+  $("landingCountTotal").textContent = ETABS.length.toLocaleString("fr-FR");
+  $("landingCountHandicap").textContent = counts.handicap.toLocaleString("fr-FR");
+  $("landingCountEnfance").textContent = counts.enfance.toLocaleString("fr-FR");
+  $("landingCountAutres").textContent = counts.autres.toLocaleString("fr-FR");
+  var acc = me || sessionAccount();
+  var hello = $("landingHello");
+  if (acc) {
+    var first = acc.name ? String(acc.name).trim().split(/\s+/)[0] : "";
+    hello.textContent = "Bon retour" + (first ? ", " + first : "") + " 👋 Tu es déjà connecté sur cet appareil : choisis une page, tu y arriveras directement.";
+    hello.classList.remove("hidden");
+    $("landingLoginBtn").textContent = "Entrer dans le portail";
+  } else {
+    hello.textContent = "";
+    hello.classList.add("hidden");
+    $("landingLoginBtn").textContent = "Se connecter";
+  }
+}
+function showLanding() {
+  $("authScreen").classList.add("hidden");
+  $("privacyScreen").classList.add("hidden");
+  $("app").classList.add("hidden");
+  $("landingScreen").classList.remove("hidden");
+  renderLanding();
+  window.scrollTo({ top: 0 });
+}
+function showAuth() {
+  $("landingScreen").classList.add("hidden");
+  $("privacyScreen").classList.add("hidden");
+  $("app").classList.add("hidden");
+  $("authScreen").classList.remove("hidden");
+  setAuthTab(false);
+  var note = $("authPendingNote");
+  if (pendingView && pendingView !== "accueil") {
+    note.textContent = "Connecte-toi pour ouvrir " + (VIEW_LABELS[pendingView] || "cette page") + " : tu y arriveras directement après la connexion.";
+    note.classList.remove("hidden");
+  } else {
+    note.textContent = "";
+    note.classList.add("hidden");
+  }
+  window.scrollTo({ top: 0 });
+}
+function goToPage(view) {
+  if (me) {
+    $("landingScreen").classList.add("hidden");
+    $("authScreen").classList.add("hidden");
+    $("privacyScreen").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    switchView(view);
+    return;
+  }
+  var acc = sessionAccount();
+  pendingView = view;
+  if (acc) { me = ensureAccount(acc); enterApp(); return; }
+  showAuth();
+}
+document.querySelectorAll(".landing-card[data-go]").forEach(function (card) {
+  card.addEventListener("click", function () { goToPage(card.getAttribute("data-go")); });
+});
+$("landingLoginBtn").addEventListener("click", function () { goToPage("accueil"); });
+$("authBackHome").addEventListener("click", function () {
+  pendingView = null;
+  if (location.hash) location.hash = "accueil";
+  showLanding();
 });
 $("homeBtn").addEventListener("click", function () {
   closeFicheSilent();
@@ -3119,10 +3309,8 @@ function doLogout() {
   closeConfirm();
   store.session = null; saveStore();
   closeFicheSilent();
-  $("app").classList.add("hidden");
-  $("privacyScreen").classList.add("hidden");
-  $("authScreen").classList.remove("hidden");
-  setAuthTab(false);
+  pendingView = null;
+  showLanding();
   applyTheme("dark");
   window.scrollTo({ top: 0 });
 }
@@ -3206,6 +3394,7 @@ function enterApp() {
   me.lastLogin = Date.now();
   persist();
   maybeAutoBackup();
+  $("landingScreen").classList.add("hidden");
   $("authScreen").classList.add("hidden");
   $("privacyScreen").classList.add("hidden");
   $("app").classList.remove("hidden");
@@ -3217,10 +3406,14 @@ function enterApp() {
   renderRefus();
   renderReport();
   renderCalendar();
-  switchView("accueil");
+  var chosenView = pendingView && VIEWS.indexOf(pendingView) !== -1 ? pendingView : "accueil";
+  pendingView = null;
+  switchView(chosenView);
   if (map) setTimeout(function () { map.invalidateSize(); renderMarkers(); }, 120);
   renderReminders();
-  maybeStartTutorial();
+  /* Page choisie depuis l'accueil : on y arrive directement, le
+     tutoriel attendra une prochaine connexion sans page choisie. */
+  if (chosenView === "accueil") maybeStartTutorial();
   setTimeout(maybeShowPatchNote, me.tutorialDone ? 700 : 1500);
 }
 
@@ -3332,6 +3525,7 @@ function handleGoogleCredential(response) {
   me = acc;
   store.session = acc.id; saveStore();
   googleMessage(null);
+  landingGoogleMessage(null);
   toast(isNew ? "Compte créé avec Google, bienvenue " + me.name + " 🎉" : "Bon retour, " + me.name + " 👋");
   enterApp();
 }
@@ -3353,7 +3547,35 @@ function initGoogle() {
   box.classList.remove("hidden");
   $("googleBtn").classList.add("hidden");
   $("googleSetup").classList.add("hidden");
+  var lbox = $("landingGoogleBtnBox");
+  lbox.innerHTML = "";
+  google.accounts.id.renderButton(lbox, {
+    type: "standard", theme: "outline", size: "large",
+    text: "signin_with", shape: "pill", logo_alignment: "left",
+    width: 320, locale: "fr"
+  });
+  lbox.classList.remove("hidden");
+  $("landingGoogleBtn").classList.add("hidden");
 }
+function landingGoogleMessage(msg) {
+  var box = $("landingGoogleMsg");
+  if (!msg) { box.classList.add("hidden"); box.textContent = ""; return; }
+  box.textContent = msg;
+  box.classList.remove("hidden");
+}
+$("landingGoogleBtn").addEventListener("click", function () {
+  if (me || sessionAccount()) { goToPage("accueil"); return; }
+  if (!googleConfigured()) {
+    landingGoogleMessage("La connexion Google n'est pas encore activée sur ce site. En attendant, connecte-toi ou crée ton compte sur cet appareil avec le bouton « Se connecter ».");
+    return;
+  }
+  if (window.google && google.accounts && google.accounts.id) {
+    initGoogle();
+    landingGoogleMessage("Choisis ton compte Google avec le bouton ci-dessus.");
+  } else {
+    landingGoogleMessage("Le service Google n'a pas pu se charger (réseau ?). Réessaie dans un instant, ou connecte-toi avec le bouton « Se connecter ».");
+  }
+});
 window.__initGoogle = initGoogle;
 $("googleBtn").addEventListener("click", function () {
   if (!googleConfigured()) {
@@ -3711,7 +3933,7 @@ document.addEventListener("keydown", function (ev) {
    serveur. Ce qui demandait un serveur (lecture automatique des
    mails Gmail, synchronisation Google Agenda) est remplacé par
    l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-page-accueil";
+var PORTAL_VERSION = "2026-12-11-accueil-separe";
 var VIEWS = ["accueil", "carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -4828,6 +5050,11 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Page d'accueil séparée, avant la carte et la connexion",
+    changes: [
+      "Le site s'ouvre maintenant d'abord sur une vraie page d'accueil, séparée de la carte : présentation du Portail ME pour trouver un stage de moniteur-éducateur dans les Hauts-de-France, compteurs principaux, boutons bien visibles « Se connecter » et « Se connecter avec Google », et les entrées vers chaque page, en commençant par la carte interactive, puis Établissements, Hauts-de-France en chiffres, Mon suivi, Refus de stage, Calendrier et Paramètres.",
+      "Cliquer sur la carte interactive ou une autre page amène à la connexion si tu n'es pas connecté, puis directement à la page choisie une fois connecté. Si ton compte est déjà connecté sur cet appareil, tu arrives directement sur la page choisie. La page d'accueil interne après connexion, l'onglet Accueil et le bouton Retour à l'accueil restent comme avant, et tout le reste est inchangé."
+    ] },
   { date: "2026-12-11", title: "Nouvelle page d'accueil",
     changes: [
       "Après la connexion, tu arrives sur une vraie page d'accueil : elle présente le Portail ME, affiche les compteurs principaux (total, handicap, protection de l'enfance et autres secteurs), puis de grandes cartes cliquables vers chaque page — carte interactive, Établissements, Hauts-de-France en chiffres, Mon suivi des candidatures, Refus de stage, Calendrier et Paramètres. Les cartes Mon suivi et Refus de stage montrent aussi tes compteurs personnels.",
@@ -5424,36 +5651,37 @@ function normalizedHash() {
   return location.hash.replace(/\/+$/, "").toLowerCase();
 }
 function applyHashRoute() {
-  if (normalizedHash() === "#confidentialite") {
+  var hash = normalizedHash();
+  if (hash === "#confidentialite") {
+    $("landingScreen").classList.add("hidden");
     $("authScreen").classList.add("hidden");
     $("app").classList.add("hidden");
     $("privacyScreen").classList.remove("hidden");
     var back = $("privacyBackLink");
     if (back) {
       if (me) { back.textContent = "← Retour au portail"; back.setAttribute("href", "#portail"); }
-      else { back.textContent = "← Retour à la connexion"; back.setAttribute("href", "#connexion"); }
+      else { back.textContent = "← Retour à l'accueil"; back.setAttribute("href", "#accueil"); }
     }
     window.scrollTo({ top: 0 });
-  } else if (!$("privacyScreen").classList.contains("hidden")) {
+  } else if (hash === "#connexion") {
+    /* Lien partagé / QR code : directement la page de connexion. */
+    pendingView = null;
+    showAuth();
+  } else if (hash === "#portail" && me) {
+    $("landingScreen").classList.add("hidden");
+    $("authScreen").classList.add("hidden");
     $("privacyScreen").classList.add("hidden");
-    if (me && normalizedHash() !== "#connexion") {
-      $("authScreen").classList.add("hidden");
-      $("app").classList.remove("hidden");
-      if (map) setTimeout(function () { map.invalidateSize(); renderMarkers(); }, 120);
-    } else {
-      $("app").classList.add("hidden");
-      $("authScreen").classList.remove("hidden");
-    }
+    $("app").classList.remove("hidden");
+    if (map) setTimeout(function () { map.invalidateSize(); renderMarkers(); }, 120);
     window.scrollTo({ top: 0 });
+  } else {
+    /* Accueil séparé d'abord, même si un compte est déjà connecté
+       sur cet appareil : la carte n'est plus la première page. */
+    showLanding();
   }
 }
 window.addEventListener("hashchange", applyHashRoute);
-if (normalizedHash() === "#confidentialite") {
-  applyHashRoute();
-} else if (store.session && normalizedHash() !== "#connexion") {
-  var acc = store.accounts.filter(function (a) { return a.id === store.session; })[0];
-  if (acc) { me = ensureAccount(acc); enterApp(); }
-}
+applyHashRoute();
 </script>
 </body>
 </html>
