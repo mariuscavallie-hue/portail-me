@@ -2159,6 +2159,22 @@ details.moodle-course>summary .mc-count{background:var(--pine)}
   .landing-entry:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.98)}
   .landing-entry-portal:hover{transform:translateY(-3px)}
 }
+/* QR code de partage à l'entrée : bien visible mais discret,
+   encart liquid glass sous les deux accès, adresse juste dessous. */
+.landing-qr{
+  width:fit-content;max-width:min(340px,92vw);margin:1.15rem auto 0;padding:.85rem 1rem .75rem;
+  text-align:center;border-radius:24px;color:var(--text);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass);
+  border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+}
+.landing-qr.hidden{display:none}
+.landing-qr-box{background:#ffffff;border-radius:14px;padding:8px;width:132px;margin:0 auto;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.landing-qr-box canvas{width:100%;height:auto;display:block}
+.landing-qr-label{margin:.55rem 0 0;font-weight:900;font-size:.95rem}
+.landing-qr-hint{margin:.15rem 0 0;color:var(--dim);font-size:.85rem;line-height:1.4}
+.landing-qr-url{margin:.35rem 0 0;font-weight:700;font-size:.8rem;word-break:break-all;line-height:1.45}
+@media (max-width:560px){.landing-qr-box{width:116px}.landing-qr{margin-top:1rem}}
 .landing-privacy{margin:1.3rem 0 .4rem}
 .landing-privacy a{
   display:inline-block;padding:.5rem 1rem;border-radius:999px;font-weight:700;text-decoration:none;
@@ -2297,7 +2313,7 @@ details.moodle-course>summary .mc-count{background:var(--pine)}
       <ul>
         <li>ton profil : nom, adresse e-mail, numéro de téléphone si tu le renseignes, photo ou avatar ;</li>
         <li>ton suivi de candidatures : statuts, favoris, priorités, notes, rendez-vous, relances, refus, historique des modifications, établissements ajoutés ou masqués ;</li>
-        <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (thème, rappels, sauvegardes, lien de partage du QR code si tu le modifies) ;</li>
+        <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (thème, rappels, sauvegardes, lien de partage du QR code si tu le modifies et affichage ou non de ce QR code sur la page d'accueil) ;</li>
         <li>tes cours, devoirs et échéances Moodle récupérés, si tu relies ton Moodle APRADIS ;</li>
         <li>les résultats d'un import Excel ou d'une analyse de mails de stage, si tu utilises ces options.</li>
       </ul>
@@ -2404,6 +2420,12 @@ details.moodle-course>summary .mc-count{background:var(--pine)}
           </span>
           <span class="landing-entry-chev" aria-hidden="true">›</span>
         </button>
+      </div>
+      <div class="landing-qr" id="landingQr">
+        <div class="landing-qr-box"><canvas id="landingQrCanvas" width="384" height="384" aria-label="QR code de partage de Mon Stage en carte"></canvas></div>
+        <p class="landing-qr-label">Partager le site</p>
+        <p class="landing-qr-hint">Fais scanner ce QR code pour ouvrir Mon Stage en carte</p>
+        <p class="landing-qr-url" id="landingQrUrl">https://mariuscavallie-hue.github.io/portail-me/#connexion</p>
       </div>
     </div>
 
@@ -2914,7 +2936,7 @@ details.moodle-course>summary .mc-count{background:var(--pine)}
         <details class="more">
           <summary>En savoir plus</summary>
           <div class="more-body">
-            <p>L'assistant t'aide dans le portail : chercher un établissement, filtrer, ouvrir une fiche, changer un statut, ajouter un rendez-vous, préparer une relance ou un mail, résumer ton suivi. Ces actions restent sur ton appareil, et les actions sensibles te demandent toujours confirmation.</p>
+            <p>L'assistant t'aide dans le portail : chercher un établissement, filtrer, ouvrir une fiche, changer un statut, ajouter un rendez-vous, préparer une relance ou un mail, résumer ton suivi, vérifier les doublons de points et supprimer les fiches personnelles en double après ta confirmation. Ces actions restent sur ton appareil, et les actions sensibles te demandent toujours confirmation.</p>
             <p>Pour tes questions générales, l'IA gratuite en ligne répond sans clé : seul le texte de ta question lui est envoyé. Si tu renseignes ta clé personnelle ci-dessous, c'est ton modèle choisi (GPT, Claude, Mistral, Gemini…) qui répond à la place, pour l'assistant, les mails, l'analyse de tes mails de stage et les avatars.</p>
             <p>Ta clé reste enregistrée uniquement sur cet appareil, affichée masquée, et ne part jamais dans le cloud. L'IA peut se tromper : relis toujours ce qu'elle génère avant de l'envoyer.</p>
           </div>
@@ -3083,11 +3105,12 @@ service cloud.firestore {
       </div>
       <div class="panel">
         <h3 class="font-display">Aide et partage</h3>
-        <p>Revois le tutoriel guidé quand tu veux, ou partage Mon Stage en carte à tes amis : par défaut, le QR code ouvre directement la page de connexion du site (https://mariuscavallie-hue.github.io/portail-me/#connexion) et chacun se connecte ensuite à son propre compte. Tu peux aussi modifier toi-même le lien du QR code dans la fenêtre Partager : le QR et l'adresse affichée se mettent à jour aussitôt.</p>
+        <p>Revois le tutoriel guidé quand tu veux, ou partage Mon Stage en carte à tes amis : par défaut, le QR code ouvre directement la page de connexion du site (https://mariuscavallie-hue.github.io/portail-me/#connexion) et chacun se connecte ensuite à son propre compte. Tu peux aussi modifier toi-même le lien du QR code dans la fenêtre Partager : le QR et l'adresse affichée se mettent à jour aussitôt. Le même QR code, avec la bonne adresse en dessous, peut s'afficher à l'entrée sur la page d'accueil du site : active ou désactive-le ci-dessous, ton choix est gardé dans ton compte.</p>
         <div class="row-btns">
           <button class="btn" type="button" id="tutoBtn2">🎓 Revoir le tutoriel</button>
           <button class="btn" type="button" id="shareBtn2">🔗 Partager Mon Stage en carte</button>
         </div>
+        <label class="check-line"><input type="checkbox" id="landingQrCheck"> Afficher le QR code de partage sur la page d'accueil</label>
       </div>
 
       <div class="panel">
@@ -3128,6 +3151,7 @@ service cloud.firestore {
       <input id="shareLinkInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://mariuscavallie-hue.github.io/portail-me/#connexion" aria-describedby="shareEditHint">
       <p class="share-edit-hint" id="shareEditHint">Modifie ce lien : le QR code et l'adresse ci-dessus se mettent à jour aussitôt, et ton lien est gardé dans ton compte.</p>
       <button type="button" class="btn share-reset hidden" id="shareResetBtn">↩ Remettre l'adresse du site</button>
+      <label class="check-line"><input type="checkbox" id="landingQrCheckModal"> Afficher aussi ce QR code sur la page d'accueil</label>
     </div>
     <div class="row-btns">
       <button type="button" class="btn" id="copyLinkBtn">📋 Copier le lien</button>
@@ -3392,15 +3416,80 @@ var UNIVERS_LABEL = {
   "personnes-agees": "Personnes âgées",
   "readaptation-sociale": "Réadaptation sociale"
 };
-var ETABS = RAW[3].map(function (r) {
+/* Nettoyage des fiches du catalogue (vérification complète des points) :
+   espaces en double ou en trop enlevés, texte parasite « Signaler une
+   erreur (function … adsbygoogle … » retiré des associations
+   gestionnaires, et corrections ponctuelles vérifiées ci-dessous
+   (nom collé à un numéro, adresse, points placés dans la mauvaise
+   ville). Aucune information n'est inventée : quand un téléphone ou
+   un e-mail manque, il est seulement repris d'un autre service de la
+   même adresse géré par la même association, quand il est unique. */
+function cleanFicheText(s) {
+  return String(s || "").replace(/\s+/g, " ").trim();
+}
+function cleanGestionnaire(s) {
+  return cleanFicheText(String(s || "").replace(/\s*Signaler une erreur[\s\S]*$/, ""));
+}
+var FICHE_CORRECTIONS = {
+  /* Nom collé au numéro de département / à une date dans la source. */
+  "590066445": { name: "PREVENTION SPECIALISEE FCP LOMME" },
+  "620035832": { name: "MECS TAÏSSIR TATIOS APPRENTIS AUTEUIL" },
+  /* « 1t Rue Prosper Merimee » : 1 ter, rue Prosper-Mérimée à Lens. */
+  "620104893": { address: "1 ter Rue Prosper Mérimée" },
+  /* Points placés loin de leur adresse, replacés sur l'adresse de la fiche. */
+  "800021495": { lat: 49.89469, lng: 2.29326 }, /* SAAD O2, Amiens (point à 44 km à l'est) */
+  "800018541": { lat: 49.90607, lng: 2.27051 }, /* 30 route d'Abbeville, Amiens (point vers Abbeville) */
+  "620107748": { lat: 50.27756, lng: 1.98782 }, /* 1 route d'Abbeville, Hesdin */
+  "590057253": { lat: 50.65191, lng: 2.9706 }   /* SESSAD Lino Ventura : même adresse que l'IME */
+};
+var seenFiness = {};
+var ETABS = RAW[3].filter(function (r) {
+  /* Vrai doublon de fiche : même numéro FINESS = même établissement,
+     on ne garde qu'une seule fiche. */
+  if (seenFiness[r[0]]) return false;
+  seenFiness[r[0]] = true;
+  return true;
+}).map(function (r) {
+  var fix = FICHE_CORRECTIONS[r[0]] || {};
   return {
-    finess: r[0], name: r[1], category: CATS[r[2]], univers: r[3], sector: sectorOf(r[3]),
-    gestionnaire: GESTS[r[4]], address: r[5], postal: r[6], commune: COMS[r[7]],
-    lat: r[8], lng: r[9], phone: r[10], email: r[11],
+    finess: r[0], name: fix.name || cleanFicheText(r[1]), category: CATS[r[2]], univers: r[3], sector: sectorOf(r[3]),
+    gestionnaire: cleanGestionnaire(GESTS[r[4]]), address: fix.address || cleanFicheText(r[5]),
+    postal: r[6], commune: cleanFicheText(COMS[r[7]]),
+    lat: fix.lat !== undefined ? fix.lat : r[8], lng: fix.lng !== undefined ? fix.lng : r[9],
+    phone: cleanFicheText(r[10]), email: cleanFicheText(r[11]).toLowerCase(),
     annuaire: "https://annuaire.action-sociale.org/?p=" + r[12] + "-" + r[0],
     dept: (r[6] || "").slice(0, 2)
   };
 });
+/* Compléments de fiches, sans rien inventer : téléphone ou e-mail
+   manquant repris du service de la même adresse et de la même
+   association quand un seul numéro / une seule adresse existe sur
+   le site ; association manquante reprise du service à la même
+   adresse exacte quand elle est unique. */
+(function completeFiches() {
+  var bySite = {}, byAddress = {};
+  ETABS.forEach(function (e) {
+    var site = e.lat + "," + e.lng + "|" + e.gestionnaire;
+    if (!bySite[site]) bySite[site] = { phones: {}, emails: {} };
+    if (e.phone) bySite[site].phones[e.phone] = true;
+    if (e.email) bySite[site].emails[e.email] = true;
+    var addr = e.lat + "," + e.lng + "|" + e.address.toLowerCase();
+    if (!byAddress[addr]) byAddress[addr] = {};
+    if (e.gestionnaire) byAddress[addr][e.gestionnaire] = true;
+  });
+  ETABS.forEach(function (e) {
+    var site = bySite[e.lat + "," + e.lng + "|" + e.gestionnaire];
+    if (site && e.gestionnaire) {
+      var phones = Object.keys(site.phones), emails = Object.keys(site.emails);
+      if (!e.phone && phones.length === 1) e.phone = phones[0];
+      if (!e.email && emails.length === 1) e.email = emails[0];
+    }
+    if (!e.gestionnaire && e.address) {
+      var gests = Object.keys(byAddress[e.lat + "," + e.lng + "|" + e.address.toLowerCase()] || {});
+      if (gests.length === 1) e.gestionnaire = gests[0];
+    }
+  });
+})();
 var BY_FINESS = {};
 ETABS.forEach(function (e) { BY_FINESS[e.finess] = e; });
 var STATUSES = [
@@ -3455,7 +3544,7 @@ function newAccount(name, email, pass) {
     departures: [], activeDeparture: null, states: {}, createdAt: Date.now(),
     tutorialDone: false, googleSub: null, picture: "", customs: [], hidden: {}, history: [],
     calendar: [], calDocs: [], backups: [], appointments: [], modeDefault: "automatique", reminderPos: "bas-droite",
-    remindersOn: true, mailConsent: "unknown", gmail: "", gcal: "", shareUrl: "", lastLogin: Date.now(),
+    remindersOn: true, mailConsent: "unknown", gmail: "", gcal: "", shareUrl: "", landingQr: true, lastLogin: Date.now(),
     mailAuto: { enabled: false, authorizedAt: null, lastCheckAt: null, lastError: "", lastSummary: "", processed: {} },
     mailUpdates: [],
     moodle: { url: "https://moodle.apradis.eu/", feedUrl: "", events: [], lastSyncAt: null, lastError: "", updatedAt: 0 },
@@ -3520,9 +3609,15 @@ function norm(s) {
   return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 function fmtPhone(p) {
-  var d = String(p || "").replace(/\D/g, "");
-  if (d.length === 10) return d.replace(/(\d{2})(?=\d)/g, "$1 ").trim();
-  return p || "";
+  return String(p || "").split("/").map(function (part) {
+    var d = part.replace(/\D/g, "");
+    if (d.length === 10) return d.replace(/(\d{2})(?=\d)/g, "$1 ").trim();
+    return part.trim();
+  }).filter(Boolean).join(" / ");
+}
+function phoneHref(p) {
+  /* Lien d'appel : premier numéro seulement, même si la fiche en donne deux. */
+  return String(p || "").split("/")[0].replace(/[^+0-9]/g, "");
 }
 var toastTimer = null;
 function toast(msg) {
@@ -3688,7 +3783,7 @@ var CLOUD_COLLECTIONS = ["departures", "customs", "calendar", "appointments",
   "history", "mailUpdates", "calDocs"];
 var CLOUD_SCALARS = ["name", "email", "phone", "formation", "theme", "picture",
   "googleSub", "activeDeparture", "modeDefault", "reminderPos", "remindersOn",
-  "mailConsent", "gmail", "gcal", "shareUrl", "mailAuto", "ai", "moodle", "tutorialDone", "lastSeenVersion"];
+  "mailConsent", "gmail", "gcal", "shareUrl", "landingQr", "mailAuto", "ai", "moodle", "tutorialDone", "lastSeenVersion"];
 var cloudState = {
   status: "waiting", message: "", uid: null, revision: "", chunkCount: 0,
   dirty: false, authReady: false, connecting: null, uploading: null,
@@ -3757,7 +3852,7 @@ function cloudPayloadFromAccount(acc) {
     reminderPos: acc.reminderPos || "bas-droite",
     remindersOn: acc.remindersOn !== false,
     mailConsent: acc.mailConsent || "unknown", gmail: acc.gmail || "", gcal: acc.gcal || "",
-    shareUrl: acc.shareUrl || "",
+    shareUrl: acc.shareUrl || "", landingQr: acc.landingQr !== false,
     mailAuto: acc.mailAuto || {}, mailUpdates: acc.mailUpdates || [],
     moodle: { url: (acc.moodle && acc.moodle.url) || "https://moodle.apradis.eu/",
       events: (acc.moodle && acc.moodle.events) || [],
@@ -4176,7 +4271,7 @@ function cloudApplyPayload(payload) {
    "createdAt", "lastLogin", "tutorialDone", "lastSeenVersion", "departures",
    "activeDeparture", "states", "customs", "hidden", "history", "calendar",
    "appointments", "modeDefault", "reminderPos", "remindersOn", "mailConsent",
-   "gmail", "gcal", "mailAuto", "mailUpdates", "moodle", "updatedAt", "fieldUpdatedAt",
+   "gmail", "gcal", "shareUrl", "landingQr", "mailAuto", "mailUpdates", "moodle", "updatedAt", "fieldUpdatedAt",
    "cloudTombstones"].forEach(function (field) {
     if (payload[field] !== undefined) me[field] = cloudClone(payload[field]);
   });
@@ -5291,7 +5386,7 @@ function openFiche(e, pan) {
   if (addr) html += "📍 " + esc(addr) + "<br>";
   if (dist !== null) html += "🧭 À environ <strong>" + dist.toFixed(dist < 10 ? 1 : 0).replace(".", ",") + " km</strong> de « " + esc(dep.name) + " » (à vol d'oiseau)<br>";
   if (!e.custom) html += "N° FINESS : " + esc(e.finess) + "<br>";
-  html += phone ? "☎ <a href='tel:" + esc(phone.replace(/[^+0-9]/g, "")) + "' id='fichePhoneLink'>" + esc(fmtPhone(phone)) + "</a><br>"
+  html += phone ? "☎ <a href='tel:" + esc(phoneHref(phone)) + "' id='fichePhoneLink'>" + esc(fmtPhone(phone)) + "</a><br>"
                 : "☎ Téléphone non renseigné<br>";
   html += email ? "✉ <a href='mailto:" + esc(email) + "'>" + esc(email) + "</a>" : "✉ E-mail non renseigné";
   if (st.mailContact && (st.mailContact.name || st.mailContact.email || st.mailContact.phone)) {
@@ -5315,7 +5410,7 @@ function openFiche(e, pan) {
   }
   /* Actions compactes, libellés courts en grille 2 colonnes (d'après la capture) */
   html += "<div class='fiche-actions fiche-quick'>";
-  if (phone) html += "<a class='btn qa qa-call' href='tel:" + esc(phone.replace(/[^+0-9]/g, "")) +
+  if (phone) html += "<a class='btn qa qa-call' href='tel:" + esc(phoneHref(phone)) +
     "' id='ficheCallBtn' aria-label='Appeler le " + esc(fmtPhone(phone)) + "' title='Appeler'>" +
     "<span class='qa-ico' aria-hidden='true'>📞</span><span class='qa-txt'>" + esc(fmtPhone(phone)) + "</span></a>";
   html += "<a class='btn qa' href='" + esc(gmapsDirUrl(e, dep)) + "' target='_blank' rel='noopener'" +
@@ -6050,6 +6145,7 @@ function renderLanding() {
     hello.classList.add("hidden");
     $("landingLoginSub").textContent = "Carte et suivi de candidatures";
   }
+  if (typeof renderLandingQr === "function") renderLandingQr();
 }
 function showLanding() {
   $("authScreen").classList.add("hidden");
@@ -6197,6 +6293,7 @@ function renderSettings() {
   $("modeDefaultSelect").value = me.modeDefault;
   $("reminderPosSelect").value = me.reminderPos;
   $("remindersOnCheck").checked = !!me.remindersOn;
+  if (typeof syncLandingQrChecks === "function") syncLandingQrChecks();
   renderAi();
   if (typeof renderMoodleSettings === "function") renderMoodleSettings();
   renderLinked();
@@ -6347,8 +6444,8 @@ $("exportBtn").addEventListener("click", function () {
       return { id: d.id, name: d.name, size: d.size, addedAt: d.addedAt, dataUrl: d.dataUrl };
     }),
     reglages: { modeDefault: me.modeDefault, reminderPos: me.reminderPos, remindersOn: me.remindersOn,
-      mailConsent: me.mailConsent, gmail: me.gmail, gcal: me.gcal,
-      mailAuto: me.mailAuto, mailUpdates: me.mailUpdates }
+      mailConsent: me.mailConsent, gmail: me.gmail, gcal: me.gcal, shareUrl: me.shareUrl,
+      landingQr: me.landingQr, mailAuto: me.mailAuto, mailUpdates: me.mailUpdates }
   }, null, 2), "application/json;charset=utf-8");
   toast("Suivi complet exporté ⬇ (ta clé API n'est jamais exportée)");
 });
@@ -6379,7 +6476,7 @@ $("importFile").addEventListener("change", function (ev) {
       if (data.profil.picture) me.picture = data.profil.picture;
     }
     if (data.reglages) {
-      ["modeDefault", "reminderPos", "remindersOn", "mailConsent", "gmail", "gcal", "mailAuto", "mailUpdates"].forEach(function (k) {
+      ["modeDefault", "reminderPos", "remindersOn", "mailConsent", "gmail", "gcal", "shareUrl", "landingQr", "mailAuto", "mailUpdates"].forEach(function (k) {
         if (data.reglages[k] !== undefined) me[k] = data.reglages[k];
       });
     }
@@ -6801,9 +6898,50 @@ function normalizeShareUrl(raw) {
     return u.href;
   } catch (e) { return ""; }
 }
-function shareUrl() {
-  var custom = normalizeShareUrl(me && me.shareUrl ? me.shareUrl : shareUrlOverride);
+function shareUrlFor(acc) {
+  var custom = normalizeShareUrl(acc && acc.shareUrl ? acc.shareUrl : (acc ? "" : shareUrlOverride));
   return custom || SHARE_DEFAULT_URL;
+}
+function shareUrl() {
+  return shareUrlFor(me);
+}
+/* QR code de partage à l'entrée, sur la page d'accueil : même lien
+   modifiable que dans Paramètres > Aide et partage > Partager, avec
+   la bonne adresse en dessous. Réglage activer / désactiver gardé
+   dans le compte (me.landingQr, activé par défaut) ; sans compte
+   connecté sur l'appareil, le QR de l'accueil utilise l'adresse du
+   site par défaut. */
+function landingQrAccount() {
+  return me || (typeof sessionAccount === "function" ? sessionAccount() : null);
+}
+function landingQrEnabled() {
+  var acc = landingQrAccount();
+  return !acc || acc.landingQr !== false;
+}
+function updateLandingQr(url) {
+  var box = $("landingQr");
+  if (!box) return;
+  var enabled = landingQrEnabled();
+  box.classList.toggle("hidden", !enabled);
+  if (!enabled) return;
+  try { drawQr($("landingQrCanvas"), url); } catch (e) { /* adresse affichée quand même */ }
+  $("landingQrUrl").textContent = url;
+}
+function renderLandingQr() {
+  updateLandingQr(shareUrlFor(landingQrAccount()));
+}
+function syncLandingQrChecks() {
+  var on = me ? me.landingQr !== false : landingQrEnabled();
+  ["landingQrCheck", "landingQrCheckModal"].forEach(function (id) {
+    var el = $(id);
+    if (el) el.checked = on;
+  });
+}
+function setLandingQr(on) {
+  if (me) { me.landingQr = !!on; persist(); }
+  syncLandingQrChecks();
+  renderLandingQr();
+  toast(on ? "QR code affiché sur la page d'accueil ✓" : "QR code de l'accueil masqué. Tu peux le réactiver ici quand tu veux.");
 }
 function setShareUrl(url) {
   /* url vide = retour à l'adresse par défaut du site. */
@@ -6814,6 +6952,7 @@ function refreshShareQr(url) {
   try { drawQr($("qrCanvas"), url); }
   catch (e) { return false; }
   $("shareUrl").textContent = url;
+  updateLandingQr(url);
   return true;
 }
 function shareHint(msg, invalid) {
@@ -6858,6 +6997,7 @@ function openShare() {
      ou l'adresse permanente du site par défaut. */
   var url = shareUrl();
   $("shareLinkInput").value = url;
+  syncLandingQrChecks();
   $("shareResetBtn").classList.toggle("hidden", url === SHARE_DEFAULT_URL);
   shareHint("Modifie ce lien : le QR code et l'adresse ci-dessus se mettent à jour aussitôt, et ton lien est gardé dans ton compte.", false);
   var warn = $("shareWarn");
@@ -6874,6 +7014,10 @@ function openShare() {
 }
 function closeShare() { $("shareModal").classList.add("hidden"); }
 $("shareBtn2").addEventListener("click", openShare);
+["landingQrCheck", "landingQrCheckModal"].forEach(function (id) {
+  var el = $(id);
+  if (el) el.addEventListener("change", function (ev) { setLandingQr(ev.target.checked); });
+});
 $("shareClose").addEventListener("click", closeShare);
 $("shareModal").addEventListener("click", function (ev) {
   if (ev.target === $("shareModal")) closeShare();
@@ -7021,7 +7165,7 @@ var TOUR_STEPS = [
   {
     target: "#settingsBtn", color: "#2563eb",
     title: "Partage avec tes amis 🔗",
-    text: "En haut, seulement l'essentiel : le bouton Accueil vers la page d'accueil du site, les quatre onglets Carte, Établissements, Mon suivi et Calendrier, et l'engrenage des Paramètres. Le partage (lien et QR code pour tes amis), le thème jour / nuit et ce tutoriel se trouvent dans les Paramètres.",
+    text: "En haut, seulement l'essentiel : le bouton Accueil vers la page d'accueil du site, les quatre onglets Carte, Établissements, Mon suivi et Calendrier, et l'engrenage des Paramètres. Le QR code de partage est aussi à l'entrée, sur la page d'accueil, avec l'adresse en dessous : tu peux l'activer ou le désactiver dans Paramètres, Aide et partage. Le partage (lien et QR code pour tes amis), le thème jour / nuit et ce tutoriel se trouvent dans les Paramètres.",
     cheer: "Dernière étape, tu as tout compris ! 🌈",
     prepare: function () { closeFicheSilent(); switchView("carte"); }
   }
@@ -7188,7 +7332,7 @@ document.addEventListener("keydown", function (ev) {
    l'autorisation Google de l'utilisateur (lecture seule) quand
    il l'active ; la synchronisation Google Agenda est remplacée
    par l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-qr-modifiable";
+var PORTAL_VERSION = "2026-12-11-doublons-qr-accueil";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -7210,6 +7354,7 @@ function ensureAccount(acc) {
   if (!acc.mailConsent) acc.mailConsent = "unknown";
   if (acc.gmail === undefined) acc.gmail = "";
   if (acc.shareUrl === undefined) acc.shareUrl = "";
+  if (acc.landingQr === undefined) acc.landingQr = true;
   if (acc.gcal === undefined) acc.gcal = "";
   if (!acc.mailAuto || typeof acc.mailAuto !== "object") {
     acc.mailAuto = { enabled: false, authorizedAt: null, lastCheckAt: null,
@@ -7388,24 +7533,58 @@ function setReportFilter(key, goMap) {
   if (goMap && reportFilter) switchView("carte");
 }
 
-/* ---- Doublons : un seul point par adresse, une fiche par établissement ---- */
-function groupKeyOf(e) {
+/* ---- Doublons de points : un seul point par lieu, une fiche par établissement ----
+   Vérification de tous les points : des établissements au même endroit
+   pouvaient former plusieurs points superposés quand l'adresse était
+   écrite différemment (« 2 rue… » / « 2 avenue… », code postal CEDEX,
+   prénom de rue présent ou non). On regroupe donc les fiches qui
+   partagent la même adresse (texte + code postal) OU exactement les
+   mêmes coordonnées : un seul point avec le nombre d'établissements,
+   et chaque service garde sa fiche et son suivi propres. */
+function pointKeysOf(e) {
+  var keys = [];
   var a = norm(e.address || "").replace(/[^a-z0-9]/g, "");
-  if (a && e.postal) return "a:" + a + "|" + e.postal;
-  return "c:" + e.lat.toFixed(5) + "," + e.lng.toFixed(5);
+  if (a && e.postal) keys.push("a:" + a + "|" + e.postal);
+  if (isFinite(e.lat) && isFinite(e.lng) && (e.lat || e.lng)) {
+    keys.push("c:" + Number(e.lat).toFixed(5) + "," + Number(e.lng).toFixed(5));
+  }
+  if (!keys.length) keys.push("f:" + e.finess);
+  return keys;
+}
+function groupEtabs(list) {
+  var parent = list.map(function (_, i) { return i; });
+  function find(x) {
+    while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+    return x;
+  }
+  var firstByKey = {};
+  list.forEach(function (e, i) {
+    pointKeysOf(e).forEach(function (k) {
+      if (firstByKey[k] === undefined) firstByKey[k] = i;
+      else {
+        var ra = find(firstByKey[k]), rb = find(i);
+        if (ra !== rb) parent[rb] = ra;
+      }
+    });
+  });
+  var groups = {}, order = [];
+  list.forEach(function (e, i) {
+    var root = find(i);
+    if (!groups[root]) { groups[root] = []; order.push(root); }
+    groups[root].push(e);
+  });
+  return order.map(function (root) { return groups[root]; });
 }
 function groupFiltered() {
-  var groups = {}, order = [];
-  filtered.forEach(function (e) {
-    var k = groupKeyOf(e);
-    if (!groups[k]) { groups[k] = []; order.push(k); }
-    groups[k].push(e);
-  });
-  return order.map(function (k) { return groups[k]; });
+  return groupEtabs(filtered);
 }
 function sameAddressEtabs(e) {
-  var k = groupKeyOf(e);
-  return allEtabs().filter(function (x) { return groupKeyOf(x) === k && !isHidden(x); });
+  var visible = allEtabs().filter(function (x) { return !isHidden(x); });
+  var groups = groupEtabs(visible);
+  for (var i = 0; i < groups.length; i++) {
+    if (groups[i].some(function (x) { return x.finess === e.finess; })) return groups[i];
+  }
+  return [e];
 }
 function openGroup(group) {
   if (group.length === 1) { openFiche(group[0], false); return; }
@@ -11164,7 +11343,7 @@ function renderBackups() {
           var data = JSON.parse(JSON.stringify(b.data));
           ["name", "phone", "formation", "theme", "departures", "activeDeparture", "states",
            "customs", "hidden", "history", "calendar", "calDocs", "appointments", "ai", "modeDefault",
-           "reminderPos", "remindersOn", "mailConsent", "gmail", "gcal", "shareUrl", "mailAuto", "mailUpdates", "picture"].forEach(function (k) {
+           "reminderPos", "remindersOn", "mailConsent", "gmail", "gcal", "shareUrl", "landingQr", "mailAuto", "mailUpdates", "picture"].forEach(function (k) {
             if (data[k] !== undefined) me[k] = data[k];
           });
           ensureAccount(me);
@@ -11179,6 +11358,13 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Doublons supprimés, fiches corrigées et QR code sur l'accueil",
+    changes: [
+      "Tous les points ont été vérifiés un par un : les 4 391 établissements du catalogue ont chacun leur propre numéro FINESS, aucune fiche n'est en double exact. En revanche, 164 points en double superposés au même endroit ont été supprimés : quand l'adresse était écrite différemment (« 2 rue… » ou « 2 avenue… », code postal CEDEX…), plusieurs points se cachaient les uns derrière les autres. La carte passe de 3 729 à 3 565 points, un seul point par lieu avec le nombre d'établissements, et chaque service à la même adresse garde sa fiche et son suivi propres.",
+      "Les informations des fiches sont corrigées : texte parasite retiré de 16 associations gestionnaires, espaces en double nettoyés, deux noms recollés à un numéro réparés, une adresse « 1t » devenue « 1 ter », quatre points placés dans la mauvaise ville replacés sur leur adresse (dont le SESSAD Lino Ventura, à la même adresse que son IME), et les deux numéros de téléphone d'une fiche lilloise affichés proprement, l'appel partant sur le premier. Quand un téléphone (102 fiches) ou un e-mail (28 fiches) manquait, il est repris du service de la même adresse géré par la même association, seulement quand il est unique sur le site : rien n'est inventé.",
+      "L'assistant IA sait maintenant vérifier les doublons : demande-lui « Cherche les doublons », il regarde tous les points de ta carte sur ton appareil, te dit combien de points regroupent plusieurs services à la même adresse (ce ne sont pas des doublons), et si une fiche que tu as ajoutée fait double emploi avec une fiche existante, il te la montre et la supprime seulement après ta confirmation, en fusionnant ton suivi et tes rendez-vous sur la fiche gardée, avec annulation possible.",
+      "Le QR code de partage est maintenant aussi à l'entrée, sur la page d'accueil du site, bien visible mais discret sous les deux accès, avec la bonne adresse en dessous. Il utilise le même lien modifiable que dans Paramètres, Aide et partage, Partager : par défaut https://mariuscavallie-hue.github.io/portail-me/#connexion , directement sur la page de connexion. Tu peux activer ou désactiver son affichage sur l'accueil dans Paramètres, Aide et partage (ou dans la fenêtre Partager) : ton choix est gardé dans ton compte et synchronisé comme tes autres réglages. Les règles de confidentialité et les conditions mentionnent ce réglage."
+    ] },
   { date: "2026-12-11", title: "QR code de partage : lien modifiable par toi-même",
     changes: [
       "Dans Paramètres → Aide et partage → Partager, tu peux maintenant modifier toi-même le lien contenu dans le QR code : écris ou colle ton adresse dans le champ « Lien du QR code (modifiable) », et le QR code ainsi que l'adresse affichée juste en dessous se mettent à jour aussitôt, à chaque frappe. Le bouton Copier, le partage et le téléchargement du QR utilisent ce même lien.",
@@ -11445,9 +11631,9 @@ function renderTerms() {
     ["2. Fonctionnement au quotidien", "La carte et la liste montrent les mêmes établissements, filtrables par secteur, département, type et statut. Chaque fiche donne les coordonnées, le trajet depuis ton point de départ et tes actions de suivi : appeler, écrire, mettre un statut, un favori, une priorité, une note ou un rendez-vous."],
     ["3. Comptes, connexion Google et cloud", "Mon Stage en carte est multi-utilisateurs : chacun crée son compte, par la connexion Google ou par un compte e-mail. Les données sont toujours sauvegardées dans le navigateur de l'appareil. Si la synchronisation cloud Google Firebase est activée dans cette version, elles sont aussi synchronisées dans l'espace privé du compte pour être retrouvées sur ses différents appareils, avec une fusion qui garde les informations des deux côtés. Chaque compte ne peut accéder qu'à ses propres données. Sans cloud configuré, tout reste uniquement sur l'appareil, avec export puis import du suivi en secours."],
     ["4. Suivi de candidature et Moodle APRADIS", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Tu peux aussi importer ton tableau de suivi Excel ou CSV : l'analyse se fait sur l'appareil (ou avec ta propre clé d'IA si tu en as renseigné une), un résumé est montré avant application, et l'import peut être annulé. Ces données sont privées : aucun autre compte ne les voit, rien n'est partagé entre comptes, et la copie cloud éventuelle est réservée au compte par les règles de sécurité Firebase. Si tu relies ton Moodle APRADIS, aucun mot de passe Moodle n'est demandé ni stocké : tu colles ton lien personnel d'export iCal ou tu importes ton fichier .ics, le lien privé reste sur ton appareil, et tes cours, devoirs et échéances sont enregistrés dans ton compte seulement. Si tu actives l'analyse automatique de tes mails de stage, Mon Stage en carte lit en lecture seule, après ton autorisation Google explicite, tes mails récents liés aux stages pour mettre à jour ce suivi (statuts, rendez-vous, relances, refus, notes et contacts), avec pop-up, historique et annulation possible ; il n'envoie jamais de mail et l'accès est révocable à tout moment. Sans cette autorisation, aucun mail n'est lu et l'import manuel d'un mail reste possible."],
-    ["5. Assistant IA et mails générés par IA", "Mon Stage en carte intègre un assistant IA, gratuit par défaut et sans clé, qui peut agir dans le site (recherche, filtres, fiches, statuts et rendez-vous après ta confirmation, brouillons, résumé du suivi) sur ton appareil, et répondre à des questions générales via l'IA gratuite en ligne sans clé ou via ta propre clé d'IA externe si tu en enregistres une. Mon Stage en carte peut aussi générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé personnelle optionnelle). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie. De même, l'analyse automatique des mails peut se tromper d'établissement ou de statut : vérifie les mises à jour dans Mon suivi, où chacune peut être annulée."],
+    ["5. Assistant IA et mails générés par IA", "Mon Stage en carte intègre un assistant IA, gratuit par défaut et sans clé, qui peut agir dans le site (recherche, filtres, fiches, statuts et rendez-vous après ta confirmation, brouillons, résumé du suivi, vérification des doublons de points et suppression des fiches personnelles en double après ta confirmation) sur ton appareil, et répondre à des questions générales via l'IA gratuite en ligne sans clé ou via ta propre clé d'IA externe si tu en enregistres une. Mon Stage en carte peut aussi générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé personnelle optionnelle). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie. De même, l'analyse automatique des mails peut se tromper d'établissement ou de statut : vérifie les mises à jour dans Mon suivi, où chacune peut être annulée."],
     ["6. Rappels automatiques", "En mode automatique, Mon Stage en carte affiche des rappels quand une candidature reste sans réponse depuis quatorze jours. Ces rappels sont des aides-mémoire : ils ne contactent jamais un établissement à ta place."],
-    ["7. Invitation et QR code", "Tu peux inviter un ami avec un lien ou un QR code qui ouvrent directement Mon Stage en carte, sur sa page de connexion. Tu peux modifier toi-même le lien contenu dans le QR code dans la fenêtre Partager ; il est alors gardé dans ton compte, et tu peux revenir à l'adresse du site à tout moment. L'ami crée son propre compte : tes données et les siennes restent totalement séparées."],
+    ["7. Invitation et QR code", "Tu peux inviter un ami avec un lien ou un QR code qui ouvrent directement Mon Stage en carte, sur sa page de connexion. Le QR code de partage peut aussi s'afficher sur la page d'accueil du site, avec l'adresse en dessous ; tu peux activer ou désactiver cet affichage dans Paramètres, Aide et partage, et ton choix est gardé dans ton compte. Tu peux modifier toi-même le lien contenu dans le QR code dans la fenêtre Partager ; il est alors gardé dans ton compte, et tu peux revenir à l'adresse du site à tout moment. L'ami crée son propre compte : tes données et les siennes restent totalement séparées."],
     ["8. Exactitude et responsabilités", "Les informations d'établissements viennent de l'Annuaire de l'action sociale et de FINESS : données à titre indicatif, elles peuvent contenir des erreurs ou des retards de mise à jour. Vérifie les coordonnées auprès de l'établissement. Mon Stage en carte ne garantit pas l'obtention d'un stage ; chaque utilisateur reste responsable de ses candidatures."],
     ["9. Données personnelles et RGPD", "Les données de chaque compte (profil, suivi, favoris, notes, rendez-vous, réglages) servent uniquement au fonctionnement de Mon Stage en carte : sauvegarde sur l'appareil et, si le cloud Firebase est activé, synchronisation dans l'espace privé du compte. La clé API d'IA personnelle ne part jamais dans le cloud. Tu as un droit d'accès, de rectification et de suppression de tes données personnelles, à tout moment, depuis les Paramètres."],
     ["10. Sauvegardes et synchronisation", "Mon Stage en carte sauvegarde automatiquement les données de chaque compte sur l'appareil (au plus une fois par jour), à la demande, et avant chaque restauration ou fusion cloud importante. Ces sauvegardes locales sont privées et propres au compte. La synchronisation cloud, quand elle est activée, envoie les modifications vers l'espace privé du compte et fusionne proprement les données des différents appareils pour ne rien perdre."],
@@ -12603,7 +12789,7 @@ function openSettingsPanel(id) {
 var asst = { open: false, busy: false, greeted: false, accountId: null,
   history: [], pending: null, lastResults: [], lastEtab: null };
 var ASST_CHIPS = ["Résume mon suivi", "Quelles relances je dois faire ?",
-  "Cherche les IME à Amiens", "Que peux-tu faire ?"];
+  "Cherche les IME à Amiens", "Cherche les doublons", "Que peux-tu faire ?"];
 
 function asstModeLabel() {
   return me && me.ai && me.ai.key
@@ -12634,7 +12820,7 @@ function asstOpen() {
     var first = me.name ? String(me.name).trim().split(/\s+/)[0] : "";
     asstBot("Bonjour" + (first ? " " + first : "") + " 👋 Je suis l'assistant IA de Mon Stage en carte. " +
       "Je peux **chercher un établissement**, **filtrer** par secteur ou ville, **ouvrir une fiche**, " +
-      "**changer un statut**, **ajouter un rendez-vous**, **préparer une relance ou un mail de candidature**, " +
+      "**changer un statut**, **ajouter un rendez-vous**, **préparer une relance ou un mail de candidature**, **vérifier les doublons de points**, " +
       "et **résumer ton suivi**. Demande-moi, par exemple : « Cherche les IME à Amiens ».");
   }
   asstRenderChips();
@@ -13222,8 +13408,185 @@ function asstResetFilters() {
   else applyFilters();
   asstBot("Filtres réinitialisés ✓ Tous les établissements sont de nouveau affichés.");
 }
+/* ---------- Assistant IA : doublons de points et de fiches ----------
+   « Cherche les doublons » / « Supprime les doublons » : l'assistant
+   regarde tous les points (catalogue + établissements personnels du
+   compte), sur l'appareil. Les points superposés au même endroit sont
+   déjà regroupés en un seul point avec badge (voir groupEtabs) et les
+   services différents à la même adresse gardent chacun leur fiche :
+   ils ne sont jamais supprimés. Seules les fiches personnelles en
+   double d'une fiche existante (même nom et même adresse, téléphone,
+   e-mail ou ville) sont proposées à la suppression, après
+   confirmation, en fusionnant suivi et rendez-vous sur la fiche
+   gardée, avec annulation possible. */
+function dupNameKey(e) {
+  return excelKey(e.name).split(" ").map(function (w) {
+    if (w === "st") return "saint";
+    if (w === "ste") return "sainte";
+    return w;
+  }).join(" ");
+}
+function dupAddrKey(e) {
+  return norm(e.address || "").replace(/[^a-z0-9]/g, "");
+}
+function dupPhoneKey(e) {
+  var d = String(effPhone(e) || "").split("/")[0].replace(/\D/g, "");
+  return d.length >= 9 ? d : "";
+}
+function dupPairReason(a, b) {
+  var nameEq = dupNameKey(a) && dupNameKey(a) === dupNameKey(b);
+  var addrA = dupAddrKey(a), addrEq = addrA.length >= 4 && addrA === dupAddrKey(b);
+  var postalEq = a.postal && a.postal === b.postal;
+  var communeEq = excelCommuneKey(a.commune) && excelCommuneKey(a.commune) === excelCommuneKey(b.commune);
+  var phoneEq = dupPhoneKey(a) && dupPhoneKey(a) === dupPhoneKey(b);
+  var emailEq = effEmail(a) && norm(effEmail(a)).trim() === norm(effEmail(b)).trim();
+  if (nameEq && addrEq) return "même nom et même adresse";
+  if (nameEq && phoneEq) return "même nom et même téléphone";
+  if (nameEq && emailEq) return "même nom et même e-mail";
+  if (nameEq && postalEq && communeEq) return "même nom, même ville et même code postal";
+  if (addrEq && phoneEq) return "même adresse et même téléphone";
+  if (addrEq && emailEq) return "même adresse et même e-mail";
+  return null;
+}
+function dupKeepScore(e) {
+  var st = stateOf(e.finess);
+  var score = me.states[e.finess] ? 2 : 0;
+  if (st.fav || st.priority || st.note) score += 1;
+  score += (me.appointments || []).filter(function (r) { return r.finess === e.finess; }).length * 2;
+  return score;
+}
+function findDuplicatePairs() {
+  var pairs = [], deleted = {};
+  var customs = (me.customs || []).filter(function (e) { return !isHidden(e); });
+  customs.forEach(function (custom) {
+    if (deleted[custom.finess]) return;
+    var best = null;
+    allEtabs().forEach(function (other) {
+      if (other.finess === custom.finess || isHidden(other) || deleted[other.finess]) return;
+      if (other.custom && me.customs.indexOf(other) < me.customs.indexOf(custom) &&
+          dupKeepScore(other) < dupKeepScore(custom)) return;
+      var reason = dupPairReason(custom, other);
+      if (!reason) return;
+      var keep, del;
+      if (!other.custom) { keep = other; del = custom; }
+      else if (dupKeepScore(other) >= dupKeepScore(custom)) { keep = other; del = custom; }
+      else { keep = custom; del = other; }
+      if (deleted[del.finess]) return;
+      if (!best || (!keep.custom && best.keep.custom)) best = { keep: keep, del: del, reason: reason };
+    });
+    if (best) { pairs.push(best); deleted[best.del.finess] = true; }
+  });
+  return pairs;
+}
+function mergeDuplicatePair(pair) {
+  var keep = pair.keep, del = pair.del;
+  var ks = me.states[keep.finess], ds = me.states[del.finess];
+  if (ds && !ks) {
+    me.states[keep.finess] = ds;
+  } else if (ds && ks) {
+    ks.fav = !!(ks.fav || ds.fav);
+    ks.priority = !!(ks.priority || ds.priority);
+    ks.loop = !!(ks.loop || ds.loop);
+    if (ds.note && ks.note !== ds.note) ks.note = [ks.note, ds.note].filter(Boolean).join("\n");
+    if ((!ks.status || ks.status === "a_contacter") && ds.status && ds.status !== "a_contacter") {
+      ks.status = ds.status;
+      ks.statusSince = ds.statusSince || ks.statusSince || null;
+      ks.relanceAt = ds.relanceAt || ks.relanceAt || null;
+      ks.importedAt = ds.importedAt || ks.importedAt || null;
+    }
+    if (!ks.mailContact && ds.mailContact) ks.mailContact = ds.mailContact;
+    if (!ks.lastMailAt && ds.lastMailAt) ks.lastMailAt = ds.lastMailAt;
+    if (ds.corrections) {
+      ks.corrections = ks.corrections || {};
+      ["phone", "email", "gestionnaire"].forEach(function (k) {
+        if (!ks.corrections[k] && ds.corrections[k]) ks.corrections[k] = ds.corrections[k];
+      });
+    }
+    ks.updatedAt = Date.now();
+  }
+  /* Coordonnées connues seulement sur la fiche supprimée : gardées
+     comme corrections de la fiche conservée, rien n'est perdu. */
+  var st = me.states[keep.finess];
+  if ((!effPhone(keep) && del.phone) || (!effEmail(keep) && del.email)) {
+    if (!st) { st = { status: "a_contacter", fav: false, note: "" }; me.states[keep.finess] = st; }
+    st.corrections = st.corrections || {};
+    if (!effPhone(keep) && del.phone && !st.corrections.phone) st.corrections.phone = del.phone;
+    if (!effEmail(keep) && del.email && !st.corrections.email) st.corrections.email = del.email;
+  }
+  (me.appointments || []).forEach(function (r) {
+    if (r.finess === del.finess) { r.finess = keep.finess; r.updatedAt = Date.now(); }
+  });
+  (me.history || []).forEach(function (h) {
+    if (h.finess === del.finess) { h.finess = keep.finess; h.name = keep.name; }
+  });
+  if (me.hidden) delete me.hidden[keep.finess];
+  me.customs = me.customs.filter(function (x) { return x.finess !== del.finess; });
+  delete me.states[del.finess];
+  if (selected && selected.finess === del.finess) selected = keep;
+  if (asst.lastEtab && asst.lastEtab.finess === del.finess) asst.lastEtab = keep;
+  asst.lastResults = asst.lastResults.filter(function (x) { return x.finess !== del.finess; });
+  recordHistory(keep, stateOf(keep.finess).status, stateOf(keep.finess).status,
+    "assistant", "Doublon supprimé : « " + del.name + " » fusionné dans cette fiche");
+}
+function refreshAfterDuplicates() {
+  persist();
+  applyFilters();
+  renderSuivi(); renderRefus(); renderReminders();
+  if (typeof renderCalendar === "function") renderCalendar();
+  if (typeof renderReport === "function") renderReport();
+  var fiche = $("fiche");
+  if (fiche && !fiche.classList.contains("hidden") && selected && byId(selected.finess)) {
+    openFiche(byId(selected.finess), false);
+  }
+}
+function asstDuplicates() {
+  var visible = allEtabs().filter(function (e) { return !isHidden(e); });
+  var groups = groupEtabs(visible);
+  var multi = groups.filter(function (g) { return g.length > 1; });
+  var pairs = findDuplicatePairs();
+  var scan = "🔍 **Vérification des doublons terminée**\n" +
+    "J'ai regardé **" + visible.length.toLocaleString("fr-FR") + " établissements** " +
+    "(" + ETABS.length.toLocaleString("fr-FR") + " du catalogue" +
+    ((me.customs || []).length ? " + " + me.customs.length + " ajouté(s) par toi" : "") + "), " +
+    "soit **" + groups.length.toLocaleString("fr-FR") + " points** sur ta carte.\n" +
+    "• Aucune fiche du catalogue n'est en double exact : chaque établissement a son propre numéro FINESS.\n" +
+    "• " + multi.length.toLocaleString("fr-FR") + " points regroupent plusieurs services à la même adresse : " +
+    "un seul point avec le nombre, et une fiche propre à chaque service — ce ne sont pas des doublons, je les garde.";
+  if (!pairs.length) {
+    asstBot(scan + "\n✅ **Aucun doublon à supprimer sur ton compte.**",
+      [{ label: "Voir la carte", primary: true, fn: function () { asstClose(); switchView("carte"); } }]);
+    return;
+  }
+  var lines = [scan, "\n⚠ **" + pairs.length + " fiche(s) personnelle(s) en double** :"];
+  pairs.slice(0, 8).forEach(function (pair) {
+    lines.push("- « " + pair.del.name + " »" + (pair.del.commune ? " (" + pair.del.commune + ")" : "") +
+      " = « " + pair.keep.name + " »" + (pair.keep.commune ? " (" + pair.keep.commune + ")" : "") +
+      " — " + pair.reason + ". Je garde « " + pair.keep.name + " »" +
+      (pair.keep.custom ? "" : " (fiche du catalogue)") + " et je supprime la fiche en double.");
+  });
+  if (pairs.length > 8) lines.push("… et " + (pairs.length - 8) + " autre(s).");
+  lines.push("Ton suivi (statut, favori, notes) et tes rendez-vous seront fusionnés sur la fiche gardée : rien n'est perdu.");
+  asstAskConfirm(lines.join("\n"), "Supprimer les doublons", function () {
+    var snapshot = JSON.parse(JSON.stringify({
+      customs: me.customs, states: me.states, appointments: me.appointments,
+      history: me.history, hidden: me.hidden
+    }));
+    pairs.forEach(mergeDuplicatePair);
+    refreshAfterDuplicates();
+    asstBot("C'est fait ✓ **" + pairs.length + " doublon(s) supprimé(s)**, suivi et rendez-vous fusionnés sur les fiches gardées.",
+      [{ label: "↩ Annuler la suppression", fn: function () {
+          me.customs = snapshot.customs; me.states = snapshot.states;
+          me.appointments = snapshot.appointments; me.history = snapshot.history;
+          me.hidden = snapshot.hidden;
+          refreshAfterDuplicates();
+          asstBot("Suppression annulée ↩ Tes fiches sont revenues comme avant.");
+        } },
+       { label: "Voir la carte", primary: true, fn: function () { asstClose(); switchView("carte"); } }]);
+  });
+}
 var ASST_FEATURES = [
   [/moodle|devoir|echeance/, "🎓 **Moodle APRADIS** : page d'accueil → « Accéder à Moodle ». Ouvre ton Moodle (https://moodle.apradis.eu/), connecte-toi là-bas, puis Calendrier → Exporter le calendrier → Obtenir l'URL du calendrier, et colle ce lien privé dans le portail. Tes devoirs et dates limites apparaissent dans Mon suivi, le Calendrier et en rappels. Aucun mot de passe n'est demandé ni stocké ici.", "moodle"],
+  [/doublon|en double/, "🧹 **Les doublons** : demande-moi « Cherche les doublons » et je regarde tous les points de ta carte, sur ton appareil. Les services différents à la même adresse forment un seul point avec le nombre, chacun garde sa fiche. Si une fiche que tu as ajoutée fait double emploi avec une fiche existante, je te la montre et je la supprime seulement après ta confirmation, en fusionnant ton suivi et tes rendez-vous sur la fiche gardée, avec annulation possible.", "carte"],
   [/carte|point|satellite|plan|3d|batiment|relief/, "🗺 **La carte** : tous les établissements des Hauts-de-France, en Plan ou Satellite, et en vraie 3D avec bâtiments en relief et terrain (bouton 2D/3D sur la carte, chargé seulement au clic pour rester fluide). Points violets = handicap, rouges = protection de l'enfance, gris = autres, noirs = tes lieux de départ. Touche un point pour ouvrir sa fiche.", "carte"],
   [/filtre|secteur|departement|type/, "⚙ **Les filtres** : bouton « Filtres » au-dessus de la carte ou de la liste — secteur, département, type, tes statuts, favoris. Ou demande-moi : « Cherche les IME à Amiens ».", "etablissements"],
   [/suivi|candidature|statut/, "🎯 **Mon suivi** : tes candidatures, statuts colorés, favoris, priorités, rendez-vous, relances et refus, avec les compteurs. Le statut se change sur chaque fiche, ou demande-moi : « Passe l'IME d'Ercheu en envoyé ».", "suivi"],
@@ -13232,7 +13595,7 @@ var ASST_FEATURES = [
   [/mail.*automatique|gmail|analyser.*mail/, "📧 **Analyse des mails de stage** : option dans Mon suivi et les Paramètres, seulement après ton autorisation Google (lecture seule). Les statuts et rendez-vous se mettent à jour tout seuls sur la fiche déjà sur la carte, sans doublon, avec historique et annulation possible.", "suivi"],
   [/parametre|reglage|theme|nuit|jour|avatar|profil/, "⚙ **Les Paramètres** (engrenage en haut) : compte en gros, cloud, profil et avatar, confidentialité, lieux de départ, calendrier APRADIS, thème jour/nuit, rappels, intelligence artificielle, sauvegardes et patch notes. Sections repliables : touche un titre pour l'ouvrir.", "parametres"],
   [/cloud|synchronis|telephone et.*pc|plusieurs appareils/, "☁️ **Le cloud Google** : quand Firebase est configuré, ton suivi te suit sur ton téléphone et ton PC avec le même compte. L'état et le bouton « Synchroniser maintenant » sont dans Paramètres → Synchronisation cloud Google.", "parametres"],
-  [/partag|qr|ami|invit/, "🔗 **Partager** : dans Paramètres → Aide et partage → Partager. Par défaut, le QR code ouvre directement la page de connexion du site https://mariuscavallie-hue.github.io/portail-me/#connexion (adresse exacte affichée sous le QR, à copier). Tu peux modifier toi-même ce lien dans le champ « Lien du QR code (modifiable) » : le QR et l'adresse se mettent à jour aussitôt, ton lien est gardé dans ton compte, et « Remettre l'adresse du site » revient à l'adresse par défaut. Chacun se connecte à son propre compte, ton suivi n'est pas partagé.", "parametres"],
+  [/partag|qr|ami|invit/, "🔗 **Partager** : dans Paramètres → Aide et partage → Partager. Par défaut, le QR code ouvre directement la page de connexion du site https://mariuscavallie-hue.github.io/portail-me/#connexion (adresse exacte affichée sous le QR, à copier). Tu peux modifier toi-même ce lien dans le champ « Lien du QR code (modifiable) » : le QR et l'adresse se mettent à jour aussitôt, ton lien est gardé dans ton compte, et « Remettre l'adresse du site » revient à l'adresse par défaut. Le même QR code s'affiche aussi à l'entrée, sur la page d'accueil, avec l'adresse en dessous : tu peux l'activer ou le désactiver dans Paramètres → Aide et partage, choix gardé dans ton compte. Chacun se connecte à son propre compte, ton suivi n'est pas partagé.", "parametres"],
   [/tutoriel|guide|apprendre/, "🎓 **Le tutoriel guidé** : Paramètres → Aide et partage → « Revoir le tutoriel ». Des bulles te montrent chaque fonctionnalité sur l'écran.", "parametres"],
   [/relance|rappel/, "🔔 **Les relances** : après 14 jours sans réponse à une candidature « Envoyé » ou « Contacté », une bulle te rappelle de relancer (position réglable dans les Paramètres). Demande-moi « Quelles relances je dois faire ? ».", "suivi"],
   [/lieu de depart|distance|trajet|domicile/, "⌂ **Les lieux de départ** : Paramètres → Mes lieux de départ (domicile, école…). Point noir sur la carte, distances et trajets calculés depuis le lieu actif.", "parametres"],
@@ -13254,6 +13617,7 @@ function asstHelp(text) {
     "- **Ajouter un rendez-vous** : « Ajoute un entretien le 21 décembre à 14h à Saint-Quentin »\n" +
     "- **Préparer un mail ou une relance** : « Génère un mail pour cet établissement »\n" +
     "- **Résumer ton suivi** : « Où j'en suis ? », « Quelles relances je dois faire ? »\n" +
+    "- **Vérifier les doublons** : « Cherche les doublons » (je regarde tous les points et je supprime les fiches en double après ta confirmation)\n" +
     "- **Expliquer le portail** : « Comment marche l'import Excel ? », « C'est quoi le cloud ? »\n" +
     "Et pour le reste, pose-moi ta question : " +
     (me.ai && me.ai.key ? "ton modèle " + me.ai.model + " répond."
@@ -13397,6 +13761,11 @@ function asstHandle(text) {
   }
   if (/^comment\b/.test(t) && ASST_FEATURES.some(function (f) { return f[0].test(t); })) {
     asstHelp(text);
+    return;
+  }
+  /* Doublons de points et de fiches */
+  if (/doublon|en double|points? doubles?/.test(t)) {
+    asstDuplicates();
     return;
   }
   /* Moodle : devoirs et échéances */
