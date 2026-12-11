@@ -724,6 +724,74 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
   table.figures-table th,table.figures-table td{padding:.5rem .35rem;font-size:.9rem}
   table.figures-table caption{padding:.8rem .55rem .3rem}
 }
+
+/* ---------- Interface simplifiée (capture mobile du 11/12/2026) ----------
+   En haut : Accueil, Partager, Paramètres, thème. Recherche + un seul
+   bouton Filtres ; tout le reste est replié. La carte prend la place,
+   les points sont petits, sans noms écrits en permanence. */
+.mode-banner{display:none!important}
+.topbar-in{gap:.45rem;padding:.5rem .9rem}
+.home-btn .home-label{display:inline}
+.settings-btn{width:42px;height:42px;flex:none;border-radius:12px;padding:0;font-size:1.15rem;background:var(--surface2);color:var(--text);border:2px solid var(--border);display:inline-flex;align-items:center;justify-content:center}
+.settings-btn:active{transform:scale(.97)}
+nav.tabs{flex-wrap:nowrap;overflow:visible}
+nav.tabs button{min-height:44px}
+.filters-bar{display:flex;gap:.5rem;align-items:center;padding:.7rem 0 .35rem}
+.filters-bar .search{flex:1 1 auto;position:relative;min-width:0}
+.filters-bar .search input{width:100%;border:2px solid var(--border);border-radius:999px;background:var(--input);padding:.65rem 1rem .65rem 2.5rem;outline:none;min-height:48px}
+.filters-bar .search input:focus{border-color:var(--accent)}
+.filters-bar .search::before{content:"🔍";position:absolute;left:.85rem;top:50%;transform:translateY(-50%);font-size:.95rem;pointer-events:none}
+.filters-toggle{flex:none;display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.6rem 1rem;font-weight:800;min-height:48px;background:var(--surface);color:var(--text);border:2px solid var(--border)}
+.filters-toggle[aria-expanded="true"]{background:var(--btn);color:var(--btn-text);border-color:transparent}
+.filters-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:999px;background:var(--red);color:#fff;font-size:.78rem;font-weight:900;padding:0 6px}
+.filters-panel{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:.9rem;margin:.35rem 0 .6rem;display:grid;gap:.9rem}
+.filters-label{display:block;font-weight:800;margin-bottom:.45rem}
+.filters-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:.55rem}
+.filters-grid select{width:100%;border:2px solid var(--border);border-radius:999px;background:var(--input);padding:.6rem .85rem;font-weight:700;min-height:48px}
+.filters-grid .chip{justify-content:center;min-height:48px}
+.fav-toggle[aria-pressed="true"]{background:var(--amber);color:#111111;border-color:transparent}
+.mine-toggle[aria-pressed="true"]{background:var(--btn);color:var(--btn-text);border-color:transparent}
+.chip{min-height:44px;padding:.5rem .8rem}
+.chip .dot{width:14px;height:14px;font-size:0}
+.result-count{margin:.3rem 0 .55rem;padding:0;font-size:.9rem}
+#map{height:calc(100dvh - 190px);min-height:500px}
+.map-view-toggle{top:.7rem;right:.7rem;bottom:auto}
+.map-view-toggle button{min-height:40px;padding:.4rem .8rem}
+details.legend{padding:0;bottom:.7rem;top:auto;left:.7rem;max-width:min(82vw,300px)}
+details.legend>summary{cursor:pointer;font-weight:800;padding:.55rem .85rem;list-style:none;min-height:40px;display:flex;align-items:center}
+details.legend>summary::-webkit-details-marker{display:none}
+details.legend>summary::before{content:"▸ "}
+details.legend[open]>summary::before{content:"▾ "}
+.legend-body{padding:0 .85rem .75rem}
+.legend .dot{width:14px;height:14px;font-size:0}
+.poi{width:14px;height:14px;border-width:2px}
+.poi.sel{width:22px;height:22px}
+.poi i{width:6px;height:6px;border-radius:50%;display:block;border:1px solid #fff}
+.poi.sel i{width:9px;height:9px}
+.poi-count{top:-7px;right:-8px;min-width:16px;height:16px;font-size:.62rem;border-width:1.5px;padding:0 3px}
+.map-list{margin-top:.8rem}
+.map-list>summary{cursor:pointer;font-weight:800;background:var(--surface);border:2px solid var(--border);border-radius:999px;padding:.65rem 1rem;list-style:none;min-height:48px;display:flex;align-items:center}
+.map-list>summary::-webkit-details-marker{display:none}
+.map-list>summary::before{content:"▸ "}
+.map-list[open]>summary::before{content:"▾ "}
+.map-list .section-sub{margin:.7rem 0}
+@media (max-width:720px){
+  .topbar-in{gap:.35rem;padding:.45rem .5rem}
+  .home-btn{padding:.5rem .65rem;font-size:.85rem}
+  .share-btn{padding:.5rem .75rem;font-size:.85rem}
+  .home-btn{min-height:42px}
+  .icon-btn{width:40px;height:40px}
+  nav.tabs{display:grid;grid-template-columns:.78fr 1.38fr 1fr 1.08fr;gap:.3rem;padding:.45rem .5rem .55rem}
+  nav.tabs button{flex:none;min-width:0;width:100%;white-space:normal;overflow-wrap:break-word;padding:.45rem .15rem;font-size:.74rem;line-height:1.15;min-height:46px}
+  main{padding:0 .6rem 2rem}
+  .filters-bar{padding-top:.55rem}
+  .filters-toggle{padding:.6rem .8rem}
+  #map{height:calc(100dvh - 185px);min-height:440px}
+  .home-card{padding:.9rem}
+  .home-card p{display:none}
+  .home-card .home-ico{width:42px;height:42px;font-size:1.25rem}
+  .home-hero{padding:1.1rem .9rem .9rem}
+}
 </style>
 </head>
 <body>
@@ -827,29 +895,14 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
         <span class="home-txt"><h3>Établissements</h3><p>Le catalogue complet en liste, filtrable par secteur, département et type, avec recherche par nom, ville ou association.</p></span>
         <span class="home-go" aria-hidden="true">→</span>
       </button>
-      <button type="button" class="home-card landing-card" data-go="hautsdefrance">
-        <span class="home-ico" style="background:#0369a1" aria-hidden="true">📊</span>
-        <span class="home-txt"><h3>Hauts-de-France en chiffres</h3><p>Les grands chiffres de la région par secteur et par département, et les listes IME, MECS, AEMO et PJJ, cliquables vers la carte.</p></span>
-        <span class="home-go" aria-hidden="true">→</span>
-      </button>
       <button type="button" class="home-card landing-card" data-go="suivi">
         <span class="home-ico" style="background:#15803d" aria-hidden="true">🎯</span>
         <span class="home-txt"><h3>Mon suivi des candidatures</h3><p>Tes établissements suivis, tes statuts, favoris, rendez-vous et relances à prévoir, avec les compteurs de ta recherche de stage.</p></span>
         <span class="home-go" aria-hidden="true">→</span>
       </button>
-      <button type="button" class="home-card landing-card" data-go="refus">
-        <span class="home-ico" style="background:#dc2626" aria-hidden="true">✕</span>
-        <span class="home-txt"><h3>Refus de stage</h3><p>Les établissements qui t'ont répondu non, en rouge et barrés, pour garder une vue claire de ta recherche.</p></span>
-        <span class="home-go" aria-hidden="true">→</span>
-      </button>
       <button type="button" class="home-card landing-card" data-go="calendrier">
         <span class="home-ico" style="background:#1d4ed8" aria-hidden="true">📅</span>
         <span class="home-txt"><h3>Calendrier</h3><p>Tes dates de stage APRADIS, tes rendez-vous et le PDF de ton calendrier, repris automatiquement dans tes mails de candidature.</p></span>
-        <span class="home-go" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="home-card landing-card" data-go="parametres">
-        <span class="home-ico" style="background:#334155" aria-hidden="true">⚙</span>
-        <span class="home-txt"><h3>Paramètres</h3><p>Ton compte, ton profil et ton avatar, tes lieux de départ, le thème jour / nuit, les rappels, l'IA et tes sauvegardes.</p></span>
         <span class="home-go" aria-hidden="true">→</span>
       </button>
     </div>
@@ -948,27 +1001,18 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
 <div id="app" class="hidden">
   <header class="topbar">
       <div class="topbar-in">
-      <div class="logo font-display">Portail <span>ME</span><small>Hauts-de-France</small></div>
-      <button type="button" class="home-btn" id="homeBtn" title="Retour à l'accueil du portail">🏠<span class="home-label"> Retour à l'accueil</span></button>
+      <button type="button" class="home-btn" id="homeBtn" title="Retour à l'accueil du portail">🏠<span class="home-label"> Accueil</span></button>
       <div class="spacer"></div>
       <button type="button" class="share-btn" id="shareBtn">🔗 Partager</button>
-      <button type="button" class="tuto-btn" id="tutoBtn" title="Revoir le tutoriel guidé">🎓<span class="tuto-label"> Tutoriel</span></button>
+      <button type="button" class="settings-btn" id="settingsBtn" title="Paramètres" aria-label="Paramètres">⚙</button>
       <button type="button" class="icon-btn" id="themeBtn" title="Thème jour / nuit" aria-label="Basculer le thème jour ou nuit">🌙</button>
       <button type="button" class="icon-btn dl-btn dev-only" data-download-html title="Télécharger ce site en un seul fichier HTML" aria-label="Télécharger ce site en un seul fichier HTML">⬇</button>
-      <div class="user-chip" title="Ton profil — visible uniquement par toi">
-        <div class="avatar" id="userAvatar" aria-hidden="true">?</div>
-        <div class="who"><b id="userName"></b><span id="userPhone"></span><span id="userEmail"></span></div>
-      </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Sections du portail">
-      <button type="button" role="tab" data-view="accueil" aria-selected="true">🏠 Accueil</button>
-      <button type="button" role="tab" data-view="carte" aria-selected="false">🗺 Carte</button>
-      <button type="button" role="tab" data-view="etablissements" aria-selected="false">🏢 Établissements</button>
-      <button type="button" role="tab" data-view="hautsdefrance" aria-selected="false">📊 Hauts-de-France</button>
-      <button type="button" role="tab" data-view="suivi" aria-selected="false">🎯 Mon suivi</button>
-      <button type="button" role="tab" data-view="refus" aria-selected="false">✕ Refus de stage <span id="refusTabCount"></span></button>
-      <button type="button" role="tab" data-view="calendrier" aria-selected="false">📅 Calendrier</button>
-      <button type="button" role="tab" data-view="parametres" aria-selected="false">⚙ Paramètres</button>
+      <button type="button" role="tab" data-view="carte" aria-selected="true">Carte</button>
+      <button type="button" role="tab" data-view="etablissements" aria-selected="false">Établissements</button>
+      <button type="button" role="tab" data-view="suivi" aria-selected="false">Mon suivi</button>
+      <button type="button" role="tab" data-view="calendrier" aria-selected="false">Calendrier</button>
     </nav>
   </header>
 
@@ -997,29 +1041,14 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
           <span class="home-txt"><h3>Établissements</h3><p>Le catalogue complet en liste, filtrable par secteur, département et type, avec recherche par nom, ville ou association.</p></span>
           <span class="home-go" aria-hidden="true">→</span>
         </button>
-        <button type="button" class="home-card" data-go="hautsdefrance">
-          <span class="home-ico" style="background:#0369a1" aria-hidden="true">📊</span>
-          <span class="home-txt"><h3>Hauts-de-France en chiffres</h3><p>Les grands chiffres de la région par secteur et par département, et les listes IME, MECS, AEMO et PJJ, cliquables vers la carte.</p></span>
-          <span class="home-go" aria-hidden="true">→</span>
-        </button>
         <button type="button" class="home-card" data-go="suivi">
           <span class="home-ico" style="background:#15803d" aria-hidden="true">🎯</span>
           <span class="home-txt"><h3>Mon suivi des candidatures</h3><p>Tes établissements suivis, tes statuts, favoris, rendez-vous et relances à prévoir, avec les compteurs de ta recherche de stage.</p><span class="home-count" id="homeSuiviCount"></span></span>
           <span class="home-go" aria-hidden="true">→</span>
         </button>
-        <button type="button" class="home-card" data-go="refus">
-          <span class="home-ico" style="background:#dc2626" aria-hidden="true">✕</span>
-          <span class="home-txt"><h3>Refus de stage</h3><p>Les établissements qui t'ont répondu non, en rouge et barrés, pour garder une vue claire de ta recherche.</p><span class="home-count" id="homeRefusCount"></span></span>
-          <span class="home-go" aria-hidden="true">→</span>
-        </button>
         <button type="button" class="home-card" data-go="calendrier">
           <span class="home-ico" style="background:#1d4ed8" aria-hidden="true">📅</span>
           <span class="home-txt"><h3>Calendrier</h3><p>Tes dates de stage APRADIS, tes rendez-vous et le PDF de ton calendrier, repris automatiquement dans tes mails de candidature.</p></span>
-          <span class="home-go" aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="home-card" data-go="parametres">
-          <span class="home-ico" style="background:#334155" aria-hidden="true">⚙</span>
-          <span class="home-txt"><h3>Paramètres</h3><p>Ton compte, ton profil et ton avatar, tes lieux de départ, le thème jour / nuit, les rappels, l'IA et tes sauvegardes.</p></span>
           <span class="home-go" aria-hidden="true">→</span>
         </button>
       </div>
@@ -1030,33 +1059,44 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
         <span id="reportBannerText"></span>
         <button type="button" class="btn" id="reportBannerClear">Tout afficher</button>
       </div>
-      <div class="filters">
-        <div class="search"><input id="searchInput" type="search" placeholder="Rechercher un établissement, une ville, une association…" aria-label="Rechercher"></div>
-        <select id="deptSelect" aria-label="Département">
-          <option value="">Tous les départements</option>
-          <option value="02">02 · Aisne</option>
-          <option value="59">59 · Nord</option>
-          <option value="60">60 · Oise</option>
-          <option value="62">62 · Pas-de-Calais</option>
-          <option value="80">80 · Somme</option>
-        </select>
-        <select id="typeSelect" aria-label="Type d'établissement"><option value="">Tous les types</option></select>
-        <select id="statusSelect" aria-label="Mon statut de candidature">
-          <option value="">Mes statuts : tous</option>
-        </select>
-        <button type="button" class="chip fav-toggle" id="favToggle" aria-pressed="false">★ Mes favoris</button>
-        <select id="sortSelect" aria-label="Tri de la liste">
-          <option value="name">Tri : nom (A → Z)</option>
-          <option value="distance">Tri : plus proches de mon départ</option>
-          <option value="priority">Tri : priorités et favoris d'abord</option>
-        </select>
-        <button type="button" class="chip" id="addCustomBtn">＋ Ajouter un établissement</button>
+      <div class="filters-bar">
+        <div class="search"><input id="searchInput" type="search" placeholder="Rechercher un établissement, une ville…" aria-label="Rechercher"></div>
+        <button type="button" class="filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filtersPanel">⚙ Filtres <span class="filters-badge hidden" id="filtersBadge"></span></button>
       </div>
-      <div class="sector-chips" id="sectorChips"></div>
-      <details class="more" id="autresInfo">
-        <summary>Autres * — En savoir plus</summary>
-        <div class="more-body" id="autresInfoBody"></div>
-      </details>
+      <div class="filters-panel hidden" id="filtersPanel">
+        <div>
+          <span class="filters-label">Secteur</span>
+          <div class="sector-chips" id="sectorChips"></div>
+          <details class="more" id="autresInfo">
+            <summary>Autres * — En savoir plus</summary>
+            <div class="more-body" id="autresInfoBody"></div>
+          </details>
+        </div>
+        <div class="filters-grid">
+          <select id="deptSelect" aria-label="Département">
+            <option value="">Tous les départements</option>
+            <option value="02">02 · Aisne</option>
+            <option value="59">59 · Nord</option>
+            <option value="60">60 · Oise</option>
+            <option value="62">62 · Pas-de-Calais</option>
+            <option value="80">80 · Somme</option>
+          </select>
+          <select id="typeSelect" aria-label="Type d'établissement"><option value="">Tous les types</option></select>
+          <select id="statusSelect" aria-label="Mon statut de candidature">
+            <option value="">Mes statuts : tous</option>
+          </select>
+          <select id="sortSelect" aria-label="Tri de la liste">
+            <option value="name">Tri : nom (A → Z)</option>
+            <option value="distance">Tri : plus proches de mon départ</option>
+            <option value="priority">Tri : priorités et favoris d'abord</option>
+          </select>
+          <button type="button" class="chip fav-toggle" id="favToggle" aria-pressed="false">★ Mes favoris</button>
+          <button type="button" class="chip mine-toggle" id="mineToggle" aria-pressed="false">Ajoutés par moi</button>
+          <button type="button" class="chip" id="addCustomBtn">＋ Ajouter un établissement</button>
+          <button type="button" class="chip" id="countersBtn">📊 Compteurs par secteur et département</button>
+          <button type="button" class="chip" id="filtersReset">↺ Tout réinitialiser</button>
+        </div>
+      </div>
       <p class="result-count" id="resultCount"></p>
     </div>
 
@@ -1066,27 +1106,29 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
       <div class="map-shell">
         <div id="map" aria-label="Carte des établissements"></div>
         <div class="map-view-toggle" role="group" aria-label="Fond de carte gratuit">
-          <button type="button" id="mapPlanBtn" aria-pressed="true">🗺 Plan</button>
-          <button type="button" id="mapSatBtn" aria-pressed="false">🛰 Satellite</button>
+          <button type="button" id="mapPlanBtn" aria-pressed="true">Plan</button>
+          <button type="button" id="mapSatBtn" aria-pressed="false">Satellite</button>
         </div>
-        <div class="legend">
-          <h3>Légende</h3>
-          <ul>
-            <li><span class="dot" style="background:#7c3aed;border:2px solid #ffffff">●</span> Handicap — point violet</li>
-            <li><span class="dot" style="background:#dc2626;border:2px solid #ffffff">●</span> Protection de l'enfance — point rouge</li>
-            <li><span class="dot" style="background:#64748b;border:2px solid #ffffff">●</span> Autres * secteurs — point gris</li>
-            <li><span class="dot" style="background:#111111;border:2px solid #ffffff">●</span> Mes lieux de départ — points noirs</li>
-          </ul>
-          <p class="hint">Le centre d'un point suivi prend la couleur de ton statut, l'anneau garde la couleur du secteur. Un nombre sur le point = plusieurs établissements à la même adresse. Tes lieux de départ (domicile, cours…) se règlent dans les Paramètres.</p>
-          <div class="status-dots" id="legendStatuses"></div>
-        </div>
+        <details class="legend">
+          <summary>Légende</summary>
+          <div class="legend-body">
+            <ul>
+              <li><span class="dot" style="background:#7c3aed;border:2px solid #ffffff"></span> Handicap</li>
+              <li><span class="dot" style="background:#dc2626;border:2px solid #ffffff"></span> Protection de l'enfance</li>
+              <li><span class="dot" style="background:#64748b;border:2px solid #ffffff"></span> Autres *</li>
+              <li><span class="dot" style="background:#111111;border:2px solid #ffffff"></span> Mes lieux de départ</li>
+            </ul>
+            <p class="hint">Touche un point pour ouvrir sa fiche. Le centre d'un point suivi prend la couleur de ton statut. Un nombre = plusieurs établissements à la même adresse.</p>
+            <div class="status-dots" id="legendStatuses"></div>
+          </div>
+        </details>
       </div>
-      <div class="map-list">
-        <h2 class="font-display">Établissements affichés</h2>
+      <details class="map-list">
+        <summary>Voir la liste des établissements affichés</summary>
         <p class="section-sub">La même liste que l'onglet Établissements, avec les mêmes filtres. Touche une carte pour ouvrir la fiche complète.</p>
         <div class="cards" id="mapListCards"></div>
         <div class="empty hidden" id="mapListEmpty">Aucun établissement ne correspond à ces filtres.</div>
-      </div>
+      </details>
     </section>
 
     <!-- Vue établissements -->
@@ -1869,7 +1911,7 @@ document.querySelectorAll("[data-download-html]").forEach(function (b) {
 function persist() { if (me) saveStore(); }
 
 /* ================= État de l'interface ================= */
-var filters = { q: "", dept: "", type: "", sort: "name", status: "", favOnly: false,
+var filters = { q: "", dept: "", type: "", sort: "name", status: "", favOnly: false, mineOnly: false,
   sectors: { handicap: true, enfance: true, autres: true } };
 var filtered = ETABS.slice();
 var listShown = 80;
@@ -1877,6 +1919,25 @@ var selected = null; /* établissement ouvert en fiche */
 var currentView = "accueil";
 var pendingView = null; /* page choisie sur l'accueil séparé, ouverte après connexion */
 
+function updateFiltersBadge() {
+  var badge = $("filtersBadge"); if (!badge) return;
+  var n = 0;
+  Object.keys(filters.sectors).forEach(function (k) { if (!filters.sectors[k]) n++; });
+  if (filters.dept) n++;
+  if (filters.type) n++;
+  if (filters.status) n++;
+  if (filters.favOnly) n++;
+  if (filters.mineOnly) n++;
+  if (filters.sort !== "name") n++;
+  if (typeof reportFilter !== "undefined" && reportFilter) n++;
+  badge.textContent = n ? String(n) : "";
+  badge.classList.toggle("hidden", !n);
+}
+function setFiltersOpen(open) {
+  var panel = $("filtersPanel"), btn = $("filtersToggle");
+  if (panel) panel.classList.toggle("hidden", !open);
+  if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+}
 function applyFilters() {
   var q = norm(filters.q).trim();
   filtered = allEtabs().filter(function (e) {
@@ -1888,6 +1949,7 @@ function applyFilters() {
     var st = stateOf(e.finess);
     if (filters.status && st.status !== filters.status) return false;
     if (filters.favOnly && !st.fav) return false;
+    if (filters.mineOnly && !e.custom) return false;
     if (q) {
       var hay = norm(e.name + " " + e.commune + " " + effGestionnaire(e) + " " + e.category + " " + e.postal + " " + e.finess);
       var words = q.split(/\s+/);
@@ -1915,6 +1977,7 @@ function applyFilters() {
     (filtered.length !== total ? " sur " + total.toLocaleString("fr-FR") : "") +
     (filters.sort === "distance" && dep ? " · triés depuis « " + dep.name + " »" : "");
   listShown = 80;
+  updateFiltersBadge();
   if (typeof refreshTypeOptions === "function") refreshTypeOptions();
   renderMarkers();
   renderList();
@@ -1967,14 +2030,25 @@ var GMAPS_DARK = [
   { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#1d3a66" }] },
   { featureType: "water", elementType: "geometry", stylers: [{ color: "#0a2547" }] },
   { featureType: "poi", elementType: "geometry", stylers: [{ color: "#0b1220" }] },
+  { featureType: "poi", elementType: "labels", stylers: [{ visibility: "off" }] },
+  { featureType: "transit", elementType: "labels", stylers: [{ visibility: "off" }] },
   { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#0d2b1f" }] },
   { featureType: "transit", elementType: "geometry", stylers: [{ color: "#0b1220" }] },
   { featureType: "administrative", elementType: "geometry.stroke", stylers: [{ color: "#2b4a73" }] }
 ];
-function svgDotIcon(color, border, glyph, size, glyphSize) {
+var GMAPS_SIMPLE = [
+  { featureType: "poi", elementType: "labels", stylers: [{ visibility: "off" }] },
+  { featureType: "transit", elementType: "labels", stylers: [{ visibility: "off" }] }
+];
+function googleMapStyles() {
+  if (mapView !== "plan") return null;
+  return me && me.theme === "light" ? GMAPS_SIMPLE : GMAPS_DARK;
+}
+function svgDotIcon(color, border, glyph, size, glyphSize, inner) {
   var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'>" +
     "<circle cx='20' cy='20' r='15' fill='" + color +
     "' stroke='" + border + "' stroke-width='4'/>" +
+    (inner && !glyph ? "<circle cx='20' cy='20' r='6' fill='" + inner + "' stroke='#ffffff' stroke-width='2'/>" : "") +
     (glyph ? "<text x='20' y='26' text-anchor='middle' font-size='" + (glyphSize || 15) +
     "' font-weight='bold' fill='#ffffff'>" + glyph + "</text>" : "") + "</svg>";
   return {
@@ -2003,8 +2077,8 @@ function loadGoogleMaps() {
       mapMode = "google";
       gmap = new google.maps.Map($("map"), {
         center: { lat: 50.05, lng: 2.85 }, zoom: 8,
-        mapTypeId: mapView === "satellite" ? "hybrid" : "roadmap",
-        styles: mapView === "plan" && !(me && me.theme === "light") ? GMAPS_DARK : null,
+        mapTypeId: mapView === "satellite" ? "satellite" : "roadmap",
+        styles: googleMapStyles(),
         mapTypeControl: false, streetViewControl: false, fullscreenControl: false
       });
       var lastGlyph = null;
@@ -2039,18 +2113,19 @@ function renderGoogleMarkers() {
     var isSel = !!(selected && group.some(function (x) { return x.finess === selected.finess; }));
     var icon;
     if (glyphs || isSel || group.length > 1) {
-      icon = svgDotIcon(tracked ? STATUS_META[st.status].color : SECTORS[e.sector].color,
+      icon = svgDotIcon(SECTORS[e.sector].color,
                         isSel ? "#2563eb" : "#ffffff",
                         group.length > 1 ? String(group.length) : "",
-                        isSel ? 40 : 30, 15);
+                        isSel ? 30 : 22, 15,
+                        tracked ? STATUS_META[st.status].color : null);
     } else {
       icon = {
         path: google.maps.SymbolPath.CIRCLE,
-        scale: tracked || st.fav ? 7 : 5.5,
+        scale: tracked || st.fav ? 5.5 : 4,
         fillColor: tracked ? STATUS_META[st.status].color : SECTORS[e.sector].color,
         fillOpacity: st.status === "refuse" ? 0.45 : 0.92,
-        strokeColor: SECTORS[e.sector].ring,
-        strokeWeight: tracked ? 3 : 1.6
+        strokeColor: "#ffffff",
+        strokeWeight: tracked ? 2 : 1.4
       };
     }
     var mk = new google.maps.Marker({
@@ -2072,7 +2147,7 @@ function renderGoogleDepartures() {
     var kindKey = depKindOf(d), kind = DEP_KINDS[kindKey];
     var mk = new google.maps.Marker({
       position: { lat: d.lat, lng: d.lng }, map: gmap,
-      icon: svgDotIcon("#111111", "#ffffff", "", isActive ? 30 : 24, 15),
+      icon: svgDotIcon("#111111", "#ffffff", "", isActive ? 22 : 18, 15),
       title: d.name + " · " + kind.label + (isActive ? " (départ actif)" : ""),
       zIndex: 2000
     });
@@ -2116,8 +2191,8 @@ function setMapView(view) {
   if (planBtn) planBtn.setAttribute("aria-pressed", mapView === "plan" ? "true" : "false");
   if (satBtn) satBtn.setAttribute("aria-pressed", mapView === "satellite" ? "true" : "false");
   if (mapMode === "google" && gmap) {
-    gmap.setMapTypeId(mapView === "satellite" ? "hybrid" : "roadmap");
-    gmap.setOptions({ styles: mapView === "plan" && !(me && me.theme === "light") ? GMAPS_DARK : null });
+    gmap.setMapTypeId(mapView === "satellite" ? "satellite" : "roadmap");
+    gmap.setOptions({ styles: googleMapStyles() });
     return;
   }
   if (!map) return;
@@ -2149,7 +2224,8 @@ function initLeafletMap() {
     if (typeof L === "undefined") $("map").innerHTML = "<p style='padding:2rem;color:var(--text);font-weight:700'>La carte n'a pas pu se charger (réseau). La liste des établissements reste disponible dans l'onglet Établissements.</p>";
     return;
   }
-  map = L.map("map", { zoomControl: true }).setView([50.05, 2.85], 8);
+  map = L.map("map", { zoomControl: false }).setView([50.05, 2.85], 8);
+  L.control.zoom({ position: "bottomright" }).addTo(map);
   canvasRenderer = L.canvas({ padding: 0.4 });
   makeBaseLayers();
   setMapView(mapView);
@@ -2166,12 +2242,17 @@ function glyphMode() {
   return !!map && (map.getZoom() >= 12 || filtered.length <= 350);
 }
 function poiIcon(sector, isSel, count, fill) {
+  /* Petit point à la couleur du secteur ; le centre prend la couleur
+     du statut quand l'établissement est suivi. Aucun nom écrit sur la
+     carte : le nom apparaît au clic, dans la fiche. */
   var m = SECTORS[sector];
   return L.divIcon({
     className: "poi-icon",
-    html: "<div class='poi-wrap'><div class='poi" + (isSel ? " sel" : "") + "' style='background:" + (fill || m.color) + "'><span>" + (count > 1 ? count : "") + "</span></div></div>",
-    iconSize: isSel ? [28, 28] : [20, 20],
-    iconAnchor: isSel ? [14, 14] : [10, 10]
+    html: "<div class='poi-wrap'><div class='poi" + (isSel ? " sel" : "") + "' style='background:" + m.color + "'>" +
+      (fill ? "<i style='background:" + fill + "'></i>" : "") + "</div>" +
+      (count > 1 ? "<span class='poi-count'>" + count + "</span>" : "") + "</div>",
+    iconSize: isSel ? [22, 22] : [14, 14],
+    iconAnchor: isSel ? [11, 11] : [7, 7]
   });
 }
 function renderMarkers() {
@@ -2191,9 +2272,9 @@ function renderMarkers() {
     } else {
       mk = L.circleMarker([e.lat, e.lng], {
         renderer: canvasRenderer,
-        radius: tracked || st.fav ? 7 : 5.5,
-        color: SECTORS[e.sector].ring,
-        weight: tracked ? 3 : 1.6,
+        radius: tracked || st.fav ? 5.5 : 4,
+        color: "#ffffff",
+        weight: tracked ? 2 : 1.4,
         fillColor: tracked ? STATUS_META[st.status].color : SECTORS[e.sector].color,
         fillOpacity: st.status === "refuse" ? 0.45 : 0.92
       });
@@ -2223,7 +2304,7 @@ function renderDeparturesOnMap() {
   me.departures.forEach(function (d) {
     var isActive = activeDeparture() && activeDeparture().id === d.id;
     var kind = DEP_KINDS[depKindOf(d)];
-    var size = isActive ? 24 : 18;
+    var size = isActive ? 18 : 14;
     var icon = L.divIcon({
       className: "poi-icon",
       html: "<div class='dep-point" + (isActive ? " active" : "") + "' style='width:" + size + "px;height:" + size + "px'></div>",
@@ -2815,6 +2896,12 @@ function renderSuivi() {
     }
     extra += "</div>";
   }
+  var refusList = tracked.filter(function (e) { return stateOf(e.finess).status === "refuse"; });
+  extra += "<div class='subpanel'><h3 class='font-display'>✕ Refus de stage (" + refusList.length + ")</h3>" +
+    (refusList.length
+      ? "<div class='cards'>" + refusList.map(cardHtml).join("") + "</div>"
+      : "<p>Aucun refus pour le moment — et c'est très bien comme ça. 🎉 Quand un établissement te répond non, passe sa fiche au statut « Refusé » : il apparaîtra ici, en rouge et barré.</p>") +
+    "</div>";
   $("suiviExtra").innerHTML = extra;
   bindCards($("suiviExtra"));
   $("suiviExtra").querySelectorAll("[data-open-fiche]").forEach(function (b) {
@@ -2945,7 +3032,8 @@ function renderHome() {
   $("homeSuiviCount").textContent = tracked.length
     ? tracked.length + " établissement" + (tracked.length > 1 ? "s" : "") + " dans ton suivi"
     : "Aucun établissement suivi pour le moment";
-  $("homeRefusCount").textContent = refus
+  var refusCountEl = $("homeRefusCount");
+  if (refusCountEl) refusCountEl.textContent = refus
     ? refus + " refus pour le moment"
     : "Aucun refus pour le moment 🎉";
 }
@@ -3056,15 +3144,17 @@ $("authBackHome").addEventListener("click", function () {
   if (location.hash) location.hash = "accueil";
   showLanding();
 });
+$("settingsBtn").addEventListener("click", function () { closeFicheSilent(); switchView("parametres"); });
 $("homeBtn").addEventListener("click", function () {
   closeFicheSilent();
-  filters.q = ""; filters.dept = ""; filters.type = ""; filters.status = ""; filters.favOnly = false;
+  filters.q = ""; filters.dept = ""; filters.type = ""; filters.status = ""; filters.favOnly = false; filters.mineOnly = false;
   filters.sectors = { handicap: true, enfance: true, autres: true };
   $("searchInput").value = ""; $("deptSelect").value = ""; $("typeSelect").value = "";
-  $("statusSelect").value = ""; $("favToggle").setAttribute("aria-pressed", "false");
+  $("statusSelect").value = ""; $("favToggle").setAttribute("aria-pressed", "false"); $("mineToggle").setAttribute("aria-pressed", "false");
   document.querySelectorAll("#sectorChips .chip").forEach(function (c) { c.setAttribute("aria-pressed", "true"); });
   if (reportFilter) setReportFilter(reportFilter, false);
   applyFilters();
+  setFiltersOpen(false);
   switchView("accueil");
   toast("Retour à l'accueil du portail 🏠");
 });
@@ -3074,7 +3164,7 @@ function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   $("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
   if (planLayer) planLayer.setUrl(planTileUrl(theme));
-  if (mapMode === "google" && gmap) gmap.setOptions({ styles: mapView === "plan" && theme !== "light" ? GMAPS_DARK : null });
+  if (mapMode === "google" && gmap) gmap.setOptions({ styles: googleMapStyles() });
 }
 function toggleTheme() {
   if (!me) return;
@@ -3372,21 +3462,30 @@ function buildFilterUi() {
     }
     applyFilters();
   });
+  $("filtersToggle").addEventListener("click", function () {
+    setFiltersOpen($("filtersPanel").classList.contains("hidden"));
+  });
+  $("countersBtn").addEventListener("click", function () { setFiltersOpen(false); switchView("hautsdefrance"); });
+  $("filtersReset").addEventListener("click", function () {
+    filters.q = ""; filters.dept = ""; filters.type = ""; filters.status = "";
+    filters.favOnly = false; filters.mineOnly = false; filters.sort = "name";
+    filters.sectors = { handicap: true, enfance: true, autres: true };
+    $("searchInput").value = ""; $("deptSelect").value = ""; $("typeSelect").value = "";
+    $("statusSelect").value = ""; $("sortSelect").value = "name";
+    $("favToggle").setAttribute("aria-pressed", "false");
+    $("mineToggle").setAttribute("aria-pressed", "false");
+    document.querySelectorAll("#sectorChips .chip").forEach(function (c) { c.setAttribute("aria-pressed", "true"); });
+    if (typeof reportFilter !== "undefined" && reportFilter) setReportFilter(reportFilter, false);
+    else applyFilters();
+  });
   $("loadMoreBtn").addEventListener("click", function () { listShown += 80; renderList(); });
   $("suiviFilter").addEventListener("change", renderSuivi);
 }
 
 /* ================= Entrée dans l'application ================= */
 function renderHeader() {
-  $("userName").textContent = me.name;
-  $("userPhone").textContent = me.phone ? "📞 " + me.phone : "";
-  $("userEmail").textContent = me.email;
-  var av = $("userAvatar");
-  if (me.picture) {
-    av.innerHTML = "<img src='" + esc(me.picture) + "' alt='' referrerpolicy='no-referrer'>";
-  } else {
-    av.textContent = (me.name || "?").trim().charAt(0).toUpperCase();
-  }
+  /* Barre du haut simplifiée : pas de profil étalé en haut,
+     nom, téléphone, mail et avatar restent dans les Paramètres. */
   updateRefusTabCount();
 }
 function enterApp() {
@@ -3695,16 +3794,16 @@ var TOUR_STEPS = [
   {
     target: ".map-shell", color: "#2563eb",
     title: "Bienvenue sur la carte 🗺",
-    text: "Voici les établissements des Hauts-de-France : point violet pour le handicap, point rouge pour la protection de l'enfance, point gris pour les autres secteurs, et tes lieux de départ en points noirs. Zoome et déplace la carte, puis touche un repère pour ouvrir sa fiche. Un nombre sur le point = plusieurs établissements à la même adresse, chacun avec sa fiche. Le bouton Plan / Satellite sur la carte bascule gratuitement entre le plan clair et la vue satellite, sans clé.",
+    text: "Voici les établissements des Hauts-de-France, en petits points : violet pour le handicap, rouge pour la protection de l'enfance, gris pour les autres secteurs, et tes lieux de départ en noir. Aucun nom n'est écrit sur la carte : touche un point pour ouvrir sa fiche. Un nombre sur le point = plusieurs établissements à la même adresse. Le bouton Plan / Satellite, en haut de la carte, bascule gratuitement entre le plan clair et la vue satellite.",
     cheer: "Super début, tu es au bon endroit ! 🎉",
     prepare: function () { closeFicheSilent(); switchView("carte"); }
   },
   {
-    target: "#filtersBlock", color: "#0f766e",
+    target: ".filters-bar", color: "#0f766e",
     title: "Cherche et filtre 🔍",
-    text: "Tape un nom d'établissement, une ville ou une association. Tu peux aussi filtrer par secteur avec les pastilles colorées, par département, par type, par ton statut de candidature et par tes favoris. « Autres * » a son « En savoir plus » juste en dessous.",
+    text: "Tape un nom d'établissement, une ville ou une association. Le bouton « Filtres » ouvre tout le reste : secteur, département, type, statut de candidature, favoris, compteurs détaillés et ajout d'établissement. Un badge rouge indique combien de filtres sont actifs.",
     cheer: "Tu gères ! 🎯",
-    prepare: function () { switchView("carte"); }
+    prepare: function () { switchView("carte"); setFiltersOpen(false); }
   },
   {
     target: "#listCards .card", color: "#7c3aed",
@@ -3715,8 +3814,8 @@ var TOUR_STEPS = [
   },
   {
     target: "#reportContent", color: "#0369a1",
-    title: "Les Hauts-de-France en chiffres 📊",
-    text: "L'onglet Hauts-de-France donne les gros chiffres par secteur et par département, et les listes des IME, des MECS, des services AEMO et de la PJJ. Touche un secteur ou un type : la carte et la liste n'affichent plus que ces établissements.",
+    title: "Les compteurs détaillés 📊",
+    text: "Les compteurs détaillés par secteur et par département, et les listes des IME, des MECS, des services AEMO et de la PJJ, s'ouvrent depuis le bouton « Filtres », puis « Compteurs par secteur et département ». Touche un secteur ou un type : la carte et la liste n'affichent plus que ces établissements.",
     cheer: "Tu sais lire la région d'un coup d'œil ! 🗺",
     prepare: function () { closeFicheSilent(); switchView("hautsdefrance"); }
   },
@@ -3745,7 +3844,7 @@ var TOUR_STEPS = [
   {
     target: "#counters", color: "#15803d",
     title: "Mon suivi et les refus 📊",
-    text: "Tous tes établissements suivis au même endroit, avec les compteurs par statut, tes rendez-vous, les relances à prévoir après deux semaines sans réponse, ta boucle tournée CV et l'historique des modifications. L'onglet Refus de stage rassemble les refus, en rouge et barrés.",
+    text: "Tous tes établissements suivis au même endroit, avec les compteurs par statut, tes rendez-vous, les relances à prévoir après deux semaines sans réponse, ta boucle tournée CV et l'historique des modifications. Tes refus de stage sont rassemblés ici aussi, en rouge et barrés, dans leur panneau « Refus de stage ».",
     cheer: "Plus que quelques étapes, bravo ! 🎉",
     prepare: function () { closeFicheSilent(); switchView("suivi"); }
   },
@@ -3766,7 +3865,7 @@ var TOUR_STEPS = [
   {
     target: "#shareBtn", color: "#2563eb",
     title: "Partage avec tes amis 🔗",
-    text: "Le bouton Partager, en haut, te donne le lien du portail et un QR code à faire scanner : tes amis arriveront sur la page de connexion et créeront leur propre compte sur leur appareil. Le bouton Retour à l'accueil et l'onglet Accueil te ramènent à la page d'accueil, avec les grandes cartes vers chaque page du portail, et le bouton Tutoriel rouvre ce guide quand tu veux.",
+    text: "En haut, seulement l'essentiel : Accueil, Partager, Paramètres et le thème jour / nuit. Partager te donne le lien du portail et un QR code à faire scanner : tes amis arriveront sur la page de connexion et créeront leur propre compte sur leur appareil. Ce tutoriel se rouvre depuis les Paramètres.",
     cheer: "Dernière étape, tu as tout compris ! 🌈",
     prepare: function () { closeFicheSilent(); switchView("carte"); }
   }
@@ -3826,7 +3925,7 @@ function showTourCongrats() {
   $("tourStepLabel").textContent = "Tutoriel terminé";
   $("tourTitle").textContent = "Bravo, tu sais tout ! 🎉";
   $("tourText").textContent = "Tu sais explorer la carte, filtrer les établissements, ouvrir une fiche, suivre tes candidatures et partager le portail. À toi de trouver le stage qui te fera vibrer. Bonne chance !";
-  $("tourCheer").textContent = "Tu peux rouvrir ce tutoriel avec le bouton 🎓 Tutoriel, en haut.";
+  $("tourCheer").textContent = "Tu peux rouvrir ce tutoriel depuis les Paramètres, bouton « Revoir le tutoriel ».";
   $("tourBar").style.width = "100%";
   $("tourDots").innerHTML = TOUR_STEPS.map(function () { return "<i class='on'></i>"; }).join("");
   $("tourPrev").classList.add("hidden");
@@ -3912,7 +4011,6 @@ $("tourPrev").addEventListener("click", function () {
 });
 $("tourClose").addEventListener("click", function () { endTutorial(false); });
 $("tourSkip").addEventListener("click", function () { endTutorial(false); });
-$("tutoBtn").addEventListener("click", startTutorial);
 $("tutoBtn2").addEventListener("click", startTutorial);
 window.addEventListener("resize", function () {
   if (tourActive && tourIndex < TOUR_STEPS.length) placeTourBubble(TOUR_STEPS[tourIndex]);
@@ -3933,7 +4031,7 @@ document.addEventListener("keydown", function (ev) {
    serveur. Ce qui demandait un serveur (lecture automatique des
    mails Gmail, synchronisation Google Agenda) est remplacé par
    l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-accueil-separe";
+var PORTAL_VERSION = "2026-12-11-interface-simplifiee";
 var VIEWS = ["accueil", "carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -4303,7 +4401,7 @@ function renderAutresInfo() {
   }).filter(function (g) { return g.count > 0; });
   box.innerHTML =
     "<p>« Autres * » regroupe les établissements sociaux et médico-sociaux qui ne sont <strong>ni protection de l'enfance, ni handicap</strong> : personnes âgées, aide et soins à domicile, insertion et hébergement, santé et addictologie, protection des majeurs…</p>" +
-    "<p>Selon le relevé de l'Annuaire de l'action sociale du 10 décembre 2026 : personnes âgées 825, aide et soins à domicile 1 003, insertion, hébergement et addictions 691, autres services sociaux 30 — soit 2 549. Le détail complet est dans l'onglet « Hauts-de-France ».</p>" +
+    "<p>Selon le relevé de l'Annuaire de l'action sociale du 10 décembre 2026 : personnes âgées 825, aide et soins à domicile 1 003, insertion, hébergement et addictions 691, autres services sociaux 30 — soit 2 549. Le détail complet s'ouvre avec le bouton « Compteurs par secteur et département », juste en dessous dans les Filtres.</p>" +
     "<p>Dans le catalogue de ce portail, le secteur Autres * compte " + autres.length.toLocaleString("fr-FR") + " établissements ouverts : " +
     groups.map(function (g) { return esc(g.label) + " · " + g.count.toLocaleString("fr-FR"); }).join(" — ") + ".</p>";
 }
@@ -5050,6 +5148,12 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Interface simplifiée, surtout sur mobile",
+    changes: [
+      "L'écran Carte est épuré : en haut, seulement Accueil, Partager, un simple engrenage pour les Paramètres et le thème jour / nuit. Il ne reste que quatre onglets : Carte, Établissements, Mon suivi et Calendrier. La page d'accueil à l'ouverture du site garde ses entrées vers ces quatre pages, tes refus de stage sont visibles dans Mon suivi, et le tutoriel se rouvre depuis les Paramètres.",
+      "La recherche reste visible, et un seul bouton « Filtres » ouvre ou replie tout le reste : secteur, département, type, statuts, favoris, ajoutés par toi, compteurs par secteur et département, et réinitialisation. Un badge rouge indique combien de filtres sont actifs.",
+      "La carte prend maintenant la plus grande place possible dès l'arrivée sur l'onglet Carte. Les points sont plus petits, aux couleurs par secteur (rouge protection de l'enfance, violet handicap, gris autres, noir lieux de départ), sans noms d'établissements écrits en permanence : le nom apparaît au clic, dans la fiche. Le bouton Plan / Satellite est simple et visible en haut de la carte, la légende et la liste sous la carte sont repliées."
+    ] },
   { date: "2026-12-11", title: "Page d'accueil séparée, avant la carte et la connexion",
     changes: [
       "Le site s'ouvre maintenant d'abord sur une vraie page d'accueil, séparée de la carte : présentation du Portail ME pour trouver un stage de moniteur-éducateur dans les Hauts-de-France, compteurs principaux, boutons bien visibles « Se connecter » et « Se connecter avec Google », et les entrées vers chaque page, en commençant par la carte interactive, puis Établissements, Hauts-de-France en chiffres, Mon suivi, Refus de stage, Calendrier et Paramètres.",
@@ -5303,6 +5407,11 @@ function retentionWarning() {
   $("favToggle").addEventListener("click", function () {
     filters.favOnly = !filters.favOnly;
     $("favToggle").setAttribute("aria-pressed", filters.favOnly ? "true" : "false");
+    applyFilters();
+  });
+  $("mineToggle").addEventListener("click", function () {
+    filters.mineOnly = !filters.mineOnly;
+    $("mineToggle").setAttribute("aria-pressed", filters.mineOnly ? "true" : "false");
     applyFilters();
   });
   $("reportBannerClear").addEventListener("click", function () {
