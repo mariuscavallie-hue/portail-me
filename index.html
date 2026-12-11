@@ -2428,9 +2428,158 @@ body::after{opacity:.4}
 .landing-theme-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (max-width:560px){.landing-theme-btn{width:50px;height:50px;right:.7rem;top:calc(.7rem + env(safe-area-inset-top,0px))}}
 @media (prefers-reduced-motion:reduce){.landing-theme-btn{transition:none}}
+/* ============================================================
+   Slide lune / soleil + ciel qui bouge (accueil)
+   Le bouton jour / nuit devient un interrupteur qui glisse :
+   soleil à droite le jour, lune à gauche la nuit, et le ciel
+   de l'interrupteur défile en même temps. Le vrai ciel du site
+   suit : le fond jour s'efface en glissant vers le bas pendant
+   que le ciel de nuit monte, le soleil / la lune du décor
+   glisse et change de visage, collines et sapins fondent
+   d'une ambiance à l'autre. Les transitions ne sont actives
+   qu'après le chargement (classe .sky-anim ajoutée en JS),
+   pour ne pas animer l'arrivée sur la page.
+   ============================================================ */
+.landing-theme-btn{
+  width:84px;height:46px;border-radius:999px;overflow:hidden;--slide:40px;
+  background:
+    linear-gradient(150deg,var(--glass-highlight),transparent 55%),
+    linear-gradient(90deg,rgba(13,38,61,.9) 0%,rgba(38,84,110,.87) 38%,rgba(244,190,120,.87) 68%,rgba(168,216,240,.92) 100%);
+  background-size:100% 100%,230% 100%;
+  background-position:0 0,100% 0;
+}
+:root[data-theme="dark"] .landing-theme-btn{background-position:0 0,0% 0}
+/* Étoiles côté nuit, petit nuage côté jour, dans l'interrupteur */
+.landing-theme-btn::before,.landing-theme-btn::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+}
+.landing-theme-btn::before{
+  background-image:
+    radial-gradient(1.8px 1.8px at 58px 13px,rgba(255,255,255,.95) 50%,transparent 51%),
+    radial-gradient(1.4px 1.4px at 70px 26px,rgba(255,255,255,.85) 50%,transparent 51%),
+    radial-gradient(1.2px 1.2px at 50px 32px,rgba(255,255,255,.8) 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 76px 10px,rgba(255,255,255,.9) 50%,transparent 51%);
+  opacity:0;
+}
+:root[data-theme="dark"] .landing-theme-btn::before{opacity:1}
+.landing-theme-btn::after{
+  background:
+    radial-gradient(16px 7px at 24px 30px,rgba(255,255,255,.75),transparent 70%),
+    radial-gradient(12px 6px at 34px 25px,rgba(255,255,255,.6),transparent 70%);
+  opacity:1;
+}
+:root[data-theme="dark"] .landing-theme-btn::after{opacity:0}
+.theme-knob{
+  position:absolute;z-index:1;left:3px;top:50%;width:38px;height:38px;border-radius:50%;
+  transform:translate(var(--slide),-50%);
+  box-shadow:0 4px 14px rgba(20,45,65,.35),inset 0 1px 0 rgba(255,255,255,.85);
+}
+:root[data-theme="dark"] .theme-knob{transform:translate(0,-50%)}
+.theme-knob::before,.theme-knob::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+}
+.theme-knob::before{ /* visage soleil, chaud */
+  background:radial-gradient(circle at 38% 34%,#fffdf2,#ffe9b8 62%,#ffd98a);
+  opacity:1;
+}
+.theme-knob::after{ /* visage lune, pâle */
+  background:radial-gradient(circle at 38% 34%,#ffffff,#dcecf6 62%,#b9d2e4);
+  opacity:0;
+}
+:root[data-theme="dark"] .theme-knob::before{opacity:0}
+:root[data-theme="dark"] .theme-knob::after{opacity:1}
+.landing-theme-btn .ico-sun,.landing-theme-btn .ico-moon{
+  display:block;position:absolute;z-index:2;inset:0;margin:auto;width:22px;height:22px;
+}
+.landing-theme-btn .ico-sun{color:#a85b00;opacity:1;transform:rotate(0deg) scale(1)}
+.landing-theme-btn .ico-moon{color:#49687e;opacity:0;transform:rotate(120deg) scale(.5)}
+:root[data-theme="dark"] .landing-theme-btn .ico-sun{color:#a85b00;opacity:0;transform:rotate(-120deg) scale(.5)}
+:root[data-theme="dark"] .landing-theme-btn .ico-moon{display:block;opacity:1;transform:rotate(0deg) scale(1)}
+@media (max-width:560px){
+  .landing-theme-btn{width:78px;height:44px;--slide:36px}
+  .theme-knob{width:36px;height:36px}
+}
+/* --- Le ciel du site : couche jour qui s'efface en glissant
+   par-dessus le ciel de nuit, toujours présent dessous --- */
+body::before{
+  background:
+    radial-gradient(640px 420px at 88% -8%,rgba(220,242,255,.22),transparent 60%),
+    radial-gradient(900px 560px at 6% -4%,rgba(45,140,140,.24),transparent 62%),
+    linear-gradient(180deg,#0a2231 0%,#102f3d 52%,#173c4a 100%);
+  background-size:120% 125%;background-position:50% 60%;
+}
+:root[data-theme="dark"] body::before{background-position:50% 0%}
+.sky-day{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:1;
+  background:
+    radial-gradient(760px 480px at 85% -10%,rgba(255,246,220,.5),transparent 62%),
+    radial-gradient(900px 560px at 8% 0%,rgba(255,255,255,.75),transparent 60%),
+    linear-gradient(180deg,#d7eaf2 0%,#e6f2f6 44%,#f2f8fa 74%,#fbfdfe 100%);
+  background-size:120% 125%;background-position:50% 0%;
+}
+:root[data-theme="dark"] .sky-day{opacity:0;background-position:50% 60%}
+/* Soleil / lune du décor : il glisse et change de visage */
+.winter-orb{background:none;box-shadow:none}
+:root[data-theme="dark"] .winter-orb{background:none;box-shadow:none;transform:translate(-46px,18px) scale(.92)}
+.winter-orb::before,.winter-orb::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+}
+.winter-orb::before{
+  background:radial-gradient(circle at 38% 36%,#fffdf4,#ffeec4 58%,rgba(255,238,196,0) 72%);
+  box-shadow:0 0 70px 34px rgba(255,240,205,.5);opacity:1;
+}
+.winter-orb::after{
+  background:radial-gradient(circle at 38% 36%,#ffffff,#d9ecf7 58%,rgba(217,236,247,0) 72%);
+  box-shadow:0 0 70px 30px rgba(200,232,250,.38);opacity:0;
+}
+:root[data-theme="dark"] .winter-orb::before{opacity:0}
+:root[data-theme="dark"] .winter-orb::after{opacity:1}
+/* Transitions du ciel et du slide, après le chargement */
+:root.sky-anim body{transition:background-color .95s ease,color .6s ease}
+:root.sky-anim body::before{transition:background-position .95s ease}
+:root.sky-anim body::after{transition:opacity .95s ease}
+:root.sky-anim .sky-day{transition:opacity .95s ease,background-position .95s ease}
+:root.sky-anim .winter-orb{transition:transform .95s cubic-bezier(.34,1.15,.64,1),opacity .9s ease,width .9s ease,height .9s ease}
+:root.sky-anim .winter-orb::before,:root.sky-anim .winter-orb::after{transition:opacity .8s ease}
+:root.sky-anim .hill-back,:root.sky-anim .hill-front,:root.sky-anim .winter-pines{transition:fill .95s ease}
+:root.sky-anim .winter-snow{transition:opacity .95s ease}
+:root.sky-anim .landing-theme-btn{transition:background-position .8s ease,transform .18s ease}
+:root.sky-anim .landing-theme-btn::before,:root.sky-anim .landing-theme-btn::after{transition:opacity .7s ease}
+:root.sky-anim .theme-knob{transition:transform .65s cubic-bezier(.34,1.3,.64,1)}
+:root.sky-anim .theme-knob::before,:root.sky-anim .theme-knob::after{transition:opacity .55s ease}
+:root.sky-anim .landing-theme-btn .ico-sun,:root.sky-anim .landing-theme-btn .ico-moon{
+  transition:opacity .45s ease,transform .65s cubic-bezier(.34,1.3,.64,1);
+}
+/* --- Petite croix pour replier le QR code, sur mobile ---
+   Visible seulement quand le QR est déplié et sur petit écran ;
+   sur PC, le survol continue de déplier / replier comme avant. */
+.landing-qr-close{
+  display:none;position:absolute;top:.45rem;right:.45rem;z-index:2;
+  width:34px;height:34px;padding:0;border-radius:50%;cursor:pointer;
+  align-items:center;justify-content:center;color:var(--text);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
+  border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+}
+.landing-qr-close svg{width:15px;height:15px;flex:none}
+.landing-qr-close:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:700px){
+  .landing-qr.is-open .landing-qr-close{display:flex}
+}
+@media (prefers-reduced-motion:reduce){
+  :root.sky-anim body,:root.sky-anim body::before,:root.sky-anim body::after,
+  :root.sky-anim .sky-day,:root.sky-anim .winter-orb,
+  :root.sky-anim .winter-orb::before,:root.sky-anim .winter-orb::after,
+  :root.sky-anim .hill-back,:root.sky-anim .hill-front,:root.sky-anim .winter-pines,
+  :root.sky-anim .winter-snow,:root.sky-anim .landing-theme-btn,
+  :root.sky-anim .landing-theme-btn::before,:root.sky-anim .landing-theme-btn::after,
+  :root.sky-anim .theme-knob,:root.sky-anim .theme-knob::before,:root.sky-anim .theme-knob::after,
+  :root.sky-anim .landing-theme-btn .ico-sun,:root.sky-anim .landing-theme-btn .ico-moon{transition:none}
+}
 </style>
 </head>
 <body>
+<div class="sky-day" aria-hidden="true"></div>
 
 <!-- ===================== RÈGLES DE CONFIDENTIALITÉ (page publique, #confidentialite) ===================== -->
 <div id="privacyScreen" class="hidden">
@@ -2509,8 +2658,10 @@ body::after{opacity:.4}
 <!-- ===================== PAGE D'ACCUEIL SÉPARÉE (avant la carte et la connexion) ===================== -->
 <div id="landingScreen">
   <button type="button" class="landing-theme-btn" id="landingThemeBtn" aria-pressed="false" aria-label="Passer en mode nuit" title="Passer en mode nuit">
-    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z"/></svg>
-    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg>
+    <span class="theme-knob" aria-hidden="true">
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z"/></svg>
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg>
+    </span>
   </button>
   <div class="winter-scene" aria-hidden="true">
     <div class="winter-orb"></div>
@@ -2574,18 +2725,21 @@ body::after{opacity:.4}
         </button>
       </div>
       <div class="landing-qr" id="landingQr" tabindex="0" role="button" aria-expanded="false" aria-label="QR code de partage de Mon Stage en carte : passe la souris ou touche pour l'agrandir">
+        <button type="button" class="landing-qr-close" id="landingQrClose" aria-label="Replier le QR code" title="Replier le QR code">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
         <div class="landing-qr-box"><canvas id="landingQrCanvas" width="384" height="384" aria-label="QR code de partage de Mon Stage en carte"></canvas></div>
         <div class="landing-qr-more">
           <p class="landing-qr-label">Partager le site</p>
           <p class="landing-qr-hint">Fais scanner ce QR code pour ouvrir Mon Stage en carte, toujours sur la dernière version : il se met à jour à chaque modification du site.</p>
-          <p class="landing-qr-url" id="landingQrUrl">https://mariuscavallie-hue.github.io/portail-me/?v=2026-12-11-accueil-jour-nuit-qr-auto#connexion</p>
+          <p class="landing-qr-url" id="landingQrUrl">https://mariuscavallie-hue.github.io/portail-me/?v=2.1#connexion</p>
         </div>
       </div>
     </div>
 
     <p class="landing-privacy"><a href="#confidentialite">Règles de confidentialité de Mon Stage en carte</a></p>
   </div>
-  <p class="landing-version" id="landingVersion">Version 2026-12-11-accueil-jour-nuit-qr-auto</p>
+  <p class="landing-version" id="landingVersion">Version 2.1</p>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
       <span aria-hidden="true">✨</span> Patch notes
@@ -7074,14 +7228,25 @@ if (window.__gisLoaded) initGoogle();
    dessiné sur l'appareil, aucune adresse n'est envoyée à un
    service extérieur. */
 var SHARE_SITE_URL = "https://mariuscavallie-hue.github.io/portail-me/";
-/* Adresse par défaut du QR code : elle contient la version du site
-   (PORTAL_VERSION, relevée à chaque modification publiée), donc le
-   QR code se met à jour tout seul à chaque modification et les
+/* Numéro de version affiché (bas à droite de l'accueil et dans
+   l'adresse du QR code) : genre « 2.1 », calculé automatiquement
+   à partir du journal des mises à jour (CHANGELOG). Chaque mise
+   à jour ajoute une entrée en tête du journal, donc le numéro
+   monte tout seul d'un cran, sans rien à changer à la main.
+   Le 42 ci-dessous est le nombre d'entrées qu'avait le journal
+   quand la version 2.1 a été lancée. */
+function siteVersionLabel() {
+  var n = (typeof CHANGELOG !== "undefined" && CHANGELOG && CHANGELOG.length)
+    ? CHANGELOG.length : 43;
+  return "2." + Math.max(1, n - 42);
+}
+/* Adresse par défaut du QR code : elle contient le numéro de
+   version du site (siteVersionLabel, automatique), donc le QR
+   code se met à jour tout seul à chaque modification et les
    personnes qui le scannent arrivent toujours sur la dernière
    version, sans ancienne page gardée en cache. */
 function shareDefaultUrl() {
-  var v = (typeof PORTAL_VERSION === "string" && PORTAL_VERSION) ? PORTAL_VERSION : "";
-  return SHARE_SITE_URL + (v ? "?v=" + encodeURIComponent(v) : "") + "#connexion";
+  return SHARE_SITE_URL + "?v=" + encodeURIComponent(siteVersionLabel()) + "#connexion";
 }
 var shareUrlOverride = ""; /* lien modifié sans compte connecté (session seulement) */
 function normalizeShareUrl(raw) {
@@ -7532,7 +7697,7 @@ document.addEventListener("keydown", function (ev) {
    l'autorisation Google de l'utilisateur (lecture seule) quand
    il l'active ; la synchronisation Google Agenda est remplacée
    par l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-accueil-jour-nuit-qr-auto";
+var PORTAL_VERSION = "2026-12-11-slide-lune-soleil-qr-croix-version-auto";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -11558,6 +11723,13 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Version 2.1 : la lune glisse vers le soleil, QR repliable sur mobile",
+    changes: [
+      "Le bouton jour / nuit en haut à droite de l'écran d'accueil devient un interrupteur qui glisse : le soleil est à droite le jour, touche-le et il glisse vers la gauche en devenant la lune pendant que le site passe en mode nuit ; touche la lune et elle reglisse vers la droite en redevenant le soleil. Le petit ciel de l'interrupteur défile en même temps, avec ses étoiles la nuit et son nuage le jour.",
+      "Le ciel du site bouge en même temps que le slide : le fond jour s'efface en glissant pendant que le ciel de nuit monte, le soleil / la lune du décor glisse et change de visage, et les collines, les sapins et la neige fondent d'une ambiance à l'autre, en douceur.",
+      "Sur mobile, une petite croix apparaît en haut à droite du QR code quand il est déplié : touche-la pour le replier tout de suite. Sur PC, rien ne change, le QR code grandit toujours au survol de la souris.",
+      "La version affichée tout en bas à droite de l'écran d'accueil devient un numéro simple, genre « Version 2.1 », à la place de la longue date. Elle se modifie automatiquement à chaque mise à jour du site, sans rien à changer à la main, et l'adresse du QR code de partage contient le même numéro, toujours à jour."
+    ] },
   { date: "2026-12-11", title: "Bouton jour / nuit sur l'accueil et QR code toujours à jour",
     changes: [
       "Nouveau logo rond en haut à droite de l'écran d'accueil pour changer de mode : une lune en thème jour, un soleil en thème nuit, dans le même verre translucide que le reste de l'accueil. Touche-le pour basculer tout le site en mode nuit ou revenir en mode jour, sans passer par les Paramètres. Si ton compte est connecté sur l'appareil, ton choix est gardé dans ton compte (et synchronisé sur tes appareils) ; le bouton des Paramètres continue de marcher pareil.",
@@ -14259,12 +14431,19 @@ applyHashRoute();
 </script>
 
 <script>
-/* Version du site, en bas à droite de l'écran d'accueil :
-   toujours celle de PORTAL_VERSION, pour vérifier la mise à jour. */
+/* Slide lune / soleil et ciel qui bouge : les transitions du ciel
+   ne s'activent qu'après le chargement, pour que l'arrivée sur la
+   page (et le thème du compte) ne s'anime pas toute seule. */
+setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 80);
+
+/* Version du site, en bas à droite de l'écran d'accueil : numéro
+   simple genre « 2.1 », calculé automatiquement depuis le journal
+   des mises à jour (siteVersionLabel), donc toujours à jour sans
+   rien à changer à la main. */
 (function () {
   var el = document.getElementById("landingVersion");
-  if (el && typeof PORTAL_VERSION === "string" && PORTAL_VERSION) {
-    el.textContent = "Version " + PORTAL_VERSION;
+  if (el && typeof siteVersionLabel === "function") {
+    el.textContent = "Version " + siteVersionLabel();
   }
 })();
 
@@ -14294,7 +14473,9 @@ applyHashRoute();
 })();
 
 /* Mini QR code de l'accueil : il grandit au survol (CSS), et
-   aussi au toucher ou au clavier pour les écrans sans souris. */
+   aussi au toucher ou au clavier pour les écrans sans souris.
+   Sur mobile, la petite croix en haut à droite du QR déplié
+   le replie tout de suite. */
 (function () {
   var qr = document.getElementById("landingQr");
   if (!qr) return;
@@ -14304,8 +14485,18 @@ applyHashRoute();
   }
   qr.addEventListener("click", toggle);
   qr.addEventListener("keydown", function (ev) {
+    if (ev.target !== qr) return;
     if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); }
   });
+  var close = document.getElementById("landingQrClose");
+  if (close) {
+    close.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      qr.classList.remove("is-open");
+      qr.setAttribute("aria-expanded", "false");
+      close.blur();
+    });
+  }
 })();
 </script>
 </body>
