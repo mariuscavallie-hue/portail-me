@@ -3042,6 +3042,120 @@ footer.site{
 }
 .ai-voice-settings input[type="range"]{width:82px;accent-color:var(--accent);min-height:2.3rem}
 .ai-voice-settings .ai-rate-val{min-width:3.2em;color:var(--text)}
+
+/* ---------- Tutoriels (proposition 1) ----------
+   Cartes numérotées en grille ; un tutoriel ouvert montre toutes
+   ses étapes en défilement, petite image à gauche, texte à droite.
+   Sur téléphone : 1 colonne, grandes zones tactiles, image réduite
+   à gauche, aucun débordement horizontal. */
+.landing-help-row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;align-items:center;margin:1.3rem 0 .4rem;position:relative;z-index:2}
+.landing-help-row .landing-privacy{margin:0}
+.landing-tutorials-btn{
+  display:inline-flex;align-items:center;gap:.45rem;min-height:48px;padding:.55rem 1.1rem;
+  border-radius:999px;font:inherit;font-weight:900;cursor:pointer;color:var(--text);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
+  border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(16px) saturate(155%);backdrop-filter:blur(16px) saturate(155%);
+}
+.landing-tutorials-btn:active{transform:scale(.97)}
+/* Petit bouton « Tutoriel » à côté de chaque fonctionnalité :
+   discret, liquid glass, mais zone tactile d'au moins 44px.
+   Il ouvre directement le tutoriel correspondant, sans passer
+   par la liste centrale. */
+.tut-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+.tut-head>h2,.tut-head>h3{flex:1 1 11rem;min-width:0}
+.tut-link{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
+  min-height:44px;padding:.45rem .85rem;border-radius:999px;font:inherit;font-size:.9rem;
+  font-weight:900;line-height:1.15;cursor:pointer;color:var(--text);white-space:nowrap;
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
+  border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+}
+.tut-link:active{transform:scale(.97)}
+.tut-link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.filters-bar .tut-link{min-height:48px}
+.row-btns .tut-link{align-self:center}
+.settings-head-row{display:flex;align-items:center;gap:.6rem}
+.settings-head-row .settings-head{flex:1 1 auto;min-width:0;width:auto}
+@media (max-width:760px){
+  .filters-bar .tut-link{padding:.45rem .65rem;font-size:.86rem;min-height:52px}
+  .settings-head-row{gap:.45rem}
+  .settings-head-row .tut-link{padding:.45rem .65rem;font-size:.86rem}
+}
+@media (prefers-reduced-motion:reduce){.tut-link{transition:none}.tut-link:active{transform:none}}
+#tutorialsModal{z-index:2600}
+.tutorials-card{max-width:880px;text-align:left;padding:1.4rem 1.4rem 1.25rem}
+.tutorials-card h2{margin:.15rem 3rem .3rem 0;text-align:left}
+.tutorials-intro{margin:0;color:var(--dim);line-height:1.55;max-width:62ch}
+.tutorials-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:1.05rem}
+.tut-card{
+  --tut:#0e7a78;position:relative;display:flex;flex-direction:column;gap:.6rem;min-width:0;
+  text-align:left;font:inherit;color:var(--text);cursor:pointer;min-height:176px;padding:.75rem;
+  border-radius:24px;border:1px solid var(--glass-line);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 10px 26px rgba(30,60,80,.10);
+  transition:transform .16s ease,border-color .16s ease;
+}
+.tut-card:hover,.tut-card:focus-visible{transform:translateY(-2px);border-color:var(--tut)}
+.tut-num{
+  position:absolute;top:.55rem;left:.55rem;z-index:2;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;background:var(--tut);color:#ffffff;font-weight:900;font-size:1rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px rgba(30,60,80,.28);
+}
+.tut-thumb{border-radius:16px;overflow:hidden;line-height:0;border:1px solid var(--glass-line)}
+.tut-thumb svg,.tut-step-art svg{width:100%;height:auto;display:block}
+.tut-card-body{min-width:0;display:flex;flex-direction:column;gap:.25rem;flex:1}
+.tut-card-title{font-weight:900;line-height:1.28;font-size:1.03rem;overflow-wrap:break-word}
+.tut-card-meta{color:var(--dim);font-size:.87rem;font-weight:700;margin-top:auto}
+.tut-chev{display:none}
+.tut-back{
+  display:inline-flex;align-items:center;gap:.4rem;min-height:48px;padding:.5rem 1rem;margin-bottom:.7rem;
+  border-radius:999px;font:inherit;font-weight:900;cursor:pointer;color:var(--text);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
+  border:1px solid var(--glass-line);
+}
+.tut-detail-head{--tut:#0e7a78;display:flex;gap:.8rem;align-items:center;margin:.1rem 2.8rem .15rem 0}
+.tut-detail-num{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--tut);color:#fff;font-weight:900;font-size:1.15rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px rgba(30,60,80,.28)}
+.tut-detail-head h3{margin:0;font-size:1.35rem;line-height:1.25;min-width:0;overflow-wrap:break-word}
+.tut-detail-sub{margin:.35rem 0 0;color:var(--dim);line-height:1.5}
+.tut-steps{display:flex;flex-direction:column;gap:.85rem;margin-top:1rem}
+.tut-step{
+  --tut:#0e7a78;display:grid;grid-template-columns:154px minmax(0,1fr);gap:1rem;align-items:center;
+  padding:.85rem;border-radius:24px;border:1px solid var(--glass-line);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 8px 22px rgba(30,60,80,.08);
+}
+.tut-step-art{border-radius:16px;overflow:hidden;line-height:0;border:1px solid var(--glass-line)}
+.tut-step-txt{min-width:0}
+.tut-step-kicker{color:var(--tut);font-weight:900;font-size:.83rem;letter-spacing:.02em}
+.tut-step h4{margin:.15rem 0 .3rem;font-size:1.08rem;line-height:1.3;overflow-wrap:break-word}
+.tut-step p{margin:0;color:var(--dim);line-height:1.55;overflow-wrap:break-word}
+.tut-detail-foot{margin-top:1rem;text-align:center}
+@media (max-width:760px){
+  /* Réserve la place des éléments flottants du bas (QR, Patch notes,
+     Version) : la rangée reste entièrement visible et tactile. */
+  .landing-help-row{flex-direction:column;margin:1rem 0 calc(8.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .tutorials-card{padding:1.1rem .9rem 1rem}
+  .tutorials-grid{grid-template-columns:1fr;gap:.7rem}
+  .tut-card{flex-direction:row;align-items:center;min-height:98px;padding:.65rem .8rem .65rem .65rem;gap:.8rem}
+  .tut-thumb{flex:0 0 106px}
+  .tut-num{top:.4rem;left:.4rem;width:30px;height:30px;font-size:.92rem}
+  .tut-card-meta{margin-top:.2rem}
+  .tut-chev{display:block;flex:none;font-size:1.5rem;font-weight:900;color:var(--dim)}
+  .tut-step{grid-template-columns:90px minmax(0,1fr);gap:.8rem;padding:.75rem;align-items:start}
+  .tut-step h4{font-size:1rem}
+  .tut-step p{font-size:.96rem;line-height:1.52}
+  .tut-detail-head h3{font-size:1.2rem}
+}
+@media (max-width:360px){
+  .tut-thumb{flex-basis:88px}
+  .tut-step{grid-template-columns:76px minmax(0,1fr);gap:.65rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .tut-card,.landing-tutorials-btn{transition:none}
+  .tut-card:hover,.tut-card:focus-visible{transform:none}
+}
 </style>
 </head>
 <body>
@@ -3074,7 +3188,7 @@ footer.site{
       <ul>
         <li>ton profil : nom, adresse e-mail, numéro de téléphone si tu le renseignes, photo ou avatar ;</li>
         <li>ton suivi de candidatures : statuts, favoris, priorités, notes, rendez-vous, relances, refus, historique des modifications, établissements ajoutés ou masqués ;</li>
-        <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (thème jour / nuit, y compris choisi depuis le bouton de l'écran d'accueil et gardé dans ton compte quand tu es connecté, rappels, sauvegardes, voix de l'assistant IA (activée ou coupée, femme ou homme, vitesse d'élocution), lien de partage du QR code si tu le modifies et affichage ou non de ce QR code sur la page d'accueil ; par défaut, ce QR code contient seulement l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.8) pour ouvrir toujours la dernière version sans ancienne page gardée en cache, et sans aucune donnée personnelle) ;</li>
+        <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (thème jour / nuit, y compris choisi depuis le bouton de l'écran d'accueil et gardé dans ton compte quand tu es connecté, rappels, sauvegardes, voix de l'assistant IA (activée ou coupée, femme ou homme, vitesse d'élocution), lien de partage du QR code si tu le modifies et affichage ou non de ce QR code sur la page d'accueil ; par défaut, ce QR code contient seulement l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.9) pour ouvrir toujours la dernière version sans ancienne page gardée en cache, et sans aucune donnée personnelle) ;</li>
         <li>tes cours, devoirs et échéances Moodle récupérés, si tu relies ton Moodle APRADIS ;</li>
         <li>les résultats d'un import Excel ou d'une analyse de mails de stage, si tu utilises ces options.</li>
       </ul>
@@ -3097,7 +3211,7 @@ footer.site{
       <p>L'IA de Mon Stage en carte est <strong>gratuite par défaut, sans clé</strong> : l'assistant intégré et les brouillons de mail fonctionnent sans que tu aies à payer ni à t'inscrire ailleurs, et les actions dans le site (chercher, filtrer, ouvrir une fiche, changer un statut après ta confirmation, ajouter un rendez-vous, résumer ton suivi) sont traitées sur ton appareil, sans que la conversation soit enregistrée. Si tu le souhaites, tu peux brancher <strong>ta propre clé API</strong> (GPT-4o mini, Claude, Mistral, Gemini ou autre modèle) dans les Paramètres : ta clé reste sur ton appareil, et seuls les textes à traiter partent chez le fournisseur que tu as choisi. L'IA peut se tromper : <strong>relis toujours un mail généré par IA avant de l'envoyer</strong>, et vérifie les mises à jour automatiques de ton suivi. L'assistant peut aussi <strong>lire ses réponses à voix haute</strong> : la voix est celle de ton appareil (synthèse vocale du navigateur), le texte lu ne part vers aucun service de voix, et elle ne parle que lorsque tu l'interroges, tu peux choisir une voix de femme ou d'homme et régler sa vitesse d'élocution dans la discussion, et couper ou remettre la voix à tout moment avec le bouton 🔊 ; ces choix sont gardés dans ton compte.</p>
 
       <h2>8. Aucune donnée vendue ni partagée, pas de publicité</h2>
-      <p>Aucune donnée personnelle n'est vendue, louée, partagée ou utilisée pour de la publicité, et il n'y a pas de suivi publicitaire dans Mon Stage en carte. Certains services externes ne reçoivent que le strict nécessaire à ce que tu leur demandes, au moment où tu l'utilises : le fond de carte, l'adresse que tu tapes pour les suggestions d'adresse, les coordonnées de départ et d'arrivée pour calculer un trajet, ton identité Google si tu te connectes avec Google, tes données de compte vers ton espace privé Firebase, tes mails de stage en lecture seule si tu actives toi-même l'analyse Gmail, ton lien iCal vers Moodle APRADIS si tu relies ton Moodle, et les textes à traiter si tu branches ta propre clé d'IA. Ces services appliquent leurs propres règles de confidentialité.</p>
+      <p>Aucune donnée personnelle n'est vendue, louée, partagée ou utilisée pour de la publicité, et il n'y a pas de suivi publicitaire dans Mon Stage en carte. Certains services externes ne reçoivent que le strict nécessaire à ce que tu leur demandes, au moment où tu l'utilises : le fond de carte, l'adresse que tu tapes pour les suggestions d'adresse, les coordonnées de départ et d'arrivée pour calculer un trajet, ton identité Google si tu te connectes avec Google, tes données de compte vers ton espace privé Firebase, tes mails de stage en lecture seule si tu actives toi-même l'analyse Gmail, ton lien iCal vers Moodle APRADIS si tu relies ton Moodle, et les textes à traiter si tu branches ta propre clé d'IA. Ces services appliquent leurs propres règles de confidentialité. Les tutoriels intégrés au site sont de simples guides d’utilisation : ils ne collectent aucune donnée et leurs illustrations ne contiennent aucune information personnelle.</p>
 
       <h2>9. Durée de conservation et suppression</h2>
       <p>Tes données sont conservées tant que tu utilises Mon Stage en carte. <strong>Après trois mois sans connexion, la copie locale de ton compte est supprimée automatiquement de l'appareil</strong> ; un avertissement s'affiche dès 75 jours sans connexion, avec la date prévue, et une simple connexion avant l'échéance annule cette suppression et remet le compteur à zéro. La copie synchronisée dans le cloud reste dans ton espace privé jusqu'à ce que tu supprimes ton compte.</p>
@@ -3193,9 +3307,9 @@ footer.site{
       </div>
     </div>
 
-    <p class="landing-privacy"><a href="#confidentialite">Règles de confidentialité de Mon Stage en carte</a></p>
+    <div class="landing-help-row"><button type="button" class="landing-tutorials-btn" id="landingTutorialsBtn">🎓 Tutoriels</button><p class="landing-privacy"><a href="#confidentialite">Règles de confidentialité de Mon Stage en carte</a></p></div>
   </div>
-  <p class="landing-version" id="landingVersion">Version 2.6</p>
+  <p class="landing-version" id="landingVersion">Version 2.9</p>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
       <span aria-hidden="true">✨</span> Patch notes
@@ -3312,6 +3426,7 @@ footer.site{
       <p>Tes cours, devoirs et échéances, rangés en dossiers.</p>
       <div class="row-btns">
         <button type="button" class="btn btn-primary" id="moodleHeroSyncBtn">🔗 Connecter Moodle</button>
+        <button type="button" class="tut-link" data-tut-open="0" aria-label="Ouvrir le tutoriel : Moodle, télécharger et importer le fichier .ics">🎓 Tutoriel</button>
         <a class="btn" id="moodleHeroOpenBtn" href="https://moodle.apradis.eu/" target="_blank" rel="noopener">Ouvrir Moodle ↗</a>
       </div>
       <div class="moodle-stats counters" id="moodleStats"></div>
@@ -3356,7 +3471,7 @@ footer.site{
       <div id="moodleDeadlines"></div>
     </div>
       <div class="panel" id="moodlePanel">
-        <h3 class="font-display">🔗 Connecter Moodle</h3>
+        <div class="tut-head"><h3 class="font-display">🔗 Connecter Moodle</h3><button type="button" class="tut-link" data-tut-open="0" aria-label="Ouvrir le tutoriel : Moodle, télécharger et importer le fichier .ics">🎓 Tutoriel</button></div>
         <div id="moodleStatus" role="status" aria-live="polite"></div>
         <form id="moodleForm">
           <input id="moodleUrl" type="hidden" value="https://moodle.apradis.eu/">
@@ -3420,6 +3535,7 @@ footer.site{
       <div class="filters-bar">
         <div class="search"><input id="searchInput" type="search" placeholder="Rechercher un établissement, une ville…" aria-label="Rechercher"></div>
         <button type="button" class="filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filtersPanel">⚙ Filtres <span class="filters-badge hidden" id="filtersBadge"></span></button>
+        <button type="button" class="tut-link" data-tut-open="1" aria-label="Ouvrir le tutoriel : Tour des fonctionnalités de la carte">🎓 Tutoriel</button>
       </div>
       <div class="filters-panel hidden" id="filtersPanel">
         <div>
@@ -3518,10 +3634,11 @@ footer.site{
       <h2 class="section font-display">Mon suivi de candidatures</h2>
       <div class="row-btns" style="margin:.2rem 0 1rem">
         <button type="button" class="btn rdv-add-btn" data-add-rdv>📅 ＋ Ajouter un rendez-vous</button>
+        <button type="button" class="tut-link" data-tut-open="6" aria-label="Ouvrir le tutoriel : Rendez-vous et relances">🎓 Tutoriel</button>
       </div>
       <div class="subpanel mail-auto-panel" id="mailAutoSuivi"></div>
       <div class="subpanel excel-import-panel">
-        <h3 class="font-display">📥 Importer un fichier Excel</h3>
+        <div class="tut-head"><h3 class="font-display">📥 Importer un fichier Excel</h3><button type="button" class="tut-link" data-tut-open="4" aria-label="Ouvrir le tutoriel : Importer un fichier Excel">🎓 Tutoriel</button></div>
         <p>Importe ton tableau de suivi (.xlsx ou .csv) : l'IA du portail reconnaît les colonnes — établissement, ville, statut, date d'envoi, rendez-vous, refus, relance, notes, téléphone, mail — et ajoute tout à ton compte : candidatures, rendez-vous au Calendrier, relances à prévoir, refus de stage et statuts sur la carte et les fiches. Si un établissement est déjà répertorié sur la carte, sa fiche existante est mise à jour : aucun doublon n'est créé. Un résumé clair s'affiche avant, et tu peux annuler l'import.</p>
         <div class="row-btns">
           <button type="button" class="btn excel-import-btn" data-excel-import>📥 Importer un fichier Excel / CSV</button>
@@ -3554,7 +3671,7 @@ footer.site{
 
     <!-- Vue calendrier -->
     <section id="view-calendrier" class="hidden">
-      <h2 class="section font-display">📅 Calendrier</h2>
+      <div class="tut-head"><h2 class="section font-display">📅 Calendrier</h2><button type="button" class="tut-link" data-tut-open="6" aria-label="Ouvrir le tutoriel : Rendez-vous et relances">🎓 Tutoriel</button></div>
       <p class="section-sub">Touche un jour pour voir ses rendez-vous et en ajouter un.</p>
       <div id="calendarContent"></div>
     </section>
@@ -3599,7 +3716,7 @@ footer.site{
       </div>
 
       <div class="panel cloud-panel" id="cloudPanel">
-        <h3 class="font-display">☁️ Synchronisation cloud Google</h3>
+        <div class="tut-head"><h3 class="font-display">☁️ Synchronisation cloud Google</h3><button type="button" class="tut-link" data-tut-open="3" aria-label="Ouvrir le tutoriel : Synchronisation cloud">🎓 Tutoriel</button></div>
         <div id="cloudStatus" role="status" aria-live="polite"></div>
         <p>Quand le cloud Firebase est configuré, ton compte retrouve automatiquement ses informations sur ton téléphone et ton PC : suivi de candidatures, statuts, rendez-vous, relances, refus, favoris, notes, lieux de départ, réglages et thème. Chaque compte ne voit que ses propres données, et une sauvegarde locale reste toujours sur cet appareil en secours, même sans réseau.</p>
         <p>Par sécurité, ta clé API d'IA ne part jamais dans le cloud. Les PDF du calendrier et les sauvegardes locales restent aussi sur cet appareil.</p>
@@ -3656,7 +3773,7 @@ footer.site{
       </div>
 
       <div class="panel" id="depPanel">
-        <h3 class="font-display">Mes lieux de départ</h3>
+        <div class="tut-head"><h3 class="font-display">Mes lieux de départ</h3><button type="button" class="tut-link" data-tut-open="2" aria-label="Ouvrir le tutoriel : Domicile et points personnalisés">🎓 Tutoriel</button></div>
         <p>Ajoute ton domicile, ton école… Chaque lieu est marqué par un point noir sur la carte. Le lieu actif sert de point de départ pour les distances, le tri « plus proches » et les trajets des fiches ; modifier un lieu recalcule tout tout de suite.</p>
         <div id="depList"></div>
         <form id="depForm">
@@ -3778,13 +3895,13 @@ footer.site{
       </div>
 
       <div class="panel" id="mailSyncPanel">
-        <h3 class="font-display">📧 Analyser mes mails de stage automatiquement</h3>
+        <div class="tut-head"><h3 class="font-display">📧 Analyser mes mails de stage automatiquement</h3><button type="button" class="tut-link" data-tut-open="5" aria-label="Ouvrir le tutoriel : Analyser ses mails de stage">🎓 Tutoriel</button></div>
         <p>Quand cette option est activée, tes informations de stage sont mises à jour automatiquement à partir de tes mails analysés : statut de candidature (envoyé, contacté, semi-positif, entretien décroché, refusé, stage confirmé), rendez-vous au Calendrier avec date et heure, relances à prévoir, refus de stage, notes et contacts sur la fiche. Une petite pop-up te dit ce qui a changé, l'historique est dans Mon suivi et chaque mise à jour peut être annulée. Le portail n'envoie jamais de mail.</p>
         <div id="mailSyncContent"></div>
       </div>
 
       <div class="panel excel-import-panel" id="excelImportPanel">
-        <h3 class="font-display">Importer un fichier Excel ou CSV</h3>
+        <div class="tut-head"><h3 class="font-display">Importer un fichier Excel ou CSV</h3><button type="button" class="tut-link" data-tut-open="4" aria-label="Ouvrir le tutoriel : Importer un fichier Excel">🎓 Tutoriel</button></div>
         <p>Ton tableau de suivi de candidatures (.xlsx ou .csv), analysé par l'IA du portail : suivi, rendez-vous, relances, refus de stage et statuts des établissements sont ajoutés automatiquement à ton compte, après un résumé à confirmer, avec possibilité d'annuler. Un établissement déjà sur la carte n'est jamais ajouté en double : c'est sa fiche existante qui est mise à jour. Analyse gratuite sur l'appareil, sans clé ; si ta clé IA personnelle est renseignée ci-dessus, elle est utilisée.</p>
         <div class="row-btns">
           <button type="button" class="btn excel-import-btn" data-excel-import>📥 Importer un fichier Excel / CSV</button>
@@ -3792,7 +3909,7 @@ footer.site{
       </div>
 
       <div class="panel" id="backupsPanel">
-        <h3 class="font-display">Sauvegardes de mes données</h3>
+        <div class="tut-head"><h3 class="font-display">Sauvegardes de mes données</h3><button type="button" class="tut-link" data-tut-open="9" aria-label="Ouvrir le tutoriel : Sauvegardes">🎓 Tutoriel</button></div>
         <p>Sauvegarde automatique au plus une fois par jour, sauvegarde manuelle quand tu veux, et sauvegarde de sécurité avant chaque restauration. Ces sauvegardes restent sur cet appareil ; la synchronisation cloud, quand elle est activée, se règle dans la section « Synchronisation cloud Google » ci-dessus, et l'export JSON reste possible en secours.</p>
         <div class="row-btns">
           <button class="btn" type="button" id="backupNowBtn">💾 Sauvegarder maintenant</button>
@@ -3901,10 +4018,12 @@ service cloud.firestore {
       </div>
       <div class="panel">
         <h3 class="font-display">Aide et partage</h3>
-        <p>Revois le tutoriel guidé quand tu veux, ou partage Mon Stage en carte à tes amis : par défaut, les deux QR codes (celui en haut des Paramètres, à côté du logo, et celui de l'accueil) contiennent l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.8) qui monte tout seul à chaque mise à jour, affichée juste en dessous du QR code : en scannant, on arrive toujours sur la dernière version, sans ancienne page gardée en cache, et chacun se connecte ensuite à son propre compte. Tu peux aussi modifier toi-même le lien du QR code dans la fenêtre Partager : le QR et l'adresse affichée se mettent à jour aussitôt. Le même QR code, avec la bonne adresse en dessous, peut s'afficher à l'entrée sur la page d'accueil du site : active ou désactive-le ci-dessous, ton choix est gardé dans ton compte.</p>
+        <p>Ouvre les <strong>tutoriels</strong> quand tu veux (Moodle .ics, carte, domicile et points personnalisés, cloud, Excel, mails, rendez-vous, mail IA, QR code, sauvegardes), ou touche le petit bouton « Tutoriel » à côté d’une fonctionnalité pour ouvrir directement le sien. Revois aussi le tutoriel guidé, ou partage Mon Stage en carte à tes amis : par défaut, les deux QR codes (celui en haut des Paramètres, à côté du logo, et celui de l'accueil) contiennent l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.9) qui monte tout seul à chaque mise à jour, affichée juste en dessous du QR code : en scannant, on arrive toujours sur la dernière version, sans ancienne page gardée en cache, et chacun se connecte ensuite à son propre compte. Tu peux aussi modifier toi-même le lien du QR code dans la fenêtre Partager : le QR et l'adresse affichée se mettent à jour aussitôt. Le même QR code, avec la bonne adresse en dessous, peut s'afficher à l'entrée sur la page d'accueil du site : active ou désactive-le ci-dessous, ton choix est gardé dans ton compte.</p>
         <div class="row-btns">
-          <button class="btn" type="button" id="tutoBtn2">🎓 Revoir le tutoriel</button>
+          <button class="btn" type="button" id="tutorialsBtnSettings">📚 Tutoriels</button>
+          <button class="btn" type="button" id="tutoBtn2">🎓 Revoir le tutoriel guidé</button>
           <button class="btn" type="button" id="shareBtn2">🔗 Partager Mon Stage en carte</button>
+          <button type="button" class="tut-link" data-tut-open="8" aria-label="Ouvrir le tutoriel : Partager le site avec le QR code">🎓 Tutoriel</button>
         </div>
         <label class="check-line"><input type="checkbox" id="landingQrCheck"> Afficher le QR code de partage sur la page d'accueil</label>
         <div class="field share-edit">
@@ -3944,7 +4063,7 @@ service cloud.firestore {
   <div class="modal-card">
     <button type="button" class="icon-btn modal-close" id="shareClose" aria-label="Fermer">✕</button>
     <h2 class="font-display" id="shareTitle">Partager <span>Mon Stage en carte</span></h2>
-    <p>Fais scanner ce QR code à tes amis : par défaut, il contient l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.8) qui monte tout seul à chaque mise à jour, et chacun se connectera ensuite à son propre compte. Ton compte et ton suivi ne sont pas partagés. L'adresse exacte contenue dans le QR code est écrite juste en dessous, et tu peux modifier toi-même ce lien : le QR code et l'adresse se mettent à jour aussitôt.</p>
+    <p>Fais scanner ce QR code à tes amis : par défaut, il contient l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.9) qui monte tout seul à chaque mise à jour, et chacun se connectera ensuite à son propre compte. Ton compte et ton suivi ne sont pas partagés. L'adresse exacte contenue dans le QR code est écrite juste en dessous, et tu peux modifier toi-même ce lien : le QR code et l'adresse se mettent à jour aussitôt.</p>
     <div class="qr-box"><canvas id="qrCanvas" width="512" height="512" aria-label="QR code du portail"></canvas></div>
     <p class="share-url" id="shareUrl">https://mariuscavallie-hue.github.io/portail-me/</p>
     <p class="share-warn hidden" id="shareWarn"></p>
@@ -3959,6 +4078,7 @@ service cloud.firestore {
       <button type="button" class="btn" id="copyLinkBtn">📋 Copier le lien</button>
       <button type="button" class="btn hidden" id="nativeShareBtn">↗ Partager…</button>
       <button type="button" class="btn" id="dlQrBtn">⬇ Télécharger le QR</button>
+      <button type="button" class="tut-link" data-tut-open="8" aria-label="Ouvrir le tutoriel : Partager le site avec le QR code">🎓 Tutoriel</button>
     </div>
   </div>
 </div>
@@ -4132,6 +4252,33 @@ service cloud.firestore {
 
 <!-- Pop-up discrète des mises à jour depuis les mails de stage -->
 <div class="reminders pos-bas-droite hidden" id="mailPopup" aria-live="polite"></div>
+
+
+<!-- Tutoriels (proposition 1) : cartes numérotées,
+     puis toutes les étapes en défilement, image à gauche, texte à droite.
+     Illustrations SVG intégrées, aucune donnée personnelle. -->
+<div class="modal-back hidden" id="tutorialsModal" role="dialog" aria-modal="true" aria-labelledby="tutorialsTitle">
+  <div class="modal-card tutorials-card" id="tutorialsCard">
+    <button type="button" class="icon-btn modal-close" id="tutorialsClose" aria-label="Fermer les tutoriels">✕</button>
+    <div id="tutorialsHome">
+      <h2 class="font-display" id="tutorialsTitle" tabindex="-1">Tutoriels</h2>
+      <p class="tutorials-intro">Choisis un tutoriel : chaque étape est montrée en image, avec un texte court à côté. Tu peux aussi ouvrir directement le bon tutoriel avec le petit bouton « Tutoriel » à côté de chaque fonctionnalité, sans chercher dans la liste.</p>
+      <div class="tutorials-grid" id="tutorialsGrid"></div>
+    </div>
+    <div id="tutorialDetail" class="hidden">
+      <button type="button" class="tut-back" id="tutorialBack">← Tous les tutoriels</button>
+      <div class="tut-detail-head" id="tutorialDetailHead">
+        <span class="tut-detail-num" id="tutorialDetailNum" aria-hidden="true">1</span>
+        <h3 class="font-display" id="tutorialDetailTitle" tabindex="-1"></h3>
+      </div>
+      <p class="tut-detail-sub">Fais défiler vers le bas : toutes les étapes sont là, dans l’ordre, image à gauche et texte à droite.</p>
+      <div class="tut-steps" id="tutorialSteps"></div>
+      <div class="tut-detail-foot">
+        <button type="button" class="tut-back" id="tutorialBackBottom">← Revenir aux tutoriels</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- Tutoriel guidé -->
 <div id="tourLayer" class="hidden" aria-live="polite">
@@ -6452,7 +6599,8 @@ function openFiche(e, pan) {
     "<p id='mailModeNote'>" + (me && me.ai && me.ai.key
       ? "Ta clé API personnelle est branchée : le brouillon sera généré avec ton modèle (" + esc(me.ai.model) + ")."
       : "IA gratuite par défaut, sans clé : le brouillon est généré sur l'appareil, avec le domaine de l'établissement et ton calendrier APRADIS. Tu peux brancher ta propre clé dans Paramètres → Intelligence artificielle.") + "</p>" +
-    "<div class='fiche-actions'><button type='button' class='btn' id='genMailBtn'>✨ Générer un brouillon de mail</button></div>" +
+    "<div class='fiche-actions'><button type='button' class='btn' id='genMailBtn'>✨ Générer un brouillon de mail</button>" +
+    "<button type='button' class='tut-link' data-tut-open='7' aria-label='Ouvrir le tutoriel : Mail de candidature par IA'>🎓 Tutoriel</button></div>" +
     "<textarea id='mailArea' rows='11' aria-label='Texte du mail généré'>" + esc(mailTemplate(e)) + "</textarea>" +
     "<div class='fiche-actions'>" +
     "<button type='button' class='btn' id='copyMailBtn'>📋 Copier le brouillon</button>" +
@@ -7935,7 +8083,7 @@ function siteVersionLabel() {
    ni #connexion. C'est aussi l'adresse affichée juste en dessous
    de chaque QR code. */
 function shareDefaultUrl() {
-  /* Adresse du site + numéro de version automatique (?v=2.8…) :
+  /* Adresse du site + numéro de version automatique (?v=2.9…) :
      à chaque nouvelle version, le numéro monte tout seul (il vient
      du journal des mises à jour), donc les deux QR codes sont
      régénérés avec la nouvelle adresse et la personne qui scanne
@@ -11170,7 +11318,8 @@ function mailAutoPanelHtml(context) {
   var detailed = context === "parametres";
   var html = "";
   if (context === "suivi") {
-    html += "<h3 class='font-display'>📧 Mes mails de stage</h3>" +
+    html += "<div class='tut-head'><h3 class='font-display'>📧 Mes mails de stage</h3>" +
+      "<button type='button' class='tut-link' data-tut-open='5' aria-label='Ouvrir le tutoriel : Analyser ses mails de stage'>🎓 Tutoriel</button></div>" +
       "<p>Tes mails de stage mettent à jour tout seuls tes statuts, rendez-vous, relances et refus, sur la fiche déjà présente sur la carte : aucun doublon n'est créé. Sans autorisation Gmail, importe ou colle un mail ci-dessous : même analyse.</p>";
   }
   html += "<label class='check-line'><input type='checkbox' aria-label='Analyser mes mails de stage automatiquement' data-mail-auto-toggle='" + context + "'" +
@@ -12607,6 +12756,13 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Version 2.9 : tutoriels, aussi à côté de chaque fonctionnalité",
+    changes: [
+      "Nouvelle section Tutoriels, facile à trouver depuis l’accueil (bouton « Tutoriels ») et depuis Paramètres, Aide et partage, rouvrable à tout moment. Les tutoriels sont présentés en cartes numérotées ; sur téléphone, une seule colonne avec de grandes zones faciles à toucher.",
+      "Un petit bouton « Tutoriel » est maintenant à côté de chaque fonctionnalité : Moodle et Connecter, la recherche et les filtres de la carte, Mes lieux de départ et la synchronisation cloud dans les Paramètres, l’import Excel et les mails de stage dans Mon suivi, Ajouter un rendez-vous et le Calendrier, le mail de candidature par IA sur la fiche d’un établissement, Partager et le QR code, et les Sauvegardes. Il ouvre directement le bon tutoriel, sans passer par la liste, et le bouton « Revenir à la fonctionnalité » ramène exactement là où on était. Le gros tutoriel central reste sur l’accueil et dans les Paramètres, simplement appelé « Tutoriels ».",
+      "Dix tutoriels illustrés : Moodle, télécharger et importer le fichier .ics ; tour des fonctionnalités de la carte ; domicile et points personnalisés ; synchronisation cloud ; importer un fichier Excel ; analyser ses mails de stage ; rendez-vous et relances ; mail de candidature par IA ; partager le site avec le QR code ; sauvegardes. Quand on ouvre un tutoriel, toutes les étapes se lisent en faisant défiler vers le bas, petite image à gauche et texte court à droite, sans texte écrasé ni débordement sur téléphone.",
+      "Les images des tutoriels sont de petites illustrations intégrées au site (mini-écrans stylisés) : aucune capture lourde, aucune donnée personnelle dedans, et aucune nouvelle donnée n’est collectée. Le numéro de version affiché en bas à droite de l’accueil passe à 2.9, et les QR codes pointent automatiquement vers ?v=2.9."
+    ] },
   { date: "2026-12-11", title: "Version 2.8 : QR codes toujours à jour et devoirs Moodle sur l'accueil",
     changes: [
       "Les QR codes se mettent maintenant à jour automatiquement à chaque nouvelle version du site : leur adresse contient le numéro de version (par exemple ?v=2.8), qui monte tout seul à chaque mise à jour. En scannant le QR code de l'accueil ou celui des Paramètres, on arrive donc toujours sur la dernière version du site, sans ancienne page gardée en cache par le téléphone. Les deux QR codes se régénèrent aussi tout seuls quand on revient sur la page ou sur l'onglet, et l'adresse exacte contenue dans le QR reste affichée juste en dessous. Si tu as mis ton propre lien dans le QR, il est conservé tel quel. Le petit QR code en haut des Paramètres, à côté du logo Paramètres, a maintenant exactement la même taille que le logo : il s'agrandit au clic ou au passage de la souris, avec la petite croix sur mobile pour le replier. Et dans Paramètres, Aide et partage, un petit paramètre « Lien des QR codes » permet de coller un lien à la main : tous les QR codes du site (accueil, à côté du logo Paramètres et fenêtre Partager) se mettent à jour automatiquement, le lien collé est enregistré dans ton compte et réutilisé, et un bouton permet de revenir à l'adresse par défaut du site.",
@@ -12945,7 +13101,7 @@ function renderTerms() {
   if (!box || box.innerHTML) return;
   var articles = [
     ["1. Objet", "Mon Stage en carte aide les étudiants en formation dans le secteur social et médico-social à chercher un stage dans les Hauts-de-France. Il réunit une carte interactive des établissements sociaux et médico-sociaux de la région (source : Annuaire de l'action sociale et FINESS) et un suivi de candidature personnel."],
-    ["2. Fonctionnement au quotidien", "La carte et la liste montrent les mêmes établissements, filtrables par secteur, département, type et statut. Chaque fiche donne les coordonnées, le trajet depuis ton point de départ et tes actions de suivi : appeler, écrire, mettre un statut, un favori, une priorité, une note ou un rendez-vous."],
+    ["2. Fonctionnement au quotidien", "La carte et la liste montrent les mêmes établissements, filtrables par secteur, département, type et statut. Chaque fiche donne les coordonnées, le trajet depuis ton point de départ et tes actions de suivi : appeler, écrire, mettre un statut, un favori, une priorité, une note ou un rendez-vous. Des tutoriels illustrés, intégrés au site et sans aucune donnée personnelle dans leurs illustrations, expliquent les principales fonctionnalités : ils peuvent être rouverts à tout moment depuis l’accueil ou les Paramètres, et un petit bouton « Tutoriel » à côté de chaque fonctionnalité ouvre directement le tutoriel correspondant."],
     ["3. Comptes, connexion Google et cloud", "Mon Stage en carte est multi-utilisateurs : chacun crée son compte, par la connexion Google ou par un compte e-mail. Les données sont toujours sauvegardées dans le navigateur de l'appareil. Si la synchronisation cloud Google Firebase est activée dans cette version, elles sont aussi synchronisées dans l'espace privé du compte pour être retrouvées sur ses différents appareils, avec une fusion qui garde les informations des deux côtés. Chaque compte ne peut accéder qu'à ses propres données. Sans cloud configuré, tout reste uniquement sur l'appareil, avec export puis import du suivi en secours."],
     ["4. Suivi de candidature et Moodle APRADIS", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Tu peux aussi importer ton tableau de suivi Excel ou CSV : l'analyse se fait sur l'appareil (ou avec ta propre clé d'IA si tu en as renseigné une), un résumé est montré avant application, et l'import peut être annulé. Ces données sont privées : aucun autre compte ne les voit, rien n'est partagé entre comptes, et la copie cloud éventuelle est réservée au compte par les règles de sécurité Firebase. Si tu relies ton Moodle APRADIS, aucun mot de passe Moodle n'est demandé ni stocké : tu colles ton lien personnel d'export iCal ou tu importes ton fichier .ics, le lien privé reste sur ton appareil, et tes cours, devoirs et échéances sont enregistrés dans ton compte seulement. Si tu actives l'analyse automatique de tes mails de stage, Mon Stage en carte lit en lecture seule, après ton autorisation Google explicite, tes mails récents liés aux stages pour mettre à jour ce suivi (statuts, rendez-vous, relances, refus, notes et contacts), avec pop-up, historique et annulation possible ; il n'envoie jamais de mail et l'accès est révocable à tout moment. Sans cette autorisation, aucun mail n'est lu et l'import manuel d'un mail reste possible."],
     ["5. Assistant IA et mails générés par IA", "Mon Stage en carte intègre un assistant IA, gratuit par défaut et sans clé, qui peut agir dans le site (recherche, filtres, fiches, statuts et rendez-vous après ta confirmation, brouillons, résumé du suivi, vérification des doublons de points et suppression des fiches personnelles en double après ta confirmation) sur ton appareil, et répondre à des questions générales via l'IA gratuite en ligne sans clé ou via ta propre clé d'IA externe si tu en enregistres une. Mon Stage en carte peut aussi générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé personnelle optionnelle). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie. De même, l'analyse automatique des mails peut se tromper d'établissement ou de statut : vérifie les mises à jour dans Mon suivi, où chacune peut être annulée."],
@@ -14074,7 +14230,7 @@ function settingsSubtitle(panel, title) {
   var t = norm(title);
   if (t.indexOf("mon compte") !== -1) return "Nom, téléphone, formation et avatar.";
   if (t.indexOf("affichage") !== -1) return "Thème jour ou nuit, enregistré pour ton compte.";
-  if (t.indexOf("aide") !== -1) return "Tutoriel guidé et partage du portail.";
+  if (t.indexOf("aide") !== -1) return "Tutoriels, tutoriel guidé et partage du portail.";
   if (t.indexOf("zone sensible") !== -1) return "Déconnexion et suppression du compte.";
   return "";
 }
@@ -14104,12 +14260,14 @@ function openSettingsPanel(id) {
   /* Chaque section devient repliable, fermée au départ. */
   view.querySelectorAll(":scope > .panel").forEach(function (panel) {
     if (panel.id === "accountPanel") return;
-    var h3 = panel.querySelector(":scope > h3");
+    var tutHead = panel.querySelector(":scope > .tut-head");
+    var h3 = tutHead ? tutHead.querySelector("h3")
+                     : panel.querySelector(":scope > h3");
     if (!h3) return;
     var title = h3.textContent.trim();
     var body = document.createElement("div");
     body.className = "settings-body hidden";
-    var node = h3.nextSibling;
+    var node = (tutHead || h3).nextSibling;
     while (node) {
       var next = node.nextSibling;
       body.appendChild(node);
@@ -14125,7 +14283,16 @@ function openSettingsPanel(id) {
     var sub = settingsSubtitle(panel, title);
     var subEl = head.querySelector(".settings-head-txt span");
     if (sub) subEl.textContent = sub; else subEl.remove();
-    panel.replaceChild(head, h3);
+    if (tutHead) {
+      var headRow = document.createElement("div");
+      headRow.className = "settings-head-row";
+      panel.replaceChild(headRow, tutHead);
+      headRow.appendChild(head);
+      var tutBtn = tutHead.querySelector(".tut-link");
+      if (tutBtn) headRow.appendChild(tutBtn);
+    } else {
+      panel.replaceChild(head, h3);
+    }
     panel.appendChild(body);
     head.addEventListener("click", function () {
       var open = panel.classList.toggle("settings-open");
@@ -15077,7 +15244,7 @@ var ASST_FEATURES = [
   [/parametre|reglage|theme|nuit|jour|avatar|profil/, "⚙ **Les Paramètres** (engrenage en haut) : compte en gros, cloud, profil et avatar, confidentialité, lieux de départ, calendrier APRADIS, thème jour/nuit, rappels, intelligence artificielle, sauvegardes et patch notes. Sections repliables : touche un titre pour l'ouvrir.", "parametres"],
   [/cloud|synchronis|telephone et.*pc|plusieurs appareils/, "☁️ **Le cloud Google** : quand Firebase est configuré, ton suivi te suit sur ton téléphone et ton PC avec le même compte. L'état et le bouton « Synchroniser maintenant » sont dans Paramètres → Synchronisation cloud Google.", "parametres"],
   [/partag|qr|ami|invit/, "🔗 **Partager** : dans Paramètres → Aide et partage → Partager. Par défaut, les deux QR codes (accueil et Paramètres, celui des Paramètres en haut de l'écran, à côté du logo Paramètres, petit comme celui de l'accueil et qui s'agrandit au survol ou au toucher, avec une croix sur mobile pour le replier) pointent vers l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.8) qui monte tout seul à chaque mise à jour pour éviter l'ancienne version gardée en cache, affichée exactement sous chaque QR code, à copier. Tu peux modifier toi-même ce lien dans le champ « Lien du QR code (modifiable) » : le QR et l'adresse se mettent à jour aussitôt, ton lien est gardé dans ton compte, et « Remettre l'adresse du site » revient à l'adresse par défaut. Le même QR code s'affiche aussi à l'entrée, sur la page d'accueil, avec l'adresse en dessous : tu peux l'activer ou le désactiver dans Paramètres → Aide et partage, choix gardé dans ton compte. Chacun se connecte à son propre compte, ton suivi n'est pas partagé.", "parametres"],
-  [/tutoriel|guide|apprendre/, "🎓 **Le tutoriel guidé** : Paramètres → Aide et partage → « Revoir le tutoriel ». Des bulles te montrent chaque fonctionnalité sur l'écran.", "parametres"],
+  [/tutoriel|guide|apprendre/, "🎓 **Les tutoriels** : bouton « Tutoriels » sur l’accueil, ou Paramètres → Aide et partage. Dix tutoriels en cartes numérotées (Moodle .ics, carte, domicile et points personnalisés, cloud, Excel, mails, rendez-vous et relances, mail IA, QR code, sauvegardes) : chaque étape en image à gauche, texte à droite, en faisant défiler. Un petit bouton « Tutoriel » à côté de chaque fonctionnalité ouvre directement le tutoriel correspondant, sans chercher dans la liste. Le tutoriel guidé en bulles reste aussi dans Paramètres → Aide et partage.", "parametres"],
   [/relance|rappel/, "🔔 **Les relances** : après 14 jours sans réponse à une candidature « Envoyé » ou « Contacté », une bulle te rappelle de relancer (position réglable dans les Paramètres). Demande-moi « Quelles relances je dois faire ? ».", "suivi"],
   [/lieu de depart|distance|trajet|domicile/, "⌂ **Les lieux de départ** : Paramètres → Mes lieux de départ (domicile, école…). Point noir sur la carte, distances et trajets calculés depuis le lieu actif.", "parametres"],
   [/sauvegarde|export|rgpd|confidentialite|supprimer mon compte/, "🔒 **Données et sauvegardes** : Paramètres → Sauvegardes (copies locales, export) et Confidentialité (RGPD). Tu peux voir, corriger, exporter ou supprimer tes données à tout moment.", "parametres"]
@@ -15693,6 +15860,307 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
   }
   bindMiniQr("landingQr", "landingQrClose");
   bindMiniQr("settingsQr", "settingsQrClose");
+})();
+
+/* Tutoriels (proposition 1) : cartes numérotées,
+   puis toutes les étapes en défilement, petite image illustrée à
+   gauche et texte court à droite. Illustrations SVG légères
+   intégrées (mini-écrans stylisés), aucune donnée personnelle,
+   aucune nouvelle donnée collectée. Sur téléphone : cartes en
+   1 colonne, grandes zones tactiles, image réduite à gauche. */
+(function () {
+  var modal = document.getElementById("tutorialsModal");
+  var card = document.getElementById("tutorialsCard");
+  var grid = document.getElementById("tutorialsGrid");
+  var home = document.getElementById("tutorialsHome");
+  var detail = document.getElementById("tutorialDetail");
+  if (!modal || !grid || !home || !detail) return;
+
+  /* [titre, couleur, [[titre d’étape, texte, image, étiquette], …]] */
+  var TUTORIALS = [
+    ["Moodle : télécharger et importer le fichier .ics", "#0e7a78", [
+      ["Ouvre le vrai Moodle", "Ouvre le vrai Moodle APRADIS et connecte-toi avec tes identifiants APRADIS, uniquement sur Moodle.", "moodle", "Moodle"],
+      ["Va dans le calendrier", "Dans Moodle, va dans Calendrier, puis « Exporter le calendrier ».", "calendar", "Exporter"],
+      ["Choisis la période", "Choisis « Tous les événements » et les 60 prochains jours.", "options", "60 jours"],
+      ["Télécharge le fichier .ics", "Télécharge le fichier .ics, ou copie l’URL du calendrier proposée par Moodle.", "download", ".ics"],
+      ["Importe-le ici", "Reviens ici, dans Accéder à Moodle, puis Connecter, et importe le fichier ou colle le lien. Tes devoirs et échéances arrivent dans le site. Aucun mot de passe Moodle n’est demandé ni gardé.", "import", "Connecter"]
+    ]],
+    ["Tour des fonctionnalités de la carte", "#1d7a5f", [
+      ["Cherche", "Cherche un établissement, une ville ou un mot-clé dans la barre de recherche de la carte.", "search", "Rechercher"],
+      ["Filtre", "Ouvre Filtres pour choisir le secteur, le département, le type ou le statut.", "filter", "Filtres"],
+      ["Plan, Satellite, 2D, 3D", "Bascule entre Plan et Satellite, et entre 2D et 3D, avec les boutons sur la carte.", "layers", "Plan · 3D"],
+      ["Touche un point", "Touche un point : la fiche s’ouvre avec l’adresse, le téléphone, le mail, l’itinéraire et ton suivi.", "fiche", "Fiche"],
+      ["Lis les couleurs", "Les couleurs montrent le secteur, et ton statut de candidature se voit directement sur la carte.", "colors", "Statuts"]
+    ]],
+    ["Domicile et points personnalisés", "#b45309", [
+      ["Ouvre tes lieux de départ", "Va dans Paramètres, puis « Mes lieux de départ ».", "settings", "Paramètres"],
+      ["Ajoute un lieu", "Ajoute ton domicile, ton école, ou un autre lieu, avec son nom et son adresse.", "home", "Ajouter"],
+      ["Choisis le point de départ", "Choisis le lieu qui sert de point de départ : les distances se recalculent toutes seules.", "distance", "Distances"],
+      ["Ajoute un établissement à la main", "Pour un établissement qui n’est pas sur la carte, ajoute-le à la main depuis la carte ou Mon suivi, avec son adresse : son point se place tout seul.", "addpin", "Nouveau point"]
+    ]],
+    ["Synchronisation cloud", "#2563eb", [
+      ["Même compte partout", "Connecte-toi avec le même compte Google sur ton téléphone et sur ton PC.", "devices", "Google"],
+      ["Tout te suit", "Ton suivi, tes statuts, tes rendez-vous, tes favoris, tes notes et tes réglages te suivent sur les deux appareils.", "cloud", "Cloud"],
+      ["Si ça diffère", "Si tu ne vois pas la même chose des deux côtés, déconnecte-toi puis reconnecte-toi avec Google, et rafraîchis la page.", "sync", "Rafraîchir"],
+      ["Chacun ses données", "Chaque compte ne voit que ses propres données, jamais celles des autres.", "privacy", "Privé"]
+    ]],
+    ["Importer un fichier Excel", "#15803d", [
+      ["Ouvre l’import", "Dans Mon suivi, touche « Importer un fichier Excel ».", "excel", "Excel"],
+      ["Choisis ton fichier", "Choisis ton fichier : le site lit les établissements, statuts, rendez-vous, refus et relances.", "table", "Lecture"],
+      ["Vérifie, puis confirme", "Vérifie le résumé affiché, puis confirme seulement si tout te paraît juste.", "summary", "Résumé"],
+      ["Sans doublon", "Si l’établissement est déjà sur la carte, sa fiche est mise à jour, sans créer de doublon.", "merge", "Sans doublon"]
+    ]],
+    ["Analyser ses mails de stage", "#be185d", [
+      ["Active l’analyse", "Dans Mon suivi, active « Analyser mes mails de stage automatiquement ».", "mail", "Automatique"],
+      ["Lecture seule", "Autorise l’accès Gmail en lecture seule. Le site ne peut pas envoyer de mail à ta place.", "shield", "Lecture seule"],
+      ["Statut mis à jour", "Quand un mail de stage arrive, le statut de l’établissement se met à jour, avec une petite notification. Tu peux annuler si ce n’est pas bon.", "bell", "Notification"]
+    ]],
+    ["Rendez-vous et relances", "#c2410c", [
+      ["Ajoute un rendez-vous", "Dans Calendrier ou Mon suivi, touche « Ajouter un rendez-vous ».", "rdv", "Rendez-vous"],
+      ["Date et heure", "Choisis l’établissement, la date et l’heure : il apparaît dans ton calendrier et sur la fiche.", "clock", "Calendrier"],
+      ["Relance après deux semaines", "Si une candidature reste sans réponse après deux semaines, une petite bulle te rappelle de relancer.", "relance", "2 semaines"]
+    ]],
+    ["Mail de candidature par IA", "#0f766e", [
+      ["Ouvre une fiche", "Ouvre la fiche de l’établissement auquel tu veux candidater.", "fiche", "Fiche"],
+      ["Génère le mail", "Touche le mail de candidature par IA : il est adapté au domaine de l’établissement, avec le calendrier des stages.", "ai", "IA"],
+      ["Relis toujours", "Relis-le toujours avant de l’envoyer. Ce texte est généré par IA, il peut contenir des erreurs.", "reread", "À relire"]
+    ]],
+    ["Partager le site avec le QR code", "#334155", [
+      ["Où est le QR code ?", "Le QR code est sur l’accueil et dans Paramètres, à côté du logo Paramètres.", "qr", "QR code"],
+      ["Agrandir ou replier", "Sur téléphone, la petite croix le replie. Au clic ou à la souris, il s’agrandit.", "fold", "Agrandir"],
+      ["Chacun son compte", "La personne qui le scanne arrive sur la page de connexion, avec son propre compte. Ton suivi n’est pas partagé.", "scan", "Connexion"],
+      ["Ton propre lien", "Tu peux coller ton propre lien dans Paramètres, Aide et partage : tous les QR codes se mettent à jour d’un coup.", "link", "Mon lien"]
+    ]],
+    ["Sauvegardes", "#0369a1", [
+      ["Automatique et manuelle", "Le site sauvegarde ton compte tout seul, et tu peux aussi faire une sauvegarde à la main dans les Paramètres.", "backup", "Sauvegarder"],
+      ["Restaurer", "En cas de souci, restaure une sauvegarde en un clic.", "restore", "Restaurer"],
+      ["Exporter en secours", "Tu peux aussi exporter tes données pour les garder en secours.", "export", "Exporter"]
+    ]]
+  ];
+
+  var INK = "#17324a", SOFT = "#5b7a94";
+  function bars(x, y, w) {
+    return "<rect x='" + x + "' y='" + y + "' width='" + w + "' height='7' rx='3.5' fill='" + SOFT + "' opacity='.55'/>" +
+      "<rect x='" + x + "' y='" + (y + 13) + "' width='" + Math.round(w * .68) + "' height='7' rx='3.5' fill='" + SOFT + "' opacity='.35'/>";
+  }
+  function pin(cx, cy, r, fill) {
+    return "<path d='M" + cx + " " + (cy + r * 1.7) + "c" + (-r) + " " + (-r * .9) + " " + (-r) + " " + (-r * 1.15) + " " + (-r) + " " + (-r * 1.7) +
+      "a" + r + " " + r + " 0 1 1 " + (r * 2) + " 0c0 " + (r * .55) + " " + (-r * .1) + " " + (r * .8) + " " + (-r) + " " + (r * 1.7) + "Z' fill='" + fill + "'/>" +
+      "<circle cx='" + cx + "' cy='" + (cy - r * .55) + "' r='" + (r * .42) + "' fill='#ffffff'/>";
+  }
+  function cal(x, y, w, h, head) {
+    var out = "<rect x='" + x + "' y='" + y + "' width='" + w + "' height='" + h + "' rx='10' fill='#ffffff' stroke='#c7d8e6'/>" +
+      "<path d='M" + x + " " + (y + 16) + "v-6a10 10 0 0 1 10-10h" + (w - 20) + "a10 10 0 0 1 10 10v6Z' fill='" + head + "'/>";
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 5; c++) {
+      var hot = (r === 1 && c === 2);
+      out += "<circle cx='" + (x + 14 + c * ((w - 28) / 4)) + "' cy='" + (y + 30 + r * 14) + "' r='" + (hot ? 6 : 3.4) + "' fill='" + (hot ? head : "#c7d8e6") + "'/>";
+    }
+    return out;
+  }
+  function envelope(x, y, w, h, fill) {
+    return "<rect x='" + x + "' y='" + y + "' width='" + w + "' height='" + h + "' rx='9' fill='#ffffff' stroke='#c7d8e6'/>" +
+      "<path d='M" + (x + 4) + " " + (y + 6) + "l" + (w / 2 - 4) + " " + (h * .48) + " " + (w / 2 - 4) + " " + (-h * .48) + "' fill='none' stroke='" + fill + "' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/>";
+  }
+  function qrSquares(x, y, cell, fill) {
+    var pat = ["1110101", "1011100", "1110011", "0001110", "1101001", "0010111", "1011001"], out = "";
+    for (var r = 0; r < 7; r++) for (var c = 0; c < 7; c++)
+      if (pat[r][c] === "1") out += "<rect x='" + (x + c * cell) + "' y='" + (y + r * cell) + "' width='" + (cell - 1.4) + "' height='" + (cell - 1.4) + "' rx='1.6' fill='" + fill + "'/>";
+    return "<rect x='" + (x - 7) + "' y='" + (y - 7) + "' width='" + (7 * cell + 14) + "' height='" + (7 * cell + 14) + "' rx='10' fill='#ffffff'/>" + out;
+  }
+  function cloudShape(cx, cy, fill) {
+    return "<path d='M" + (cx - 34) + " " + (cy + 16) + "a15 15 0 0 1 2-29.8A21 21 0 0 1 " + (cx + 12) + " " + (cy - 22) +
+      "a16 16 0 0 1 24 14.6A13 13 0 0 1 " + (cx + 32) + " " + (cy + 16) + "Z' fill='" + fill + "'/>";
+  }
+  function scene(kind, col) {
+    switch (kind) {
+      case "moodle": return "<circle cx='80' cy='38' r='19' fill='" + col + "'/><path d='M68 47c4-9 8-13 12-13s8 4 12 13' fill='none' stroke='#fff' stroke-width='5' stroke-linecap='round'/>" + bars(48, 66, 64);
+      case "calendar": return cal(42, 18, 76, 66, col);
+      case "options": return "<rect x='38' y='22' width='84' height='26' rx='13' fill='#fff' stroke='#c7d8e6'/><circle cx='54' cy='35' r='7' fill='" + col + "'/><path d='M50.5 35l2.6 2.6 4.6-5' stroke='#fff' stroke-width='2.6' fill='none' stroke-linecap='round'/>" + bars(70, 31, 42) +
+        "<rect x='38' y='56' width='84' height='26' rx='13' fill='" + col + "'/><text x='80' y='74' text-anchor='middle' font-size='15' font-weight='900' fill='#fff'>60 jours</text>";
+      case "download": return "<rect x='56' y='14' width='48' height='58' rx='8' fill='#fff' stroke='#c7d8e6'/><path d='M92 14l12 12H92Z' fill='#c7d8e6'/>" + bars(66, 34, 28) +
+        "<path d='M80 52v22m0 0l-9-9m9 9l9-9' stroke='" + col + "' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M48 86h64' stroke='" + col + "' stroke-width='6' stroke-linecap='round'/>";
+      case "import": return cal(30, 20, 58, 54, col) + "<path d='M94 47h24m0 0l-9-9m9 9l-9 9' stroke='" + col + "' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/>" +
+        "<rect x='116' y='24' width='28' height='48' rx='7' fill='#fff' stroke='#c7d8e6'/><circle cx='130' cy='42' r='7' fill='" + col + "'/>" + bars(122, 56, 16);
+      case "search": return "<rect x='26' y='20' width='108' height='30' rx='15' fill='#fff' stroke='#c7d8e6'/><circle cx='46' cy='35' r='8' fill='none' stroke='" + col + "' stroke-width='5'/><path d='M52 41l8 8' stroke='" + col + "' stroke-width='5' stroke-linecap='round'/>" + bars(68, 31, 52) + pin(112, 66, 13, col) + pin(52, 72, 9, "#94a3b8");
+      case "filter": return [30, 52, 74].map(function (y, i) {
+        return "<path d='M34 " + y + "h92' stroke='#c7d8e6' stroke-width='7' stroke-linecap='round'/><circle cx='" + (58 + i * 24) + "' cy='" + y + "' r='11' fill='" + col + "' stroke='#fff' stroke-width='3'/>";
+      }).join("");
+      case "layers": return "<rect x='28' y='20' width='52' height='62' rx='10' fill='#dcf2e4'/><path d='M28 58c14-12 26 4 52-8v22a10 10 0 0 1-10 10H38a10 10 0 0 1-10-10Z' fill='#9fd3ae'/><path d='M36 32l18 16M70 28L50 52' stroke='#fff' stroke-width='6' stroke-linecap='round'/>" +
+        "<rect x='84' y='20' width='48' height='62' rx='10' fill='#3f6212'/><circle cx='100' cy='38' r='10' fill='#65a30d'/><circle cx='118' cy='58' r='13' fill='#4d7c0f'/><circle cx='98' cy='70' r='8' fill='#84cc16'/>" +
+        "<rect x='52' y='62' width='56' height='24' rx='12' fill='" + col + "'/><text x='80' y='79' text-anchor='middle' font-size='14' font-weight='900' fill='#fff'>2D · 3D</text>";
+      case "fiche": return "<path d='M20 84c22-26 40 6 62-18 18-20 38-6 58-22v44H20Z' fill='#dbeafe'/><path d='M24 40c30 14 62-12 112 4' stroke='#fff' stroke-width='7' fill='none'/>" + pin(58, 44, 14, col) +
+        "<rect x='84' y='30' width='52' height='56' rx='10' fill='#fff' stroke='#c7d8e6'/>" + bars(94, 42, 32) + "<rect x='94' y='66' width='32' height='12' rx='6' fill='" + col + "'/>";
+      case "colors": return pin(40, 48, 14, "#7c3aed") + pin(80, 40, 16, "#dc2626") + pin(120, 48, 14, "#64748b") +
+        "<circle cx='40' cy='84' r='8' fill='#16a34a'/><circle cx='80' cy='84' r='8' fill='#f59e0b'/><circle cx='120' cy='84' r='8' fill='#2563eb'/>";
+      case "settings": return "<circle cx='80' cy='52' r='17' fill='none' stroke='" + col + "' stroke-width='9'/>" +
+        [0, 60, 120, 180, 240, 300].map(function (a) {
+          var rad = a * Math.PI / 180;
+          return "<path d='M" + (80 + Math.cos(rad) * 24) + " " + (52 + Math.sin(rad) * 24) + "l" + (Math.cos(rad) * 10) + " " + (Math.sin(rad) * 10) + "' stroke='" + col + "' stroke-width='9' stroke-linecap='round'/>";
+        }).join("");
+      case "home": return "<path d='M38 58L80 24l42 34' fill='none' stroke='" + col + "' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/><path d='M50 52v34h60V52' fill='#fff' stroke='#c7d8e6' stroke-width='3'/><rect x='70' y='62' width='20' height='24' rx='4' fill='" + col + "'/>" +
+        "<circle cx='122' cy='30' r='14' fill='" + col + "'/><path d='M122 22v16M114 30h16' stroke='#fff' stroke-width='5' stroke-linecap='round'/>";
+      case "distance": return "<path d='M38 76C62 40 98 82 122 38' fill='none' stroke='" + col + "' stroke-width='5' stroke-dasharray='2 9' stroke-linecap='round'/>" + pin(38, 62, 12, "#111827") + pin(122, 28, 12, col) +
+        "<rect x='58' y='66' width='46' height='22' rx='11' fill='#fff' stroke='#c7d8e6'/><text x='81' y='81' text-anchor='middle' font-size='13' font-weight='900' fill='" + INK + "'>12 km</text>";
+      case "addpin": return "<path d='M20 86c24-28 42 4 64-20 18-19 36-8 56-20v42H20Z' fill='#dbeafe'/><path d='M24 38c32 16 64-10 112 6' stroke='#fff' stroke-width='7' fill='none'/>" + pin(80, 42, 17, col) +
+        "<circle cx='108' cy='30' r='14' fill='#fff' stroke='" + col + "' stroke-width='3'/><path d='M108 22v16M100 30h16' stroke='" + col + "' stroke-width='5' stroke-linecap='round'/>";
+      case "devices": return "<rect x='30' y='26' width='34' height='60' rx='9' fill='#fff' stroke='#c7d8e6'/><circle cx='47' cy='46' r='9' fill='" + col + "'/>" + bars(38, 62, 18) +
+        "<rect x='78' y='30' width='58' height='42' rx='8' fill='#fff' stroke='#c7d8e6'/><path d='M72 80h70l6 8H66Z' fill='#c7d8e6'/><circle cx='107' cy='48' r='10' fill='" + col + "'/>" + bars(92, 62, 30);
+      case "cloud": return cloudShape(80, 42, col) + "<path d='M80 34v24m0 0l-9-9m9 9l9-9' stroke='#fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/>" +
+        "<circle cx='48' cy='80' r='7' fill='#16a34a'/><circle cx='80' cy='80' r='7' fill='#f59e0b'/><circle cx='112' cy='80' r='7' fill='#dc2626'/>";
+      case "sync": return "<path d='M48 38a36 30 0 0 1 56-8' fill='none' stroke='" + col + "' stroke-width='7' stroke-linecap='round'/><path d='M108 16v16h-16' fill='none' stroke='" + col + "' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/>" +
+        "<path d='M112 66a36 30 0 0 1-56 8' fill='none' stroke='#94a3b8' stroke-width='7' stroke-linecap='round'/><path d='M52 88V72h16' fill='none' stroke='#94a3b8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/>" +
+        "<circle cx='80' cy='52' r='10' fill='" + col + "'/>";
+      case "privacy": return "<path d='M80 16l34 12v26c0 24-14 38-34 48C60 92 46 78 46 54V28Z' fill='" + col + "'/><rect x='66' y='50' width='28' height='24' rx='6' fill='#fff'/><path d='M71 50v-8a9 9 0 0 1 18 0v8' fill='none' stroke='#fff' stroke-width='6'/><circle cx='80' cy='62' r='4.5' fill='" + col + "'/>";
+      case "excel": return "<rect x='36' y='16' width='88' height='72' rx='10' fill='#fff' stroke='#c7d8e6'/><path d='M36 36h88M36 56h88M65 16v72M95 16v72' stroke='#bbf7d0' stroke-width='4'/><path d='M36 26a10 10 0 0 1 10-10h68a10 10 0 0 1 10 10v10H36Z' fill='" + col + "'/>" +
+        "<text x='80' y='74' text-anchor='middle' font-size='26' font-weight='900' fill='" + col + "'>X</text>";
+      case "table": return "<rect x='30' y='20' width='100' height='64' rx='10' fill='#fff' stroke='#c7d8e6'/>" +
+        [38, 56, 74].map(function (y, i) {
+          return "<circle cx='46' cy='" + y + "' r='6' fill='" + ["#16a34a", "#f59e0b", "#dc2626"][i] + "'/>" + bars(60, y - 4, 54);
+        }).join("");
+      case "summary": return "<rect x='40' y='14' width='80' height='76' rx='10' fill='#fff' stroke='#c7d8e6'/>" + bars(54, 28, 52) + bars(54, 48, 52) +
+        "<circle cx='108' cy='76' r='17' fill='" + col + "' stroke='#fff' stroke-width='4'/><path d='M99 76l6 6 12-13' stroke='#fff' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/>";
+      case "merge": return "<rect x='24' y='26' width='44' height='54' rx='9' fill='#fff' stroke='#c7d8e6'/>" + bars(33, 40, 26) +
+        "<rect x='92' y='26' width='44' height='54' rx='9' fill='#fff' stroke='#c7d8e6'/>" + bars(101, 40, 26) +
+        "<path d='M68 53h24m0 0l-8-8m8 8l-8 8' stroke='" + col + "' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/>" + pin(114, 62, 10, col);
+      case "mail": return envelope(34, 30, 92, 58, col) + "<circle cx='122' cy='28' r='15' fill='" + col + "' stroke='#fff' stroke-width='4'/><path d='M122 20v10l7 5' stroke='#fff' stroke-width='4' fill='none' stroke-linecap='round'/>";
+      case "shield": return "<path d='M80 14l36 13v27c0 25-15 40-36 50C59 94 44 79 44 54V27Z' fill='" + col + "'/><path d='M58 56c7-11 14-16 22-16s15 5 22 16c-7 11-14 16-22 16s-15-5-22-16Z' fill='#fff'/><circle cx='80' cy='56' r='8' fill='" + col + "'/>";
+      case "bell": return "<path d='M80 18a28 28 0 0 1 28 28c0 20 6 26 10 30H42c4-4 10-10 10-30a28 28 0 0 1 28-28Z' fill='" + col + "'/><circle cx='80' cy='88' r='9' fill='" + col + "'/><circle cx='112' cy='28' r='14' fill='#dc2626' stroke='#fff' stroke-width='4'/><text x='112' y='34' text-anchor='middle' font-size='15' font-weight='900' fill='#fff'>1</text>";
+      case "rdv": return cal(34, 16, 72, 68, col) + "<circle cx='116' cy='72' r='19' fill='#fff' stroke='" + col + "' stroke-width='5'/><path d='M116 60v12l9 6' stroke='" + col + "' stroke-width='5' fill='none' stroke-linecap='round'/>";
+      case "clock": return cal(28, 20, 62, 60, col) + "<circle cx='114' cy='52' r='27' fill='#fff' stroke='" + col + "' stroke-width='6'/><path d='M114 36v16l12 8' stroke='" + INK + "' stroke-width='6' fill='none' stroke-linecap='round'/>";
+      case "relance": return envelope(26, 34, 76, 50, "#94a3b8") + "<circle cx='116' cy='42' r='24' fill='" + col + "'/><text x='116' y='50' text-anchor='middle' font-size='17' font-weight='900' fill='#fff'>14 j</text>" +
+        "<path d='M44 94h72' stroke='" + col + "' stroke-width='6' stroke-linecap='round'/>";
+      case "ai": return envelope(30, 36, 84, 54, col) + "<path d='M122 18l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z' fill='#f59e0b'/><path d='M102 8l2.4 7 7 2.4-7 2.4L102 27l-2.4-7.2-7-2.4 7-2.4Z' fill='" + col + "'/>" +
+        "<rect x='58' y='76' width='44' height='20' rx='10' fill='" + col + "'/><text x='80' y='91' text-anchor='middle' font-size='13' font-weight='900' fill='#fff'>IA</text>";
+      case "reread": return "<rect x='42' y='12' width='76' height='82' rx='10' fill='#fff' stroke='#c7d8e6'/>" + bars(56, 28, 48) + bars(56, 48, 48) + bars(56, 68, 34) +
+        "<circle cx='116' cy='78' r='19' fill='#fff' stroke='" + col + "' stroke-width='5'/><path d='M104 78c4-6 8-9 12-9s8 3 12 9c-4 6-8 9-12 9s-8-3-12-9Z' fill='none' stroke='" + col + "' stroke-width='3.4'/><circle cx='116' cy='78' r='4' fill='" + col + "'/>";
+      case "qr": return qrSquares(48, 18, 9.2, INK);
+      case "fold": return qrSquares(34, 24, 7.4, INK) + "<path d='M104 62l26-26M104 36l26 26' stroke='" + col + "' stroke-width='7' stroke-linecap='round'/><circle cx='117' cy='49' r='24' fill='none' stroke='" + col + "' stroke-width='4'/>";
+      case "scan": return "<rect x='52' y='10' width='56' height='88' rx='12' fill='#fff' stroke='#c7d8e6'/>" + qrSquares(66, 24, 4, INK) +
+        "<circle cx='80' cy='76' r='10' fill='" + col + "'/><path d='M68 94c3-8 21-8 24 0' fill='" + col + "'/>";
+      case "link": return qrSquares(22, 30, 5.4, INK) + qrSquares(104, 30, 5.4, INK) +
+        "<path d='M66 54h28' stroke='" + col + "' stroke-width='6' stroke-linecap='round' stroke-dasharray='1 10'/><circle cx='80' cy='54' r='11' fill='" + col + "'/><path d='M74 54h12M80 48v12' stroke='#fff' stroke-width='4' stroke-linecap='round'/>";
+      case "backup": return cloudShape(80, 40, col) + "<path d='M80 58V34m0 0l-9 9m9-9l9 9' stroke='#fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/>" +
+        "<rect x='46' y='72' width='68' height='20' rx='10' fill='#fff' stroke='#c7d8e6'/><circle cx='60' cy='82' r='5' fill='" + col + "'/>" + bars(72, 78, 34);
+      case "restore": return "<path d='M46 42a38 32 0 1 1-4 30' fill='none' stroke='" + col + "' stroke-width='8' stroke-linecap='round'/><path d='M38 52l4-20 18 9' fill='none' stroke='" + col + "' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/>" +
+        "<rect x='58' y='44' width='46' height='34' rx='8' fill='#fbbf24'/><path d='M58 52l10-10h18l8 10Z' fill='#f59e0b'/>";
+      case "export": return "<rect x='48' y='34' width='64' height='56' rx='10' fill='#fff' stroke='#c7d8e6'/>" + bars(62, 52, 36) +
+        "<path d='M80 66V24m0 0L66 38m14-14l14 14' stroke='" + col + "' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/>";
+      default: return pin(80, 44, 18, col) + bars(52, 76, 56);
+    }
+  }
+  var uid = 0;
+  function art(step, col) {
+    uid += 1;
+    var label = step[3] || "";
+    var w = Math.max(46, label.length * 8.4 + 22);
+    return "<svg viewBox='0 0 160 120' role='img' aria-hidden='true' focusable='false'>" +
+      "<defs><linearGradient id='tutg" + uid + "' x1='0' y1='0' x2='1' y2='1'>" +
+      "<stop offset='0' stop-color='#ffffff'/><stop offset='1' stop-color='" + col + "' stop-opacity='.30'/></linearGradient></defs>" +
+      "<rect width='160' height='120' fill='url(#tutg" + uid + ")'/>" +
+      "<circle cx='18' cy='16' r='2.4' fill='#ffffff' opacity='.9'/><circle cx='142' cy='12' r='2' fill='#ffffff' opacity='.8'/><circle cx='132' cy='104' r='2.6' fill='#ffffff' opacity='.7'/>" +
+      scene(step[2], col) +
+      "<rect x='" + (80 - w / 2) + "' y='96' width='" + w + "' height='18' rx='9' fill='" + col + "'/>" +
+      "<text x='80' y='109' text-anchor='middle' font-size='11.5' font-weight='900' fill='#ffffff'>" + label + "</text></svg>";
+  }
+  function escHtml(t) {
+    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  grid.innerHTML = TUTORIALS.map(function (tut, i) {
+    return "<button type='button' class='tut-card' data-tut='" + i + "' style='--tut:" + tut[1] + "' aria-label='Ouvrir le tutoriel " + (i + 1) + " : " + escHtml(tut[0]) + "'>" +
+      "<span class='tut-num' aria-hidden='true'>" + (i + 1) + "</span>" +
+      "<span class='tut-thumb' aria-hidden='true'>" + art(tut[2][0], tut[1]) + "</span>" +
+      "<span class='tut-card-body'><span class='tut-card-title'>" + escHtml(tut[0]) + "</span>" +
+      "<span class='tut-card-meta'>" + tut[2].length + " étapes</span></span>" +
+      "<span class='tut-chev' aria-hidden='true'>›</span></button>";
+  }).join("");
+
+  var lastFocus = null;
+  /* Ouverture directe depuis le petit bouton « Tutoriel » à côté
+     d'une fonctionnalité : on arrive sur le bon tutoriel, et le
+     retour referme la fenêtre pour revenir à la fonctionnalité,
+     sans passer par la liste. Depuis la liste centrale, le retour
+     ramène à la liste, comme avant. */
+  var directReturn = false;
+  function setBackLabels() {
+    document.getElementById("tutorialBack").textContent = directReturn
+      ? "← Revenir à la fonctionnalité" : "← Tous les tutoriels";
+    document.getElementById("tutorialBackBottom").textContent = directReturn
+      ? "← Revenir à la fonctionnalité" : "← Revenir aux tutoriels";
+  }
+  function showHome(focus) {
+    detail.classList.add("hidden");
+    home.classList.remove("hidden");
+    if (card) card.scrollTop = 0;
+    if (focus) document.getElementById("tutorialsTitle").focus();
+  }
+  function openTutorial(i) {
+    var tut = TUTORIALS[i];
+    if (!tut) return;
+    var head = document.getElementById("tutorialDetailHead");
+    head.style.setProperty("--tut", tut[1]);
+    document.getElementById("tutorialDetailNum").textContent = String(i + 1);
+    document.getElementById("tutorialDetailTitle").textContent = tut[0];
+    document.getElementById("tutorialSteps").innerHTML = tut[2].map(function (step, j) {
+      return "<article class='tut-step' style='--tut:" + tut[1] + "'>" +
+        "<div class='tut-step-art' aria-hidden='true'>" + art(step, tut[1]) + "</div>" +
+        "<div class='tut-step-txt'><div class='tut-step-kicker'>Étape " + (j + 1) + " sur " + tut[2].length + "</div>" +
+        "<h4>" + escHtml(step[0]) + "</h4><p>" + escHtml(step[1]) + "</p></div></article>";
+    }).join("");
+    home.classList.add("hidden");
+    detail.classList.remove("hidden");
+    if (card) card.scrollTop = 0;
+    document.getElementById("tutorialDetailTitle").focus();
+  }
+  function openTutorials() {
+    lastFocus = document.activeElement;
+    directReturn = false;
+    setBackLabels();
+    showHome(false);
+    modal.classList.remove("hidden");
+    document.getElementById("tutorialsTitle").focus();
+  }
+  function openTutorialDirect(i, trigger) {
+    if (!TUTORIALS[i]) return;
+    lastFocus = trigger || document.activeElement;
+    directReturn = true;
+    setBackLabels();
+    modal.classList.remove("hidden");
+    openTutorial(i);
+  }
+  function closeTutorials() {
+    modal.classList.add("hidden");
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  window.openTutorials = openTutorials;
+  window.openTutorialDirect = openTutorialDirect;
+  /* Délégation : les boutons « Tutoriel » existent aussi dans les
+     zones régénérées (fiche, mails de Mon suivi), donc on écoute
+     au niveau du document plutôt que bouton par bouton. */
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest("[data-tut-open]") : null;
+    if (b) openTutorialDirect(Number(b.getAttribute("data-tut-open")), b);
+  });
+
+  ["landingTutorialsBtn", "tutorialsBtnSettings"].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", openTutorials);
+  });
+  grid.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest("[data-tut]") : null;
+    if (b) { directReturn = false; setBackLabels(); openTutorial(Number(b.getAttribute("data-tut"))); }
+  });
+  document.getElementById("tutorialsClose").addEventListener("click", closeTutorials);
+  function backFromTutorial() {
+    if (directReturn) closeTutorials();
+    else showHome(true);
+  }
+  document.getElementById("tutorialBack").addEventListener("click", backFromTutorial);
+  document.getElementById("tutorialBackBottom").addEventListener("click", backFromTutorial);
+  modal.addEventListener("click", function (ev) { if (ev.target === modal) closeTutorials(); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !modal.classList.contains("hidden")) closeTutorials();
+  });
 })();
 </script>
 </body>
