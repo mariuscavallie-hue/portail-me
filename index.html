@@ -2102,18 +2102,27 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
   #moodleCoursesPanel details.moodle-course{width:100%;margin-left:auto;margin-right:auto}
   #moodleCoursesPanel .cal-entry{width:100%}
 }
-/* Boutons « Ouvrir le devoir » / « Voir dans Moodle » : propres,
-   alignés et centrés dans leur bulle, mobile comme PC. Sur PC ils
-   sont à droite, centrés verticalement ; sur mobile ils passent
-   en dessous, centrés, sans déborder. */
-.cal-entry.moodle-entry{align-items:center}
-.cal-entry.moodle-entry .date-badge{align-self:center}
-.cal-entry.moodle-entry .grow{align-self:center;min-width:0}
+/* Bulles de devoirs Moodle : le titre du devoir sur sa propre
+   ligne, la date (« Vendredi 18 décembre… ») juste en dessous,
+   jamais collée au titre sans espace. flex-wrap obligatoire :
+   sans lui, sur téléphone, le bouton « Ouvrir le devoir »
+   écrasait le texte en colonne étroite, un mot par ligne.
+   Sur PC le bouton est à droite, centré verticalement ; sur
+   mobile il passe en dessous, pleine largeur, centré. */
+.cal-entry.moodle-entry{flex-wrap:wrap;align-items:center}
+.cal-entry.moodle-entry .date-badge{flex:none;align-self:center}
+.cal-entry.moodle-entry .grow{flex:1 1 200px;align-self:center;min-width:0}
+.cal-entry.moodle-entry .grow>b{display:block;line-height:1.35;overflow-wrap:break-word}
+.cal-entry.moodle-entry .rdv-meta{
+  display:block;margin-top:.15rem;color:var(--dim);
+  font-size:.9rem;line-height:1.5;font-weight:600;
+}
 .cal-entry.moodle-entry>.btn{
   flex:none;align-self:center;margin-left:auto;min-width:168px;
   justify-content:center;text-align:center;white-space:nowrap;
 }
 @media (max-width:720px){
+  .cal-entry.moodle-entry .grow{flex:1 1 0}
   .cal-entry.moodle-entry>.btn{
     flex:1 1 100%;min-width:0;margin-left:auto;margin-right:auto;
     white-space:normal;
@@ -8275,7 +8284,7 @@ document.addEventListener("keydown", function (ev) {
    l'autorisation Google de l'utilisateur (lecture seule) quand
    il l'active ; la synchronisation Google Agenda est remplacée
    par l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-pics-3d-moodle-mobile-rafraichissement-meme-page";
+var PORTAL_VERSION = "2026-12-11-devoir-moodle-mobile-espace-et-texte-en-lignes";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -12380,6 +12389,11 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Version 2.7 : devoirs Moodle sur téléphone, texte en lignes normales",
+    changes: [
+      "Sur téléphone, dans les bulles de devoirs Moodle (par exemple le Projet de formation), le titre du devoir et sa date ne sont plus collés sans espace : le titre est sur sa ligne, et « Vendredi 18 décembre… » juste en dessous, bien séparé.",
+      "Toujours sur téléphone, le texte du devoir n'est plus écrasé en colonne étroite avec un mot par ligne : il prend toute la largeur à côté de la date, en lignes normales, et le bouton « Ouvrir le devoir » / « Voir dans Moodle » passe en dessous, pleine largeur et centré."
+    ] },
   { date: "2026-12-11", title: "Version 2.6 : pics 3D sur la carte, Moodle mobile corrigé, rafraîchissement sans retour à l'accueil",
     changes: [
       "Les points de la carte deviennent des petits pics en 3D : tête ronde ombrée à la couleur du secteur (centre à la couleur du statut quand tu suis l'établissement) et pointe plantée exactement sur l'adresse, bien à sa place. Sur la carte 3D, les pics sont debout dans le relief, avec un petit anneau au sol à l'endroit exact ; sur la carte normale aussi. Ils restent assez gros et la zone à toucher autour de chaque pic est large, pour cliquer facilement au doigt sur téléphone comme à la souris. Les lieux de départ sont des pics noirs plantés de la même façon.",
@@ -13286,11 +13300,13 @@ function moodleEventHtml(ev) {
     "<div class='date-badge' style='background:#0284c7'>" +
     esc(d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })) +
     "<br>" + d.getFullYear() + "</div><div class='grow'>" +
-    "<b>🎓 " + esc(ev.title) + "</b>" +
-    "<span class='rdv-meta'>" + esc(moodleWhenText(ev)) + " · <strong>" + esc(moodleDueLabel(ev)) + "</strong></span>" +
+    /* Titre et date sur deux lignes distinctes (voir le CSS
+       .moodle-entry) : jamais « …renduVendredi… » collés. */
+    "<b>🎓 " + esc(String(ev.title).trim()) + "</b> " +
+    "<span class='rdv-meta'>" + esc(moodleWhenText(ev)) + " · <strong>" + esc(moodleDueLabel(ev)) + "</strong></span> " +
     "<span class='cal-src-tag'>Moodle</span>";
-  if (ev.course) html += "<span class='rdv-meta'>📚 " + esc(ev.course) + "</span>";
-  if (ev.location) html += "<span class='rdv-meta'>📍 " + esc(ev.location) + "</span>";
+  if (ev.course) html += " <span class='rdv-meta'>📚 " + esc(ev.course) + "</span>";
+  if (ev.location) html += " <span class='rdv-meta'>📍 " + esc(ev.location) + "</span>";
   html += "</div>";
   var direct = ev.url || (moodleBaseUrl() + "calendar/view.php?view=day&time=" +
     Math.floor(new Date(ev.date + "T12:00:00").getTime() / 1000));
