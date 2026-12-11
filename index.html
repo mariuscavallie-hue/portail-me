@@ -27,8 +27,8 @@ var GOOGLE_CLIENT_ID = "770350267640-qs0cgt50ufahuekcrs9nq3on1kneli4p.apps.googl
    Par défaut, la carte est 100 % gratuite et ne demande
    AUCUNE clé API, aucun compte de facturation et aucune
    validation de paiement :
-   - « Plan » : fond clair lisible OpenStreetMap / CARTO
-     Voyager le jour, fond nuit CARTO la nuit ;
+   - « Plan » : tuiles OpenStreetMap standard gratuites,
+     plan clair le jour et fond nuit sombre en thème nuit ;
    - « Satellite » : imagerie Esri World Imagery, avec les
      noms de rues et de villes par-dessus.
    Le bouton Plan / Satellite est directement sur la carte.
@@ -243,6 +243,10 @@ main{max-width:1400px;margin:0 auto;padding:0 .9rem 2.5rem}
 }
 .dep-point.active{box-shadow:0 0 0 3px #ffffff,0 0 0 6px #111111,0 4px 14px rgba(0,0,0,.5)}
 .leaflet-container{font-family:inherit}
+/* Plan en thème nuit : mêmes tuiles OpenStreetMap, rendues sombres
+   et lisibles (fond noir, routes et noms clairs). Le satellite,
+   ses étiquettes et les points ne sont pas filtrés. */
+:root[data-theme="dark"] .plan-tiles{filter:grayscale(1) invert(90%) brightness(.95) contrast(1.05)}
 .map-view-toggle{
   position:absolute;top:.7rem;right:.7rem;z-index:850;display:flex;gap:2px;padding:3px;
   background:var(--surface);border:1.5px solid var(--border);border-radius:999px;box-shadow:var(--shadow);
@@ -1186,7 +1190,7 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
       <div class="panel dev-only" id="gmapsPanel">
         <h3 class="font-display">Carte gratuite — Plan et Satellite, sans clé</h3>
         <p id="gmapsStatus"></p>
-        <p><strong>La carte fonctionne gratuitement, sans clé API, sans compte de facturation et sans validation de paiement.</strong> Le bouton <strong>Plan / Satellite</strong> sur la carte bascule entre le plan clair lisible (OpenStreetMap / CARTO Voyager le jour, fond nuit CARTO la nuit, routes et noms bien visibles) et la vue satellite gratuite (imagerie Esri World Imagery, avec les noms de rues et de villes par-dessus). Les repères, filtres et fiches sont les mêmes dans les deux vues, en thème jour comme en thème nuit.</p>
+        <p><strong>La carte fonctionne gratuitement, sans clé API, sans compte de facturation et sans validation de paiement.</strong> Le bouton <strong>Plan / Satellite</strong> sur la carte bascule entre le plan clair lisible (tuiles OpenStreetMap standard, plan clair le jour et fond nuit sombre en thème nuit, routes et noms bien visibles) et la vue satellite gratuite (imagerie Esri World Imagery, avec les noms de rues et de villes par-dessus). Les repères, filtres et fiches sont les mêmes dans les deux vues, en thème jour comme en thème nuit.</p>
         <p>Les boutons « Ouvrir dans Google Maps » et « Itinéraire Google Maps » des fiches restent eux aussi gratuits, sans clé : ils ouvrent simplement Google Maps dans un nouvel onglet.</p>
         <details class="more">
           <summary>Optionnel seulement : remplacer le fond gratuit par le vrai fond Google Maps</summary>
@@ -1707,8 +1711,8 @@ function applyFilters() {
 }
 
 /* ================= Carte =================
-   Carte 100 % gratuite par défaut, sans clé API : Plan clair
-   OpenStreetMap / CARTO Voyager le jour (fond nuit CARTO la
+   Carte 100 % gratuite par défaut, sans clé API : Plan
+   OpenStreetMap standard le jour (fond nuit sombre en thème
    nuit) et Satellite Esri World Imagery avec les noms par
    dessus, bascule Plan / Satellite sur la carte. Le fond
    Google Maps ne remplace ce fond gratuit que si la clé
@@ -1741,7 +1745,7 @@ function updateMapNote() {
     if (status) status.textContent = "La clé Google Maps optionnelle est insérée : le fond Google Maps se charge à l'ouverture de la carte. Elle n'est pas nécessaire : sans clé, la carte gratuite Plan / Satellite fonctionne sans facturation.";
   } else {
     if (note) note.textContent = "🗺 Carte gratuite active : Plan clair ou Satellite avec le bouton sur la carte, sans clé API ni compte de facturation.";
-    if (status) status.textContent = "✅ La carte fonctionne gratuitement, sans clé : Plan clair (OpenStreetMap / CARTO) et Satellite (Esri), avec le bouton Plan / Satellite sur la carte, en thème jour et nuit. La clé Google Maps reste optionnelle et n'est pas nécessaire.";
+    if (status) status.textContent = "✅ La carte fonctionne gratuitement, sans clé : Plan clair (OpenStreetMap) et Satellite (Esri), avec le bouton Plan / Satellite sur la carte, en thème jour et nuit. La clé Google Maps reste optionnelle et n'est pas nécessaire.";
   }
 }
 var GMAPS_DARK = [
@@ -1867,27 +1871,33 @@ function renderGoogleDepartures() {
 }
 var markerByFiness = {};
 function planTileUrl(theme) {
-  /* Jour : CARTO Voyager, plan clair proche de Google Maps (routes
-     et noms bien visibles). Nuit : CARTO Dark, noir et bleus foncés. */
-  return theme === "light"
-    ? "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-    : "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
+  /* Plan : tuiles OpenStreetMap standard, gratuites et sans clé,
+     jour comme nuit. Les anciennes tuiles CARTO renvoient
+     maintenant une image « API KEY REQUIRED » au lieu du plan,
+     c'est ce qui cassait la vue Plan. En thème nuit, les mêmes
+     tuiles sont rendues sombres par le filtre CSS .plan-tiles
+     (fond noir, routes et noms clairs), sans autre serveur. */
+  return "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 }
 function makeBaseLayers() {
   if (planLayer || typeof L === "undefined") return;
   planLayer = L.tileLayer(planTileUrl(me ? me.theme : "dark"), {
-    maxZoom: 20, subdomains: "abcd",
-    attribution: "&copy; <a href='https://www.openstreetmap.org/copyright' target='_blank' rel='noopener'>OpenStreetMap</a> &copy; <a href='https://carto.com/attributions' target='_blank' rel='noopener'>CARTO</a>"
+    maxZoom: 19, className: "plan-tiles",
+    attribution: "&copy; <a href='https://www.openstreetmap.org/copyright' target='_blank' rel='noopener'>contributeurs OpenStreetMap</a>"
   });
   satLayer = L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
     maxZoom: 19, maxNativeZoom: 18,
     attribution: "Imagerie &copy; Esri, Maxar, Earthstar Geographics"
   });
+  /* Noms par-dessus le satellite : couche de référence Esri
+     (même fournisseur gratuit que l'imagerie, sans clé). Les
+     anciennes étiquettes CARTO affichaient elles aussi
+     « API KEY REQUIRED » par-dessus le satellite. */
   labelLayer = L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png", {
-    maxZoom: 20, subdomains: "abcd",
-    attribution: "&copy; <a href='https://www.openstreetmap.org/copyright' target='_blank' rel='noopener'>OpenStreetMap</a> &copy; <a href='https://carto.com/attributions' target='_blank' rel='noopener'>CARTO</a>"
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 19,
+    attribution: "Noms &copy; Esri, Garmin, FAO, NOAA, USGS"
   });
 }
 function setMapView(view) {
@@ -2769,7 +2779,7 @@ function renderSettings() {
   $("profEmail").value = me.email || "";
   $("profPhone").value = me.phone || "";
   $("profFormation").value = me.formation || "";
-  $("accountModeText").textContent = "Ce compte et toutes ses données (suivi, favoris, notes, rendez-vous, lieux de départ, thème, clé IA) sont enregistrés uniquement sur cet appareil, dans ce navigateur. Aucune donnée de compte n'est envoyée sur un serveur. Les seuls envois sont ceux des services que tu déclenches : suggestions d'adresse (adresse tapée), calcul de trajet réel (coordonnées), fond de carte gratuit Plan ou Satellite (OpenStreetMap, CARTO et Esri, sans clé ; Google Maps seulement si sa clé optionnelle est insérée), connexion Google, et génération par ta propre clé IA (le texte du brouillon part alors chez ton fournisseur). Sur un autre appareil, il faudra créer un nouveau compte (ou exporter puis importer ton suivi).";
+  $("accountModeText").textContent = "Ce compte et toutes ses données (suivi, favoris, notes, rendez-vous, lieux de départ, thème, clé IA) sont enregistrés uniquement sur cet appareil, dans ce navigateur. Aucune donnée de compte n'est envoyée sur un serveur. Les seuls envois sont ceux des services que tu déclenches : suggestions d'adresse (adresse tapée), calcul de trajet réel (coordonnées), fond de carte gratuit Plan ou Satellite (OpenStreetMap et Esri, sans clé ; Google Maps seulement si sa clé optionnelle est insérée), connexion Google, et génération par ta propre clé IA (le texte du brouillon part alors chez ton fournisseur). Sur un autre appareil, il faudra créer un nouveau compte (ou exporter puis importer ton suivi).";
   $("deleteModeText").textContent = "La suppression efface définitivement ce compte et son suivi de cet appareil. Les autres comptes du même appareil ne sont pas touchés.";
   $("accountName").textContent = me.name;
   $("accountEmail").textContent = me.email;
@@ -3576,7 +3586,7 @@ document.addEventListener("keydown", function (ev) {
    serveur. Ce qui demandait un serveur (lecture automatique des
    mails Gmail, synchronisation Google Agenda) est remplacé par
    l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-carte-gratuite-plan-satellite";
+var PORTAL_VERSION = "2026-12-11-plan-corrige-openstreetmap";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -4693,6 +4703,11 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Vue Plan corrigée : le plan s'affiche de nouveau",
+    changes: [
+      "La vue Plan ne s'affichait plus (le Satellite, lui, marchait) : son ancien fournisseur de tuiles exige maintenant une clé. Le Plan utilise désormais les tuiles OpenStreetMap standard, gratuites et sans clé, en thème jour comme en thème nuit (fond sombre la nuit, routes et noms bien visibles).",
+      "Les noms de rues et de villes par-dessus le Satellite viennent maintenant du même fournisseur gratuit que l'imagerie. Le bouton Plan / Satellite marche dans les deux sens, et tous les points, fiches et filtres restent exactement les mêmes."
+    ] },
   { date: "2026-12-11", title: "Carte gratuite Plan et Satellite, sans clé Google",
     changes: [
       "Plus besoin de la clé Google Maps ni de sa validation de facturation : la carte est maintenant 100 % gratuite, sans clé API. Le bouton Plan / Satellite, directement sur la carte, bascule entre le plan clair lisible (routes et noms bien visibles, fond nuit en thème nuit) et la vue satellite avec les noms de rues et de villes par-dessus.",
