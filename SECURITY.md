@@ -1,9 +1,3 @@
-# Politique de sécurité du Portail ME
+# Politique de sécurité du portail de recherche de stage
 
-Le Portail ME est un outil personnel de recherche de stage.
-
-Les données de chaque compte restent privées et ne sont ni vendues ni partagées.
-
-Aucun mot de passe Moodle n'est demandé ni stocké.
-
-Pour signaler un problème de sécurité, vous pouvez contacter Marius Cavallié à l'adresse marius.cavallie.pro@gmail.com. Merci de ne pas publier le détail du problème publiquement.
+Le portail de recherche de stage est un outil public. Les données de chaque compte restent privées et ne sont ni vendues ni partagées. Aucun mot de passe Moodle n'est demandé ni stocké. Pour signaler un problème de sécurité, vous pouvez contacter Marius Cavallié à marius.cavallie@gmail.com, sans publier le détail publiquement.
