@@ -2125,10 +2125,10 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
     <div class="moodle-hero">
       <p class="landing-kicker">APRADIS · Cours, devoirs et échéances</p>
       <h1 class="font-display">🎓 Moodle <span>APRADIS</span></h1>
-      <p>Ton Moodle, redesigné en liquid glass comme le portail et rangé en <strong>petits dossiers</strong> : tes cours, tes devoirs et tes échéances, sans fouiller partout. Tes dates limites restent aussi dans Mon suivi et dans le Calendrier, avec des rappels avant l'échéance. <strong>Aucun mot de passe Moodle n'est demandé ni stocké ici</strong> : sur le vrai Moodle, tu te connectes avec tes <strong>identifiants APRADIS</strong> (pas avec une adresse mail), et tu relies ici juste le lien privé d'export de ton calendrier pour récupérer tes cours, devoirs et échéances.</p>
+      <p>Ton Moodle, redesigné en liquid glass comme le portail et rangé en <strong>petits dossiers</strong> : tes cours, tes devoirs et tes échéances, sans fouiller partout. Tes dates limites restent aussi dans Mon suivi et dans le Calendrier, avec des rappels avant l'échéance. <strong>Aucun mot de passe Moodle n'est demandé ni stocké ici</strong> : sur le vrai Moodle, tu te connectes avec tes <strong>identifiants APRADIS</strong> (pas avec une adresse mail), et tu relies ici juste le lien privé d'export iCal de ton calendrier : le portail le lit et <strong>synchronise tes cours, devoirs et échéances ici même</strong>, sans que tu aies à repartir sur Moodle. Seul le bouton « Ouvrir le vrai Moodle APRADIS ↗ » t'emmène sur Moodle.</p>
       <div class="row-btns">
-        <a class="btn btn-primary" id="moodleHeroOpenBtn" href="https://moodle.apradis.eu/" target="_blank" rel="noopener">🎓 Ouvrir le vrai Moodle APRADIS ↗</a>
-        <button type="button" class="btn hidden" id="moodleHeroSyncBtn">↻ Synchroniser mes devoirs</button>
+        <button type="button" class="btn btn-primary" id="moodleHeroSyncBtn">🔗 Synchroniser mes échéances dans le portail</button>
+        <a class="btn" id="moodleHeroOpenBtn" href="https://moodle.apradis.eu/" target="_blank" rel="noopener">🎓 Ouvrir le vrai Moodle APRADIS ↗</a>
       </div>
       <div class="moodle-stats counters" id="moodleStats"></div>
     </div>
@@ -2151,12 +2151,12 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
         <span class="mf-sub">Les dates limites les plus proches</span>
         <span class="mf-count" id="folderCountEcheances">—</span>
       </button>
-      <a class="moodle-folder" style="--folder-c:#16a34a" id="moodleFolderCalendar" href="https://moodle.apradis.eu/calendar/view.php?view=month" target="_blank" rel="noopener">
+      <button type="button" class="moodle-folder" style="--folder-c:#16a34a" id="moodleFolderCalendar">
         <span class="mf-icon" aria-hidden="true">📅</span>
         <span class="mf-title">Calendrier</span>
-        <span class="mf-sub">Le calendrier complet, sur le vrai Moodle ↗</span>
-        <span class="mf-count">Ouvrir ↗</span>
-      </a>
+        <span class="mf-sub">Tes échéances synchronisées, dans le calendrier du portail</span>
+        <span class="mf-count" id="folderCountCalendar">—</span>
+      </button>
       <button type="button" class="moodle-folder" style="--folder-c:#f59e0b" data-moodle-folder="moodlePanel">
         <span class="mf-icon" aria-hidden="true">🔗</span>
         <span class="mf-title">Connecter</span>
@@ -2185,8 +2185,8 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
             <div class="field"><label for="moodleUrl">Adresse de ton Moodle</label>
               <input id="moodleUrl" type="url" autocomplete="off" placeholder="https://moodle.apradis.eu/">
             </div>
-            <div class="field"><label for="moodleFeedUrl">Lien privé d'export du calendrier Moodle</label>
-              <input id="moodleFeedUrl" type="password" autocomplete="off" placeholder="Colle ici le lien privé d'export de ton calendrier Moodle">
+            <div class="field"><label for="moodleFeedUrl">URL d'export iCal de ton calendrier Moodle (lien .ics personnel)</label>
+              <input id="moodleFeedUrl" type="password" autocomplete="off" placeholder="Colle ici ton lien d'export Moodle (…/calendar/export_execute.php?userid=…&authtoken=…)">
             </div>
           </div>
           <p class="hidden" id="moodleError" style="color:var(--danger);font-weight:700"></p>
@@ -2199,14 +2199,14 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
             <button class="btn btn-danger hidden" type="button" id="moodleRemoveBtn">Retirer Moodle</button>
           </div>
         </form>
-        <details class="more">
-          <summary>En savoir plus : récupérer mon lien calendrier dans Moodle</summary>
+        <details class="more" open>
+          <summary>Comment récupérer ton lien iCal dans Moodle (1 minute, une seule fois)</summary>
           <div class="more-body">
             <p><strong>1.</strong> Ouvre ton Moodle APRADIS avec le bouton ci-dessus (https://moodle.apradis.eu/) et connecte-toi là-bas avec tes <strong>identifiants APRADIS</strong> — ce n'est pas une connexion par adresse mail. Ton mot de passe APRADIS ne vient jamais dans ce portail : il n'est ni demandé ni stocké ici.</p>
             <p><strong>2.</strong> Dans Moodle, ouvre le <strong>Calendrier</strong> (menu du haut ou bloc Calendrier du tableau de bord).</p>
             <p><strong>3.</strong> Clique <strong>Exporter le calendrier</strong> (en bas du calendrier, ou l'engrenage puis « Exporter »).</p>
             <p><strong>4.</strong> Choisis <strong>Tous les événements</strong> et la période la plus longue proposée, puis clique <strong>Obtenir l'URL du calendrier</strong>.</p>
-            <p><strong>5.</strong> Copie le lien affiché et colle-le ci-dessus, puis « Enregistrer et synchroniser ». Tes cours, devoirs et échéances apparaissent dans les dossiers ci-dessus, dans Mon suivi, le Calendrier et en rappels.</p>
+            <p><strong>5.</strong> Copie le lien affiché, colle-le ci-dessus, puis « Enregistrer et synchroniser ». Le portail récupère tes événements et les affiche dans les dossiers ci-dessus, dans Mon suivi, dans le Calendrier du portail et en rappels. Ensuite, la resynchronisation se fait toute seule à l'ouverture du portail (et avec « ↻ Synchroniser maintenant » quand tu veux).</p>
             <p>Ce lien est privé, comme un mot de passe : ne le partage avec personne. Il reste enregistré <strong>sur cet appareil uniquement</strong>, comme ta clé IA ; les devoirs récupérés, eux, sont propres à ton compte et synchronisés dans ton cloud privé comme le reste. Sur un autre appareil, recolle le lien une fois.</p>
             <p>Si la synchronisation directe est bloquée par Moodle, télécharge le fichier <strong>.ics</strong> depuis la même page d'export et importe-le avec le bouton ci-dessus : même résultat.</p>
             <div class="field"><label for="moodlePaste">Ou colle le contenu du fichier .ics</label>
@@ -5725,6 +5725,7 @@ function showMoodlePage() {
   $("app").classList.add("hidden");
   $("moodleScreen").classList.remove("hidden");
   if (typeof renderMoodlePage === "function") renderMoodlePage();
+  if (typeof moodleAutoSync === "function") setTimeout(moodleAutoSync, 400);
   if (location.hash !== "#moodle") location.hash = "moodle";
   window.scrollTo({ top: 0 });
 }
@@ -6144,6 +6145,9 @@ function enterApp() {
   if (mailAutoState().enabled) {
     setTimeout(function () { runMailAutoCheck({ auto: true, prompt: "none" }); }, 1600);
   }
+  /* Échéances Moodle : resynchronisation automatique à l'ouverture
+     si le lien iCal est enregistré (après la fusion cloud). */
+  if (typeof moodleAutoSync === "function") setTimeout(moodleAutoSync, 2200);
   /* Page choisie depuis la page d'accueil : on y arrive directement,
      le tutoriel attendra une prochaine connexion sans page choisie. */
   if (!hadPendingView) maybeStartTutorial();
@@ -6712,7 +6716,7 @@ document.addEventListener("keydown", function (ev) {
    l'autorisation Google de l'utilisateur (lecture seule) quand
    il l'active ; la synchronisation Google Agenda est remplacée
    par l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-moodle-dossiers";
+var PORTAL_VERSION = "2026-12-11-moodle-synchro";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -10323,6 +10327,12 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Moodle synchronisé dans le portail, plus de renvoi systématique",
+    changes: [
+      "Les boutons Moodle ne renvoient plus simplement vers la page Moodle : le dossier « 📅 Calendrier » ouvre maintenant le calendrier du portail avec tes échéances synchronisées, et le gros bouton de la page Moodle sert à synchroniser tes échéances ici même. Seul « Ouvrir le vrai Moodle APRADIS ↗ » (et les liens marqués ↗) ouvre le vrai Moodle.",
+      "Vraie synchronisation : colle une fois ton URL d'export iCal personnelle (Moodle → Calendrier → Exporter le calendrier → Obtenir l'URL du calendrier, tutoriel affiché dans le dossier « 🔗 Connecter ») et le portail récupère tes devoirs et échéances, les range dans Mes cours, Devoirs et Échéances, et les met aussi dans Mon suivi, le Calendrier et les rappels. La resynchronisation se relance toute seule à l'ouverture du portail, et « ↻ Synchroniser maintenant » force une mise à jour immédiate.",
+      "Si Moodle bloque la lecture directe du lien (ça arrive), le portail le dit clairement sans simuler une réussite, et te propose d'importer le fichier .ics téléchargé depuis la même page d'export Moodle : même résultat. Aucun mot de passe Moodle n'est demandé ni stocké ; la connexion APRADIS par identifiant se fait uniquement sur le vrai Moodle. Tes échéances récupérées sont propres à ton compte et synchronisées dans ton cloud privé comme le reste."
+    ] },
   { date: "2026-12-11", title: "Moodle en petits dossiers : cours, devoirs, échéances",
     changes: [
       "Sur l'écran d'accueil, « Accéder à Moodle » devient une grande tuile liquid glass sous l'accès au portail, dans l'esprit de l'écran d'accueil du portail sans prendre tout l'écran : cours, devoirs, échéances et calendrier annoncés dès l'accueil.",
@@ -11194,6 +11204,12 @@ function moodleParseIcs(text) {
       if (um) url = um[0];
     }
     var course = clean(field(block, "CATEGORIES")).split(",")[0].trim();
+    if (!course) {
+      var cm = desc.match(/(?:Cours|Course)\s*:\s*([^\n<]+)/i);
+      if (cm) course = cm[1].trim();
+    }
+    desc = desc.replace(/<[^>]*>/g, " ").replace(/&nbsp;/gi, " ")
+      .replace(/&amp;/gi, "&").replace(/[ \t]+/g, " ").trim();
     var uidv = clean(field(block, "UID")) || (title + "|" + start.date + "|" + start.start);
     events.push({
       id: "moodle-" + cloudHash(uidv + "|" + start.date + "|" + start.start),
@@ -11238,14 +11254,29 @@ function moodleApplyIcs(text, sourceLabel) {
     (sourceLabel ? " (" + sourceLabel + ")" : "") + ".");
   return events;
 }
-function moodleSync() {
+var moodleSyncing = false;
+function moodleSyncBusy(busy) {
+  ["moodleSyncBtn", "moodleHeroSyncBtn"].forEach(function (id) {
+    var b = $(id); if (!b) return;
+    b.disabled = busy;
+    if (busy) { b.dataset.label = b.textContent; b.textContent = "↻ Synchronisation en cours…"; }
+    else if (b.dataset.label) { b.textContent = b.dataset.label; delete b.dataset.label; }
+  });
+}
+function moodleSync(opts) {
+  opts = opts || {};
   var m = moodleState();
   if (!m.feedUrl) {
-    toast("Colle d'abord ton lien privé d'export du calendrier Moodle sur la page Moodle.");
-    openMoodlePage();
+    if (!opts.auto) {
+      toast("Colle d'abord ton lien privé d'export du calendrier Moodle sur la page Moodle.");
+      openMoodlePage();
+    }
     return Promise.resolve(false);
   }
-  toast("Synchronisation Moodle en cours…");
+  if (moodleSyncing) return Promise.resolve(false);
+  moodleSyncing = true;
+  moodleSyncBusy(true);
+  if (!opts.auto) toast("Synchronisation Moodle en cours…");
   var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
   var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
   return fetch(m.feedUrl, { signal: ctrl ? ctrl.signal : undefined })
@@ -11255,6 +11286,7 @@ function moodleSync() {
       return r.text();
     })
     .then(function (text) {
+      moodleSyncing = false; moodleSyncBusy(false);
       if (!/BEGIN:VCALENDAR/i.test(text)) {
         throw new Error("Ce lien ne renvoie pas un calendrier (page de connexion ?). " +
           "Récupère le lien d'export dans Moodle : Calendrier → Exporter le calendrier.");
@@ -11263,6 +11295,7 @@ function moodleSync() {
       return true;
     })
     .catch(function (err) {
+      moodleSyncing = false; moodleSyncBusy(false);
       if (timer) clearTimeout(timer);
       var m2 = moodleState();
       m2.lastError = "Synchronisation directe bloquée (" + err.message + "). " +
@@ -11272,10 +11305,33 @@ function moodleSync() {
       m2.updatedAt = Date.now();
       persist();
       renderMoodleSettings();
+      if (!$("moodleScreen").classList.contains("hidden")) renderMoodlePage();
       renderSuivi();
-      toast("Moodle : lecture directe bloquée, import du fichier .ics possible sur la page Moodle.");
+      renderCalendar();
+      if (!opts.auto) toast("Moodle : lecture directe bloquée, import du fichier .ics possible sur la page Moodle.");
       return false;
     });
+}
+/* Resynchronisation automatique à l'ouverture : si le lien iCal est
+   enregistré sur cet appareil et que la dernière synchro date de
+   plus de 30 minutes (ou n'a jamais réussi), on relit le flux en
+   arrière-plan. Échec = message honnête dans le dossier Connecter,
+   jamais de fausse réussite. */
+function moodleAutoSync() {
+  if (!me || typeof moodleState !== "function") return;
+  var m = moodleState();
+  if (!m.feedUrl || moodleSyncing) return;
+  if (m.lastSyncAt && Date.now() - m.lastSyncAt < 30 * 60 * 1000) return;
+  moodleSync({ auto: true });
+}
+function moodleScrollToConnect(focusFeed) {
+  var target = $("moodlePanel");
+  if (!target) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  target.classList.add("moodle-panel-flash");
+  setTimeout(function () { target.classList.remove("moodle-panel-flash"); }, 1600);
+  if (focusFeed) setTimeout(function () { var f = $("moodleFeedUrl"); if (f) f.focus(); }, 450);
 }
 function moodlePath(path) {
   var base = moodleBaseUrl() || "https://moodle.apradis.eu/";
@@ -11283,7 +11339,7 @@ function moodlePath(path) {
 }
 function moodleShortcutsHtml() {
   return "<div class='row-btns'>" +
-    "<a class='btn btn-primary' href='" + esc(moodlePath("my/courses.php")) + "' target='_blank' rel='noopener'>📚 Mes cours sur Moodle ↗</a>" +
+    "<a class='btn' href='" + esc(moodlePath("my/courses.php")) + "' target='_blank' rel='noopener'>📚 Mes cours sur le vrai Moodle ↗</a>" +
     "<a class='btn' href='" + esc(moodlePath("my/")) + "' target='_blank' rel='noopener'>Tableau de bord ↗</a>" +
     "<a class='btn' href='" + esc(moodlePath("calendar/view.php?view=month")) + "' target='_blank' rel='noopener'>📅 Calendrier Moodle ↗</a>" +
     "</div>";
@@ -11306,8 +11362,10 @@ function moodleFolderCounts(cours, devoirs, echeances, connect) {
   Object.keys(map).forEach(function (id) {
     var el = $(id); if (el) el.textContent = map[id];
   });
-  var cal = $("moodleFolderCalendar");
-  if (cal) cal.href = moodlePath("calendar/view.php?view=month");
+  var calCount = $("folderCountCalendar");
+  if (calCount) calCount.textContent = me
+    ? (moodleUpcoming(7).length ? moodleUpcoming(7).length + " sous 7 jours" : "Dans le portail")
+    : "—";
 }
 function renderMoodlePage() {
   var stats = $("moodleStats"), hw = $("moodleHomework");
@@ -11316,7 +11374,10 @@ function renderMoodlePage() {
   var heroOpen = $("moodleHeroOpenBtn");
   if (!me) {
     if (heroOpen) heroOpen.href = "https://moodle.apradis.eu/";
-    if (heroSync) heroSync.classList.add("hidden");
+    if (heroSync) {
+      heroSync.classList.remove("hidden");
+      heroSync.textContent = "🔗 Synchroniser mes échéances dans le portail";
+    }
     if (stats) stats.innerHTML = "";
     if (panel) panel.classList.add("hidden");
     if (hw) hw.innerHTML = "<p>Connecte-toi à ton compte du portail pour relier ton Moodle APRADIS : " +
@@ -11326,9 +11387,14 @@ function renderMoodlePage() {
       "<div class='row-btns'><button type='button' class='btn btn-primary' id='moodleGuestLogin'>Se connecter au portail pour relier Moodle</button></div>";
     moodleFolderCounts("—", "—", "—", "À relier");
     if (coursesBox) coursesBox.innerHTML =
-      "<p>Tes cours sont sur le vrai Moodle APRADIS : ouvre-les directement ici, " +
-      "ou connecte-toi au portail et relie ton Moodle pour voir un dossier par cours, " +
-      "avec les devoirs de chaque cours dedans.</p>" + moodleShortcutsHtml();
+      "<p>Connecte-toi au portail et relie ton Moodle : tes cours apparaîtront ici, un dossier par cours, " +
+      "avec les devoirs et échéances de chaque cours dedans, synchronisés dans le portail.</p>" +
+      "<div class='row-btns'><button type='button' class='btn btn-primary' id='moodleGuestLogin2'>Se connecter au portail pour synchroniser</button></div>" +
+      moodleShortcutsHtml();
+    var guestBtn2 = $("moodleGuestLogin2");
+    if (guestBtn2) guestBtn2.addEventListener("click", function () {
+      pendingView = "moodle"; showAuth();
+    });
     if (deadlinesBox) deadlinesBox.innerHTML =
       "<p>Connecte-toi au portail et relie ton Moodle : tes dates limites les plus proches " +
       "s'afficheront ici, avec des rappels avant l'échéance.</p>";
@@ -11346,7 +11412,12 @@ function renderMoodlePage() {
     return new Date(ev.date + "T" + (ev.start || "23:59") + ":00").getTime() - Date.now() < 48 * 3600 * 1000;
   });
   if (heroOpen) heroOpen.href = moodleBaseUrl() || "https://moodle.apradis.eu/";
-  if (heroSync) heroSync.classList.toggle("hidden", !m.feedUrl);
+  if (heroSync && !moodleSyncing) {
+    heroSync.classList.remove("hidden");
+    heroSync.textContent = m.feedUrl
+      ? "↻ Synchroniser maintenant"
+      : "🔗 Connecter Moodle et synchroniser mes échéances";
+  }
   var groups = moodleCourseGroups();
   var week = moodleUpcoming(7);
   moodleFolderCounts(
@@ -11362,12 +11433,16 @@ function renderMoodlePage() {
     (m.events.length ? "Moodle relié" : "Moodle pas encore relié") + "</span><div class='bar' style='background:#16a34a'></div></div>";
   if (coursesBox) {
     if (!groups.length) {
-      coursesBox.innerHTML = "<p>Pas encore de cours à ranger : relie ton Moodle dans le dossier " +
+      coursesBox.innerHTML = "<p>Pas encore de cours synchronisé : relie ton Moodle dans le dossier " +
         "« 🔗 Connecter » ci-dessous, et chaque cours avec un devoir ou une date deviendra un petit " +
-        "dossier ici. En attendant, tes cours s'ouvrent directement sur le vrai Moodle :</p>" +
+        "dossier ici, dans le portail.</p>" +
+        "<div class='row-btns'><button type='button' class='btn btn-primary' data-moodle-connect>🔗 Connecter Moodle et synchroniser</button></div>" +
         moodleShortcutsHtml();
+      coursesBox.querySelectorAll("[data-moodle-connect]").forEach(function (b) {
+        b.addEventListener("click", function () { moodleScrollToConnect(true); });
+      });
     } else {
-      coursesBox.innerHTML = moodleShortcutsHtml() + groups.map(function (g, gi) {
+      coursesBox.innerHTML = groups.map(function (g, gi) {
         var next = g.events[0];
         return "<details class='moodle-course'" + (gi === 0 ? " open" : "") + ">" +
           "<summary>📁 " + esc(g.name) +
@@ -11375,13 +11450,17 @@ function renderMoodlePage() {
           (next ? " <span class='mc-next'>prochaine : " + esc(moodleWhenText(next)) + "</span>" : "") +
           "</summary><div class='list-rows' style='margin-top:.6rem'>" +
           g.events.slice(0, 10).map(moodleEventHtml).join("") + "</div></details>";
-      }).join("");
+      }).join("") + moodleShortcutsHtml();
     }
   }
   if (deadlinesBox) {
     if (!m.feedUrl && !m.events.length) {
       deadlinesBox.innerHTML = "<p>Relie ton Moodle dans le dossier « 🔗 Connecter » ci-dessous : " +
-        "tes dates limites les plus proches apparaîtront ici.</p>";
+        "tes dates limites les plus proches apparaîtront ici, synchronisées dans le portail.</p>" +
+        "<div class='row-btns'><button type='button' class='btn btn-primary' data-moodle-connect>🔗 Connecter Moodle et synchroniser</button></div>";
+      deadlinesBox.querySelectorAll("[data-moodle-connect]").forEach(function (b) {
+        b.addEventListener("click", function () { moodleScrollToConnect(true); });
+      });
     } else if (!week.length) {
       deadlinesBox.innerHTML = "<p>Aucune échéance dans les 7 prochains jours 🎉" +
         (upcoming.length ? " La prochaine est dans le dossier « 📝 Devoirs »." : "") + "</p>";
@@ -11392,8 +11471,12 @@ function renderMoodlePage() {
   }
   if (hw) {
     if (!m.feedUrl && !m.events.length) {
-      hw.innerHTML = "<p>Pas encore relié : connecte ton Moodle juste en dessous avec le lien privé d'export " +
-        "de ton calendrier Moodle (aucun mot de passe). Tes devoirs apparaîtront ici, dans Mon suivi et dans le Calendrier.</p>";
+      hw.innerHTML = "<p>Pas encore relié : connecte ton Moodle juste en dessous avec le lien privé d'export iCal " +
+        "de ton calendrier Moodle (aucun mot de passe). Tes devoirs seront synchronisés et apparaîtront ici, dans Mon suivi et dans le Calendrier du portail.</p>" +
+        "<div class='row-btns'><button type='button' class='btn btn-primary' data-moodle-connect>🔗 Connecter Moodle et synchroniser</button></div>";
+      hw.querySelectorAll("[data-moodle-connect]").forEach(function (b) {
+        b.addEventListener("click", function () { moodleScrollToConnect(true); });
+      });
     } else if (!upcoming.length) {
       hw.innerHTML = "<p>Aucune échéance Moodle dans les 30 prochains jours 🎉" +
         (m.lastSyncAt ? " Dernière synchronisation le " + esc(fmtDateTimeFr(m.lastSyncAt)) + "." : "") +
@@ -11428,7 +11511,8 @@ function renderMoodleSettings() {
         (m.lastSyncAt ? ", dernière synchronisation le " + esc(fmtDateTimeFr(m.lastSyncAt)) : "") + ".</p>"
       : "<p><strong>Pas encore relié.</strong> Colle ton lien privé d'export du calendrier Moodle ci-dessous : " +
         "tes devoirs et dates limites apparaîtront dans Mon suivi, le Calendrier et en rappels.</p>") +
-    (m.lastError ? "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(m.lastError) + "</p>" : "");
+    (m.lastError ? "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(m.lastError) + "</p>" +
+      "<div class='row-btns'><label class='btn btn-primary' for='moodleIcsFile' style='cursor:pointer'>⬆ Importer le fichier .ics de Moodle</label></div>" : "");
 }
 (function wireMoodle() {
   document.querySelectorAll("[data-moodle-folder]").forEach(function (b) {
@@ -11441,6 +11525,12 @@ function renderMoodleSettings() {
       setTimeout(function () { target.classList.remove("moodle-panel-flash"); }, 1600);
     });
   });
+  var calFolder = $("moodleFolderCalendar");
+  if (calFolder) calFolder.addEventListener("click", function () {
+    /* Calendrier du portail, avec les échéances synchronisées :
+       on ne renvoie pas vers Moodle. */
+    goToPage("calendrier");
+  });
   var form = $("moodleForm");
   if (!form) return;
   form.addEventListener("submit", function (ev) {
@@ -11450,11 +11540,12 @@ function renderMoodleSettings() {
     function fail(msg) { err.textContent = msg; err.classList.remove("hidden"); }
     err.classList.add("hidden");
     var url = $("moodleUrl").value.trim();
-    var feed = $("moodleFeedUrl").value.trim();
+    var feed = $("moodleFeedUrl").value.trim().replace(/\s+/g, "");
+    if (/^webcal:\/\//i.test(feed)) feed = "https://" + feed.slice(9);
     var m = moodleState();
     if (url && !/^https?:\/\//i.test(url)) { fail("L'adresse de ton Moodle doit commencer par https://"); return; }
     if (feed && !/^https?:\/\//i.test(feed)) { fail("Le lien d'export doit commencer par https://"); return; }
-    if (feed && /login|connexion/i.test(feed) && !/export|authtoken|\.ics/i.test(feed)) {
+    if (feed && !/export|authtoken|\.ics|ical/i.test(feed)) {
       fail("Ce lien ressemble à la page de connexion, pas au lien d'export du calendrier. " +
         "Dans Moodle : Calendrier → Exporter le calendrier → Obtenir l'URL du calendrier.");
       return;
@@ -11471,7 +11562,11 @@ function renderMoodleSettings() {
   });
   $("moodleSyncBtn").addEventListener("click", function () { moodleSync(); });
   var heroSync = $("moodleHeroSyncBtn");
-  if (heroSync) heroSync.addEventListener("click", function () { moodleSync(); });
+  if (heroSync) heroSync.addEventListener("click", function () {
+    if (!me) { pendingView = "moodle"; showAuth(); return; }
+    if (moodleState().feedUrl) moodleSync();
+    else moodleScrollToConnect(true);
+  });
   $("moodleIcsFile").addEventListener("change", function (ev) {
     var file = ev.target.files[0];
     if (!file) return;
