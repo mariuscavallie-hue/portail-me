@@ -726,7 +726,8 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
 }
 
 /* ---------- Interface simplifiée (capture mobile du 11/12/2026) ----------
-   En haut : Accueil, Partager, Paramètres, thème. Recherche + un seul
+   En haut : Accueil, les 4 onglets, l'engrenage Paramètres.
+   Recherche + un seul
    bouton Filtres ; tout le reste est replié. La carte prend la place,
    les points sont petits, sans noms écrits en permanence. */
 .mode-banner{display:none!important}
@@ -792,6 +793,48 @@ details.legend[open]>summary::before{content:"▾ "}
   .home-card .home-ico{width:42px;height:42px;font-size:1.25rem}
   .home-hero{padding:1.1rem .9rem .9rem}
 }
+
+/* ---------- En-tête final : Accueil, 4 onglets, engrenage ----------
+   Une seule ligne : bouton Accueil (vers la vraie page d'accueil
+   séparée du site), onglets Carte / Établissements / Mon suivi /
+   Calendrier, et Paramètres en simple engrenage. Partager et le
+   thème vivent dans les Paramètres, le téléchargement du site dans
+   le compte développeur. */
+.topbar-in{gap:.45rem;padding:.5rem .9rem;align-items:stretch}
+.topbar-in nav.tabs{flex:1 1 auto;padding:0;min-width:0}
+.home-btn{flex:none;align-self:center}
+.settings-btn{align-self:center}
+@media (max-width:720px){
+  /* Mobile : Accueil et engrenage sur la première ligne, les quatre
+     onglets en pleine largeur juste en dessous, bien lisibles. */
+  .topbar-in{gap:.35rem;padding:.45rem .5rem;flex-wrap:wrap}
+  .home-btn{order:1;padding:.5rem .7rem;font-size:.85rem;min-height:44px}
+  .settings-btn{order:2;margin-left:auto;width:42px;height:44px}
+  .topbar-in nav.tabs{order:3;flex:1 1 100%;padding:0;
+    grid-template-columns:.78fr 1.38fr 1fr 1.08fr}
+  #map{height:calc(100dvh - 238px)}
+}
+
+/* ---------- Import Excel / CSV ---------- */
+.excel-import-panel{border-color:var(--accent)}
+.excel-import-btn{background:var(--btn);color:var(--btn-text);border-color:transparent;font-size:1rem;padding:.7rem 1.1rem}
+.excel-card{max-width:660px;text-align:left}
+.excel-card h2{margin-right:2.2rem}
+.excel-card .row-btns{justify-content:flex-start}
+.excel-progress{font-weight:800;color:var(--text);font-size:1.02rem}
+.excel-error{font-weight:700;color:var(--danger)}
+.excel-note{font-size:.92rem}
+.excel-counters{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.excel-counters .counter b{font-size:1.45rem}
+.excel-lines{display:grid;gap:.5rem;max-height:46dvh;overflow:auto;margin:.7rem 0;padding-right:.2rem}
+.excel-line{display:flex;align-items:center;gap:.65rem;border:2px solid var(--border);border-radius:14px;padding:.6rem .8rem;background:var(--surface2);flex-wrap:wrap}
+.excel-line.ignored{opacity:.45}
+.excel-line .grow{flex:1;min-width:180px}
+.excel-line b{display:block}
+.excel-line span{color:var(--dim);font-size:.88rem;line-height:1.45;display:block}
+.excel-line .excel-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem}
+.excel-line .btn{padding:.45rem .75rem;min-height:2.5rem;font-size:.9rem;flex:none}
+.excel-apply{background:var(--btn);color:var(--btn-text);border-color:transparent}
 </style>
 </head>
 <body>
@@ -1000,60 +1043,20 @@ details.legend[open]>summary::before{content:"▾ "}
 <!-- ===================== APPLICATION ===================== -->
 <div id="app" class="hidden">
   <header class="topbar">
-      <div class="topbar-in">
-      <button type="button" class="home-btn" id="homeBtn" title="Retour à l'accueil du portail">🏠<span class="home-label"> Accueil</span></button>
-      <div class="spacer"></div>
-      <button type="button" class="share-btn" id="shareBtn">🔗 Partager</button>
+    <div class="topbar-in">
+      <button type="button" class="home-btn" id="homeBtn" title="Retour à la page d'accueil du site">🏠<span class="home-label"> Accueil</span></button>
+      <nav class="tabs" role="tablist" aria-label="Sections du portail">
+        <button type="button" role="tab" data-view="carte" aria-selected="true">Carte</button>
+        <button type="button" role="tab" data-view="etablissements" aria-selected="false">Établissements</button>
+        <button type="button" role="tab" data-view="suivi" aria-selected="false">Mon suivi</button>
+        <button type="button" role="tab" data-view="calendrier" aria-selected="false">Calendrier</button>
+      </nav>
       <button type="button" class="settings-btn" id="settingsBtn" title="Paramètres" aria-label="Paramètres">⚙</button>
-      <button type="button" class="icon-btn" id="themeBtn" title="Thème jour / nuit" aria-label="Basculer le thème jour ou nuit">🌙</button>
-      <button type="button" class="icon-btn dl-btn dev-only" data-download-html title="Télécharger ce site en un seul fichier HTML" aria-label="Télécharger ce site en un seul fichier HTML">⬇</button>
     </div>
-    <nav class="tabs" role="tablist" aria-label="Sections du portail">
-      <button type="button" role="tab" data-view="carte" aria-selected="true">Carte</button>
-      <button type="button" role="tab" data-view="etablissements" aria-selected="false">Établissements</button>
-      <button type="button" role="tab" data-view="suivi" aria-selected="false">Mon suivi</button>
-      <button type="button" role="tab" data-view="calendrier" aria-selected="false">Calendrier</button>
-    </nav>
   </header>
 
   <main>
     <p class="mode-banner" id="modeBanner">🔒 Ton compte et ton suivi sont enregistrés uniquement sur cet appareil, dans ce navigateur : aucune donnée de compte n'est envoyée sur un serveur. Seuls les services que tu utilises envoient ce qu'il faut pour répondre : adresse tapée pour les suggestions, coordonnées pour le trajet réel, fond de carte, et ton texte si tu branches ta propre clé IA. Sur un autre appareil, crée un nouveau compte (ou exporte ton suivi depuis les Paramètres).</p>
-    <!-- Vue accueil : porte d'entrée vers les pages du portail -->
-    <section id="view-accueil">
-      <div class="home-hero">
-        <h2 class="font-display" id="homeTitle">Bienvenue sur le Portail ME</h2>
-        <p>Le Portail ME rassemble les établissements sociaux et médico-sociaux des Hauts-de-France pour t'aider à trouver ton stage de moniteur-éducateur : explore la carte, ouvre les fiches, suis tes candidatures et garde tes dates de stage au même endroit.</p>
-        <div class="counters home-stats">
-          <div class="counter"><b id="homeCountTotal">–</b><span>Établissements au total</span><div class="bar" style="background:var(--btn)"></div></div>
-          <div class="counter"><b id="homeCountHandicap" style="color:#7c3aed">–</b><span>● Handicap</span><div class="bar" style="background:#7c3aed"></div></div>
-          <div class="counter"><b id="homeCountEnfance" style="color:#dc2626">–</b><span>● Protection de l'enfance</span><div class="bar" style="background:#dc2626"></div></div>
-          <div class="counter"><b id="homeCountAutres" style="color:#64748b">–</b><span>● Autres secteurs</span><div class="bar" style="background:#64748b"></div></div>
-        </div>
-      </div>
-      <div class="home-cards">
-        <button type="button" class="home-card" data-go="carte">
-          <span class="home-ico" aria-hidden="true">🗺</span>
-          <span class="home-txt"><h3>Carte interactive</h3><p>Vois tous les établissements sur la carte des Hauts-de-France, en Plan ou en Satellite. Zoome, filtre par secteur, et touche un point pour ouvrir sa fiche.</p></span>
-          <span class="home-go" aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="home-card" data-go="etablissements">
-          <span class="home-ico" style="background:#7c3aed" aria-hidden="true">🏢</span>
-          <span class="home-txt"><h3>Établissements</h3><p>Le catalogue complet en liste, filtrable par secteur, département et type, avec recherche par nom, ville ou association.</p></span>
-          <span class="home-go" aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="home-card" data-go="suivi">
-          <span class="home-ico" style="background:#15803d" aria-hidden="true">🎯</span>
-          <span class="home-txt"><h3>Mon suivi des candidatures</h3><p>Tes établissements suivis, tes statuts, favoris, rendez-vous et relances à prévoir, avec les compteurs de ta recherche de stage.</p><span class="home-count" id="homeSuiviCount"></span></span>
-          <span class="home-go" aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="home-card" data-go="calendrier">
-          <span class="home-ico" style="background:#1d4ed8" aria-hidden="true">📅</span>
-          <span class="home-txt"><h3>Calendrier</h3><p>Tes dates de stage APRADIS, tes rendez-vous et le PDF de ton calendrier, repris automatiquement dans tes mails de candidature.</p></span>
-          <span class="home-go" aria-hidden="true">→</span>
-        </button>
-      </div>
-    </section>
-
     <div id="filtersBlock" class="hidden">
       <div class="report-banner hidden" id="reportBanner">
         <span id="reportBannerText"></span>
@@ -1151,6 +1154,13 @@ details.legend[open]>summary::before{content:"▾ "}
     <!-- Vue suivi -->
     <section id="view-suivi" class="hidden">
       <h2 class="section font-display">Mon suivi de candidatures</h2>
+      <div class="subpanel excel-import-panel">
+        <h3 class="font-display">📥 Importer un fichier Excel</h3>
+        <p>Importe ton tableau de suivi (.xlsx ou .csv) : l'IA du portail reconnaît les colonnes — établissement, ville, statut, date d'envoi, rendez-vous, refus, relance, notes, téléphone, mail — et ajoute tout à ton compte : candidatures, rendez-vous au Calendrier, relances à prévoir, refus de stage et statuts sur la carte et les fiches. Un résumé clair s'affiche avant, et tu peux annuler l'import.</p>
+        <div class="row-btns">
+          <button type="button" class="btn excel-import-btn" data-excel-import>📥 Importer un fichier Excel / CSV</button>
+        </div>
+      </div>
       <div class="counters" id="counters"></div>
       <div id="suiviExtra"></div>
       <div class="filters" style="padding-top:0">
@@ -1365,6 +1375,14 @@ details.legend[open]>summary::before{content:"▾ "}
         <div id="mailSyncContent"></div>
       </div>
 
+      <div class="panel excel-import-panel" id="excelImportPanel">
+        <h3 class="font-display">Importer un fichier Excel ou CSV</h3>
+        <p>Ton tableau de suivi de candidatures (.xlsx ou .csv), analysé par l'IA du portail : suivi, rendez-vous, relances, refus de stage et statuts des établissements sont ajoutés automatiquement à ton compte, après un résumé à confirmer, avec possibilité d'annuler. Analyse gratuite sur l'appareil, sans clé ; si ta clé IA personnelle est renseignée ci-dessus, elle est utilisée.</p>
+        <div class="row-btns">
+          <button type="button" class="btn excel-import-btn" data-excel-import>📥 Importer un fichier Excel / CSV</button>
+        </div>
+      </div>
+
       <div class="panel" id="backupsPanel">
         <h3 class="font-display">Sauvegardes de mes données</h3>
         <p>Sauvegarde automatique au plus une fois par jour, sauvegarde manuelle quand tu veux, et sauvegarde de sécurité avant chaque restauration. Tout reste sur cet appareil ; l'export JSON te permet aussi de passer sur un autre appareil.</p>
@@ -1564,6 +1582,16 @@ details.legend[open]>summary::before{content:"▾ "}
 
 <div class="dev-pill dev-only" id="devPill"><span>🛠 Mode développeur actif</span><button type="button" id="devPillLock">Verrouiller</button></div>
 
+<!-- Import Excel / CSV : analyse, résumé, application, annulation -->
+<div class="modal-back hidden" id="excelModal" role="dialog" aria-modal="true" aria-labelledby="excelTitle">
+  <div class="modal-card excel-card">
+    <button type="button" class="icon-btn modal-close" id="excelCloseTop" aria-label="Fermer l'import Excel">✕</button>
+    <h2 class="font-display" id="excelTitle">📥 Importer un fichier Excel</h2>
+    <div id="excelBody"></div>
+  </div>
+</div>
+<input id="excelFile" type="file" accept=".xlsx,.xlsm,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" class="hidden">
+
 <!-- Confirmation dans la page -->
 <div class="modal-back hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
   <div class="modal-card confirm-card">
@@ -1731,6 +1759,7 @@ function setState(finess, patch, source, reason) {
     status: cur.status, fav: !!cur.fav, note: cur.note || "",
     priority: !!cur.priority, loop: !!cur.loop,
     appointment: cur.appointment || null, mode: cur.mode || null,
+    relanceAt: cur.relanceAt || null, importedAt: cur.importedAt || null,
     statusSince: cur.statusSince || null, corrections: cur.corrections || null
   };
   Object.keys(patch).forEach(function (k) { next[k] = patch[k]; });
@@ -1744,7 +1773,7 @@ function setState(finess, patch, source, reason) {
   }
   next.updatedAt = Date.now();
   var empty = next.status === "a_contacter" && !next.fav && !next.note && !next.priority &&
-    !next.loop && !next.appointment && !next.mode &&
+    !next.loop && !next.appointment && !next.mode && !next.relanceAt && !next.importedAt &&
     !(next.corrections && (next.corrections.phone || next.corrections.email || next.corrections.gestionnaire));
   if (empty) delete me.states[finess];
   else me.states[finess] = next;
@@ -1830,25 +1859,20 @@ function buildSiteSource() {
   ["#userName", "#userEmail"].forEach(function (sel) { var el = q(sel); if (el) el.textContent = ""; });
   var av = q("#userAvatar"); if (av) av.textContent = "?";
   qa("nav.tabs button").forEach(function (b) {
-    b.setAttribute("aria-selected", b.getAttribute("data-view") === "accueil" ? "true" : "false");
+    b.setAttribute("aria-selected", b.getAttribute("data-view") === "carte" ? "true" : "false");
   });
-  ["accueil", "carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"].forEach(function (v) {
-    var sec = q("#view-" + v); if (sec) sec.classList.toggle("hidden", v !== "accueil");
+  ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"].forEach(function (v) {
+    var sec = q("#view-" + v); if (sec) sec.classList.toggle("hidden", v !== "carte");
   });
   var fb = q("#filtersBlock"); if (fb) fb.classList.add("hidden");
   var mb = q("#modeBanner"); if (mb) mb.classList.add("hidden");
-  var ht = q("#homeTitle"); if (ht) ht.textContent = "Bienvenue sur le Portail ME";
-  ["#homeCountTotal", "#homeCountHandicap", "#homeCountEnfance", "#homeCountAutres",
-   "#homeSuiviCount", "#homeRefusCount"].forEach(function (sel) {
-    var el = q(sel); if (el) el.textContent = sel.indexOf("Count") !== -1 && sel.indexOf("homeCount") !== -1 ? "–" : "";
-  });
   var mapEl = q("#map");
   if (mapEl) { mapEl.innerHTML = ""; mapEl.removeAttribute("class"); mapEl.removeAttribute("style"); }
   ["#sectorChips", "#resultCount", "#listCards", "#mapListCards", "#counters", "#suiviCards", "#depList",
    "#suiviExtra", "#suiviBottom", "#refusCards", "#refusCounters", "#reportContent", "#calendarContent",
    "#calPanelContent", "#addCustomZone", "#autresInfoBody", "#legendStatuses", "#aiKeyStatus",
    "#linkedContent", "#mailSyncContent", "#backupsList", "#changelogList", "#termsBody",
-   "#accountName", "#accountEmail", "#accountPhone", "#accountSince", "#lastLoginText",
+   "#accountName", "#accountEmail", "#accountPhone", "#accountSince", "#lastLoginText", "#excelBody",
    "#privacyDates", "#avatarNote", "#reminders", "#patchList", "#gmapsStatus",
    "#devCreateError", "#devLoginError", "#devChangeError"].forEach(function (sel) {
     var el = q(sel); if (el) el.innerHTML = "";
@@ -1863,7 +1887,7 @@ function buildSiteSource() {
   if (codeFilesSel) codeFilesSel.innerHTML = "";
   var codeView = q("#codeView");
   if (codeView) codeView.textContent = "";
-  ["#confirmModal", "#patchModal", "#devModal"].forEach(function (sel) {
+  ["#confirmModal", "#patchModal", "#devModal", "#excelModal"].forEach(function (sel) {
     var el = q(sel); if (el) el.classList.add("hidden");
   });
   var rb = q("#reportBanner"); if (rb) rb.classList.add("hidden");
@@ -1916,7 +1940,7 @@ var filters = { q: "", dept: "", type: "", sort: "name", status: "", favOnly: fa
 var filtered = ETABS.slice();
 var listShown = 80;
 var selected = null; /* établissement ouvert en fiche */
-var currentView = "accueil";
+var currentView = "carte";
 var pendingView = null; /* page choisie sur l'accueil séparé, ouverte après connexion */
 
 function updateFiltersBadge() {
@@ -2466,6 +2490,11 @@ function openFiche(e, pan) {
       (calUrl ? "<a href='" + esc(calUrl) + "' target='_blank' rel='noopener'>Ajouter ce rendez-vous à mon calendrier Google personnel</a> · " : "") +
       "<button type='button' class='linklike' id='icsBtn'>Télécharger en .ics</button></p>";
   }
+  if (st.relanceAt && (st.status === "envoye" || st.status === "contacte")) {
+    html += "<p class='fiche-meta'>🔔 Relance " +
+      (st.relanceAt <= Date.now() ? "<strong>à faire</strong>" : "prévue le <strong>" + esc(fmtDateFr(st.relanceAt)) + "</strong>") +
+      " si tu n'as pas de réponse.</p>";
+  }
   html += "<h4>Ma note personnelle</h4><textarea id='noteArea' rows='3' placeholder='Ex. : appeler Mme X, visite prévue, en attente de la convention…'>" + esc(st.note || "") + "</textarea>";
 
   /* Modifier / supprimer */
@@ -2877,6 +2906,17 @@ function renderSuivi() {
     });
     extra += "</div>";
   }
+  var upcoming = upcomingRelances();
+  if (upcoming.length) {
+    extra += "<div class='list-rows' style='margin-top:.6rem'>";
+    upcoming.forEach(function (e) {
+      extra += "<div class='list-row'><div class='grow'><b>" + esc(e.name) + "</b>" +
+        "<span>🔔 Relance prévue le " + esc(fmtDateFr(stateOf(e.finess).relanceAt)) +
+        (e.commune ? " · " + esc(e.commune) : "") + "</span></div>" +
+        "<button type='button' class='btn' data-open-fiche='" + esc(e.finess) + "'>Ouvrir la fiche</button></div>";
+    });
+    extra += "</div>";
+  }
   extra += "</div>";
   var loop = loopOrdered();
   if (loop.length) {
@@ -2941,7 +2981,7 @@ function renderSuivi() {
     bottom += "<ul class='history-list'>";
     me.history.slice(0, 100).forEach(function (h) {
       bottom += "<li><button type='button' data-history-open='" + esc(h.finess) + "'>" + esc(h.name) + "</button> " +
-        "<span class='tag'>" + (h.source === "mail" ? "Mail importé" : "Manuel") + "</span><br>" +
+        "<span class='tag'>" + (h.source === "mail" ? "Mail importé" : h.source === "excel" ? "Import Excel" : "Manuel") + "</span><br>" +
         "<strong>" + esc(h.oldStatus ? STATUS_META[h.oldStatus].label : "Aucun statut") + " → " +
         esc(h.newStatus ? STATUS_META[h.newStatus].label : "Aucun statut") + "</strong> · " +
         esc(fmtDateFr(h.at)) + " à " + esc(new Date(h.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })) +
@@ -3015,28 +3055,6 @@ function renderRefus() {
 }
 
 /* ================= Navigation ================= */
-/* Page d'accueil : compteurs principaux et accès aux pages.
-   Les chiffres viennent du catalogue (ETABS) et du suivi du compte
-   connecté, recalculés à chaque ouverture de l'accueil. */
-function renderHome() {
-  var counts = { handicap: 0, enfance: 0, autres: 0 };
-  ETABS.forEach(function (e) { counts[e.sector]++; });
-  $("homeCountTotal").textContent = ETABS.length.toLocaleString("fr-FR");
-  $("homeCountHandicap").textContent = counts.handicap.toLocaleString("fr-FR");
-  $("homeCountEnfance").textContent = counts.enfance.toLocaleString("fr-FR");
-  $("homeCountAutres").textContent = counts.autres.toLocaleString("fr-FR");
-  var first = me && me.name ? String(me.name).trim().split(/\s+/)[0] : "";
-  $("homeTitle").textContent = first ? "Bienvenue, " + first + " 👋" : "Bienvenue sur le Portail ME";
-  var tracked = me ? trackedEtabs() : [];
-  var refus = tracked.filter(function (e) { return stateOf(e.finess).status === "refuse"; }).length;
-  $("homeSuiviCount").textContent = tracked.length
-    ? tracked.length + " établissement" + (tracked.length > 1 ? "s" : "") + " dans ton suivi"
-    : "Aucun établissement suivi pour le moment";
-  var refusCountEl = $("homeRefusCount");
-  if (refusCountEl) refusCountEl.textContent = refus
-    ? refus + " refus pour le moment"
-    : "Aucun refus pour le moment 🎉";
-}
 function switchView(view) {
   currentView = view;
   document.querySelectorAll("nav.tabs button").forEach(function (b) {
@@ -3046,8 +3064,6 @@ function switchView(view) {
     $("view-" + v).classList.toggle("hidden", v !== view);
   });
   $("filtersBlock").classList.toggle("hidden", view !== "carte" && view !== "etablissements");
-  $("modeBanner").classList.toggle("hidden", view === "accueil");
-  if (view === "accueil") renderHome();
   if (view === "carte" && map) setTimeout(function () { map.invalidateSize(); }, 60);
   if (view === "carte" && mapMode === "google" && gmap && window.google) {
     setTimeout(function () { google.maps.event.trigger(gmap, "resize"); }, 60);
@@ -3062,15 +3078,11 @@ function switchView(view) {
 document.querySelectorAll("nav.tabs button").forEach(function (b) {
   b.addEventListener("click", function () { switchView(b.getAttribute("data-view")); });
 });
-document.querySelectorAll(".home-card[data-go]:not(.landing-card)").forEach(function (card) {
-  card.addEventListener("click", function () { switchView(card.getAttribute("data-go")); });
-});
-
 /* Page d'accueil séparée : première page du site, avant la carte et
    avant la connexion. Cliquer une page amène à la connexion si la
    personne n'est pas connectée, puis directement à la page choisie ;
    si un compte est déjà connecté sur cet appareil, on y va direct. */
-var VIEW_LABELS = { accueil: "l'accueil", carte: "la carte interactive", etablissements: "les Établissements",
+var VIEW_LABELS = { carte: "la carte interactive", etablissements: "les Établissements",
   hautsdefrance: "les Hauts-de-France en chiffres", suivi: "Mon suivi des candidatures",
   refus: "les Refus de stage", calendrier: "le Calendrier", parametres: "les Paramètres" };
 function sessionAccount() {
@@ -3112,7 +3124,7 @@ function showAuth() {
   $("authScreen").classList.remove("hidden");
   setAuthTab(false);
   var note = $("authPendingNote");
-  if (pendingView && pendingView !== "accueil") {
+  if (pendingView) {
     note.textContent = "Connecte-toi pour ouvrir " + (VIEW_LABELS[pendingView] || "cette page") + " : tu y arriveras directement après la connexion.";
     note.classList.remove("hidden");
   } else {
@@ -3138,31 +3150,25 @@ function goToPage(view) {
 document.querySelectorAll(".landing-card[data-go]").forEach(function (card) {
   card.addEventListener("click", function () { goToPage(card.getAttribute("data-go")); });
 });
-$("landingLoginBtn").addEventListener("click", function () { goToPage("accueil"); });
+$("landingLoginBtn").addEventListener("click", function () { goToPage("carte"); });
 $("authBackHome").addEventListener("click", function () {
   pendingView = null;
   if (location.hash) location.hash = "accueil";
   showLanding();
 });
 $("settingsBtn").addEventListener("click", function () { closeFicheSilent(); switchView("parametres"); });
+/* Bouton Accueil : retour à la vraie page d'accueil séparée du
+   site, celle qui s'affiche à l'ouverture avant la carte. */
 $("homeBtn").addEventListener("click", function () {
   closeFicheSilent();
-  filters.q = ""; filters.dept = ""; filters.type = ""; filters.status = ""; filters.favOnly = false; filters.mineOnly = false;
-  filters.sectors = { handicap: true, enfance: true, autres: true };
-  $("searchInput").value = ""; $("deptSelect").value = ""; $("typeSelect").value = "";
-  $("statusSelect").value = ""; $("favToggle").setAttribute("aria-pressed", "false"); $("mineToggle").setAttribute("aria-pressed", "false");
-  document.querySelectorAll("#sectorChips .chip").forEach(function (c) { c.setAttribute("aria-pressed", "true"); });
-  if (reportFilter) setReportFilter(reportFilter, false);
-  applyFilters();
-  setFiltersOpen(false);
-  switchView("accueil");
-  toast("Retour à l'accueil du portail 🏠");
+  showLanding();
 });
 
 /* ================= Thème ================= */
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
-  $("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+  var themeBtn2 = $("themeBtn2");
+  if (themeBtn2) themeBtn2.textContent = theme === "dark" ? "☀️ Basculer en thème jour" : "🌙 Basculer en thème nuit";
   if (planLayer) planLayer.setUrl(planTileUrl(theme));
   if (mapMode === "google" && gmap) gmap.setOptions({ styles: googleMapStyles() });
 }
@@ -3173,7 +3179,6 @@ function toggleTheme() {
   persist();
   toast(me.theme === "dark" ? "Thème nuit 🌙" : "Thème jour ☀️");
 }
-$("themeBtn").addEventListener("click", toggleTheme);
 $("themeBtn2").addEventListener("click", toggleTheme);
 
 /* ================= Paramètres ================= */
@@ -3505,14 +3510,15 @@ function enterApp() {
   renderRefus();
   renderReport();
   renderCalendar();
-  var chosenView = pendingView && VIEWS.indexOf(pendingView) !== -1 ? pendingView : "accueil";
+  var hadPendingView = !!(pendingView && VIEWS.indexOf(pendingView) !== -1);
+  var chosenView = hadPendingView ? pendingView : "carte";
   pendingView = null;
   switchView(chosenView);
   if (map) setTimeout(function () { map.invalidateSize(); renderMarkers(); }, 120);
   renderReminders();
-  /* Page choisie depuis l'accueil : on y arrive directement, le
-     tutoriel attendra une prochaine connexion sans page choisie. */
-  if (chosenView === "accueil") maybeStartTutorial();
+  /* Page choisie depuis la page d'accueil : on y arrive directement,
+     le tutoriel attendra une prochaine connexion sans page choisie. */
+  if (!hadPendingView) maybeStartTutorial();
   setTimeout(maybeShowPatchNote, me.tutorialDone ? 700 : 1500);
 }
 
@@ -3663,7 +3669,7 @@ function landingGoogleMessage(msg) {
   box.classList.remove("hidden");
 }
 $("landingGoogleBtn").addEventListener("click", function () {
-  if (me || sessionAccount()) { goToPage("accueil"); return; }
+  if (me || sessionAccount()) { goToPage("carte"); return; }
   if (!googleConfigured()) {
     landingGoogleMessage("La connexion Google n'est pas encore activée sur ce site. En attendant, connecte-toi ou crée ton compte sur cet appareil avec le bouton « Se connecter ».");
     return;
@@ -3753,7 +3759,6 @@ function openShare() {
   $("shareClose").focus();
 }
 function closeShare() { $("shareModal").classList.add("hidden"); }
-$("shareBtn").addEventListener("click", openShare);
 $("shareBtn2").addEventListener("click", openShare);
 $("shareClose").addEventListener("click", closeShare);
 $("shareModal").addEventListener("click", function (ev) {
@@ -3844,7 +3849,7 @@ var TOUR_STEPS = [
   {
     target: "#counters", color: "#15803d",
     title: "Mon suivi et les refus 📊",
-    text: "Tous tes établissements suivis au même endroit, avec les compteurs par statut, tes rendez-vous, les relances à prévoir après deux semaines sans réponse, ta boucle tournée CV et l'historique des modifications. Tes refus de stage sont rassemblés ici aussi, en rouge et barrés, dans leur panneau « Refus de stage ».",
+    text: "Tous tes établissements suivis au même endroit, avec les compteurs par statut, tes rendez-vous, les relances à prévoir après deux semaines sans réponse, ta boucle tournée CV et l'historique des modifications. Tes refus de stage sont rassemblés ici aussi, en rouge et barrés, dans leur panneau « Refus de stage ». Et si tu as déjà un tableau Excel de suivi, le bouton « Importer un fichier Excel » en haut de cette page ajoute tout automatiquement.",
     cheer: "Plus que quelques étapes, bravo ! 🎉",
     prepare: function () { closeFicheSilent(); switchView("suivi"); }
   },
@@ -3863,9 +3868,9 @@ var TOUR_STEPS = [
     prepare: function () { switchView("parametres"); }
   },
   {
-    target: "#shareBtn", color: "#2563eb",
+    target: "#settingsBtn", color: "#2563eb",
     title: "Partage avec tes amis 🔗",
-    text: "En haut, seulement l'essentiel : Accueil, Partager, Paramètres et le thème jour / nuit. Partager te donne le lien du portail et un QR code à faire scanner : tes amis arriveront sur la page de connexion et créeront leur propre compte sur leur appareil. Ce tutoriel se rouvre depuis les Paramètres.",
+    text: "En haut, seulement l'essentiel : le bouton Accueil vers la page d'accueil du site, les quatre onglets Carte, Établissements, Mon suivi et Calendrier, et l'engrenage des Paramètres. Le partage (lien et QR code pour tes amis), le thème jour / nuit et ce tutoriel se trouvent dans les Paramètres.",
     cheer: "Dernière étape, tu as tout compris ! 🌈",
     prepare: function () { closeFicheSilent(); switchView("carte"); }
   }
@@ -3962,7 +3967,7 @@ function placeTourBubble(step) {
     return;
   }
   spot.classList.remove("hidden");
-  var fixed = target.id === "fiche" || target.id === "shareBtn";
+  var fixed = target.id === "fiche" || target.id === "settingsBtn" || target.id === "homeBtn";
   if (!fixed) {
     var r0 = target.getBoundingClientRect();
     if (r0.top < 120 || r0.bottom > window.innerHeight - 40) {
@@ -4031,8 +4036,8 @@ document.addEventListener("keydown", function (ev) {
    serveur. Ce qui demandait un serveur (lecture automatique des
    mails Gmail, synchronisation Google Agenda) est remplacé par
    l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-interface-simplifiee";
-var VIEWS = ["accueil", "carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
+var PORTAL_VERSION = "2026-12-11-import-excel-entete-simple";
+var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
 function ensureAccount(acc) {
@@ -4269,11 +4274,26 @@ function openGroup(group) {
 function relanceOf(e) {
   var st = stateOf(e.finess);
   if (st.status !== "envoye" && st.status !== "contacte") return null;
+  /* Relance datée (par exemple importée depuis Excel) : due à sa date. */
+  if (st.relanceAt) {
+    if (Date.now() < st.relanceAt) return null;
+    var sinceDated = st.statusSince || (st.relanceAt - 14 * 24 * 3600 * 1000);
+    return { etab: e, since: sinceDated,
+      days: Math.max(0, Math.floor((Date.now() - sinceDated) / (24 * 3600 * 1000))) };
+  }
   var since = st.statusSince || st.updatedAt;
   if (!since) return null;
   var ms = Date.now() - since;
   if (ms <= 14 * 24 * 3600 * 1000) return null;
   return { etab: e, since: since, days: Math.floor(ms / (24 * 3600 * 1000)) };
+}
+function upcomingRelances() {
+  if (!me) return [];
+  return allEtabs().filter(function (e) {
+    var st = stateOf(e.finess);
+    return !isHidden(e) && st.relanceAt && st.relanceAt > Date.now() &&
+      (st.status === "envoye" || st.status === "contacte");
+  }).sort(function (a, b) { return stateOf(a.finess).relanceAt - stateOf(b.finess).relanceAt; });
 }
 function relancesList() {
   return allEtabs().filter(function (e) { return !isHidden(e); })
@@ -4297,7 +4317,7 @@ function relanceMailto(e, since) {
 }
 function markRelaunched(e) {
   var st = stateOf(e.finess);
-  setState(e.finess, { statusSince: Date.now() });
+  setState(e.finess, { statusSince: Date.now(), relanceAt: null });
   recordHistory(e, st.status, st.status, "manuel", "Relance envoyée");
   persist();
   toast("Relance notée pour « " + e.name + " » : prochain rappel dans 14 jours si besoin.");
@@ -5088,6 +5108,968 @@ function renderMailSync() {
   });
 }
 
+/* ---- Import Excel / CSV analysé par l'IA du portail ----
+   L'utilisateur importe son tableau de suivi (.xlsx, .xlsm ou .csv) :
+   les colonnes sont reconnues même si les en-têtes varient, chaque
+   ligne est rapprochée de l'établissement correspondant du catalogue
+   (ou ajoutée comme établissement personnel), puis un résumé clair
+   est montré avant d'appliquer quoi que ce soit au compte, avec
+   possibilité d'annuler l'import. IA gratuite par défaut, sans clé :
+   l'analyse se fait sur l'appareil, comme le reste du site. Si une
+   clé personnelle est renseignée (Paramètres → Intelligence
+   artificielle), elle est utilisée pour normaliser les lignes, avec
+   repli sur l'analyse gratuite si elle ne répond pas. */
+var excelImport = null; /* { fileName, entries, ignored, totalRows, notes:[], undo:null, applied:false } */
+
+function excelKey(s) {
+  return norm(s).replace(/['’]/g, " ").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+}
+var EXCEL_HEADER_RULES = [
+  ["finess", ["finess", "numero finess", "code finess", "identifiant finess"]],
+  ["email", ["adresse mail", "adresse e mail", "e mail", "email", "mail", "courriel", "contact mail"]],
+  ["phone", ["numero de telephone", "telephone", "tel", "portable", "fixe", "contact telephone"]],
+  ["postal", ["code postal", "cp"]],
+  ["commune", ["ville", "commune", "localite"]],
+  ["rdv", ["date et heure du rendez vous", "date du rendez vous", "date rendez vous", "rendez vous", "rdv",
+           "date d entretien", "date entretien", "entretien", "heure du rendez vous", "date de visite", "visite"]],
+  ["relance", ["date de relance", "relance prevue", "prochaine relance", "a relancer", "relance"]],
+  ["refus", ["refus de stage", "date de refus", "reponse negative", "refus", "refuse"]],
+  ["sent", ["date d envoi", "date envoi", "envoyee le", "envoye le", "date de candidature", "date candidature",
+            "date de la demande", "date de demande", "candidature envoyee", "demande envoyee",
+            "date du mail", "date de contact", "date contact", "contacte le", "date d appel", "date"]],
+  ["status", ["statut", "etat", "avancement", "reponse", "suivi", "situation", "resultat", "etape"]],
+  ["gestionnaire", ["association gestionnaire", "gestionnaire", "association"]],
+  ["type", ["type d etablissement", "type", "categorie", "nature"]],
+  ["secteur", ["secteur", "domaine", "public accueilli", "public"]],
+  ["address", ["adresse postale", "adresse", "rue"]],
+  ["fav", ["favori", "favoris"]],
+  ["priority", ["priorite", "prioritaire"]],
+  ["contact", ["nom du contact", "contact", "interlocuteur", "personne", "responsable",
+               "directeur", "directrice", "chef de service", "cheffe de service", "referent", "referente"]],
+  ["note", ["notes", "note", "remarques", "remarque", "commentaires", "commentaire",
+            "observations", "observation", "informations", "infos", "details", "precisions"]],
+  ["name", ["nom de l etablissement", "etablissement", "structure d accueil", "structure",
+            "lieu de stage", "lieu", "organisme", "raison sociale", "employeur", "nom"]]
+];
+function excelHeaderField(header) {
+  var key = excelKey(header);
+  if (!key) return null;
+  var best = null, bestLen = 0;
+  EXCEL_HEADER_RULES.forEach(function (rule) {
+    rule[1].forEach(function (pat) {
+      var hit = key === pat || (" " + key + " ").indexOf(" " + pat + " ") !== -1;
+      if (hit && pat.length > bestLen) { best = rule[0]; bestLen = pat.length; }
+    });
+  });
+  return best;
+}
+function excelTruthy(v) {
+  var k = excelKey(v);
+  if (!k) return false;
+  if (["non", "0", "false", "faux", "aucun", "aucune", "pas encore"].indexOf(k) !== -1) return false;
+  return ["oui", "x", "vrai", "true", "1", "fait", "yes", "ok", "en cours", "a faire", "prevu", "prevue"].indexOf(k) !== -1 ||
+    k.indexOf("oui") === 0;
+}
+var EXCEL_MONTHS = { janvier: 0, fevrier: 1, mars: 2, avril: 3, mai: 4, juin: 5, juillet: 6,
+  aout: 7, septembre: 8, octobre: 9, novembre: 10, decembre: 11,
+  janv: 0, fevr: 1, avr: 3, juil: 6, sept: 8, oct: 9, nov: 10, dec: 11 };
+function excelParseDate(value) {
+  if (value == null) return null;
+  var s = String(value).trim();
+  if (!s) return null;
+  /* Numéro de série Excel (jours depuis le 30/12/1899), fraction = heure. */
+  if (/^\d+(\.\d+)?$/.test(s)) {
+    var n = parseFloat(s);
+    if (n >= 20000 && n <= 90000) {
+      var d0 = new Date(Date.UTC(1899, 11, 30) + Math.round(n * 86400000));
+      return { ts: new Date(d0.getUTCFullYear(), d0.getUTCMonth(), d0.getUTCDate(),
+        d0.getUTCHours(), d0.getUTCMinutes()).getTime(), hasTime: Math.abs(n % 1) > 0.0001 };
+    }
+    return null;
+  }
+  var time = null;
+  var tm = s.match(/(\d{1,2})\s*[h:]\s*(\d{2})?\b/);
+  if (tm && (/h/.test(s) || /\d{4}/.test(s) || /\//.test(s))) {
+    var hh = Number(tm[1]), mm = tm[2] ? Number(tm[2]) : 0;
+    if (hh <= 23 && mm <= 59) time = { h: hh, m: mm };
+  }
+  function build(y, mo, da) {
+    if (y < 100) y += 2000;
+    if (mo < 0 || mo > 11 || da < 1 || da > 31 || y < 1990 || y > 2100) return null;
+    var d = new Date(y, mo, da, time ? time.h : 0, time ? time.m : 0);
+    if (d.getFullYear() !== y || d.getMonth() !== mo || d.getDate() !== da) return null;
+    return { ts: d.getTime(), hasTime: !!time };
+  }
+  var m = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return build(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  m = s.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);
+  if (m) return build(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  var k = excelKey(s);
+  m = k.match(/(\d{1,2}) (janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre|janv|fevr|avr|juil|sept|oct|nov|dec) (\d{4})/);
+  if (m) return build(Number(m[3]), EXCEL_MONTHS[m[2]], Number(m[1]));
+  return null;
+}
+function excelStatusFromText(value) {
+  var k = " " + excelKey(value) + " ";
+  if (!k.trim()) return null;
+  function has(words) {
+    return words.some(function (w) { return k.indexOf(w) !== -1; });
+  }
+  if (has(["a contacter", "a envoyer", "pas encore", "non contacte", "pas contacte",
+           "non envoye", "pas envoye", "a faire"])) return "a_contacter";
+  if (has(["refus", "reponse negative", "negatif", "pas de place", "aucune place", "complet",
+           "deja un stagiaire", "ne prend pas", "ne prennent pas", "pas retenu", "non retenu"])) return "refuse";
+  if (has(["confirme", "accepte", "accord", "valide", "stage trouve", "convention signee", "retenu"])) return "confirme";
+  if (has(["entretien"])) return "entretien";
+  if (has(["rendez vous", "rdv", "visite prevue", "rencontre prevue"])) return "rendez_vous";
+  if (has(["semi positif", "peut etre", "a recontacter", "revenir vers", "en reflexion",
+           "interesse mais", "pas encore decide"])) return "semi_positif";
+  if (has(["en attente", "attente de reponse", "attente reponse", "en cours d etude",
+           "transmis", "en etude", "sans reponse"])) return "en_attente";
+  if (has(["envoye", "envoyee", "postule", "candidature faite", "demande faite", "mail envoye"])) return "envoye";
+  if (has(["contacte", "appele", "telephone", "echange", "discute"])) return "contacte";
+  return null;
+}
+function excelSectorGuess(text) {
+  var k = " " + excelKey(text) + " ";
+  if (/(protection de l enfance|mecs|maison d enfants|foyer de l enfance|aemo|aed|pjj|protection judiciaire|enfance)/.test(k)) return "enfance";
+  if (/(handicap|ime|institut medico|esat|mas |fam |itep|ditep|sessad|iem |eeap|foyer de vie|foyer d hebergement)/.test(k)) return "handicap";
+  return "autres";
+}
+
+/* ---- Lecture CSV ---- */
+function excelParseCsv(text) {
+  var firstLines = text.split(/\r\n|\r|\n/).slice(0, 5).join("\n");
+  var delims = [";", ",", "\t", "|"], delim = ";", bestCount = -1;
+  delims.forEach(function (d) {
+    var count = firstLines.split(d).length - 1;
+    if (count > bestCount) { bestCount = count; delim = d; }
+  });
+  var rows = [], row = [], cell = "", inQuotes = false, i, c;
+  var src = text.replace(/^﻿/, "");
+  for (i = 0; i < src.length; i++) {
+    c = src[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (src[i + 1] === '"') { cell += '"'; i++; }
+        else inQuotes = false;
+      } else cell += c;
+    } else if (c === '"') inQuotes = true;
+    else if (c === delim) { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && src[i + 1] === "\n") i++;
+      row.push(cell); cell = "";
+      rows.push(row); row = [];
+    } else cell += c;
+  }
+  row.push(cell);
+  rows.push(row);
+  return [{ name: "Fichier CSV", rows: rows }];
+}
+function excelDecodeText(buffer) {
+  var utf8 = new TextDecoder("utf-8").decode(buffer);
+  var bad = (utf8.match(/�/g) || []).length;
+  if (bad > 2) {
+    try { return new TextDecoder("windows-1252").decode(buffer); } catch (e) { /* on garde l'UTF-8 */ }
+  }
+  return utf8;
+}
+
+/* ---- Lecture .xlsx (zip + XML, sans librairie externe) ---- */
+function excelXmlText(s) {
+  return String(s || "")
+    .replace(/&#x([0-9a-fA-F]+);/g, function (_, h) { return String.fromCharCode(parseInt(h, 16)); })
+    .replace(/&#(\d+);/g, function (_, d) { return String.fromCharCode(Number(d)); })
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+}
+function excelAttr(tag, name) {
+  var m = tag.match(new RegExp(name.replace(":", "\\:") + "\\s*=\\s*\"([^\"]*)\"")) ||
+          tag.match(new RegExp(name.replace(":", "\\:") + "\\s*=\\s*'([^']*)'"));
+  return m ? excelXmlText(m[1]) : "";
+}
+function excelZipEntries(buffer) {
+  var view = new DataView(buffer);
+  var bytes = new Uint8Array(buffer);
+  var eocd = -1;
+  for (var i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i--) {
+    if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd === -1) throw new Error("zip");
+  var count = view.getUint16(eocd + 10, true);
+  var offset = view.getUint32(eocd + 16, true);
+  var entries = {};
+  var decoder = new TextDecoder("utf-8");
+  for (var n = 0; n < count; n++) {
+    if (view.getUint32(offset, true) !== 0x02014b50) break;
+    var method = view.getUint16(offset + 10, true);
+    var compSize = view.getUint32(offset + 20, true);
+    var nameLen = view.getUint16(offset + 28, true);
+    var extraLen = view.getUint16(offset + 30, true);
+    var commentLen = view.getUint16(offset + 32, true);
+    var localOffset = view.getUint32(offset + 42, true);
+    var name = decoder.decode(bytes.subarray(offset + 46, offset + 46 + nameLen));
+    entries[name] = { method: method, compSize: compSize, localOffset: localOffset };
+    offset += 46 + nameLen + extraLen + commentLen;
+  }
+  function extract(name) {
+    var entry = entries[name];
+    if (!entry) return Promise.resolve(null);
+    var lo = entry.localOffset;
+    if (view.getUint32(lo, true) !== 0x04034b50) return Promise.resolve(null);
+    var start = lo + 30 + view.getUint16(lo + 26, true) + view.getUint16(lo + 28, true);
+    var data = bytes.subarray(start, start + entry.compSize);
+    if (entry.method === 0) return Promise.resolve(data.slice());
+    if (entry.method === 8 && typeof DecompressionStream !== "undefined") {
+      var stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      return new Response(stream).arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
+    }
+    return Promise.reject(new Error("compression"));
+  }
+  return { names: Object.keys(entries), extract: extract };
+}
+function excelSheetRows(xml, shared) {
+  var rows = [];
+  var rowRe = /<row\b[^>]*>([\s\S]*?)<\/row>|<row\b[^>]*\/>/g, rm;
+  while ((rm = rowRe.exec(xml)) !== null) {
+    var inner = rm[1] || "";
+    var cells = [];
+    var cellRe = /<c\b([^>]*)>([\s\S]*?)<\/c>|<c\b([^>]*)\/>/g, cm;
+    while ((cm = cellRe.exec(inner)) !== null) {
+      var attrs = cm[1] || cm[3] || "";
+      var body = cm[2] || "";
+      var ref = excelAttr(attrs, "r");
+      var col = 0, letters = (ref.match(/^[A-Z]+/) || [""])[0];
+      for (var i = 0; i < letters.length; i++) col = col * 26 + (letters.charCodeAt(i) - 64);
+      col = Math.max(0, col - 1);
+      var type = excelAttr(attrs, "t");
+      var value = "";
+      if (type === "inlineStr") {
+        var parts = [], tm, tRe = /<t\b[^>]*>([\s\S]*?)<\/t>/g;
+        while ((tm = tRe.exec(body)) !== null) parts.push(excelXmlText(tm[1]));
+        value = parts.join("");
+      } else {
+        var vm = body.match(/<v>([\s\S]*?)<\/v>/);
+        value = vm ? excelXmlText(vm[1]) : "";
+        if (type === "s") value = shared[Number(value)] || "";
+        else if (type === "b") value = value === "1" ? "oui" : "non";
+        else if (type === "e") value = "";
+      }
+      cells[col] = value;
+    }
+    for (var j = 0; j < cells.length; j++) if (cells[j] === undefined) cells[j] = "";
+    rows.push(cells);
+  }
+  return rows;
+}
+function excelParseXlsx(buffer) {
+  var zip = excelZipEntries(buffer);
+  var decoder = new TextDecoder("utf-8");
+  function textOf(name) {
+    return zip.extract(name).then(function (data) {
+      return data ? decoder.decode(data) : null;
+    });
+  }
+  return Promise.all([textOf("xl/workbook.xml"), textOf("xl/_rels/workbook.xml.rels"),
+                      textOf("xl/sharedStrings.xml")]).then(function (parts) {
+    var workbook = parts[0], rels = parts[1] || "", sharedXml = parts[2] || "";
+    if (!workbook) throw new Error("xlsx");
+    var shared = [];
+    var siRe = /<si>([\s\S]*?)<\/si>/g, sm;
+    while ((sm = siRe.exec(sharedXml)) !== null) {
+      var texts = [], tm, tRe = /<t\b[^>]*>([\s\S]*?)<\/t>/g;
+      while ((tm = tRe.exec(sm[1])) !== null) texts.push(excelXmlText(tm[1]));
+      shared.push(texts.join(""));
+    }
+    var targets = {};
+    var relRe = /<Relationship\b[^>]*>/g, rm;
+    while ((rm = relRe.exec(rels)) !== null) {
+      targets[excelAttr(rm[0], "Id")] = excelAttr(rm[0], "Target");
+    }
+    var sheets = [];
+    var sheetRe = /<sheet\b[^>]*>/g, shm;
+    while ((shm = sheetRe.exec(workbook)) !== null) {
+      var target = targets[excelAttr(shm[0], "r:id")] || "";
+      target = target.replace(/^\//, "");
+      if (target && target.indexOf("xl/") !== 0) target = "xl/" + target.replace(/^\.\//, "");
+      sheets.push({ name: excelAttr(shm[0], "name") || "Feuille", path: target });
+    }
+    if (!sheets.length) {
+      zip.names.filter(function (n) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(n); })
+        .sort().forEach(function (n, i) { sheets.push({ name: "Feuille " + (i + 1), path: n }); });
+    }
+    return Promise.all(sheets.slice(0, 10).map(function (sheet) {
+      return textOf(sheet.path).then(function (xml) {
+        return { name: sheet.name, rows: xml ? excelSheetRows(xml, shared) : [] };
+      });
+    }));
+  });
+}
+
+/* ---- Lignes du tableau → candidatures ---- */
+function excelSheetEntries(sheet, acc) {
+  var rows = sheet.rows.filter(function (r) {
+    return r.some(function (c) { return String(c || "").trim() !== ""; });
+  });
+  if (!rows.length) return;
+  var headerIdx = -1, headerFields = null, bestScore = 0;
+  for (var i = 0; i < Math.min(rows.length, 8); i++) {
+    var fields = rows[i].map(excelHeaderField);
+    var recognized = fields.filter(Boolean).length;
+    var score = recognized + (fields.indexOf("name") !== -1 ? 2 : 0);
+    if (recognized >= 2 && score > bestScore) { bestScore = score; headerIdx = i; headerFields = fields; }
+  }
+  var dataRows;
+  if (headerIdx === -1) {
+    /* Pas d'en-têtes reconnus : on devine les colonnes d'après leur contenu. */
+    headerFields = excelGuessColumns(rows);
+    dataRows = rows;
+  } else {
+    dataRows = rows.slice(headerIdx + 1);
+  }
+  var colOf = {};
+  headerFields.forEach(function (f, idx) {
+    if (!f) return;
+    if (f === "note") { (colOf.note = colOf.note || []).push(idx); }
+    else if (colOf[f] === undefined) colOf[f] = idx;
+  });
+  if (colOf.name === undefined) { acc.ignored += dataRows.length; return; }
+  dataRows.forEach(function (row, rIdx) {
+    acc.totalRows++;
+    function val(field) {
+      var idx = colOf[field];
+      return idx === undefined ? "" : String(row[idx] == null ? "" : row[idx]).trim();
+    }
+    var name = val("name");
+    if (!name || excelHeaderField(name) === "name" && name.length < 30 && rIdx === 0 && headerIdx === -1) {
+      acc.ignored++;
+      return;
+    }
+    var noteParts = (colOf.note || []).map(function (idx) {
+      return String(row[idx] == null ? "" : row[idx]).trim();
+    }).filter(Boolean);
+    var refusRaw = val("refus"), rdvRaw = val("rdv"), relanceRaw = val("relance");
+    var refusDate = excelParseDate(refusRaw);
+    var entry = {
+      id: uid(), sheet: sheet.name, line: headerIdx + rIdx + 2,
+      name: name, commune: val("commune"), postal: val("postal").replace(/\D/g, "").slice(0, 5),
+      address: val("address"), phone: val("phone"), email: val("email"),
+      gestionnaire: val("gestionnaire"), type: val("type"), secteurText: val("secteur"),
+      contact: val("contact"), finess: val("finess").replace(/\D/g, ""),
+      rawStatus: val("status"), note: noteParts.join(" · "),
+      fav: excelTruthy(val("fav")), priority: excelTruthy(val("priority")),
+      sent: excelParseDate(val("sent")),
+      rdv: excelParseDate(rdvRaw), rdvKind: /entretien/i.test(rdvRaw) ? "entretien" : "rendez_vous",
+      refus: !!refusDate || excelTruthy(refusRaw) ||
+        /refus|negatif|pas de place|complet/i.test(excelKey(refusRaw)),
+      refusDate: refusDate,
+      refusText: refusRaw && !refusDate && !excelTruthy(refusRaw) ? refusRaw : "",
+      relance: excelParseDate(relanceRaw),
+      relanceFlag: excelTruthy(relanceRaw) || /relancer|relance/i.test(excelKey(relanceRaw)),
+      matched: null, matchScore: 0, uncertain: false, ignored: false,
+      geo: null, geoApprox: false
+    };
+    if (entry.postal && entry.postal.length === 4) entry.postal = "0" + entry.postal;
+    entry.status = excelFinalStatus(entry);
+    acc.entries.push(entry);
+  });
+}
+function excelGuessColumns(rows) {
+  var width = Math.max.apply(null, rows.map(function (r) { return r.length; }).concat([0]));
+  var fields = new Array(width).fill(null);
+  var sample = rows.slice(0, 30);
+  function colValues(idx) {
+    return sample.map(function (r) { return String(r[idx] == null ? "" : r[idx]).trim(); }).filter(Boolean);
+  }
+  for (var idx = 0; idx < width; idx++) {
+    var values = colValues(idx);
+    if (!values.length) continue;
+    var ratio = function (test) {
+      return values.filter(test).length / values.length;
+    };
+    if (ratio(function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); }) > 0.5) fields[idx] = "email";
+    else if (ratio(function (v) { return /^\d{5}$/.test(v.replace(/\s/g, "")); }) > 0.6) fields[idx] = "postal";
+    else if (ratio(function (v) { return v.replace(/\D/g, "").length === 10 && /^0/.test(v.replace(/\D/g, "")); }) > 0.5) fields[idx] = "phone";
+    else if (ratio(function (v) { return !!excelParseDate(v); }) > 0.6) fields[idx] = fields.indexOf("sent") === -1 ? "sent" : "rdv";
+    else if (ratio(function (v) { return !!excelStatusFromText(v) && v.length < 40; }) > 0.5) fields[idx] = "status";
+  }
+  if (fields.indexOf("name") === -1) {
+    var bestIdx = -1, bestLen = 0;
+    for (var j = 0; j < width; j++) {
+      if (fields[j]) continue;
+      var avg = colValues(j).reduce(function (a, v) { return a + v.length; }, 0) /
+        Math.max(1, colValues(j).length);
+      if (avg > bestLen) { bestLen = avg; bestIdx = j; }
+    }
+    if (bestIdx !== -1) fields[bestIdx] = "name";
+  }
+  return fields;
+}
+function excelFinalStatus(entry) {
+  var status = excelStatusFromText(entry.rawStatus);
+  if (entry.refus) return "refuse";
+  if (!status && entry.rdv) status = entry.rdvKind;
+  if (!status && (entry.relance || entry.relanceFlag || entry.sent)) status = "envoye";
+  if (!status) status = "a_contacter";
+  if (entry.rdv && ["a_contacter", "envoye", "contacte", "en_attente", "semi_positif"].indexOf(status) !== -1) {
+    status = entry.rdvKind;
+  }
+  if (entry.sent && status === "a_contacter") status = "envoye";
+  return status;
+}
+function excelMergeDuplicates(entries) {
+  var byKey = {}, out = [], merged = 0;
+  entries.forEach(function (entry) {
+    var key = entry.matched ? "f:" + entry.matched.finess
+      : "n:" + excelKey(entry.name) + "|" + excelKey(entry.commune);
+    var prev = byKey[key];
+    if (!prev) { byKey[key] = entry; out.push(entry); return; }
+    merged++;
+    ["commune", "postal", "address", "phone", "email", "gestionnaire", "type", "contact"].forEach(function (f) {
+      if (!prev[f] && entry[f]) prev[f] = entry[f];
+    });
+    if (entry.note && prev.note.indexOf(entry.note) === -1) {
+      prev.note = prev.note ? prev.note + " · " + entry.note : entry.note;
+    }
+    prev.fav = prev.fav || entry.fav;
+    prev.priority = prev.priority || entry.priority;
+    prev.refus = prev.refus || entry.refus;
+    if (!prev.sent && entry.sent) prev.sent = entry.sent;
+    if (entry.rdv && (!prev.rdv || entry.rdv.ts > prev.rdv.ts)) { prev.rdv = entry.rdv; prev.rdvKind = entry.rdvKind; }
+    if (entry.relance && !prev.relance) prev.relance = entry.relance;
+    prev.relanceFlag = prev.relanceFlag || entry.relanceFlag;
+    if (entry.rawStatus) prev.rawStatus = entry.rawStatus;
+    prev.status = excelFinalStatus(prev);
+  });
+  return { entries: out, merged: merged };
+}
+
+/* ---- Rapprochement avec le catalogue ---- */
+var EXCEL_STOPWORDS = { de: 1, du: 1, des: 1, la: 1, le: 1, les: 1, et: 1, en: 1, au: 1, aux: 1,
+  d: 1, l: 1, sur: 1, sous: 1, par: 1, pour: 1, avec: 1, a: 1 };
+var EXCEL_EXPAND = {
+  ime: ["institut", "medico", "educatif"], mecs: ["maison", "enfants", "caractere", "social"],
+  esat: ["etablissement", "service", "aide", "travail"], itep: ["institut", "therapeutique", "educatif", "pedagogique"],
+  ditep: ["dispositif", "institut", "therapeutique", "educatif", "pedagogique"],
+  mas: ["maison", "accueil", "specialisee"], fam: ["foyer", "accueil", "medicalise"],
+  sessad: ["service", "education", "speciale", "soins", "domicile"],
+  ehpad: ["etablissement", "hebergement", "personnes", "agees", "dependantes"],
+  st: ["saint"], ste: ["sainte"]
+};
+var EXCEL_SYNONYMS = { enfants: "enfance", enfant: "enfance", jeunes: "jeune",
+  adultes: "adulte", personnes: "personne", agees: "agee", handicapes: "handicap",
+  handicap: "handicap", medico: "medico", educative: "educatif", educatives: "educatif" };
+function excelNameTokens(name) {
+  var tokens = [];
+  excelKey(name).split(" ").forEach(function (t) {
+    if (!t || EXCEL_STOPWORDS[t]) return;
+    if (EXCEL_EXPAND[t]) tokens = tokens.concat(EXCEL_EXPAND[t]);
+    else if (t.length >= 2) tokens.push(EXCEL_SYNONYMS[t] || t);
+  });
+  return tokens;
+}
+var EXCEL_GENERIC = { maison: 1, foyer: 1, centre: 1, service: 1, etablissement: 1,
+  accueil: 1, institut: 1, association: 1, residence: 1, unite: 1, antenne: 1,
+  site: 1, pole: 1, enfants: 1, enfance: 1 };
+function excelBuildIndex() {
+  var etabs = allEtabs();
+  var tokenIndex = {}, phoneMap = {}, emailMap = {}, communeCoords = {};
+  etabs.forEach(function (e) {
+    e.__xlTokens = excelNameTokens(e.name);
+    var seen = {};
+    e.__xlTokens.forEach(function (t) {
+      if (seen[t]) return;
+      seen[t] = 1;
+      (tokenIndex[t] = tokenIndex[t] || []).push(e);
+    });
+    var phone = String(effPhone(e) || "").replace(/\D/g, "");
+    if (phone.length >= 9) phoneMap[phone] = e;
+    var email = norm(effEmail(e) || "").trim();
+    if (email) emailMap[email] = e;
+    if (e.commune && e.lat && !communeCoords[excelKey(e.commune)]) {
+      communeCoords[excelKey(e.commune)] = { lat: e.lat, lng: e.lng };
+    }
+  });
+  return { etabs: etabs, tokenIndex: tokenIndex, phoneMap: phoneMap,
+           emailMap: emailMap, communeCoords: communeCoords };
+}
+function excelMatch(entry, index) {
+  if (entry.finess && BY_FINESS[entry.finess]) {
+    entry.matched = BY_FINESS[entry.finess]; entry.matchScore = 1; return;
+  }
+  var phone = String(entry.phone || "").replace(/\D/g, "");
+  if (phone.length >= 9 && index.phoneMap[phone]) {
+    entry.matched = index.phoneMap[phone]; entry.matchScore = 1; return;
+  }
+  var email = norm(entry.email || "").trim();
+  if (email && index.emailMap[email]) {
+    entry.matched = index.emailMap[email]; entry.matchScore = 1; return;
+  }
+  var tokens = excelNameTokens(entry.name);
+  if (!tokens.length) return;
+  var candidates = {}, total = index.etabs.length;
+  var weights = {}, totalWeight = 0;
+  tokens.forEach(function (t) {
+    var df = (index.tokenIndex[t] || []).length;
+    weights[t] = (df ? Math.log(1 + total / df) : Math.log(1 + total)) *
+      (EXCEL_GENERIC[t] ? 0.25 : 1);
+    totalWeight += weights[t];
+    (index.tokenIndex[t] || []).forEach(function (e) { candidates[e.finess] = e; });
+  });
+  var communeKey = excelKey(entry.commune);
+  var scored = Object.keys(candidates).map(function (finess) {
+    var e = candidates[finess];
+    var have = {};
+    (e.__xlTokens || []).forEach(function (t) { have[t] = 1; });
+    var got = 0;
+    tokens.forEach(function (t) { if (have[t]) got += weights[t]; });
+    var score = totalWeight ? got / totalWeight : 0;
+    if (excelKey(e.name) === excelKey(entry.name)) score = Math.max(score, 0.97);
+    if (communeKey) {
+      if (excelKey(e.commune) === communeKey) score += 0.18;
+      else if (e.commune) score -= 0.12;
+    }
+    if (entry.postal && e.postal === entry.postal) score += 0.15;
+    else if (entry.postal && e.dept === entry.postal.slice(0, 2)) score += 0.03;
+    return { etab: e, score: score };
+  }).sort(function (a, b) { return b.score - a.score; });
+  if (!scored.length) return;
+  var top = scored[0], second = scored[1];
+  var supported = communeKey || entry.postal;
+  var threshold = supported ? 0.55 : 0.75;
+  if (top.score >= threshold) {
+    entry.matched = top.etab;
+    entry.matchScore = top.score;
+    entry.uncertain = !!(second && second.score >= threshold && top.score - second.score < 0.06 &&
+      excelKey(second.etab.commune) !== communeKey);
+  }
+}
+
+/* ---- IA personnelle optionnelle : normalisation des lignes ---- */
+function excelAiEnrich(entries) {
+  if (!me || !me.ai || !me.ai.key || !entries.length) return Promise.resolve(null);
+  var slice = entries.slice(0, 150);
+  var payload = slice.map(function (e) {
+    return { nom: e.name, ville: e.commune, codePostal: e.postal, statut: e.rawStatus,
+      telephone: e.phone, mail: e.email, note: e.note,
+      dateEnvoi: e.sent ? new Date(e.sent.ts).toISOString().slice(0, 10) : "",
+      rendezVous: e.rdv ? new Date(e.rdv.ts).toISOString().slice(0, 16) : "",
+      refus: e.refus ? "oui" : "", relance: e.relance ? new Date(e.relance.ts).toISOString().slice(0, 10) : "" };
+  });
+  var prompt = "Tu aides à importer un tableau de suivi de candidatures de stage (moniteur-éducateur) " +
+    "dans un portail. Voici les lignes déjà extraites du fichier, en JSON :\n" + JSON.stringify(payload) +
+    "\nRéponds UNIQUEMENT avec un tableau JSON de même longueur, un objet par ligne, avec les champs : " +
+    "\"nom\", \"ville\", \"codePostal\", \"statut\" (une seule de ces valeurs : a_contacter, envoye, contacte, " +
+    "semi_positif, en_attente, rendez_vous, entretien, refuse, confirme), \"dateEnvoi\" (AAAA-MM-JJ ou \"\"), " +
+    "\"rendezVous\" (AAAA-MM-JJTHH:mm ou \"\"), \"refus\" (true/false), \"relance\" (AAAA-MM-JJ ou \"\"), " +
+    "\"telephone\", \"mail\", \"note\". Corrige les statuts écrits en langage libre, sépare la ville du nom " +
+    "si elle y est collée, et n'invente aucune information absente des lignes.";
+  return callAiChat(prompt).then(function (text) {
+    var start = text.indexOf("["), end = text.lastIndexOf("]");
+    if (start === -1 || end === -1) throw new Error("format");
+    var rows = JSON.parse(text.slice(start, end + 1));
+    if (!Array.isArray(rows)) throw new Error("format");
+    rows.forEach(function (r, i) {
+      var e = slice[i];
+      if (!e || !r) return;
+      if (r.ville && !e.commune) e.commune = String(r.ville).trim();
+      if (r.codePostal && !e.postal) e.postal = String(r.codePostal).replace(/\D/g, "").slice(0, 5);
+      if (r.telephone && !e.phone) e.phone = String(r.telephone).trim();
+      if (r.mail && !e.email) e.email = String(r.mail).trim();
+      if (r.note && e.note.indexOf(String(r.note).trim()) === -1 && String(r.note).trim()) {
+        e.note = e.note ? e.note + " · " + String(r.note).trim() : String(r.note).trim();
+      }
+      var sent = excelParseDate(r.dateEnvoi);
+      if (sent && !e.sent) e.sent = sent;
+      var rdv = excelParseDate(String(r.rendezVous || "").replace("T", " "));
+      if (rdv && !e.rdv) { e.rdv = rdv; e.rdvKind = "entretien"; }
+      var relance = excelParseDate(r.relance);
+      if (relance && !e.relance) e.relance = relance;
+      if (r.refus === true) e.refus = true;
+      if (r.statut && STATUS_META[r.statut]) {
+        e.rawStatus = STATUS_META[r.statut].label;
+        if (r.statut === "refuse" || e.refus) e.status = "refuse";
+        else if (r.statut === "confirme") e.status = "confirme";
+        else if (!e.rdv) e.status = r.statut;
+        else e.status = excelFinalStatus(e);
+      } else {
+        e.status = excelFinalStatus(e);
+      }
+    });
+    return entries.length > 150
+      ? "Ta clé IA personnelle a normalisé les 150 premières lignes ; le reste a été analysé gratuitement sur l'appareil."
+      : "Lignes normalisées avec ta clé IA personnelle (" + me.ai.model + ").";
+  });
+}
+
+/* ---- Fenêtre d'import : analyse, résumé, application, annulation ---- */
+function excelOpenModal() { $("excelModal").classList.remove("hidden"); }
+function excelCloseModal() { $("excelModal").classList.add("hidden"); }
+function excelModalHtml(html) { $("excelBody").innerHTML = html; }
+function excelProgress(text) {
+  excelModalHtml("<p class='excel-progress'>⏳ " + esc(text) + "</p>" +
+    "<p>Analyse gratuite sur l'appareil, sans clé" +
+    (me && me.ai && me.ai.key ? " — ta clé IA personnelle sera utilisée si elle répond" : "") +
+    " : rien n'est ajouté à ton compte avant le résumé à confirmer.</p>");
+}
+function excelError(text) {
+  excelModalHtml("<p class='excel-error'>" + esc(text) + "</p>" +
+    "<div class='row-btns'><button type='button' class='btn' id='excelCloseBtn'>Fermer</button></div>");
+  $("excelCloseBtn").addEventListener("click", excelCloseModal);
+}
+function excelCounts(entries) {
+  var active = entries.filter(function (e) { return !e.ignored; });
+  var counts = { total: active.length, matched: 0, created: 0, statusChanged: 0,
+    refus: 0, rdvs: 0, relances: 0, uncertain: 0, approx: 0 };
+  active.forEach(function (e) {
+    if (e.matched) {
+      counts.matched++;
+      if (stateOf(e.matched.finess).status !== e.status) counts.statusChanged++;
+      if (e.rdv && stateOf(e.matched.finess).appointment !== excelAppointmentValue(e)) counts.rdvs++;
+    } else {
+      counts.created++;
+      counts.statusChanged++;
+      if (e.rdv) counts.rdvs++;
+      if (e.geoApprox) counts.approx++;
+    }
+    if (e.status === "refuse") counts.refus++;
+    if (e.uncertain) counts.uncertain++;
+    if (excelRelanceTs(e) || (e.sent && (e.status === "envoye" || e.status === "contacte"))) counts.relances++;
+  });
+  return counts;
+}
+function excelAppointmentValue(entry) {
+  if (!entry.rdv) return null;
+  var d = new Date(entry.rdv.ts);
+  if (!entry.rdv.hasTime) d.setHours(9, 0, 0, 0);
+  function p(n) { return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) +
+    "T" + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+function excelRelanceTs(entry) {
+  if (entry.status === "refuse" || entry.status === "confirme" ||
+      entry.status === "entretien" || entry.status === "rendez_vous") return null;
+  if (entry.relance) {
+    var d = new Date(entry.relance.ts);
+    if (!entry.relance.hasTime) d.setHours(9, 0, 0, 0);
+    return d.getTime();
+  }
+  if (entry.relanceFlag) return Date.now();
+  return null;
+}
+function excelEntryTags(e) {
+  var tags = ["<span class='tag status' style='background:" + STATUS_META[e.status].color + "'>" +
+    esc(STATUS_META[e.status].label) + "</span>"];
+  if (e.rdv) tags.push("<span class='tag'>📅 " + esc(fmtDateTimeFr(new Date(excelAppointmentValue(e)).getTime())) +
+    (e.rdv.hasTime ? "" : " (heure à préciser)") + "</span>");
+  if (e.status === "refuse") tags.push("<span class='tag' style='background:#dc2626;color:#fff'>✕ Refus de stage</span>");
+  var relanceTs = excelRelanceTs(e);
+  if (relanceTs) {
+    tags.push("<span class='tag'>🔔 Relance " +
+      (relanceTs <= Date.now() ? "à faire" : "le " + esc(fmtDateFr(relanceTs))) + "</span>");
+  } else if (e.sent && (e.status === "envoye" || e.status === "contacte")) {
+    tags.push("<span class='tag'>🔔 Relance après le " +
+      esc(fmtDateFr(e.sent.ts + 14 * 24 * 3600 * 1000)) + " si pas de réponse</span>");
+  }
+  if (e.sent) tags.push("<span class='tag'>✉ Envoyée le " + esc(fmtDateFr(e.sent.ts)) + "</span>");
+  if (e.fav) tags.push("<span class='tag'>★ Favori</span>");
+  if (e.priority) tags.push("<span class='tag prio'>⚑ Priorité</span>");
+  if (e.note || e.contact) tags.push("<span class='tag'>📝 Note</span>");
+  if (e.uncertain) tags.push("<span class='tag' style='background:var(--warn-soft);color:var(--warn)'>⚠ Rapprochement à vérifier</span>");
+  return tags.join(" ");
+}
+function excelRenderPreview() {
+  var imp = excelImport;
+  var counts = excelCounts(imp.entries);
+  var ignoredCount = imp.entries.filter(function (e) { return e.ignored; }).length;
+  var html = "<p>Fichier <strong>" + esc(imp.fileName) + "</strong> analysé : " +
+    imp.totalRows + " ligne" + (imp.totalRows > 1 ? "s" : "") + " lue" + (imp.totalRows > 1 ? "s" : "") +
+    (imp.merged ? ", " + imp.merged + " doublon" + (imp.merged > 1 ? "s" : "") + " fusionné" + (imp.merged > 1 ? "s" : "") : "") +
+    (imp.ignored ? ", " + imp.ignored + " ligne" + (imp.ignored > 1 ? "s" : "") + " sans nom d'établissement ignorée" + (imp.ignored > 1 ? "s" : "") : "") +
+    ". Voici ce qui va être ajouté ou mis à jour dans <strong>ton compte</strong> :</p>";
+  html += "<div class='counters excel-counters'>" +
+    "<div class='counter'><b>" + counts.total + "</b><span>Candidatures</span><div class='bar' style='background:var(--btn)'></div></div>" +
+    "<div class='counter'><b>" + counts.statusChanged + "</b><span>Statuts changés</span><div class='bar' style='background:#0891b2'></div></div>" +
+    "<div class='counter'><b>" + counts.rdvs + "</b><span>Rendez-vous</span><div class='bar' style='background:#7c3aed'></div></div>" +
+    "<div class='counter'><b>" + counts.refus + "</b><span>Refus de stage</span><div class='bar' style='background:#dc2626'></div></div>" +
+    "<div class='counter'><b>" + counts.relances + "</b><span>Relances</span><div class='bar' style='background:#d97706'></div></div>" +
+    "<div class='counter'><b>" + counts.created + "</b><span>Nouveaux établissements</span><div class='bar' style='background:#0e7490'></div></div>" +
+    "</div>";
+  imp.notes.forEach(function (note) { html += "<p class='excel-note'>" + esc(note) + "</p>"; });
+  if (counts.approx) {
+    html += "<p class='excel-note'>📍 " + counts.approx + " nouvel" + (counts.approx > 1 ? "s" : "") +
+      " établissement" + (counts.approx > 1 ? "s" : "") + " sans adresse précise : le point sur la carte sera approximatif, tu pourras le corriger dans la fiche.</p>";
+  }
+  html += "<div class='excel-lines' id='excelLines'>";
+  imp.entries.slice(0, 200).forEach(function (e, idx) {
+    html += "<div class='excel-line" + (e.ignored ? " ignored" : "") + "'>" +
+      "<div class='grow'><b>" + esc(e.name) + "</b>" +
+      "<span>" + (e.matched
+        ? "→ rapproché de <strong>" + esc(e.matched.name) + "</strong>" +
+          (e.matched.commune ? " (" + esc(e.matched.commune) + ")" : "") + " dans le catalogue"
+        : "→ ajouté comme établissement personnel" +
+          (e.commune ? " à " + esc(e.commune) : "")) + "</span>" +
+      "<span class='excel-tags'>" + excelEntryTags(e) + "</span></div>" +
+      "<button type='button' class='btn' data-excel-toggle='" + idx + "'>" +
+      (e.ignored ? "Réinclure" : "Ignorer") + "</button></div>";
+  });
+  html += "</div>";
+  if (imp.entries.length > 200) {
+    html += "<p class='excel-note'>… et " + (imp.entries.length - 200) +
+      " autres lignes, comprises dans les compteurs ci-dessus.</p>";
+  }
+  if (ignoredCount) {
+    html += "<p class='excel-note'>" + ignoredCount + " ligne" + (ignoredCount > 1 ? "s" : "") +
+      " mise" + (ignoredCount > 1 ? "s" : "") + " de côté par toi : elle" + (ignoredCount > 1 ? "s" : "") +
+      " ne sera" + (ignoredCount > 1 ? "ont" : "") + " pas importée" + (ignoredCount > 1 ? "s" : "") + ".</p>";
+  }
+  html += "<p>Rien n'est encore appliqué. Une sauvegarde « Avant import Excel » sera créée, et tu pourras annuler l'import juste après.</p>" +
+    "<div class='row-btns'>" +
+    "<button type='button' class='btn excel-apply' id='excelApplyBtn'" + (counts.total ? "" : " disabled") +
+    ">✓ Tout ajouter à mon compte (" + counts.total + ")</button>" +
+    "<button type='button' class='btn' id='excelCancelBtn'>Annuler</button></div>";
+  var linesBox = $("excelLines");
+  var scroll = linesBox ? linesBox.scrollTop : 0;
+  excelModalHtml(html);
+  if (scroll) $("excelLines").scrollTop = scroll;
+  $("excelBody").querySelectorAll("[data-excel-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var entry = imp.entries[Number(btn.getAttribute("data-excel-toggle"))];
+      entry.ignored = !entry.ignored;
+      excelRenderPreview();
+    });
+  });
+  $("excelApplyBtn").addEventListener("click", excelApply);
+  $("excelCancelBtn").addEventListener("click", function () {
+    excelImport = null;
+    excelCloseModal();
+    toast("Import annulé : rien n'a été ajouté.");
+  });
+}
+function excelApply() {
+  var imp = excelImport;
+  if (!imp || !me) return;
+  imp.undo = JSON.parse(JSON.stringify({
+    states: me.states, customs: me.customs, history: me.history,
+    calendar: me.calendar, hidden: me.hidden
+  }));
+  createBackup("avant-import-excel");
+  var applied = 0;
+  imp.entries.filter(function (e) { return !e.ignored; }).forEach(function (entry) {
+    var etab = entry.matched;
+    if (!etab) {
+      var sector = excelSectorGuess(entry.name + " " + entry.type + " " + entry.secteurText);
+      etab = {
+        finess: "perso-" + uid(), custom: true, name: entry.name,
+        category: entry.type || "Établissement ajouté par toi",
+        univers: sector === "enfance" ? "protection-de-l-enfance"
+          : sector === "handicap" ? "jeunes-handicapes" : "readaptation-sociale",
+        sector: sector, gestionnaire: entry.gestionnaire,
+        address: entry.address, postal: entry.postal, commune: entry.commune,
+        lat: entry.geo ? entry.geo.lat : 50.05, lng: entry.geo ? entry.geo.lng : 2.85,
+        phone: entry.phone, email: entry.email, annuaire: "",
+        dept: (entry.postal || "").slice(0, 2)
+      };
+      me.customs.push(etab);
+      entry.matched = etab;
+    }
+    var cur = stateOf(etab.finess);
+    var patch = { status: entry.status, importedAt: Date.now() };
+    if (entry.fav) patch.fav = true;
+    if (entry.priority) patch.priority = true;
+    var appointment = excelAppointmentValue(entry);
+    if (appointment) patch.appointment = appointment;
+    var relanceTs = excelRelanceTs(entry);
+    if (relanceTs) patch.relanceAt = relanceTs;
+    else if (entry.status === "refuse" || entry.status === "confirme" ||
+             entry.status === "entretien" || entry.status === "rendez_vous") patch.relanceAt = null;
+    var noteParts = [];
+    if (entry.contact) noteParts.push("Contact : " + entry.contact);
+    if (entry.refusText) noteParts.push("Refus : " + entry.refusText);
+    else if (entry.status === "refuse" && entry.refusDate) {
+      noteParts.push("Refus reçu le " + fmtDateFr(entry.refusDate.ts));
+    }
+    if (entry.note) noteParts.push(entry.note);
+    if (noteParts.length) {
+      var addition = "Import Excel (" + fmtDateFr(Date.now()) + ") : " + noteParts.join(" · ");
+      if (!cur.note) patch.note = addition;
+      else if (cur.note.indexOf(noteParts.join(" · ")) === -1) patch.note = cur.note + "\n" + addition;
+    }
+    if (!etab.custom) {
+      var corrections = {};
+      Object.keys(cur.corrections || {}).forEach(function (k) { corrections[k] = cur.corrections[k]; });
+      if (entry.phone && entry.phone.replace(/\D/g, "") !== String(effPhone(etab)).replace(/\D/g, "")) {
+        corrections.phone = entry.phone;
+      }
+      if (entry.email && norm(entry.email) !== norm(effEmail(etab))) corrections.email = entry.email;
+      if (entry.gestionnaire && norm(entry.gestionnaire) !== norm(effGestionnaire(etab))) {
+        corrections.gestionnaire = entry.gestionnaire;
+      }
+      if (Object.keys(corrections).length) patch.corrections = corrections;
+    }
+    setState(etab.finess, patch, "excel", "Import Excel : « " + imp.fileName + " »");
+    var since = entry.sent ? entry.sent.ts
+      : relanceTs ? relanceTs - 14 * 24 * 3600 * 1000 : null;
+    var nowState = stateOf(etab.finess);
+    if (since && (!nowState.statusSince || since < nowState.statusSince ||
+                  cur.status !== entry.status)) {
+      setState(etab.finess, { statusSince: since });
+    }
+    applied++;
+  });
+  imp.applied = true;
+  persist();
+  applyFilters(); renderSuivi(); renderRefus(); renderCalendar(); renderReminders();
+  var counts = excelCounts(imp.entries);
+  excelModalHtml("<p>✅ <strong>Import terminé :</strong> " + applied + " candidature" + (applied > 1 ? "s" : "") +
+    " ajoutée" + (applied > 1 ? "s" : "") + " ou mise" + (applied > 1 ? "s" : "") + " à jour dans ton compte — " +
+    counts.rdvs + " rendez-vous dans le Calendrier, " + counts.refus + " refus de stage, " +
+    counts.relances + " relance" + (counts.relances > 1 ? "s" : "") + " à prévoir, " +
+    counts.created + " nouvel" + (counts.created > 1 ? "s" : "") + " établissement" +
+    (counts.created > 1 ? "s" : "") + " personnel" + (counts.created > 1 ? "s" : "") +
+    ". Les statuts sont visibles sur la carte et les fiches.</p>" +
+    "<p>Une sauvegarde « Avant import Excel » est dans Paramètres → Sauvegardes. " +
+    "Tu peux aussi annuler cet import tout de suite :</p>" +
+    "<div class='row-btns'>" +
+    "<button type='button' class='btn excel-apply' id='excelGoSuiviBtn'>Voir Mon suivi</button>" +
+    "<button type='button' class='btn' id='excelUndoBtn'>↩ Annuler cet import</button>" +
+    "<button type='button' class='btn' id='excelDoneBtn'>Fermer</button></div>");
+  $("excelGoSuiviBtn").addEventListener("click", function () {
+    excelCloseModal();
+    switchView("suivi");
+  });
+  $("excelDoneBtn").addEventListener("click", excelCloseModal);
+  $("excelUndoBtn").addEventListener("click", excelUndo);
+  toast("Import Excel terminé : " + applied + " candidature" + (applied > 1 ? "s" : "") + " dans ton compte ✓");
+}
+function excelUndo() {
+  var imp = excelImport;
+  if (!imp || !imp.undo || !me) return;
+  me.states = imp.undo.states;
+  me.customs = imp.undo.customs;
+  me.history = imp.undo.history;
+  me.calendar = imp.undo.calendar;
+  me.hidden = imp.undo.hidden;
+  imp.undo = null;
+  imp.applied = false;
+  persist();
+  applyFilters(); renderSuivi(); renderRefus(); renderCalendar(); renderReminders();
+  excelModalHtml("<p>↩ <strong>Import annulé :</strong> ton compte est revenu exactement comme avant " +
+    "l'import de « " + esc(imp.fileName) + " ». La sauvegarde « Avant import Excel » reste dans les Paramètres.</p>" +
+    "<div class='row-btns'><button type='button' class='btn' id='excelCloseBtn'>Fermer</button></div>");
+  $("excelCloseBtn").addEventListener("click", excelCloseModal);
+  toast("Import annulé : compte revenu comme avant ↩");
+}
+function excelHandleFile(file) {
+  if (!me) { toast("Connecte-toi d'abord à ton compte pour importer ton tableau."); return; }
+  if (!file) return;
+  var name = file.name || "tableau";
+  var lower = name.toLowerCase();
+  excelImport = null;
+  excelOpenModal();
+  if (file.size > 15 * 1024 * 1024) {
+    excelError("Ce fichier est trop gros (plus de 15 Mo). Exporte seulement ton tableau de suivi, puis réessaie.");
+    return;
+  }
+  if (/\.xls$/.test(lower) || /\.ods$/.test(lower)) {
+    excelError("Ce format ancien n'est pas lu directement. Ouvre le fichier dans Excel ou LibreOffice, " +
+      "enregistre-le au format .xlsx (ou .csv), puis importe cette copie.");
+    return;
+  }
+  if (!/\.(xlsx|xlsm|csv|tsv|txt)$/.test(lower)) {
+    excelError("Choisis un fichier Excel (.xlsx) ou un fichier .csv : c'est ton tableau de suivi de candidatures.");
+    return;
+  }
+  excelProgress("Lecture de « " + name + " »…");
+  file.arrayBuffer().then(function (buffer) {
+    var isZip = new Uint8Array(buffer.slice(0, 2))[0] === 0x50;
+    if (/\.(xlsx|xlsm)$/.test(lower) || isZip) return excelParseXlsx(buffer);
+    return excelParseCsv(excelDecodeText(buffer));
+  }).then(function (sheets) {
+    excelProgress("Analyse des colonnes et des lignes…");
+    var acc = { entries: [], ignored: 0, totalRows: 0 };
+    sheets.forEach(function (sheet) { excelSheetEntries(sheet, acc); });
+    if (!acc.entries.length) {
+      excelError("Je n'ai trouvé aucune candidature dans ce fichier. Vérifie qu'il contient une colonne " +
+        "avec le nom des établissements (par exemple « Établissement »), puis réessaie. " +
+        "Les colonnes reconnues : établissement, ville, statut, date d'envoi, rendez-vous, refus, relance, notes, téléphone, mail.");
+      return null;
+    }
+    if (acc.entries.length > 1000) {
+      acc.ignored += acc.entries.length - 1000;
+      acc.entries = acc.entries.slice(0, 1000);
+    }
+    excelImport = { fileName: name, entries: acc.entries, ignored: acc.ignored,
+      totalRows: acc.totalRows, merged: 0, notes: [], undo: null, applied: false };
+    if (me.ai && me.ai.key) excelProgress("Normalisation des lignes avec ta clé IA personnelle…");
+    return excelAiEnrich(acc.entries).then(function (note) {
+      if (note) excelImport.notes.push(note);
+    }).catch(function () {
+      excelImport.notes.push("Ta clé IA personnelle n'a pas répondu : analyse gratuite sur l'appareil utilisée à la place.");
+    });
+  }).then(function () {
+    if (!excelImport) return null;
+    excelProgress("Rapprochement avec les établissements du catalogue…");
+    var index = excelBuildIndex();
+    excelImport.entries.forEach(function (entry) { excelMatch(entry, index); });
+    var merged = excelMergeDuplicates(excelImport.entries);
+    excelImport.entries = merged.entries;
+    excelImport.merged = merged.merged;
+    /* Placement sur la carte des établissements inconnus du catalogue. */
+    var toPlace = excelImport.entries.filter(function (e) { return !e.matched; });
+    var chain = Promise.resolve();
+    var geocoded = 0;
+    toPlace.forEach(function (entry) {
+      var query = [entry.address, entry.postal, entry.commune].filter(Boolean).join(" ");
+      var communeGeo = entry.commune ? index.communeCoords[excelKey(entry.commune)] : null;
+      if (!query || geocoded >= 25) {
+        entry.geo = communeGeo || { lat: 50.05, lng: 2.85 };
+        entry.geoApprox = true;
+        return;
+      }
+      geocoded++;
+      chain = chain.then(function () {
+        excelProgress("Placement des nouveaux établissements sur la carte…");
+        return Promise.race([
+          geocodeAddress(query),
+          new Promise(function (_, reject) { setTimeout(reject, 7000); })
+        ]).then(function (p) {
+          entry.geo = { lat: p.lat, lng: p.lng };
+          if (!entry.postal && p.postal) entry.postal = p.postal;
+          if (!entry.commune && p.commune) entry.commune = p.commune;
+        }).catch(function () {
+          entry.geo = communeGeo || { lat: 50.05, lng: 2.85 };
+          entry.geoApprox = true;
+        });
+      });
+    });
+    return chain;
+  }).then(function () {
+    if (!excelImport) return;
+    allEtabs().forEach(function (e) { delete e.__xlTokens; });
+    excelRenderPreview();
+  }).catch(function () {
+    if (typeof allEtabs === "function") allEtabs().forEach(function (e) { delete e.__xlTokens; });
+    excelError("Ce fichier n'a pas pu être lu. Vérifie que c'est bien un tableau Excel (.xlsx) ou .csv " +
+      "de ton suivi de candidatures, puis réessaie. Rien n'a été ajouté à ton compte.");
+  });
+}
+document.querySelectorAll("[data-excel-import]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    if (!me) { toast("Connecte-toi d'abord à ton compte pour importer ton tableau."); return; }
+    $("excelFile").click();
+  });
+});
+$("excelFile").addEventListener("change", function (ev) {
+  var file = ev.target.files[0];
+  ev.target.value = "";
+  excelHandleFile(file);
+});
+$("excelModal").addEventListener("click", function (ev) {
+  if (ev.target === $("excelModal")) excelCloseModal();
+});
+$("excelCloseTop").addEventListener("click", excelCloseModal);
+
 /* ---- Sauvegardes ---- */
 function accountSnapshot() {
   var copy = JSON.parse(JSON.stringify(me));
@@ -5112,7 +6094,7 @@ function renderBackups() {
     box.innerHTML = "<p>Aucune sauvegarde pour le moment : la première sera créée automatiquement à la prochaine ouverture, ou dès maintenant avec le bouton ci-dessus.</p>";
     return;
   }
-  var labels = { auto: "Automatique", manuel: "Manuelle", "avant-restauration": "Avant restauration" };
+  var labels = { auto: "Automatique", manuel: "Manuelle", "avant-restauration": "Avant restauration", "avant-import-excel": "Avant import Excel" };
   box.innerHTML = "<div class='list-rows'>" + me.backups.map(function (b) {
     var n = b.data && b.data.states ? Object.keys(b.data.states).length : 0;
     var c = b.data && b.data.customs ? b.data.customs.length : 0;
@@ -5148,6 +6130,12 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Import Excel / CSV et en-tête simplifié",
+    changes: [
+      "Nouveau bouton « Importer un fichier Excel / CSV » dans Mon suivi et dans les Paramètres : importe ton tableau de suivi (.xlsx ou .csv), l'IA du portail reconnaît les colonnes même si les en-têtes varient (établissement, ville, statut, date d'envoi, rendez-vous, refus, relance, notes, téléphone, mail) et rapproche chaque ligne de l'établissement correspondant du catalogue ; un établissement inconnu est ajouté comme établissement personnel, avec son point sur la carte.",
+      "Après l'analyse, un résumé clair montre ce qui va être ajouté ou mis à jour (candidatures, statuts changés, rendez-vous au Calendrier, refus de stage, relances à prévoir, nouveaux établissements), ligne par ligne, avec possibilité d'ignorer une ligne. Rien n'est appliqué avant ta confirmation, une sauvegarde « Avant import Excel » est créée, et tu peux annuler l'import juste après. Analyse gratuite sur l'appareil, sans clé ; ta clé IA personnelle, si elle est renseignée, est utilisée pour normaliser les lignes.",
+      "En haut, une fois connecté, il ne reste que l'essentiel : le bouton Accueil, qui ramène à la vraie page d'accueil du site (celle affichée à l'ouverture, avant la carte), les quatre onglets Carte, Établissements, Mon suivi et Calendrier, et l'engrenage des Paramètres. Les boutons Partager, thème et téléchargement ont quitté l'en-tête : le partage/QR et le thème sont dans les Paramètres, le téléchargement du site reste dans le compte développeur. L'ancienne vue Bienvenue en double, avec ses compteurs vides, est supprimée."
+    ] },
   { date: "2026-12-11", title: "Interface simplifiée, surtout sur mobile",
     changes: [
       "L'écran Carte est épuré : en haut, seulement Accueil, Partager, un simple engrenage pour les Paramètres et le thème jour / nuit. Il ne reste que quatre onglets : Carte, Établissements, Mon suivi et Calendrier. La page d'accueil à l'ouverture du site garde ses entrées vers ces quatre pages, tes refus de stage sont visibles dans Mon suivi, et le tutoriel se rouvre depuis les Paramètres.",
@@ -5269,7 +6257,7 @@ function renderTerms() {
     ["1. Objet", "Le Portail ME aide les personnes en formation sociale et médico-sociale à chercher un stage dans les Hauts-de-France. Il réunit une carte interactive des établissements sociaux et médico-sociaux de la région (source : Annuaire de l'action sociale et FINESS) et un suivi de candidature personnel."],
     ["2. Fonctionnement au quotidien", "La carte et la liste montrent les mêmes établissements, filtrables par secteur, département, type et statut. Chaque fiche donne les coordonnées, le trajet depuis ton point de départ et tes actions de suivi : appeler, écrire, mettre un statut, un favori, une priorité, une note ou un rendez-vous."],
     ["3. Comptes et connexion Google", "Le portail est multi-utilisateurs : chacun crée son compte, par la connexion Google quand elle est activée pour l'adresse du site publié, ou par un compte créé sur l'appareil. Dans cette version HTML, les comptes et leurs données sont enregistrés uniquement dans le navigateur de l'appareil de chaque personne : un compte créé sur un téléphone ne se retrouve pas sur un autre appareil, sauf export puis import du suivi."],
-    ["4. Suivi de candidature", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Ces données sont privées : aucun autre compte ne les voit, et rien n'est partagé entre comptes."],
+    ["4. Suivi de candidature", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Tu peux aussi importer ton tableau de suivi Excel ou CSV : l'analyse se fait sur l'appareil (ou avec ta propre clé d'IA si tu en as renseigné une), un résumé est montré avant application, et l'import peut être annulé. Ces données sont privées : aucun autre compte ne les voit, et rien n'est partagé entre comptes."],
     ["5. Mails de candidature générés par IA", "Le portail peut générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé d'IA externe si tu en enregistres une). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie."],
     ["6. Rappels automatiques", "En mode automatique, le portail affiche des rappels quand une candidature reste sans réponse depuis quatorze jours. Ces rappels sont des aides-mémoire : ils ne contactent jamais un établissement à ta place."],
     ["7. Invitation et QR code", "Tu peux inviter un ami avec un lien ou un QR code qui ouvrent directement ce portail, sur sa page de connexion. L'ami crée son propre compte : tes données et les siennes restent totalement séparées."],
@@ -5542,6 +6530,7 @@ function retentionWarning() {
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape") {
       if (!$("confirmModal").classList.contains("hidden")) closeConfirm();
+      else if (!$("excelModal").classList.contains("hidden")) excelCloseModal();
       else if (!$("patchModal").classList.contains("hidden")) closePatchNote();
     }
   });
