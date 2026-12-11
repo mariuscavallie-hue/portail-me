@@ -1584,6 +1584,335 @@ nav.tabs button:active{transform:scale(.97)}
   .g-btn{min-height:3.4rem;font-size:1rem;padding:.8rem .9rem}
   #googleBtnBox,#landingGoogleBtnBox{width:min(340px,100%)}
 }
+
+/* ============================================================
+   LIQUID GLASS PLUS PRONONCÉ + FICHE COMPACTE
+   D'après les captures de Marius : pilules violettes façon
+   ancien portail, mais en verre liquide bien plus marqué
+   (plus transparent, reflets spéculaires, bords lumineux),
+   boutons d'action de la fiche petits et en grille 2 colonnes,
+   et étape de candidature choisie dans un seul sélecteur
+   (seule l'étape actuelle s'affiche, pas toutes les étapes).
+   ============================================================ */
+:root[data-theme="light"]{
+  --bg:#eef1fb;--surface:rgba(255,255,255,.66);--surface2:rgba(238,242,255,.6);
+  --border:rgba(167,180,232,.5);--accent:#7c3aed;--accent-soft:rgba(237,233,254,.8);
+  --input:rgba(255,255,255,.82);
+  --glass:rgba(255,255,255,.52);--glass-strong:rgba(255,255,255,.78);
+  --glass-border:rgba(255,255,255,.9);--glass-line:rgba(255,255,255,.65);
+  --glass-highlight:rgba(255,255,255,.95);
+  --glass-shadow:0 20px 48px rgba(76,58,180,.16),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(148,140,230,.22),inset 1px 0 0 rgba(255,255,255,.5),inset -1px 0 0 rgba(255,255,255,.35);
+  --shadow:0 24px 58px rgba(76,58,180,.2);
+}
+:root[data-theme="dark"]{
+  --surface:rgba(14,18,44,.62);--surface2:rgba(30,32,72,.58);
+  --border:rgba(150,150,240,.34);--accent:#a78bfa;--accent-soft:rgba(60,44,120,.8);
+  --input:rgba(8,10,30,.82);
+  --glass:rgba(18,20,52,.5);--glass-strong:rgba(16,18,48,.78);
+  --glass-border:rgba(196,181,253,.45);--glass-line:rgba(196,181,253,.34);
+  --glass-highlight:rgba(221,214,254,.34);
+  --glass-shadow:0 20px 48px rgba(0,0,0,.55),inset 0 1px 0 rgba(221,214,254,.4),inset 0 -1px 0 rgba(124,58,237,.28),inset 1px 0 0 rgba(221,214,254,.18),inset -1px 0 0 rgba(221,214,254,.12);
+  --shadow:0 24px 58px rgba(0,0,0,.66);
+}
+body{
+  background:
+    radial-gradient(880px 560px at 6% -10%,rgba(124,58,237,.3),transparent 62%),
+    radial-gradient(820px 520px at 106% 2%,rgba(59,130,246,.3),transparent 60%),
+    radial-gradient(760px 560px at 52% 112%,rgba(236,72,153,.14),transparent 62%),
+    var(--bg);
+  background-attachment:fixed;
+}
+:root[data-theme="dark"] body{
+  background:
+    radial-gradient(880px 560px at 6% -10%,rgba(124,58,237,.38),transparent 62%),
+    radial-gradient(820px 520px at 106% 2%,rgba(37,99,235,.34),transparent 60%),
+    radial-gradient(760px 560px at 52% 112%,rgba(190,24,93,.18),transparent 62%),
+    #000000;
+  background-attachment:fixed;
+}
+/* Verre plus liquide : reflet diagonal, bord lumineux, flou renforcé */
+header.topbar .topbar-in,nav.tabs,#fiche,.modal-card,.filters-panel,.legend,
+.toast,.reminder,.tour-bubble,#asstPanel,.map-dim-toggle,.map3d-note{
+  background:linear-gradient(155deg,var(--glass-highlight),transparent 38%),
+    linear-gradient(335deg,transparent 62%,rgba(167,139,250,.16)),var(--glass);
+  border:1px solid var(--glass-line);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(28px) saturate(185%) brightness(1.06);
+  backdrop-filter:blur(28px) saturate(185%) brightness(1.06);
+}
+#fiche,.modal-card,.tour-bubble,#asstPanel{
+  background:linear-gradient(155deg,var(--glass-highlight),transparent 36%),
+    linear-gradient(335deg,transparent 64%,rgba(167,139,250,.14)),var(--glass-strong);
+}
+.panel,.subpanel,.home-card,.auth-card,.card,.list-row,.cal-entry,.counter{
+  background:linear-gradient(155deg,var(--glass-highlight),transparent 42%),var(--glass);
+  border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);
+}
+/* Pilules violettes de la capture, en verre */
+.btn-primary,.landing-login-btn,.excel-import-btn,.rdv-add-btn,.share-btn,
+.auth-tabs button[aria-selected="true"],.filters-toggle[aria-expanded="true"],
+.map-view-toggle button[aria-pressed="true"],.tour-next,.excel-apply,
+.reminder .row-btns .btn.main,.tab-indicator,.settings-btn[aria-current="page"]{
+  background:linear-gradient(140deg,rgba(255,255,255,.55),transparent 45%),
+    linear-gradient(135deg,#a78bfa 0%,#7c3aed 55%,#6d28d9 100%);
+  color:#ffffff;border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(76,29,149,.35),0 14px 32px rgba(124,58,237,.38);
+}
+.btn,.chip,.toggle-btn,.icon-btn,.settings-btn,.home-btn,.filters-toggle{
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 46%),var(--glass-strong);
+  border:1px solid var(--glass-line);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),inset 0 -1px 0 rgba(148,140,230,.2),0 8px 22px rgba(76,58,180,.12);
+}
+
+/* --- Fiche : actions compactes en grille 2 colonnes --- */
+#fiche .fiche-actions{gap:.45rem;margin:.65rem 0}
+#fiche .fiche-actions .btn{
+  flex:1 1 140px;min-height:44px;padding:.48rem .75rem;font-size:.92rem;line-height:1.2;
+}
+#fiche .fiche-quick{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:.7rem 0 .45rem;
+}
+#fiche .fiche-quick .btn{
+  justify-content:flex-start;gap:.5rem;min-height:46px;padding:.42rem .65rem;
+  font-size:.92rem;white-space:nowrap;overflow:hidden;
+}
+#fiche .fiche-quick .qa-txt{overflow:hidden;text-overflow:ellipsis}
+#fiche .fiche-quick .qa-ico{
+  flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;
+  align-items:center;justify-content:center;font-size:.92rem;line-height:1;
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 55%),var(--accent-soft);
+  border:1px solid var(--glass-line);
+  box-shadow:inset 0 1px 0 var(--glass-highlight);
+}
+#fiche .fiche-quick .qa-call{
+  background:linear-gradient(140deg,rgba(255,255,255,.55),transparent 45%),
+    linear-gradient(135deg,#a78bfa 0%,#7c3aed 55%,#6d28d9 100%);
+  color:#ffffff;border-color:rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 28px rgba(124,58,237,.36);
+}
+#fiche .fiche-quick .qa-call .qa-ico{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.45)}
+#fiche .fav-btn[aria-pressed="true"]{
+  background:linear-gradient(140deg,rgba(255,255,255,.5),transparent 45%),
+    linear-gradient(135deg,#fbbf24,#f59e0b);
+  color:#231a02;border-color:rgba(255,255,255,.55);
+}
+#fiche .toggle-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:.45rem 0 .2rem}
+#fiche .toggle-row .toggle-btn{
+  min-height:42px;padding:.42rem .6rem;font-size:.88rem;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+#fiche .toggle-row .toggle-btn[aria-pressed="true"]{
+  background:linear-gradient(140deg,rgba(255,255,255,.5),transparent 45%),
+    linear-gradient(135deg,#a78bfa,#7c3aed 60%,#6d28d9);
+  color:#ffffff;border-color:rgba(255,255,255,.55);
+}
+#fiche .route-line .btn{min-height:40px;padding:.38rem .7rem;font-size:.88rem}
+
+/* --- Suivi : une seule étape affichée, choisie dans le sélecteur --- */
+.step-head{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;margin:.2rem 0 .45rem}
+.step-head label{font-weight:800;font-size:.95rem}
+.step-head span{color:var(--dim);font-weight:700;font-size:.82rem;white-space:nowrap}
+.step-picker{position:relative}
+.step-picker .step-dot{
+  position:absolute;left:1rem;top:50%;transform:translateY(-50%);z-index:1;
+  width:15px;height:15px;border-radius:50%;background:var(--step,#94a3b8);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--step,#94a3b8) 22%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.6);pointer-events:none;
+}
+.step-picker .step-chevron{
+  position:absolute;right:1rem;top:50%;transform:translateY(-54%);z-index:1;
+  font-size:1.15rem;font-weight:800;color:var(--dim);pointer-events:none;
+}
+#fiche .step-picker select{
+  -webkit-appearance:none;appearance:none;width:100%;min-height:52px;
+  padding:.65rem 2.6rem .65rem 2.55rem;border-radius:999px;cursor:pointer;
+  font:inherit;font-size:1rem;font-weight:800;color:var(--text);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 46%),var(--glass-strong);
+  border:1.5px solid var(--step,#94a3b8);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 10px 26px rgba(76,58,180,.14);
+}
+#fiche .step-picker select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:720px){
+  #fiche .fiche-actions .btn{flex:1 1 132px;min-height:44px}
+  #fiche .fiche-quick .btn{min-height:46px;font-size:.9rem;padding:.4rem .55rem;gap:.42rem}
+  #fiche .fiche-quick .qa-ico{width:28px;height:28px;font-size:.86rem}
+}
+@media (max-width:360px){
+  #fiche .fiche-quick .btn{font-size:.84rem}
+  .step-head span{display:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  header.topbar .topbar-in,nav.tabs,#fiche,.modal-card,.filters-panel,.legend,
+  .toast,.reminder,.tour-bubble,#asstPanel{
+    -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-strong);
+  }
+}
+
+/* ============================================================
+   CARTE PLEIN ÉCRAN + CONTRÔLES COMPACTS + GOOGLE SANS FOND
+   - Plan / Satellite, 2D / 3D et + / − réduits.
+   - Bouton plein écran sur la carte (natif si possible, sinon
+     agrandissement plein écran dans la page, ex. iPhone).
+   - « Se connecter avec Google » : uniquement le bouton
+     d'origine, fond blanc du bouton seul. Aucun fond, aucune
+     bordure, aucune ombre, aucun carré ni rond derrière.
+   ============================================================ */
+.map-view-toggle{top:.55rem;right:.55rem;padding:2px;gap:2px}
+.map-view-toggle button{min-height:32px;padding:.28rem .62rem;font-size:.78rem;line-height:1.15}
+.map-dim-toggle{top:3.05rem;right:.55rem;padding:2px;gap:2px}
+.map-dim-toggle button{min-height:32px;padding:.28rem .62rem;font-size:.78rem;line-height:1.15}
+.leaflet-bar{border-radius:12px!important}
+.leaflet-bar a{width:32px!important;height:32px!important;line-height:32px!important;font-size:18px!important}
+#map3d .maplibregl-ctrl-group button{width:26px;height:26px}
+.map-fs-btn{
+  position:absolute;right:.55rem;z-index:860;
+  bottom:calc(5.35rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:34px;height:34px;padding:0;border-radius:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font:inherit;font-size:1.05rem;font-weight:800;line-height:1;color:var(--text);
+  background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass-strong);
+  border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+}
+.map-fs-btn:active{transform:scale(.95)}
+.map-fs-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.map-shell:fullscreen,.map-shell:-webkit-full-screen{
+  width:100%;height:100%;background:var(--bg);border:none;border-radius:0;box-shadow:none;
+}
+.map-shell:fullscreen #map,.map-shell:-webkit-full-screen #map{height:100%!important;min-height:0}
+.map-shell.map-expanded{
+  position:fixed;inset:0;z-index:1800;width:100%;height:100dvh;
+  border:none;border-radius:0;box-shadow:none;background:var(--bg);
+}
+.map-shell.map-expanded #map{height:100dvh!important;min-height:0}
+body.map-is-expanded{overflow:hidden}
+body.map-is-expanded #fiche{z-index:2600}
+.map-shell:fullscreen .legend,.map-shell.map-expanded .legend{
+  bottom:calc(.55rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+/* Google : rien derrière le bouton, ni carré ni rond qui dépasse */
+.landing-google,.google-zone{
+  background:transparent!important;border:none!important;box-shadow:none!important;
+  border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.g-btn{
+  background:#ffffff!important;color:#1f1f1f!important;
+  border:1px solid #dadce0!important;border-radius:999px!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  min-height:44px;padding:.55rem 1rem;font-size:.98rem;font-weight:600;
+}
+#googleBtnBox,#landingGoogleBtnBox{
+  display:flex;justify-content:center;align-items:center;
+  width:auto;max-width:100%;min-height:0;margin:0 auto;padding:0;
+  background:transparent!important;border:none!important;box-shadow:none!important;
+  border-radius:0!important;overflow:visible!important;line-height:normal;
+  -webkit-clip-path:none!important;clip-path:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+#googleBtnBox.hidden,#landingGoogleBtnBox.hidden{display:none}
+#googleBtnBox>div,#landingGoogleBtnBox>div{
+  background:transparent!important;border:none!important;box-shadow:none!important;
+  border-radius:0!important;overflow:visible!important;line-height:normal;
+}
+#googleBtnBox iframe,#landingGoogleBtnBox iframe{
+  display:block;border:none!important;border-radius:0!important;
+  overflow:visible!important;background:transparent!important;box-shadow:none!important;
+}
+@media (max-width:720px){
+  .map-view-toggle{top:.5rem;right:.5rem}
+  .map-dim-toggle{top:2.95rem;right:.5rem}
+  .map-fs-btn{right:.5rem}
+  .g-btn{min-height:44px;font-size:.95rem;padding:.55rem .9rem}
+  #googleBtnBox,#landingGoogleBtnBox{width:auto}
+}
+/* Accès Moodle bien visible sous l'accès au portail (accueil) :
+   grande tuile liquid glass, dans l'esprit de l'écran d'accueil
+   du portail, sans prendre tout l'écran. */
+.landing-moodle-row{display:flex;justify-content:center;margin:1rem auto .2rem}
+.landing-moodle-btn{
+  display:flex;align-items:center;gap:1rem;text-align:left;
+  width:min(640px,100%);min-height:96px;padding:1rem 1.25rem;border-radius:28px;cursor:pointer;
+  font:inherit;color:#ffffff;
+  background:radial-gradient(420px 200px at 8% 0%,rgba(255,255,255,.45),transparent 60%),
+    linear-gradient(140deg,rgba(255,255,255,.35),transparent 45%),
+    linear-gradient(135deg,#38bdf8 0%,#0284c7 55%,#7c3aed 130%);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 18px 42px rgba(2,132,199,.38);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1);
+}
+.landing-moodle-btn:active{transform:scale(.98)}
+.landing-moodle-icon{
+  flex:0 0 auto;display:grid;place-items:center;width:56px;height:56px;border-radius:18px;font-size:1.7rem;
+  background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+}
+.landing-moodle-text{flex:1 1 auto;min-width:0}
+.landing-moodle-text strong{display:block;font-size:1.28rem;font-weight:900;line-height:1.15}
+.landing-moodle-text small{display:block;margin-top:.2rem;font-size:.88rem;font-weight:700;opacity:.94;line-height:1.35}
+.landing-moodle-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
+.landing-moodle-chips i{
+  font-style:normal;font-size:.74rem;font-weight:800;padding:.22rem .6rem;border-radius:999px;
+  background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.5);
+}
+.landing-moodle-chev{flex:0 0 auto;font-size:1.5rem;font-weight:900;opacity:.9}
+@media (max-width:520px){
+  .landing-moodle-btn{min-height:88px;padding:.9rem 1rem;border-radius:24px;gap:.8rem}
+  .landing-moodle-icon{width:48px;height:48px;border-radius:15px;font-size:1.45rem}
+  .landing-moodle-text strong{font-size:1.12rem}
+}
+/* Page Moodle dédiée, liquid glass comme le portail */
+#moodleScreen{min-height:100dvh}
+.moodle-wrap{max-width:980px;margin:0 auto;padding:1rem 1rem calc(2.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.moodle-topbar{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;margin-bottom:.9rem}
+.moodle-hero{
+  border-radius:32px;padding:1.6rem 1.5rem 1.35rem;margin-bottom:1rem;text-align:center;
+  background:radial-gradient(560px 300px at 15% 0%,rgba(56,189,248,.28),transparent 65%),
+    radial-gradient(520px 300px at 88% 8%,rgba(124,58,237,.22),transparent 65%),
+    linear-gradient(150deg,var(--glass-highlight),transparent 45%),var(--glass);
+  border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(20px) saturate(155%);backdrop-filter:blur(20px) saturate(155%);
+}
+.moodle-hero h1{margin:.15rem 0 .45rem;font-size:clamp(2rem,6vw,3.1rem);line-height:1.05}
+.moodle-hero h1 span{color:#0284c7}
+.moodle-hero p{color:var(--dim);line-height:1.6;max-width:62ch;margin:.4rem auto}
+.moodle-hero .row-btns{justify-content:center;margin-top:1rem}
+#moodleScreen .panel{margin:0 0 1rem}
+.moodle-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:.7rem;margin:1rem 0 .2rem}
+/* Petits dossiers Moodle : cours, devoirs, échéances, calendrier */
+.moodle-folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:.85rem;margin:1.15rem 0 1.1rem}
+.moodle-folder{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;text-align:left;
+  padding:1.35rem 1rem .95rem;border-radius:6px 22px 22px 22px;cursor:pointer;font:inherit;color:var(--text);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass);
+  border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(18px) saturate(155%);backdrop-filter:blur(18px) saturate(155%);
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1);
+  text-decoration:none;
+}
+.moodle-folder::before{
+  content:"";position:absolute;top:-11px;left:-1px;width:44%;height:12px;border-radius:10px 14px 0 0;
+  background:var(--folder-c,#0284c7);opacity:.9;
+}
+.moodle-folder:active{transform:scale(.97)}
+.moodle-folder .mf-icon{font-size:1.55rem;line-height:1}
+.moodle-folder .mf-title{font-size:1.05rem;font-weight:900;line-height:1.2}
+.moodle-folder .mf-sub{font-size:.82rem;font-weight:700;color:var(--dim);line-height:1.35}
+.moodle-folder .mf-count{
+  margin-top:.35rem;font-size:.76rem;font-weight:900;padding:.2rem .6rem;border-radius:999px;color:#fff;
+  background:var(--folder-c,#0284c7);
+}
+.moodle-panel-flash{outline:3px solid #0284c7;outline-offset:2px}
+details.moodle-course{
+  border:1px solid var(--glass-line);border-radius:18px;padding:.75rem .95rem;margin:.55rem 0;
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass);
+}
+details.moodle-course>summary{cursor:pointer;font-weight:900;list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+details.moodle-course>summary::-webkit-details-marker{display:none}
+details.moodle-course>summary .mc-count{font-size:.74rem;font-weight:900;color:#fff;background:#7c3aed;padding:.16rem .55rem;border-radius:999px}
+details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){.landing-moodle-btn,.moodle-folder{transition:none}}
+@media (max-width:720px){.moodle-wrap{padding:.8rem .7rem 2.2rem}.moodle-hero{border-radius:26px;padding:1.3rem 1.05rem 1.15rem}}
 </style>
 </head>
 <body>
@@ -1676,6 +2005,17 @@ nav.tabs button:active{transform:scale(.97)}
           </button>
           <div id="landingGoogleBtnBox" class="hidden"></div>
         </div>
+      </div>
+      <div class="landing-moodle-row">
+        <button type="button" class="landing-moodle-btn" id="landingMoodleBtn">
+          <span class="landing-moodle-icon" aria-hidden="true">🎓</span>
+          <span class="landing-moodle-text">
+            <strong>Accéder à Moodle</strong>
+            <small>Ton Moodle APRADIS redesigné en liquid glass, rangé en petits dossiers pour retrouver vite l'essentiel.</small>
+            <span class="landing-moodle-chips"><i>📚 Mes cours</i><i>📝 Devoirs</i><i>⏰ Échéances</i><i>📅 Calendrier</i></span>
+          </span>
+          <span class="landing-moodle-chev" aria-hidden="true">›</span>
+        </button>
       </div>
       <div class="google-msg hidden" id="landingGoogleMsg" role="alert"></div>
       <p class="landing-hello hidden" id="landingHello"></p>
@@ -1774,6 +2114,112 @@ nav.tabs button:active{transform:scale(.97)}
 
 </div>
 
+
+<!-- ===================== PAGE MOODLE APRADIS (liquid glass, hors Paramètres) ===================== -->
+<div id="moodleScreen" class="hidden">
+  <div class="moodle-wrap">
+    <div class="moodle-topbar">
+      <button type="button" class="btn" id="moodleBackHome">← Accueil</button>
+      <button type="button" class="btn" id="moodleBackPortal">Entrer dans le portail →</button>
+    </div>
+    <div class="moodle-hero">
+      <p class="landing-kicker">APRADIS · Cours, devoirs et échéances</p>
+      <h1 class="font-display">🎓 Moodle <span>APRADIS</span></h1>
+      <p>Ton Moodle, redesigné en liquid glass comme le portail et rangé en <strong>petits dossiers</strong> : tes cours, tes devoirs et tes échéances, sans fouiller partout. Tes dates limites restent aussi dans Mon suivi et dans le Calendrier, avec des rappels avant l'échéance. <strong>Aucun mot de passe Moodle n'est demandé ni stocké ici</strong> : sur le vrai Moodle, tu te connectes avec tes <strong>identifiants APRADIS</strong> (pas avec une adresse mail), et tu relies ici juste le lien privé d'export de ton calendrier pour récupérer tes cours, devoirs et échéances.</p>
+      <div class="row-btns">
+        <a class="btn btn-primary" id="moodleHeroOpenBtn" href="https://moodle.apradis.eu/" target="_blank" rel="noopener">🎓 Ouvrir le vrai Moodle APRADIS ↗</a>
+        <button type="button" class="btn hidden" id="moodleHeroSyncBtn">↻ Synchroniser mes devoirs</button>
+      </div>
+      <div class="moodle-stats counters" id="moodleStats"></div>
+    </div>
+    <nav class="moodle-folders" aria-label="Dossiers Moodle">
+      <button type="button" class="moodle-folder" style="--folder-c:#7c3aed" data-moodle-folder="moodleCoursesPanel">
+        <span class="mf-icon" aria-hidden="true">📚</span>
+        <span class="mf-title">Mes cours</span>
+        <span class="mf-sub">Tes cours APRADIS, un dossier par cours</span>
+        <span class="mf-count" id="folderCountCours">—</span>
+      </button>
+      <button type="button" class="moodle-folder" style="--folder-c:#0284c7" data-moodle-folder="moodleHomeworkPanel">
+        <span class="mf-icon" aria-hidden="true">📝</span>
+        <span class="mf-title">Devoirs</span>
+        <span class="mf-sub">Ce que tu as à rendre, dans l'ordre</span>
+        <span class="mf-count" id="folderCountDevoirs">—</span>
+      </button>
+      <button type="button" class="moodle-folder" style="--folder-c:#dc2626" data-moodle-folder="moodleDeadlinesPanel">
+        <span class="mf-icon" aria-hidden="true">⏰</span>
+        <span class="mf-title">Échéances</span>
+        <span class="mf-sub">Les dates limites les plus proches</span>
+        <span class="mf-count" id="folderCountEcheances">—</span>
+      </button>
+      <a class="moodle-folder" style="--folder-c:#16a34a" id="moodleFolderCalendar" href="https://moodle.apradis.eu/calendar/view.php?view=month" target="_blank" rel="noopener">
+        <span class="mf-icon" aria-hidden="true">📅</span>
+        <span class="mf-title">Calendrier</span>
+        <span class="mf-sub">Le calendrier complet, sur le vrai Moodle ↗</span>
+        <span class="mf-count">Ouvrir ↗</span>
+      </a>
+      <button type="button" class="moodle-folder" style="--folder-c:#f59e0b" data-moodle-folder="moodlePanel">
+        <span class="mf-icon" aria-hidden="true">🔗</span>
+        <span class="mf-title">Connecter</span>
+        <span class="mf-sub">Relier ou synchroniser ton Moodle</span>
+        <span class="mf-count" id="folderCountConnect">—</span>
+      </button>
+    </nav>
+    <div class="panel" id="moodleCoursesPanel">
+      <h3 class="font-display">📚 Mes cours</h3>
+      <div id="moodleCourses"></div>
+    </div>
+    <div class="panel" id="moodleHomeworkPanel">
+      <h3 class="font-display">📝 Devoirs à rendre</h3>
+      <div id="moodleHomework"></div>
+    </div>
+    <div class="panel" id="moodleDeadlinesPanel">
+      <h3 class="font-display">⏰ Échéances proches</h3>
+      <div id="moodleDeadlines"></div>
+    </div>
+      <div class="panel" id="moodlePanel">
+        <h3 class="font-display">🔗 Connecter mon Moodle APRADIS</h3>
+        <p>Relie ton Moodle une fois, et tes cours, devoirs et dates limites s'affichent ici, dans Mon suivi et dans le Calendrier. <strong>Aucun mot de passe demandé, et pas de champ mail pour Moodle</strong> : la connexion se fait sur le vrai Moodle avec tes <strong>identifiants APRADIS</strong>, puis tu colles ici juste le lien privé d'export de ton calendrier.</p>
+        <div id="moodleStatus" role="status" aria-live="polite"></div>
+        <form id="moodleForm">
+          <div class="form-grid">
+            <div class="field"><label for="moodleUrl">Adresse de ton Moodle</label>
+              <input id="moodleUrl" type="url" autocomplete="off" placeholder="https://moodle.apradis.eu/">
+            </div>
+            <div class="field"><label for="moodleFeedUrl">Lien privé d'export du calendrier Moodle</label>
+              <input id="moodleFeedUrl" type="password" autocomplete="off" placeholder="Colle ici le lien privé d'export de ton calendrier Moodle">
+            </div>
+          </div>
+          <p class="hidden" id="moodleError" style="color:var(--danger);font-weight:700"></p>
+          <div class="row-btns">
+            <a class="btn" id="moodleOpenBtn" href="https://moodle.apradis.eu/" target="_blank" rel="noopener">🎓 Ouvrir mon Moodle APRADIS ↗</a>
+            <button class="btn" type="submit">Enregistrer et synchroniser</button>
+            <button class="btn" type="button" id="moodleSyncBtn">↻ Synchroniser maintenant</button>
+            <label class="btn" for="moodleIcsFile" style="cursor:pointer">⬆ Importer le fichier .ics de Moodle</label>
+            <input id="moodleIcsFile" type="file" accept="text/calendar,.ics" class="hidden">
+            <button class="btn btn-danger hidden" type="button" id="moodleRemoveBtn">Retirer Moodle</button>
+          </div>
+        </form>
+        <details class="more">
+          <summary>En savoir plus : récupérer mon lien calendrier dans Moodle</summary>
+          <div class="more-body">
+            <p><strong>1.</strong> Ouvre ton Moodle APRADIS avec le bouton ci-dessus (https://moodle.apradis.eu/) et connecte-toi là-bas avec tes <strong>identifiants APRADIS</strong> — ce n'est pas une connexion par adresse mail. Ton mot de passe APRADIS ne vient jamais dans ce portail : il n'est ni demandé ni stocké ici.</p>
+            <p><strong>2.</strong> Dans Moodle, ouvre le <strong>Calendrier</strong> (menu du haut ou bloc Calendrier du tableau de bord).</p>
+            <p><strong>3.</strong> Clique <strong>Exporter le calendrier</strong> (en bas du calendrier, ou l'engrenage puis « Exporter »).</p>
+            <p><strong>4.</strong> Choisis <strong>Tous les événements</strong> et la période la plus longue proposée, puis clique <strong>Obtenir l'URL du calendrier</strong>.</p>
+            <p><strong>5.</strong> Copie le lien affiché et colle-le ci-dessus, puis « Enregistrer et synchroniser ». Tes cours, devoirs et échéances apparaissent dans les dossiers ci-dessus, dans Mon suivi, le Calendrier et en rappels.</p>
+            <p>Ce lien est privé, comme un mot de passe : ne le partage avec personne. Il reste enregistré <strong>sur cet appareil uniquement</strong>, comme ta clé IA ; les devoirs récupérés, eux, sont propres à ton compte et synchronisés dans ton cloud privé comme le reste. Sur un autre appareil, recolle le lien une fois.</p>
+            <p>Si la synchronisation directe est bloquée par Moodle, télécharge le fichier <strong>.ics</strong> depuis la même page d'export et importe-le avec le bouton ci-dessus : même résultat.</p>
+            <div class="field"><label for="moodlePaste">Ou colle le contenu du fichier .ics</label>
+              <textarea id="moodlePaste" rows="4" placeholder="BEGIN:VCALENDAR…"></textarea>
+            </div>
+            <div class="row-btns"><button class="btn" type="button" id="moodlePasteBtn">Importer ce contenu</button></div>
+          </div>
+        </details>
+      </div>
+
+  </div>
+</div>
+
 <!-- ===================== APPLICATION ===================== -->
 <div id="app" class="hidden">
   <header class="topbar">
@@ -1852,6 +2298,7 @@ nav.tabs button:active{transform:scale(.97)}
           <button type="button" id="mapPlanBtn" aria-pressed="true">Plan</button>
           <button type="button" id="mapSatBtn" aria-pressed="false">Satellite</button>
         </div>
+        <button type="button" class="map-fs-btn" id="mapFsBtn" aria-pressed="false" aria-label="Mettre la carte en plein écran" title="Plein écran">⛶</button>
         <details class="legend">
           <summary>Légende</summary>
           <div class="legend-body">
@@ -2049,47 +2496,6 @@ nav.tabs button:active{transform:scale(.97)}
         <div class="row-btns" style="margin-top:.7rem">
           <button class="btn" type="button" id="goCalendarBtn">📅 Ouvrir l'onglet Calendrier</button>
         </div>
-      </div>
-
-      <div class="panel" id="moodlePanel">
-        <h3 class="font-display">🎓 Moodle APRADIS</h3>
-        <p>Tes devoirs et dates limites Moodle, directement ici. <strong>Aucun mot de passe demandé</strong> : juste le lien privé d'export de ton calendrier Moodle.</p>
-        <div id="moodleStatus" role="status" aria-live="polite"></div>
-        <form id="moodleForm">
-          <div class="form-grid">
-            <div class="field"><label for="moodleUrl">Adresse de ton Moodle</label>
-              <input id="moodleUrl" type="url" autocomplete="off" placeholder="https://moodle.apradis.eu/">
-            </div>
-            <div class="field"><label for="moodleFeedUrl">Lien privé d'export du calendrier Moodle</label>
-              <input id="moodleFeedUrl" type="password" autocomplete="off" placeholder="Colle ici le lien privé d'export de ton calendrier Moodle">
-            </div>
-          </div>
-          <p class="hidden" id="moodleError" style="color:var(--danger);font-weight:700"></p>
-          <div class="row-btns">
-            <a class="btn" id="moodleOpenBtn" href="https://moodle.apradis.eu/" target="_blank" rel="noopener">🎓 Ouvrir mon Moodle APRADIS ↗</a>
-            <button class="btn" type="submit">Enregistrer et synchroniser</button>
-            <button class="btn" type="button" id="moodleSyncBtn">↻ Synchroniser maintenant</button>
-            <label class="btn" for="moodleIcsFile" style="cursor:pointer">⬆ Importer le fichier .ics de Moodle</label>
-            <input id="moodleIcsFile" type="file" accept="text/calendar,.ics" class="hidden">
-            <button class="btn btn-danger hidden" type="button" id="moodleRemoveBtn">Retirer Moodle</button>
-          </div>
-        </form>
-        <details class="more">
-          <summary>En savoir plus : récupérer mon lien calendrier dans Moodle</summary>
-          <div class="more-body">
-            <p><strong>1.</strong> Ouvre ton Moodle APRADIS avec le bouton ci-dessus et connecte-toi là-bas, comme d'habitude. Ton mot de passe ne vient jamais dans ce portail.</p>
-            <p><strong>2.</strong> Dans Moodle, ouvre le <strong>Calendrier</strong> (menu du haut ou bloc Calendrier du tableau de bord).</p>
-            <p><strong>3.</strong> Clique <strong>Exporter le calendrier</strong> (en bas du calendrier, ou l'engrenage puis « Exporter »).</p>
-            <p><strong>4.</strong> Choisis <strong>Tous les événements</strong> et la période la plus longue proposée, puis clique <strong>Obtenir l'URL du calendrier</strong>.</p>
-            <p><strong>5.</strong> Copie le lien affiché et colle-le ci-dessus, puis « Enregistrer et synchroniser ». Tes devoirs et échéances apparaissent dans Mon suivi, le Calendrier et en rappels.</p>
-            <p>Ce lien est privé, comme un mot de passe : ne le partage avec personne. Il reste enregistré <strong>sur cet appareil uniquement</strong>, comme ta clé IA ; les devoirs récupérés, eux, sont propres à ton compte et synchronisés dans ton cloud privé comme le reste. Sur un autre appareil, recolle le lien une fois.</p>
-            <p>Si la synchronisation directe est bloquée par Moodle, télécharge le fichier <strong>.ics</strong> depuis la même page d'export et importe-le avec le bouton ci-dessus : même résultat.</p>
-            <div class="field"><label for="moodlePaste">Ou colle le contenu du fichier .ics</label>
-              <textarea id="moodlePaste" rows="4" placeholder="BEGIN:VCALENDAR…"></textarea>
-            </div>
-            <div class="row-btns"><button class="btn" type="button" id="moodlePasteBtn">Importer ce contenu</button></div>
-          </div>
-        </details>
       </div>
 
       <div class="panel">
@@ -4077,6 +4483,76 @@ function setMapView(view) {
 }
 $("mapPlanBtn").addEventListener("click", function () { setMapView("plan"); });
 $("mapSatBtn").addEventListener("click", function () { setMapView("satellite"); });
+
+/* ---- Carte en plein écran (agrandir) ----
+   Plein écran natif quand le navigateur l'autorise ; sinon
+   (iPhone Safari, cadre intégré), la carte s'agrandit en plein
+   écran dans la page. Même bouton pour ressortir, Échap aussi. */
+function mapShellEl() { return document.querySelector(".map-shell"); }
+function mapIsFullscreen() {
+  var shell = mapShellEl();
+  return !!shell && (document.fullscreenElement === shell ||
+    document.webkitFullscreenElement === shell ||
+    shell.classList.contains("map-expanded"));
+}
+function resizeMapsSoon() {
+  [60, 300].forEach(function (ms) {
+    setTimeout(function () {
+      if (map) map.invalidateSize();
+      if (mapMode === "google" && gmap && window.google) google.maps.event.trigger(gmap, "resize");
+      if (typeof map3d !== "undefined" && map3d) { try { map3d.resize(); } catch (e) {} }
+    }, ms);
+  });
+}
+function updateMapFsBtn() {
+  var btn = $("mapFsBtn");
+  if (!btn) return;
+  var on = mapIsFullscreen();
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+  btn.setAttribute("aria-label", on ? "Quitter le plein écran de la carte" : "Mettre la carte en plein écran");
+  btn.title = on ? "Quitter le plein écran" : "Plein écran";
+  btn.textContent = on ? "✕" : "⛶";
+  document.body.classList.toggle("map-is-expanded", on);
+  resizeMapsSoon();
+}
+function setMapExpanded(on) {
+  var shell = mapShellEl();
+  if (!shell) return;
+  shell.classList.toggle("map-expanded", !!on);
+  updateMapFsBtn();
+}
+function toggleMapFullscreen() {
+  var shell = mapShellEl();
+  if (!shell) return;
+  if (document.fullscreenElement === shell || document.webkitFullscreenElement === shell) {
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (exit) { var p = exit.call(document); if (p && p.catch) p.catch(function () {}); }
+    return;
+  }
+  if (shell.classList.contains("map-expanded")) { setMapExpanded(false); return; }
+  var req = shell.requestFullscreen || shell.webkitRequestFullscreen;
+  if (!req) { setMapExpanded(true); return; }
+  try {
+    var res = req.call(shell);
+    if (res && res.catch) res.catch(function () { setMapExpanded(true); });
+    /* Si le plein écran natif ne démarre pas (cadre intégré), repli agrandi. */
+    setTimeout(function () {
+      if (!mapIsFullscreen()) setMapExpanded(true);
+    }, 450);
+  } catch (e) { setMapExpanded(true); }
+}
+(function wireMapFullscreen() {
+  var btn = $("mapFsBtn");
+  if (btn) btn.addEventListener("click", toggleMapFullscreen);
+  document.addEventListener("fullscreenchange", updateMapFsBtn);
+  document.addEventListener("webkitfullscreenchange", updateMapFsBtn);
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Escape") return;
+    var shell = mapShellEl();
+    if (shell && shell.classList.contains("map-expanded")) setMapExpanded(false);
+  });
+})();
+
 function initMap() {
   updateMapNote();
   if (googleMapsConfigured() && !gmapsFailed) {
@@ -4453,17 +4929,29 @@ function openFiche(e, pan) {
     });
     html += "</div>";
   }
-  html += "<div class='fiche-actions'>";
-  if (phone) html += "<a class='btn' href='tel:" + esc(phone.replace(/[^+0-9]/g, "")) + "' id='ficheCallBtn'>📞 Appeler</a>";
-  if (email) html += "<a class='btn' href='mailto:" + esc(email) + "'>✉ Écrire un mail</a>";
-  if (e.annuaire) html += "<a class='btn' href='" + esc(e.annuaire) + "' target='_blank' rel='noopener'>↗ Fiche Annuaire" + (!e.custom ? " · FINESS " + esc(e.finess) : "") + "</a>";
-  html += "<a class='btn' href='" + esc(gmapsPlaceUrl(e)) + "' target='_blank' rel='noopener'>🗺 Ouvrir dans Google Maps</a>";
-  html += "<a class='btn' href='" + esc(gmapsDirUrl(e, dep)) + "' target='_blank' rel='noopener'>🧭 Itinéraire Google Maps" + (dep ? " depuis « " + esc(dep.name) + " »" : "") + "</a>";
-  html += "<button type='button' class='btn fav-btn' id='favBtn' aria-pressed='" + (st.fav ? "true" : "false") + "'>" + (st.fav ? "★ Favori" : "☆ Ajouter aux favoris") + "</button>";
+  /* Actions compactes, libellés courts en grille 2 colonnes (d'après la capture) */
+  html += "<div class='fiche-actions fiche-quick'>";
+  if (phone) html += "<a class='btn qa qa-call' href='tel:" + esc(phone.replace(/[^+0-9]/g, "")) +
+    "' id='ficheCallBtn' aria-label='Appeler le " + esc(fmtPhone(phone)) + "' title='Appeler'>" +
+    "<span class='qa-ico' aria-hidden='true'>📞</span><span class='qa-txt'>" + esc(fmtPhone(phone)) + "</span></a>";
+  html += "<a class='btn qa' href='" + esc(gmapsDirUrl(e, dep)) + "' target='_blank' rel='noopener'" +
+    " title='Itinéraire Google Maps" + (dep ? " depuis « " + esc(dep.name) + " »" : "") + "'>" +
+    "<span class='qa-ico' aria-hidden='true'>🧭</span><span class='qa-txt'>Itinéraire</span></a>";
+  html += "<a class='btn qa' href='" + esc(gmapsPlaceUrl(e)) + "' target='_blank' rel='noopener' title='Ouvrir dans Google Maps'>" +
+    "<span class='qa-ico' aria-hidden='true'>🗺</span><span class='qa-txt'>Google Maps</span></a>";
+  if (e.annuaire) html += "<a class='btn qa' href='" + esc(e.annuaire) + "' target='_blank' rel='noopener'" +
+    " title='Fiche Annuaire" + (!e.custom ? " · FINESS " + esc(e.finess) : "") + "'>" +
+    "<span class='qa-ico' aria-hidden='true'>↗</span><span class='qa-txt'>Annuaire</span></a>";
+  if (email) html += "<a class='btn qa' href='mailto:" + esc(email) + "' title='Écrire un mail à " + esc(email) + "'>" +
+    "<span class='qa-ico' aria-hidden='true'>✉</span><span class='qa-txt'>Mail</span></a>";
+  html += "<button type='button' class='btn qa fav-btn' id='favBtn' aria-pressed='" + (st.fav ? "true" : "false") +
+    "' title='" + (st.fav ? "Retirer des favoris" : "Ajouter aux favoris") + "'>" +
+    "<span class='qa-ico' aria-hidden='true'>" + (st.fav ? "★" : "☆") + "</span>" +
+    "<span class='qa-txt'>Favori</span></button>";
   html += "</div>";
   html += "<div class='toggle-row'>" +
-    "<button type='button' class='toggle-btn' id='prioBtn' aria-pressed='" + !!st.priority + "'>⚑ Priorité</button>" +
-    "<button type='button' class='toggle-btn loop-on' id='loopBtn' aria-pressed='" + !!st.loop + "'>🧭 Ajouter à la boucle (tournée CV)</button>" +
+    "<button type='button' class='toggle-btn' id='prioBtn' aria-pressed='" + !!st.priority + "' title='Marquer en priorité'>⚑ Priorité</button>" +
+    "<button type='button' class='toggle-btn loop-on' id='loopBtn' aria-pressed='" + !!st.loop + "' title='Ajouter à la boucle (tournée CV)'>🧭 Boucle CV</button>" +
     "</div>";
   if (!phone && !email) html += "<p class='fiche-meta'>Pas de téléphone ni de mail dans l'annuaire pour cet établissement : passe par sa fiche Annuaire ci-dessus, ou corrige ses coordonnées avec « Modifier » ci-dessous.</p>";
 
@@ -4497,14 +4985,18 @@ function openFiche(e, pan) {
 
   /* Suivi de candidature */
   html += "<h4>Mon suivi de candidature</h4>";
-  html += "<p class='fiche-meta' style='margin-top:0'>Visible uniquement sur ton compte. Statut par défaut : « À contacter ».</p>";
-  html += "<div class='status-grid' id='statusGrid'>";
+  html += "<p class='fiche-meta' style='margin-top:0'>Visible uniquement sur ton compte.</p>";
+  /* Une seule étape affichée : on la choisit dans le sélecteur, sans tout le bloc d'étapes */
+  var curMeta = STATUS_META[st.status] || STATUS_META.a_contacter;
+  html += "<div class='step-head'><label for='ficheStatusSelect'>Étape de ma candidature</label>" +
+    "<span>Touche pour changer</span></div>";
+  html += "<div class='step-picker' id='statusGrid' style='--step:" + curMeta.color + "'>" +
+    "<span class='step-dot' aria-hidden='true'></span>" +
+    "<select id='ficheStatusSelect' aria-label='Choisir l’étape de ma candidature'>";
   STATUSES.forEach(function (s) {
-    var on = st.status === s[0];
-    html += "<button type='button' data-status='" + s[0] + "' aria-pressed='" + on + "'" +
-      (on ? " style='background:" + s[2] + "'" : "") + ">" + esc(s[1]) + "</button>";
+    html += "<option value='" + s[0] + "'" + (st.status === s[0] ? " selected" : "") + ">" + esc(s[1]) + "</option>";
   });
-  html += "</div>";
+  html += "</select><span class='step-chevron' aria-hidden='true'>⌄</span></div>";
   html += "<div class='field' style='margin-top:.8rem'><label for='ficheMode'>Mode pour cette candidature</label>" +
     "<select id='ficheMode'>" +
     "<option value='' " + (!st.mode ? "selected" : "") + ">Comme mon compte (" + (me && me.modeDefault === "manuel" ? "manuel" : "automatique") + ")</option>" +
@@ -4593,12 +5085,14 @@ function openFiche(e, pan) {
     openFiche(e, false); renderSuivi(); renderList();
     toast(stateOf(e.finess).loop ? "Ajouté à la boucle (tournée CV) 🧭" : "Retiré de la boucle");
   });
-  $("statusGrid").querySelectorAll("button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      setState(e.finess, { status: b.getAttribute("data-status") });
-      openFiche(e, false); renderMarkers(); renderSuivi(); renderList(); renderRefus(); renderReminders();
-      toast("Statut : " + STATUS_META[b.getAttribute("data-status")].label);
-    });
+  $("ficheStatusSelect").addEventListener("change", function (ev) {
+    var v = ev.target.value;
+    if (!STATUS_META[v]) return;
+    var scroll = $("fiche").scrollTop;
+    setState(e.finess, { status: v });
+    openFiche(e, false); renderMarkers(); renderSuivi(); renderList(); renderRefus(); renderReminders();
+    $("fiche").scrollTop = scroll;
+    toast("Étape : " + STATUS_META[v].label);
   });
   $("ficheMode").addEventListener("change", function (ev) {
     setState(e.finess, { mode: ev.target.value || null });
@@ -4908,6 +5402,7 @@ function renderSuivi() {
 
   /* Rendez-vous, relances, boucle */
   var extra = "";
+  extra += "<div class='subpanel'>" + moodlePanelHtml("suivi") + "</div>";
   var allRdvs = sortedAppointments();
   var upcomingRdvs = allRdvs.filter(function (r) { return rdvEndTs(r) >= Date.now(); });
   extra += "<div class='subpanel'><div class='rdv-panel-head'><h3 class='font-display'>📅 Mes rendez-vous" +
@@ -4947,7 +5442,6 @@ function renderSuivi() {
     extra += "</div>";
   }
   extra += "</div>";
-  extra += "<div class='subpanel'>" + moodlePanelHtml("suivi") + "</div>";
   var loop = loopOrdered();
   if (loop.length) {
     var dep = activeDeparture();
@@ -5147,7 +5641,8 @@ document.querySelectorAll("nav.tabs button").forEach(function (b) {
    si un compte est déjà connecté sur cet appareil, on y va direct. */
 var VIEW_LABELS = { carte: "la carte interactive", etablissements: "les Établissements",
   hautsdefrance: "les Hauts-de-France en chiffres", suivi: "Mon suivi des candidatures",
-  refus: "les Refus de stage", calendrier: "le Calendrier", parametres: "les Paramètres" };
+  refus: "les Refus de stage", calendrier: "le Calendrier", parametres: "les Paramètres",
+  moodle: "la page Moodle APRADIS" };
 function sessionAccount() {
   if (!store.session) return null;
   return store.accounts.filter(function (a) { return a.id === store.session; })[0] || null;
@@ -5175,6 +5670,7 @@ function renderLanding() {
 function showLanding() {
   $("authScreen").classList.add("hidden");
   $("privacyScreen").classList.add("hidden");
+  $("moodleScreen").classList.add("hidden");
   $("app").classList.add("hidden");
   $("landingScreen").classList.remove("hidden");
   renderLanding();
@@ -5183,6 +5679,7 @@ function showLanding() {
 function showAuth() {
   $("landingScreen").classList.add("hidden");
   $("privacyScreen").classList.add("hidden");
+  $("moodleScreen").classList.add("hidden");
   $("app").classList.add("hidden");
   $("authScreen").classList.remove("hidden");
   setAuthTab(false);
@@ -5197,10 +5694,12 @@ function showAuth() {
   window.scrollTo({ top: 0 });
 }
 function goToPage(view) {
+  if (view === "moodle") { openMoodlePage(); return; }
   if (me) {
     $("landingScreen").classList.add("hidden");
     $("authScreen").classList.add("hidden");
     $("privacyScreen").classList.add("hidden");
+    $("moodleScreen").classList.add("hidden");
     $("app").classList.remove("hidden");
     switchView(view);
     return;
@@ -5214,6 +5713,36 @@ document.querySelectorAll(".landing-card[data-go]").forEach(function (card) {
   card.addEventListener("click", function () { goToPage(card.getAttribute("data-go")); });
 });
 $("landingLoginBtn").addEventListener("click", function () { goToPage("carte"); });
+$("landingMoodleBtn").addEventListener("click", function () { openMoodlePage(); });
+/* Page Moodle dédiée : accessible depuis l'accueil, sous l'accès
+   au portail. Connecté, elle montre devoirs et connexion Moodle ;
+   sans compte du portail, elle donne accès au vrai Moodle et
+   propose de se connecter pour relier ses devoirs. */
+function showMoodlePage() {
+  $("landingScreen").classList.add("hidden");
+  $("authScreen").classList.add("hidden");
+  $("privacyScreen").classList.add("hidden");
+  $("app").classList.add("hidden");
+  $("moodleScreen").classList.remove("hidden");
+  if (typeof renderMoodlePage === "function") renderMoodlePage();
+  if (location.hash !== "#moodle") location.hash = "moodle";
+  window.scrollTo({ top: 0 });
+}
+function openMoodlePage() {
+  if (me) { showMoodlePage(); return; }
+  var acc = sessionAccount();
+  if (acc) { pendingView = "moodle"; me = ensureAccount(acc); enterApp(); return; }
+  showMoodlePage();
+}
+$("moodleBackHome").addEventListener("click", function () {
+  pendingView = null;
+  if (location.hash) location.hash = "accueil";
+  showLanding();
+});
+$("moodleBackPortal").addEventListener("click", function () {
+  if (location.hash) location.hash = "portail";
+  goToPage(typeof currentView === "string" && currentView ? currentView : "carte");
+});
 $("authBackHome").addEventListener("click", function () {
   pendingView = null;
   if (location.hash) location.hash = "accueil";
@@ -5589,6 +6118,7 @@ function enterApp() {
   $("landingScreen").classList.add("hidden");
   $("authScreen").classList.add("hidden");
   $("privacyScreen").classList.add("hidden");
+  $("moodleScreen").classList.add("hidden");
   $("app").classList.remove("hidden");
   renderHeader();
   applyTheme(me.theme || "dark");
@@ -5598,10 +6128,12 @@ function enterApp() {
   renderRefus();
   renderReport();
   renderCalendar();
-  var hadPendingView = !!(pendingView && VIEWS.indexOf(pendingView) !== -1);
-  var chosenView = hadPendingView ? pendingView : "carte";
+  var wantMoodle = pendingView === "moodle";
+  var hadPendingView = wantMoodle || !!(pendingView && VIEWS.indexOf(pendingView) !== -1);
+  var chosenView = (!wantMoodle && hadPendingView) ? pendingView : "carte";
   pendingView = null;
   switchView(chosenView);
+  if (wantMoodle) showMoodlePage();
   if (map) setTimeout(function () { map.invalidateSize(); renderMarkers(); }, 120);
   renderReminders();
   renderMailPanels();
@@ -5789,9 +6321,9 @@ function initGoogle() {
   var box = $("googleBtnBox");
   box.innerHTML = "";
   google.accounts.id.renderButton(box, {
-    type: "standard", theme: "outline", size: "large",
+    type: "standard", theme: "outline", size: "medium",
     text: "signin_with", shape: "pill", logo_alignment: "left",
-    width: 320, locale: "fr"
+    width: 300, locale: "fr"
   });
   box.classList.remove("hidden");
   $("googleBtn").classList.add("hidden");
@@ -5799,9 +6331,9 @@ function initGoogle() {
   var lbox = $("landingGoogleBtnBox");
   lbox.innerHTML = "";
   google.accounts.id.renderButton(lbox, {
-    type: "standard", theme: "outline", size: "large",
+    type: "standard", theme: "outline", size: "medium",
     text: "signin_with", shape: "pill", logo_alignment: "left",
-    width: 320, locale: "fr"
+    width: 300, locale: "fr"
   });
   lbox.classList.remove("hidden");
   $("landingGoogleBtn").classList.add("hidden");
@@ -5970,7 +6502,7 @@ var TOUR_STEPS = [
   {
     target: "#fiche", color: "#dc2626",
     title: "La fiche établissement 📋",
-    text: "Voici une fiche ouverte, en exemple : secteur, association gestionnaire, adresse, distance et trajet voiture hors autoroute depuis tes lieux de départ, bus repliables, téléphone et mail cliquables, fiche Annuaire avec le numéro FINESS, itinéraire Google Maps, favori, priorité et boucle tournée CV.",
+    text: "Voici une fiche ouverte, en exemple : secteur, association gestionnaire, adresse, distance et trajet voiture hors autoroute depuis tes lieux de départ, bus repliables, et les actions en petits boutons compacts : appeler, itinéraire, Google Maps, Annuaire, mail et favori, plus priorité et boucle tournée CV.",
     cheer: "C'est là que tout se joue ! ⭐",
     prepare: function () {
       switchView("carte");
@@ -5981,7 +6513,7 @@ var TOUR_STEPS = [
   {
     target: "#statusGrid", color: "#b45309",
     title: "Suis ta candidature 🎯",
-    text: "Choisis un statut pour chaque établissement : À contacter, Envoyé, Contacté, Semi-positif, Entretien décroché, Refusé… La couleur du statut se voit directement sur la carte. En dessous : rendez-vous, notes, et le mail de candidature par IA, gratuit sans clé, avec ton calendrier APRADIS.",
+    text: "Choisis l'étape de ta candidature dans le sélecteur : seule l'étape actuelle s'affiche, touche-la pour en choisir une autre (À contacter, Envoyé, Contacté, Semi-positif, Entretien décroché, Refusé…). La couleur de l'étape se voit directement sur la carte. En dessous : rendez-vous, notes, et le mail de candidature par IA, gratuit sans clé, avec ton calendrier APRADIS.",
     cheer: "Excellent, tu sais suivre tes candidatures ! 🚀",
     prepare: function () {
       if (!selected) { tourDemo = tourExample(); if (tourDemo) openFiche(tourDemo, false); }
@@ -6180,7 +6712,7 @@ document.addEventListener("keydown", function (ev) {
    l'autorisation Google de l'utilisateur (lecture seule) quand
    il l'active ; la synchronisation Google Agenda est remplacée
    par l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-assistant-ia-moodle-cloud";
+var PORTAL_VERSION = "2026-12-11-moodle-dossiers";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -7242,6 +7774,7 @@ function calendarHtml(compact) {
   var html = "";
   if (!compact) {
     html += calMonthHtml();
+    html += "<div class='subpanel'>" + moodlePanelHtml("calendrier") + "</div>";
     var upcoming = sortedAppointments().filter(function (r) { return rdvEndTs(r) >= Date.now(); });
     html += "<div class='subpanel'><div class='rdv-panel-head'><h3 class='font-display'>📅 Mes prochains rendez-vous" +
       (upcoming.length ? " (" + upcoming.length + ")" : "") + "</h3>" +
@@ -7249,7 +7782,6 @@ function calendarHtml(compact) {
     html += upcoming.length ? rdvListHtml(upcoming, false)
       : "<p>Aucun rendez-vous à venir. Ajoute ton premier rendez-vous avec le bouton ci-dessus, ou touche un jour du calendrier.</p>";
     html += "</div>";
-    html += "<div class='subpanel'>" + moodlePanelHtml("calendrier") + "</div>";
     html += "<h3 class='font-display' style='font-size:1.25rem;margin:1.3rem 0 .5rem'>🎓 Dates de stage APRADIS</h3>";
   }
   if (!entries.length) html += "<p>Aucune date APRADIS renseignée pour le moment.</p>";
@@ -9791,6 +10323,25 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Moodle en petits dossiers : cours, devoirs, échéances",
+    changes: [
+      "Sur l'écran d'accueil, « Accéder à Moodle » devient une grande tuile liquid glass sous l'accès au portail, dans l'esprit de l'écran d'accueil du portail sans prendre tout l'écran : cours, devoirs, échéances et calendrier annoncés dès l'accueil.",
+      "La page Moodle est redesignée pour être plus facile : elle s'ouvre sur des petits dossiers — 📚 Mes cours, 📝 Devoirs, ⏰ Échéances, 📅 Calendrier et 🔗 Connecter — avec le nombre d'éléments dans chaque dossier. Touche un dossier pour aller directement à sa partie.",
+      "Il n'y a pas que les échéances : le dossier « Mes cours » range tes dates Moodle cours par cours (un petit dossier par cours, à ouvrir pour voir ses devoirs), avec des raccourcis directs vers tes cours, ton tableau de bord et ton calendrier sur le vrai Moodle APRADIS. Les devoirs restent dans leur dossier, les dates limites proches dans « Échéances », et tout reste aussi dans Mon suivi et le Calendrier. Aucun mot de passe Moodle n'est demandé ni stocké."
+    ] },
+  { date: "2026-12-11", title: "Carte en plein écran, boutons réduits, Google sans fond, Moodle visible",
+    changes: [
+      "Nouveau bouton ⛶ sur la carte pour la mettre en plein écran et l'agrandir au maximum ; le même bouton (✕) ou la touche Échap permet de ressortir. Tous les points, fiches, filtres et la 3D restent utilisables en plein écran.",
+      "Les boutons Plan / Satellite, 2D / 3D et + / − de la carte sont réduits : ils prennent beaucoup moins de place et la carte reste bien dégagée, sur mobile comme sur PC.",
+      "« Se connecter avec Google » : seul le bouton d'origine s'affiche, avec juste son fond blanc. Il n'y a plus aucun fond derrière lui, ni carré qui dépasse, ni rond qui dépasse.",
+      "Moodle APRADIS a sa propre page, hors des Paramètres : sur l'écran d'accueil, sous le bouton d'accès au portail, le bouton « 🎓 Accéder à Moodle » ouvre une page Moodle redesignée en liquid glass comme le portail, avec tes devoirs et échéances, la connexion Moodle (lien privé d'export du calendrier, aucun mot de passe demandé ni stocké) et le lien vers le vrai Moodle APRADIS. Tes devoirs restent aussi dans Mon suivi et dans le Calendrier."
+    ] },
+  { date: "2026-12-11", title: "Liquid glass plus prononcé, fiche compacte, étape au choix",
+    changes: [
+      "Design repris de tes captures, en liquid glass bien plus prononcé : verre plus transparent avec de vrais reflets et des bords lumineux, pilules violettes comme sur l'ancien portail, en thème jour comme en thème nuit. Les points rouge, violet, gris et noir de la carte ne changent pas.",
+      "Sur chaque fiche, les gros boutons deviennent petits et compacts, en grille deux colonnes avec des libellés courts : le numéro pour appeler, Itinéraire, Google Maps, Annuaire, Mail et Favori, puis Priorité et Boucle CV. Toutes les actions restent les mêmes, elles prennent juste beaucoup moins de place.",
+      "Dans « Mon suivi de candidature », toutes les étapes ne s'affichent plus d'un bloc : seule ton étape actuelle est visible, avec sa couleur, et tu touches le sélecteur pour choisir une autre étape. Le changement est enregistré tout de suite et la couleur du point sur la carte suit."
+    ] },
   { date: "2026-12-11", title: "Assistant IA intégré et Paramètres aérés",
     changes: [
       "Vraie carte 3D : bouton 2D/3D sur la carte, bâtiments en relief extrudés et terrain, gratuitement et sans clé. La 3D se charge seulement quand tu cliques dessus, pour ne pas ralentir le site ; mêmes points colorés et mêmes fiches au clic, retour 2D immédiat, et repli propre sur la carte normale si l'appareil ou le réseau ne suit pas.",
@@ -10552,12 +11103,13 @@ function moodlePanelHtml(context) {
     "<div class='row-btns' style='margin-top:0'>" +
     (base ? "<a class='btn' href='" + esc(base) + "' target='_blank' rel='noopener'>Ouvrir Moodle ↗</a>" : "") +
     (m.feedUrl ? "<button type='button' class='btn' data-moodle-sync>↻ Synchroniser</button>" : "") +
-    "<button type='button' class='btn' data-moodle-config>⚙ Configurer</button>" +
+    "<button type='button' class='btn' data-moodle-config>" +
+    (!m.feedUrl && !m.events.length ? "🎓 Connecter mon Moodle APRADIS" : "⚙ Configurer Moodle") + "</button>" +
     "</div></div>";
   if (!m.feedUrl && !m.events.length) {
     html += "<p>Relie ton Moodle APRADIS pour voir tes devoirs, cours et dates limites ici, " +
       "dans le Calendrier et en rappels. Sans mot de passe : juste le lien privé d'export de ton " +
-      "calendrier Moodle, à coller une fois dans les Paramètres.</p>";
+      "calendrier Moodle, à coller une fois sur la page Moodle (accueil → « Accéder à Moodle »).</p>";
   } else if (!upcoming.length) {
     html += "<p>Aucune échéance Moodle dans les 21 prochains jours" +
       (m.lastSyncAt ? " (dernière synchronisation le " + esc(fmtDateFr(m.lastSyncAt)) + ")" : "") +
@@ -10601,10 +11153,7 @@ function bindMoodleButtons(container) {
     b.addEventListener("click", function () { moodleSync(); });
   });
   container.querySelectorAll("[data-moodle-config]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      switchView("parametres");
-      setTimeout(function () { openSettingsPanel("moodlePanel"); }, 60);
-    });
+    b.addEventListener("click", function () { openMoodlePage(); });
   });
 }
 function moodleParseIcs(text) {
@@ -10680,6 +11229,7 @@ function moodleApplyIcs(text, sourceLabel) {
   m.updatedAt = Date.now();
   persist();
   renderMoodleSettings();
+  if (!$("moodleScreen").classList.contains("hidden")) renderMoodlePage();
   renderSuivi();
   renderCalendar();
   renderReminders();
@@ -10691,9 +11241,8 @@ function moodleApplyIcs(text, sourceLabel) {
 function moodleSync() {
   var m = moodleState();
   if (!m.feedUrl) {
-    toast("Colle d'abord ton lien privé d'export du calendrier Moodle dans les Paramètres.");
-    switchView("parametres");
-    setTimeout(function () { openSettingsPanel("moodlePanel"); }, 60);
+    toast("Colle d'abord ton lien privé d'export du calendrier Moodle sur la page Moodle.");
+    openMoodlePage();
     return Promise.resolve(false);
   }
   toast("Synchronisation Moodle en cours…");
@@ -10724,9 +11273,138 @@ function moodleSync() {
       persist();
       renderMoodleSettings();
       renderSuivi();
-      toast("Moodle : lecture directe bloquée, import du fichier .ics possible dans les Paramètres.");
+      toast("Moodle : lecture directe bloquée, import du fichier .ics possible sur la page Moodle.");
       return false;
     });
+}
+function moodlePath(path) {
+  var base = moodleBaseUrl() || "https://moodle.apradis.eu/";
+  return base.replace(/\/?$/, "/") + path;
+}
+function moodleShortcutsHtml() {
+  return "<div class='row-btns'>" +
+    "<a class='btn btn-primary' href='" + esc(moodlePath("my/courses.php")) + "' target='_blank' rel='noopener'>📚 Mes cours sur Moodle ↗</a>" +
+    "<a class='btn' href='" + esc(moodlePath("my/")) + "' target='_blank' rel='noopener'>Tableau de bord ↗</a>" +
+    "<a class='btn' href='" + esc(moodlePath("calendar/view.php?view=month")) + "' target='_blank' rel='noopener'>📅 Calendrier Moodle ↗</a>" +
+    "</div>";
+}
+function moodleCourseGroups() {
+  var groups = {}, order = [];
+  moodleEvents().forEach(function (ev) {
+    var name = (ev.course || "").trim() || "Sans cours précisé";
+    if (!groups[name]) { groups[name] = []; order.push(name); }
+    groups[name].push(ev);
+  });
+  return order.map(function (name) { return { name: name, events: groups[name] }; })
+    .sort(function (a, b) {
+      return String(a.events[0].date) < String(b.events[0].date) ? -1 : 1;
+    });
+}
+function moodleFolderCounts(cours, devoirs, echeances, connect) {
+  var map = { folderCountCours: cours, folderCountDevoirs: devoirs,
+    folderCountEcheances: echeances, folderCountConnect: connect };
+  Object.keys(map).forEach(function (id) {
+    var el = $(id); if (el) el.textContent = map[id];
+  });
+  var cal = $("moodleFolderCalendar");
+  if (cal) cal.href = moodlePath("calendar/view.php?view=month");
+}
+function renderMoodlePage() {
+  var stats = $("moodleStats"), hw = $("moodleHomework");
+  var coursesBox = $("moodleCourses"), deadlinesBox = $("moodleDeadlines");
+  var panel = $("moodlePanel"), heroSync = $("moodleHeroSyncBtn");
+  var heroOpen = $("moodleHeroOpenBtn");
+  if (!me) {
+    if (heroOpen) heroOpen.href = "https://moodle.apradis.eu/";
+    if (heroSync) heroSync.classList.add("hidden");
+    if (stats) stats.innerHTML = "";
+    if (panel) panel.classList.add("hidden");
+    if (hw) hw.innerHTML = "<p>Connecte-toi à ton compte du portail pour relier ton Moodle APRADIS : " +
+      "tes devoirs et échéances s'afficheront ici, dans Mon suivi et dans le Calendrier. " +
+      "En attendant, le bouton ci-dessus ouvre directement le vrai Moodle, où tu te connectes comme d'habitude — " +
+      "ton mot de passe Moodle ne vient jamais dans ce portail.</p>" +
+      "<div class='row-btns'><button type='button' class='btn btn-primary' id='moodleGuestLogin'>Se connecter au portail pour relier Moodle</button></div>";
+    moodleFolderCounts("—", "—", "—", "À relier");
+    if (coursesBox) coursesBox.innerHTML =
+      "<p>Tes cours sont sur le vrai Moodle APRADIS : ouvre-les directement ici, " +
+      "ou connecte-toi au portail et relie ton Moodle pour voir un dossier par cours, " +
+      "avec les devoirs de chaque cours dedans.</p>" + moodleShortcutsHtml();
+    if (deadlinesBox) deadlinesBox.innerHTML =
+      "<p>Connecte-toi au portail et relie ton Moodle : tes dates limites les plus proches " +
+      "s'afficheront ici, avec des rappels avant l'échéance.</p>";
+    var guestBtn = $("moodleGuestLogin");
+    if (guestBtn) guestBtn.addEventListener("click", function () {
+      pendingView = "moodle"; showAuth();
+    });
+    return;
+  }
+  if (panel) panel.classList.remove("hidden");
+  renderMoodleSettings();
+  var m = moodleState();
+  var upcoming = moodleUpcoming(30);
+  var urgent = upcoming.filter(function (ev) {
+    return new Date(ev.date + "T" + (ev.start || "23:59") + ":00").getTime() - Date.now() < 48 * 3600 * 1000;
+  });
+  if (heroOpen) heroOpen.href = moodleBaseUrl() || "https://moodle.apradis.eu/";
+  if (heroSync) heroSync.classList.toggle("hidden", !m.feedUrl);
+  var groups = moodleCourseGroups();
+  var week = moodleUpcoming(7);
+  moodleFolderCounts(
+    groups.length ? groups.length + (groups.length > 1 ? " cours" : " cours") : "—",
+    upcoming.length ? upcoming.length + " à rendre" : "Rien à rendre",
+    week.length ? week.length + " sous 7 jours" : "Rien sous 7 jours",
+    m.events.length ? "Relié ✓" : "À relier");
+  if (stats) stats.innerHTML =
+    "<div class='counter'><b style='color:#7c3aed'>" + groups.length + "</b><span>Cours avec des dates</span><div class='bar' style='background:#7c3aed'></div></div>" +
+    "<div class='counter'><b>" + upcoming.length + "</b><span>Devoirs dans 30 jours</span><div class='bar' style='background:#0284c7'></div></div>" +
+    "<div class='counter'><b style='color:#dc2626'>" + urgent.length + "</b><span>À rendre sous 48 h</span><div class='bar' style='background:#dc2626'></div></div>" +
+    "<div class='counter'><b>" + (m.events.length ? "✓" : "—") + "</b><span>" +
+    (m.events.length ? "Moodle relié" : "Moodle pas encore relié") + "</span><div class='bar' style='background:#16a34a'></div></div>";
+  if (coursesBox) {
+    if (!groups.length) {
+      coursesBox.innerHTML = "<p>Pas encore de cours à ranger : relie ton Moodle dans le dossier " +
+        "« 🔗 Connecter » ci-dessous, et chaque cours avec un devoir ou une date deviendra un petit " +
+        "dossier ici. En attendant, tes cours s'ouvrent directement sur le vrai Moodle :</p>" +
+        moodleShortcutsHtml();
+    } else {
+      coursesBox.innerHTML = moodleShortcutsHtml() + groups.map(function (g, gi) {
+        var next = g.events[0];
+        return "<details class='moodle-course'" + (gi === 0 ? " open" : "") + ">" +
+          "<summary>📁 " + esc(g.name) +
+          " <span class='mc-count'>" + g.events.length + (g.events.length > 1 ? " dates" : " date") + "</span>" +
+          (next ? " <span class='mc-next'>prochaine : " + esc(moodleWhenText(next)) + "</span>" : "") +
+          "</summary><div class='list-rows' style='margin-top:.6rem'>" +
+          g.events.slice(0, 10).map(moodleEventHtml).join("") + "</div></details>";
+      }).join("");
+    }
+  }
+  if (deadlinesBox) {
+    if (!m.feedUrl && !m.events.length) {
+      deadlinesBox.innerHTML = "<p>Relie ton Moodle dans le dossier « 🔗 Connecter » ci-dessous : " +
+        "tes dates limites les plus proches apparaîtront ici.</p>";
+    } else if (!week.length) {
+      deadlinesBox.innerHTML = "<p>Aucune échéance dans les 7 prochains jours 🎉" +
+        (upcoming.length ? " La prochaine est dans le dossier « 📝 Devoirs »." : "") + "</p>";
+    } else {
+      deadlinesBox.innerHTML = "<div class='list-rows'>" +
+        week.map(moodleEventHtml).join("") + "</div>";
+    }
+  }
+  if (hw) {
+    if (!m.feedUrl && !m.events.length) {
+      hw.innerHTML = "<p>Pas encore relié : connecte ton Moodle juste en dessous avec le lien privé d'export " +
+        "de ton calendrier Moodle (aucun mot de passe). Tes devoirs apparaîtront ici, dans Mon suivi et dans le Calendrier.</p>";
+    } else if (!upcoming.length) {
+      hw.innerHTML = "<p>Aucune échéance Moodle dans les 30 prochains jours 🎉" +
+        (m.lastSyncAt ? " Dernière synchronisation le " + esc(fmtDateTimeFr(m.lastSyncAt)) + "." : "") +
+        " Pense à resynchroniser après un nouveau devoir.</p>";
+    } else {
+      hw.innerHTML = (urgent.length
+        ? "<p style='color:var(--warn);font-weight:800'>⚠ " + urgent.length + " devoir(s) à rendre dans moins de 48 h — ne rate pas l'échéance !</p>" : "") +
+        "<div class='list-rows'>" + upcoming.slice(0, 20).map(moodleEventHtml).join("") + "</div>" +
+        (m.lastSyncAt ? "<p class='fiche-meta'>Dernière synchronisation Moodle : " + esc(fmtDateTimeFr(m.lastSyncAt)) + ".</p>" : "");
+    }
+  }
 }
 function renderMoodleSettings() {
   var status = $("moodleStatus");
@@ -10750,12 +11428,19 @@ function renderMoodleSettings() {
         (m.lastSyncAt ? ", dernière synchronisation le " + esc(fmtDateTimeFr(m.lastSyncAt)) : "") + ".</p>"
       : "<p><strong>Pas encore relié.</strong> Colle ton lien privé d'export du calendrier Moodle ci-dessous : " +
         "tes devoirs et dates limites apparaîtront dans Mon suivi, le Calendrier et en rappels.</p>") +
-    (m.lastError ? "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(m.lastError) + "</p>" : "") +
-    (upcoming.length
-      ? "<div class='list-rows'>" + upcoming.slice(0, 6).map(moodleEventHtml).join("") + "</div>"
-      : "");
+    (m.lastError ? "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(m.lastError) + "</p>" : "");
 }
 (function wireMoodle() {
+  document.querySelectorAll("[data-moodle-folder]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var target = $(b.getAttribute("data-moodle-folder"));
+      if (!target) return;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      target.classList.add("moodle-panel-flash");
+      setTimeout(function () { target.classList.remove("moodle-panel-flash"); }, 1600);
+    });
+  });
   var form = $("moodleForm");
   if (!form) return;
   form.addEventListener("submit", function (ev) {
@@ -10785,6 +11470,8 @@ function renderMoodleSettings() {
     else toast("Adresse Moodle enregistrée 🎓 Colle aussi ton lien d'export pour voir tes devoirs ici.");
   });
   $("moodleSyncBtn").addEventListener("click", function () { moodleSync(); });
+  var heroSync = $("moodleHeroSyncBtn");
+  if (heroSync) heroSync.addEventListener("click", function () { moodleSync(); });
   $("moodleIcsFile").addEventListener("change", function (ev) {
     var file = ev.target.files[0];
     if (!file) return;
@@ -10855,7 +11542,6 @@ var SETTINGS_SUBTITLES = {
   privacyPanel: "Tes données restent privées. Tes droits, en clair.",
   depPanel: "Domicile, école… pour les distances et les trajets.",
   calPanel: "Tes dates de stage, reprises dans tes mails.",
-  moodlePanel: "Tes devoirs et échéances, sans mot de passe.",
   modePanel: "Rappels automatiques ou gestion manuelle.",
   aiPanel: "Assistant, mails et avatars. Gratuit sans clé.",
   linkedPanel: "Gmail et calendrier, en un toucher.",
@@ -11559,7 +12245,7 @@ function asstResetFilters() {
   asstBot("Filtres réinitialisés ✓ Tous les établissements sont de nouveau affichés.");
 }
 var ASST_FEATURES = [
-  [/moodle|devoir|echeance/, "🎓 **Moodle APRADIS** : Paramètres → Moodle APRADIS. Ouvre ton Moodle (https://moodle.apradis.eu/), connecte-toi là-bas, puis Calendrier → Exporter le calendrier → Obtenir l'URL du calendrier, et colle ce lien privé dans le portail. Tes devoirs et dates limites apparaissent dans Mon suivi, le Calendrier et en rappels. Aucun mot de passe n'est demandé ni stocké ici.", "parametres"],
+  [/moodle|devoir|echeance/, "🎓 **Moodle APRADIS** : page d'accueil → « Accéder à Moodle ». Ouvre ton Moodle (https://moodle.apradis.eu/), connecte-toi là-bas, puis Calendrier → Exporter le calendrier → Obtenir l'URL du calendrier, et colle ce lien privé dans le portail. Tes devoirs et dates limites apparaissent dans Mon suivi, le Calendrier et en rappels. Aucun mot de passe n'est demandé ni stocké ici.", "moodle"],
   [/carte|point|satellite|plan|3d|batiment|relief/, "🗺 **La carte** : tous les établissements des Hauts-de-France, en Plan ou Satellite, et en vraie 3D avec bâtiments en relief et terrain (bouton 2D/3D sur la carte, chargé seulement au clic pour rester fluide). Points violets = handicap, rouges = protection de l'enfance, gris = autres, noirs = tes lieux de départ. Touche un point pour ouvrir sa fiche.", "carte"],
   [/filtre|secteur|departement|type/, "⚙ **Les filtres** : bouton « Filtres » au-dessus de la carte ou de la liste — secteur, département, type, tes statuts, favoris. Ou demande-moi : « Cherche les IME à Amiens ».", "etablissements"],
   [/suivi|candidature|statut/, "🎯 **Mon suivi** : tes candidatures, statuts colorés, favoris, priorités, rendez-vous, relances et refus, avec les compteurs. Le statut se change sur chaque fiche, ou demande-moi : « Passe l'IME d'Ercheu en envoyé ».", "suivi"],
@@ -11579,7 +12265,7 @@ function asstHelp(text) {
   for (var i = 0; i < ASST_FEATURES.length; i++) {
     if (ASST_FEATURES[i][0].test(t) && !/que peux|que sais|fonctionnalites|aide moi|a quoi/.test(t)) {
       var f = ASST_FEATURES[i];
-      asstBot(f[1], [{ label: "Y aller", primary: true, fn: function () { asstClose(); switchView(f[2]); } }]);
+      asstBot(f[1], [{ label: "Y aller", primary: true, fn: function () { asstClose(); if (f[2] === "moodle") openMoodlePage(); else switchView(f[2]); } }]);
       return;
     }
   }
@@ -11739,12 +12425,11 @@ function asstHandle(text) {
   if (/moodle|devoir|echeance/.test(t) && !/comment|configurer|relier|connecter|lier/.test(t)) {
     var mUp = moodleUpcoming(21);
     if (!moodleState().events.length) {
-      asstBot("Ton Moodle n'est pas encore relié. Va dans Paramètres → 🎓 Moodle APRADIS : " +
+      asstBot("Ton Moodle n'est pas encore relié. Va sur la page Moodle (accueil → « Accéder à Moodle ») : " +
         "ouvre ton Moodle, connecte-toi là-bas, puis Calendrier → Exporter le calendrier → " +
         "Obtenir l'URL du calendrier, et colle ce lien privé. Aucun mot de passe ici.",
-        [{ label: "Configurer Moodle", primary: true, fn: function () {
-            asstClose(); switchView("parametres");
-            setTimeout(function () { openSettingsPanel("moodlePanel"); }, 60);
+        [{ label: "🎓 Accéder à Moodle", primary: true, fn: function () {
+            asstClose(); openMoodlePage();
           } },
          { label: "Ouvrir Moodle ↗", fn: function () {
             window.open(moodleBaseUrl() || "https://moodle.apradis.eu/", "_blank", "noopener");
@@ -11979,9 +12664,12 @@ function normalizedHash() {
 }
 function applyHashRoute() {
   var hash = normalizedHash();
-  if (hash === "#confidentialite") {
+  if (hash === "#moodle") {
+    openMoodlePage();
+  } else if (hash === "#confidentialite") {
     $("landingScreen").classList.add("hidden");
     $("authScreen").classList.add("hidden");
+    $("moodleScreen").classList.add("hidden");
     $("app").classList.add("hidden");
     $("privacyScreen").classList.remove("hidden");
     var back = $("privacyBackLink");
@@ -11998,6 +12686,7 @@ function applyHashRoute() {
     $("landingScreen").classList.add("hidden");
     $("authScreen").classList.add("hidden");
     $("privacyScreen").classList.add("hidden");
+    $("moodleScreen").classList.add("hidden");
     $("app").classList.remove("hidden");
     if (map) setTimeout(function () { map.invalidateSize(); renderMarkers(); }, 120);
     window.scrollTo({ top: 0 });
