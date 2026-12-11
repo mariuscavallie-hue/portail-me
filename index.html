@@ -1887,7 +1887,38 @@ body.map-is-expanded #fiche{z-index:2600}
   .landing-entry-chev{font-size:1.6rem}
   .landing-counts{font-size:.8rem}
 }
-/* Page Moodle dédiée, liquid glass comme le portail */
+
+/* Accueil : Google + compteurs DANS l'encart « Mon Stage en carte »,
+   encart Moodle de la même grandeur juste en dessous. */
+.landing-entries{grid-auto-rows:1fr}
+.landing-entry{height:100%}
+.landing-entry-portal{flex-direction:column;align-items:stretch;justify-content:center;gap:1rem;cursor:pointer}
+.landing-entry-portal:active{transform:none}
+.landing-entry-main{
+  display:flex;align-items:center;gap:1.15rem;width:100%;min-height:0;
+  background:none;border:none;padding:0;margin:0;cursor:pointer;
+  font:inherit;color:inherit;text-align:left;border-radius:22px;
+}
+.landing-entry-main:active{transform:scale(.99)}
+.landing-entry-main:focus-visible{outline:3px solid #ffffff;outline-offset:4px}
+.landing-entry-extra{display:grid;gap:.85rem}
+.landing-entry .landing-actions{margin:0;justify-content:flex-start}
+.landing-entry .landing-google{flex:0 1 340px;width:min(340px,100%);max-width:340px}
+.landing-entry .g-btn{width:100%}
+.landing-entry #landingGoogleBtnBox{justify-content:flex-start;margin:0}
+.landing-entry .landing-counts{
+  margin:0;justify-content:flex-start;color:rgba(255,255,255,.94);font-size:.86rem;
+}
+.landing-entry .landing-counts b{color:#ffffff}
+.landing-entry .landing-count-dot{box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+.landing-entry .landing-hello{margin:0;color:#ffffff;text-align:left;font-size:.94rem;line-height:1.45}
+.landing-entry .google-msg{margin:0;text-align:left}
+@media (max-width:520px){
+  .landing-entry-main{gap:.9rem}
+  .landing-entry .landing-google{max-width:none;flex-basis:auto;width:100%}
+  .landing-entry .landing-counts{font-size:.8rem}
+}
+/* Page Moodle dédiée, liquid glass comme le site */
 #moodleScreen{min-height:100dvh}
 .moodle-wrap{max-width:860px;margin:0 auto;padding:1rem 1rem calc(2.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .moodle-topbar{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;margin-bottom:.9rem}
@@ -1950,59 +1981,55 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
       <p class="privacy-date">Mon Stage en carte — Hauts-de-France</p>
       <h1 class="font-display">Règles de confidentialité</h1>
       <p class="privacy-date">Dernière mise à jour : 11 décembre 2026</p>
-      <p>Mon Stage en carte aide les personnes en formation sociale et médico-sociale à chercher un stage dans les Hauts-de-France : carte des établissements sociaux et médico-sociaux, fiches détaillées et suivi de candidatures personnel. Cette page explique quelles données personnelles le portail utilise, où elles sont conservées et quels sont tes droits. Elle est accessible à tout le monde, sans connexion.</p>
+      <p>Mon Stage en carte aide les personnes en formation sociale et médico-sociale à chercher un stage dans les Hauts-de-France : carte des établissements, fiches détaillées, suivi de candidatures personnel et accès à Moodle APRADIS. Cette page explique simplement quelles données personnelles le site utilise, où elles sont conservées et quels sont tes droits. Elle est accessible à tout le monde, sans connexion.</p>
 
-      <h2>1. Tes données : sauvegarde locale et synchronisation cloud privée</h2>
-      <p>Ton compte et tes données personnelles sont toujours enregistrés <strong>dans le navigateur de ton appareil</strong> (stockage local), en secours et pour fonctionner sans réseau. Si la synchronisation cloud Google Firebase est activée dans cette version du site et que tu te connectes à ton compte (Google ou e-mail), ces mêmes données sont aussi synchronisées dans ton espace privé Firebase Firestore, pour que tu retrouves ton suivi sur tes différents appareils. Chaque compte ne peut accéder qu'à ses propres données : les règles de sécurité Firestore l'imposent, et aucun autre utilisateur ne voit ton suivi. Tant que le cloud n'est pas configuré, rien n'est envoyé : tout reste uniquement sur ton appareil.</p>
-      <p>Les données conservées sont celles que tu saisis ou génères dans le portail :</p>
+      <h2>1. Les données de ton compte</h2>
+      <p>Mon Stage en carte conserve uniquement ce que tu saisis ou génères dans ton compte :</p>
       <ul>
         <li>ton profil : nom, adresse e-mail, numéro de téléphone si tu le renseignes, photo ou avatar ;</li>
-        <li>ton suivi de candidatures : statuts, favoris, priorités, notes, rendez-vous, historique des modifications (y compris les mises à jour issues de tes mails de stage et les identifiants des mails déjà traités, pour ne pas les analyser deux fois), établissements ajoutés ou masqués ;</li>
-        <li>tes lieux de départ (nom et adresse) et tes réglages : thème, rappels, calendrier de stages, sauvegardes.</li>
+        <li>ton suivi de candidatures : statuts, favoris, priorités, notes, rendez-vous, relances, refus, historique des modifications, établissements ajoutés ou masqués ;</li>
+        <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (thème, rappels, sauvegardes) ;</li>
+        <li>tes cours, devoirs et échéances Moodle récupérés, si tu relies ton Moodle APRADIS ;</li>
+        <li>les résultats d'un import Excel ou d'une analyse de mails de stage, si tu utilises ces options.</li>
       </ul>
-      <p>Avec le cloud activé, connecte-toi avec le même compte Google ou le même compte e-mail sur ton téléphone et ton PC : ton suivi, tes statuts, tes rendez-vous, tes relances, tes refus, tes favoris, tes notes, tes lieux de départ, tes réglages et ton thème se synchronisent automatiquement, avec une fusion qui garde les informations des deux appareils. Sans cloud, l'export puis l'import du suivi depuis les Paramètres reste possible. Par sécurité, ta clé API d'IA ne part jamais dans le cloud ; les PDF du calendrier et les sauvegardes locales restent sur l'appareil.</p>
 
-      <h2>2. Connexion avec un compte Google</h2>
-      <p>Si tu choisis « Se connecter avec Google », la connexion sert <strong>uniquement à identifier ton compte</strong> dans le portail. Google transmet alors au portail, et seulement à lui, les informations de base de ton profil Google :</p>
-      <ul>
-        <li>ton nom ;</li>
-        <li>ton adresse e-mail ;</li>
-        <li>ta photo de profil.</li>
-      </ul>
-      <p>Ces informations servent à créer ou retrouver ton compte de Mon Stage en carte, sur ton appareil et, si le cloud Firebase est activé, dans ton espace privé de synchronisation. Le portail n'a accès ni à ton mot de passe Google, ni à ton Google Drive, ni à ton calendrier Google, ni à tes contacts. Tu peux aussi créer un compte avec ton adresse e-mail et un mot de passe, sans Google.</p>
-      <p><strong>Analyse automatique des mails de stage (optionnelle).</strong> Par défaut, le portail ne lit aucun de tes mails. Si tu actives toi-même l'option « Analyser mes mails de stage automatiquement » dans Mon suivi ou les Paramètres, Google te demande alors d'autoriser un accès à Gmail <strong>en lecture seule</strong> (gmail.readonly) : le portail peut uniquement lire tes mails récents liés aux stages pour les analyser sur ton appareil et mettre à jour ton suivi (statuts, rendez-vous, relances, refus, notes et contacts). Il ne peut ni envoyer, ni supprimer, ni modifier aucun mail. Le jeton d'accès Google reste en mémoire le temps de la session et n'est jamais enregistré ; seuls les résultats de l'analyse sont conservés sur ton appareil et, si le cloud est activé, synchronisés dans ton espace privé. Tu peux désactiver l'option et révoquer l'accès à tout moment dans les Paramètres du portail ou dans les autorisations de ton compte Google. Si tu branches ta propre clé d'intelligence artificielle, le texte des mails analysés est alors envoyé à ton fournisseur d'IA, comme pour les brouillons de mail ; sans clé, l'analyse se fait sur ton appareil.</p>
+      <h2>2. Connexion avec Google</h2>
+      <p>Si tu choisis « Se connecter avec Google », Google transmet à Mon Stage en carte, et seulement à lui, les informations de base de ton profil : <strong>ton nom, ton adresse e-mail et ta photo de profil</strong>. Elles servent uniquement à créer ou retrouver ton compte. Mon Stage en carte n'a accès ni à ton mot de passe Google, ni à ton Google Drive, ni à ton calendrier Google, ni à tes contacts. Tu peux aussi créer un compte avec ton adresse e-mail et un mot de passe, sans Google.</p>
 
-      <h2>3. Aucune donnée vendue ni partagée</h2>
-      <p>Aucune donnée personnelle n'est vendue, louée, partagée ou utilisée pour de la publicité. Il n'y a pas de suivi publicitaire dans le portail. Les autres utilisateurs ne voient jamais ton compte ni ton suivi : chaque compte est séparé, sur l'appareil de chacun et, si le cloud est activé, dans un espace Firebase privé réservé à ce compte.</p>
-      <p>Certains services externes ne reçoivent que le strict nécessaire à ce que tu leur demandes, au moment où tu l'utilises : le fond de carte, l'adresse que tu tapes pour les suggestions d'adresse, les coordonnées de départ et d'arrivée pour calculer un trajet réel, ton identité Google si tu te connectes avec Google, tes données de compte vers ton espace privé Firebase si la synchronisation cloud est activée, tes mails de stage en lecture seule si tu actives toi-même l'analyse automatique Gmail, et le texte à générer (ou le texte des mails analysés) si tu branches ta propre clé d'intelligence artificielle. Ces services appliquent leurs propres règles de confidentialité.</p>
+      <h2>3. Cloud Google / Firebase gratuit</h2>
+      <p>Ton compte est toujours sauvegardé <strong>sur ton appareil</strong>, dans ton navigateur, en secours et pour fonctionner sans réseau. Si tu te connectes, tes données sont aussi synchronisées dans le cloud gratuit Google Firebase, dans un espace privé réservé à ton compte : tu retrouves ainsi ton suivi, tes rendez-vous, tes échéances Moodle et tes réglages sur ton téléphone et ton PC. <strong>Chaque compte ne voit que ses propres données</strong> : aucun autre utilisateur ne voit ton compte ni ton suivi. Ta clé API d'IA personnelle et ton lien privé Moodle restent sur ton appareil et ne partent jamais dans le cloud.</p>
 
-      <h2>4. Durée de conservation et suppression de tes données</h2>
-      <p>Tes données sont conservées tant que tu utilises le portail. <strong>Après trois mois sans connexion, la copie locale du compte est supprimée automatiquement de l'appareil</strong> ; un avertissement s'affiche dans le portail dès 75 jours sans connexion, avec la date prévue, et une simple connexion avant l'échéance annule cette suppression locale. Si le cloud est activé, la copie synchronisée reste dans ton espace privé jusqu'à ce que tu supprimes ton compte depuis les Paramètres.</p>
-      <p>Tu peux supprimer ton compte et toutes ses données à tout moment, sans attendre ce délai, dans les Paramètres du portail (zone sensible, « Supprimer mon compte ») : la copie locale est effacée et, si tu es connecté au cloud, ta copie synchronisée Firebase est supprimée aussi. Effacer les données de navigation de ton navigateur ne supprime que la copie présente sur l'appareil. Pense à exporter ton suivi avant si tu veux le conserver.</p>
+      <h2>4. Moodle APRADIS</h2>
+      <p>Mon Stage en carte ne demande et ne stocke <strong>jamais ton mot de passe Moodle</strong> : tes identifiants APRADIS se saisissent uniquement sur le vrai Moodle. Pour retrouver tes échéances ici, tu colles ton <strong>lien personnel d'export iCal</strong> de ton calendrier Moodle, ou tu importes le <strong>fichier .ics</strong> téléchargé depuis Moodle. Ton lien privé reste sur ton appareil ; les cours, devoirs et échéances récupérés sont enregistrés <strong>dans ton compte seulement</strong>, synchronisés dans ton espace cloud privé comme le reste de ton suivi, et jamais partagés avec les autres comptes. Tu peux retirer Moodle à tout moment depuis la page Moodle.</p>
 
-      <h2>5. Tes droits (RGPD)</h2>
-      <p>Conformément au Règlement général sur la protection des données (RGPD), tu disposes d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de tes données personnelles. Tu exerces ces droits directement dans le portail, à tout moment, pour la copie locale comme pour la copie cloud privée :</p>
+      <h2>5. Analyse des mails de stage (optionnelle)</h2>
+      <p>Par défaut, Mon Stage en carte ne lit aucun de tes mails. L'analyse automatique ne démarre que si tu l'actives toi-même et que tu autorises, dans la fenêtre Google, un accès à Gmail <strong>en lecture seule</strong> : tes mails récents liés aux stages sont alors analysés pour mettre à jour ton suivi (statuts, rendez-vous, relances, refus, notes et contacts). Mon Stage en carte <strong>n'envoie, ne supprime et ne modifie jamais aucun mail</strong>. Le jeton d'accès Google reste en mémoire le temps de la session et n'est jamais enregistré ; seuls les résultats de l'analyse sont conservés dans ton compte. Tu peux désactiver l'option et révoquer l'accès à tout moment, dans les Paramètres ou dans les autorisations de ton compte Google.</p>
+
+      <h2>6. Import Excel</h2>
+      <p>Si tu importes ton tableau de suivi (.xlsx ou .csv), le fichier est analysé <strong>sur ton appareil</strong> : un résumé te montre ce qui va être ajouté ou mis à jour avant que quoi que ce soit soit appliqué, et tu peux annuler l'import. Seuls les résultats que tu confirmes entrent dans ton compte. Si tu as renseigné ta propre clé d'IA, elle peut être utilisée pour reconnaître les colonnes, et le contenu du tableau part alors chez ton fournisseur d'IA.</p>
+
+      <h2>7. Intelligence artificielle</h2>
+      <p>L'IA de Mon Stage en carte est <strong>gratuite par défaut, sans clé</strong> : l'assistant intégré et les brouillons de mail fonctionnent sans que tu aies à payer ni à t'inscrire ailleurs, et les actions dans le site (chercher, filtrer, ouvrir une fiche, changer un statut après ta confirmation, ajouter un rendez-vous, résumer ton suivi) sont traitées sur ton appareil, sans que la conversation soit enregistrée. Si tu le souhaites, tu peux brancher <strong>ta propre clé API</strong> (GPT-4o mini, Claude, Mistral, Gemini ou autre modèle) dans les Paramètres : ta clé reste sur ton appareil, et seuls les textes à traiter partent chez le fournisseur que tu as choisi. L'IA peut se tromper : <strong>relis toujours un mail généré par IA avant de l'envoyer</strong>, et vérifie les mises à jour automatiques de ton suivi.</p>
+
+      <h2>8. Aucune donnée vendue ni partagée, pas de publicité</h2>
+      <p>Aucune donnée personnelle n'est vendue, louée, partagée ou utilisée pour de la publicité, et il n'y a pas de suivi publicitaire dans Mon Stage en carte. Certains services externes ne reçoivent que le strict nécessaire à ce que tu leur demandes, au moment où tu l'utilises : le fond de carte, l'adresse que tu tapes pour les suggestions d'adresse, les coordonnées de départ et d'arrivée pour calculer un trajet, ton identité Google si tu te connectes avec Google, tes données de compte vers ton espace privé Firebase, tes mails de stage en lecture seule si tu actives toi-même l'analyse Gmail, ton lien iCal vers Moodle APRADIS si tu relies ton Moodle, et les textes à traiter si tu branches ta propre clé d'IA. Ces services appliquent leurs propres règles de confidentialité.</p>
+
+      <h2>9. Durée de conservation et suppression</h2>
+      <p>Tes données sont conservées tant que tu utilises Mon Stage en carte. <strong>Après trois mois sans connexion, la copie locale de ton compte est supprimée automatiquement de l'appareil</strong> ; un avertissement s'affiche dès 75 jours sans connexion, avec la date prévue, et une simple connexion avant l'échéance annule cette suppression et remet le compteur à zéro. La copie synchronisée dans le cloud reste dans ton espace privé jusqu'à ce que tu supprimes ton compte.</p>
+      <p>Tu peux supprimer ton compte et toutes ses données à tout moment, sans attendre ce délai, dans les Paramètres (zone sensible, « Supprimer mon compte ») : la copie locale est effacée et, si tu es connecté au cloud, ta copie synchronisée Firebase aussi. Pense à exporter ton suivi avant si tu veux le conserver.</p>
+
+      <h2>10. Tes droits (RGPD)</h2>
+      <p>Conformément au Règlement général sur la protection des données (RGPD), tu disposes d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de tes données personnelles. Tu exerces ces droits directement dans Mon Stage en carte, à tout moment :</p>
       <ul>
         <li>voir et corriger ton profil dans les Paramètres ;</li>
-        <li>exporter tes données (portabilité) depuis les sauvegardes des Paramètres ;</li>
+        <li>exporter tes données depuis les sauvegardes des Paramètres ;</li>
         <li>supprimer ton compte et ses données dans les Paramètres.</li>
       </ul>
-      <p>Tu peux aussi introduire une réclamation auprès de la CNIL (Commission nationale de l'informatique et des libertés) si tu estimes que tes droits ne sont pas respectés.</p>
+      <p>Tu peux aussi introduire une réclamation auprès de la CNIL si tu estimes que tes droits ne sont pas respectés.</p>
 
-      <h2>6. Assistant IA et intelligence artificielle</h2>
-      <p>Le portail intègre un assistant IA (bouton « ✨ Assistant IA »). Les actions qu'il fait dans le portail — chercher, filtrer, ouvrir une fiche, changer un statut après ta confirmation, ajouter un rendez-vous, préparer un brouillon, résumer ton suivi — sont traitées <strong>sur ton appareil</strong>, sans envoi extérieur, et la conversation n'est pas enregistrée.</p>
-      <p>Pour les questions générales, deux cas : sans clé, seul le texte de ta question est envoyé à l'IA gratuite en ligne pour obtenir la réponse ; avec ta clé personnelle (Paramètres → Intelligence artificielle), ton texte part chez le fournisseur que tu as choisi (OpenAI, Anthropic, Mistral, Gemini…). Ta clé reste sur ton appareil et ne part jamais dans le cloud. L'IA peut se tromper : relis toujours ses réponses et ses brouillons avant de les utiliser ou de les envoyer.</p>
-
-      <p>Si tu relies ton Moodle APRADIS, le portail ne demande et ne stocke <strong>jamais ton mot de passe Moodle</strong> : tu colles le lien privé d'export de ton calendrier Moodle, qui reste sur ton appareil comme ta clé IA. Les devoirs et échéances récupérés sont propres à ton compte et synchronisés dans ton espace cloud privé comme le reste de ton suivi.</p>
-
-      <h2>7. Sécurité</h2>
-      <p>Tes données étant stockées dans ton navigateur, leur sécurité dépend aussi de celle de ton appareil : protège-le par un code de verrouillage et ne partage pas ton compte. Le mot de passe d'un compte créé sur l'appareil n'est jamais conservé en clair.</p>
-
-      <h2>8. Contact</h2>
-      <p>Mon Stage en carte est édité par Marius Cavallié. Pour toute question sur ces règles de confidentialité ou sur tes données, tu peux le contacter via l'adresse e-mail indiquée sur l'écran de consentement Google de Mon Stage en carte. Pour voir, corriger, exporter ou supprimer tes données, les Paramètres du portail suffisent.</p>
-
-      <h2>9. Modification de ces règles</h2>
-      <p>Ces règles peuvent évoluer avec le portail. La version affichée sur cette page est celle qui s'applique, avec sa date de mise à jour en haut de la page.</p>
+      <h2>11. Sécurité, contact et modification de ces règles</h2>
+      <p>Tes données étant aussi stockées dans ton navigateur, leur sécurité dépend de celle de ton appareil : protège-le par un code de verrouillage et ne partage pas ton compte. Le mot de passe d'un compte créé sur l'appareil n'est jamais conservé en clair.</p>
+      <p>Mon Stage en carte est édité par Marius Cavallié. Pour toute question sur ces règles ou sur tes données, tu peux le contacter via l'adresse e-mail indiquée sur l'écran de consentement Google de Mon Stage en carte ; pour voir, corriger, exporter ou supprimer tes données, les Paramètres suffisent. Ces règles peuvent évoluer avec Mon Stage en carte : la version affichée sur cette page, avec sa date de mise à jour en haut, est celle qui s'applique.</p>
 
       <p class="privacy-back"><a class="btn" id="privacyBackLink" href="#accueil">← Retour à l'accueil</a></p>
     </article>
@@ -2015,14 +2042,38 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
     <div class="landing-simple">
       <h1 class="font-display landing-title">Mon Stage <span>en carte</span></h1>
       <div class="landing-entries">
-        <button type="button" class="landing-entry landing-entry-portal" id="landingLoginBtn">
-          <span class="landing-entry-icon" aria-hidden="true">🗺️</span>
-          <span class="landing-entry-text">
-            <strong>Mon Stage en carte</strong>
-            <small id="landingLoginSub">Se connecter pour entrer · carte et suivi de candidatures</small>
-          </span>
-          <span class="landing-entry-chev" aria-hidden="true">›</span>
-        </button>
+        <div class="landing-entry landing-entry-portal" id="landingPortalEntry">
+          <button type="button" class="landing-entry-main" id="landingLoginBtn">
+            <span class="landing-entry-icon" aria-hidden="true">🗺️</span>
+            <span class="landing-entry-text">
+              <strong>Mon Stage en carte</strong>
+              <small id="landingLoginSub">Se connecter pour entrer · carte et suivi de candidatures</small>
+            </span>
+            <span class="landing-entry-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="landing-entry-extra">
+            <div class="landing-actions">
+              <div class="landing-google">
+                <button type="button" class="g-btn" id="landingGoogleBtn">
+                  <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+                  Se connecter avec Google
+                </button>
+                <div id="landingGoogleBtnBox" class="hidden"></div>
+              </div>
+            </div>
+            <div class="google-msg hidden" id="landingGoogleMsg" role="alert"></div>
+            <p class="landing-hello hidden" id="landingHello"></p>
+            <p class="landing-counts" aria-label="Nombre d'établissements par secteur">
+              <span><b id="landingCountTotal">–</b> établissements au total</span>
+              <span aria-hidden="true">·</span>
+              <span><i class="landing-count-dot" style="background:#7c3aed"></i><b id="landingCountHandicap">–</b> Handicap</span>
+              <span aria-hidden="true">·</span>
+              <span><i class="landing-count-dot" style="background:#dc2626"></i><b id="landingCountEnfance">–</b> Protection de l'enfance</span>
+              <span aria-hidden="true">·</span>
+              <span><i class="landing-count-dot" style="background:#64748b"></i><b id="landingCountAutres">–</b> Autres secteurs</span>
+            </p>
+          </div>
+        </div>
         <button type="button" class="landing-entry landing-entry-moodle" id="landingMoodleBtn">
           <span class="landing-entry-icon" aria-hidden="true">🎓</span>
           <span class="landing-entry-text">
@@ -2032,26 +2083,6 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
           <span class="landing-entry-chev" aria-hidden="true">›</span>
         </button>
       </div>
-      <div class="landing-actions">
-        <div class="landing-google">
-          <button type="button" class="g-btn" id="landingGoogleBtn">
-            <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
-            Se connecter avec Google
-          </button>
-          <div id="landingGoogleBtnBox" class="hidden"></div>
-        </div>
-      </div>
-      <div class="google-msg hidden" id="landingGoogleMsg" role="alert"></div>
-      <p class="landing-hello hidden" id="landingHello"></p>
-      <p class="landing-counts" aria-label="Nombre d'établissements par secteur">
-        <span><b id="landingCountTotal">–</b> établissements au total</span>
-        <span aria-hidden="true">·</span>
-        <span><i class="landing-count-dot" style="background:#7c3aed"></i><b id="landingCountHandicap">–</b> Handicap</span>
-        <span aria-hidden="true">·</span>
-        <span><i class="landing-count-dot" style="background:#dc2626"></i><b id="landingCountEnfance">–</b> Protection de l'enfance</span>
-        <span aria-hidden="true">·</span>
-        <span><i class="landing-count-dot" style="background:#64748b"></i><b id="landingCountAutres">–</b> Autres secteurs</span>
-      </p>
     </div>
 
     <p class="landing-privacy"><a href="#confidentialite">Règles de confidentialité de Mon Stage en carte</a></p>
@@ -2094,7 +2125,7 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
           <input id="loginPass" type="password" autocomplete="current-password" required placeholder="Ton mot de passe">
         </div>
         <div class="forgot-row"><button type="button" class="linklike" id="forgotBtn">Mot de passe oublié ?</button></div>
-        <button class="btn btn-primary" type="submit">Entrer dans le portail</button>
+        <button class="btn btn-primary" type="submit">Entrer dans Mon Stage en carte</button>
       </form>
 
       <form id="registerForm" class="hidden" autocomplete="on">
@@ -2152,7 +2183,7 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
   <div class="moodle-wrap">
     <div class="moodle-topbar">
       <button type="button" class="btn" id="moodleBackHome">← Accueil</button>
-      <button type="button" class="btn" id="moodleBackPortal">Entrer dans le portail →</button>
+      <button type="button" class="btn" id="moodleBackPortal">Entrer dans Mon Stage en carte →</button>
     </div>
     <div class="moodle-hero">
       <h1 class="font-display">🎓 Moodle <span>APRADIS</span></h1>
@@ -2469,9 +2500,9 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
         <details class="more">
           <summary>En savoir plus</summary>
           <div class="more-body">
-            <p>Connexion par compte Google ou par compte e-mail : dans les deux cas, le suivi, les favoris, les notes, les rendez-vous et les réglages sont sauvegardés dans le navigateur de cet appareil et, si le cloud Firebase est activé, synchronisés dans ton espace privé, réservé à ton compte par les règles de sécurité Firestore. Aucune donnée n'est vendue, partagée ou utilisée pour de la publicité. Les services externes ne reçoivent que ce que tu leur demandes : l'adresse tapée pour les suggestions (Base Adresse Nationale), les coordonnées pour le trajet réel, les tuiles du fond de carte, ton identité Google si tu te connectes avec Google, tes mails de stage en lecture seule si tu actives toi-même l'analyse automatique Gmail (rien n'est lu sans ton autorisation, accès révocable), et le texte à générer — ou le texte des mails analysés — si tu branches ta propre clé IA.</p>
+            <p>Connexion par compte Google ou par compte e-mail : dans les deux cas, le suivi, les favoris, les notes, les rendez-vous et les réglages sont sauvegardés dans le navigateur de cet appareil et, si le cloud Firebase est activé, synchronisés dans ton espace privé, réservé à ton compte par les règles de sécurité Firestore. Aucune donnée n'est vendue, partagée ou utilisée pour de la publicité. Les services externes ne reçoivent que ce que tu leur demandes : l'adresse tapée pour les suggestions (Base Adresse Nationale), les coordonnées pour le trajet réel, les tuiles du fond de carte, ton identité Google si tu te connectes avec Google, tes mails de stage en lecture seule si tu actives toi-même l'analyse automatique Gmail (rien n'est lu sans ton autorisation, accès révocable), et le texte à générer — ou le texte des mails analysés — si tu branches ta propre clé IA (gratuite par défaut, sans clé). Si tu relies ton Moodle APRADIS, aucun mot de passe Moodle n'est demandé ni stocké : tu colles ton lien personnel d'export iCal ou tu importes ton fichier .ics, le lien privé reste sur cet appareil, et tes cours, devoirs et échéances sont enregistrés dans ton compte seulement. Un import Excel est analysé sur cet appareil, avec un résumé à confirmer avant application.</p>
             <p>Droit d'accès, de rectification et de suppression : à tout moment, depuis ce compte — modifie ton profil ci-dessus, exporte tes données dans « Sauvegardes », ou supprime ton compte dans la zone sensible en bas des Paramètres.</p>
-            <p>Suppression locale après trois mois sans connexion : l'avertissement s'affiche dans le portail dès 75 jours sans connexion, avec la date de suppression prévue, pour te laisser le temps d'exporter tes données ou de te reconnecter. Si le cloud est activé, ta copie synchronisée reste disponible à la reconnexion et n'est supprimée que si tu supprimes ton compte.</p>
+            <p>Suppression locale après trois mois sans connexion : l'avertissement s'affiche dans Mon Stage en carte dès 75 jours sans connexion, avec la date de suppression prévue, pour te laisser le temps d'exporter tes données ou de te reconnecter. Si le cloud est activé, ta copie synchronisée reste disponible à la reconnexion et n'est supprimée que si tu supprimes ton compte.</p>
             <p id="privacyDates"></p>
           </div>
         </details>
@@ -2930,7 +2961,7 @@ service cloud.firestore {
 <div class="modal-back hidden" id="patchModal" role="dialog" aria-modal="true" aria-labelledby="patchTitle">
   <div class="modal-card patch-card">
     <button type="button" class="icon-btn modal-close" id="patchCloseBtn" aria-label="Fermer les nouveautés">✕</button>
-    <p style="font-weight:800;color:var(--accent);margin:.2rem 0">✨ Mise à jour du portail · <span id="patchDate"></span></p>
+    <p style="font-weight:800;color:var(--accent);margin:.2rem 0">✨ Mise à jour de Mon Stage en carte · <span id="patchDate"></span></p>
     <h2 class="font-display" id="patchTitle" style="margin-right:2.2rem"></h2>
     <ul id="patchList"></ul>
     <div class="row-btns" style="justify-content:flex-start">
@@ -5680,9 +5711,9 @@ function renderLanding() {
   var hello = $("landingHello");
   if (acc) {
     var first = acc.name ? String(acc.name).trim().split(/\s+/)[0] : "";
-    hello.textContent = "Bon retour" + (first ? ", " + first : "") + " 👋 Tu es déjà connecté sur cet appareil : touche « Entrer dans le portail ».";
+    hello.textContent = "Bon retour" + (first ? ", " + first : "") + " 👋 Tu es déjà connecté sur cet appareil : touche « Mon Stage en carte » pour entrer.";
     hello.classList.remove("hidden");
-    $("landingLoginSub").textContent = "Entrer dans le portail · carte et suivi de candidatures";
+    $("landingLoginSub").textContent = "Entrer dans Mon Stage en carte · carte et suivi de candidatures";
   } else {
     hello.textContent = "";
     hello.classList.add("hidden");
@@ -5735,6 +5766,13 @@ document.querySelectorAll(".landing-card[data-go]").forEach(function (card) {
   card.addEventListener("click", function () { goToPage(card.getAttribute("data-go")); });
 });
 $("landingLoginBtn").addEventListener("click", function () { goToPage("carte"); });
+/* Tout l'encart « Mon Stage en carte » est cliquable pour entrer,
+   sauf le bouton Google (et son message), cliquable séparément
+   sans déclencher l'entrée. */
+$("landingPortalEntry").addEventListener("click", function (ev) {
+  if (ev.target.closest("#landingLoginBtn, .landing-google, #landingGoogleMsg")) return;
+  goToPage("carte");
+});
 $("landingMoodleBtn").addEventListener("click", function () { openMoodlePage(); });
 /* Page Moodle dédiée : accessible depuis l'accueil, sous l'accès
    au portail. Connecté, elle montre devoirs et connexion Moodle ;
@@ -6738,7 +6776,7 @@ document.addEventListener("keydown", function (ev) {
    l'autorisation Google de l'utilisateur (lecture seule) quand
    il l'active ; la synchronisation Google Agenda est remplacée
    par l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-mon-stage-en-carte";
+var PORTAL_VERSION = "2026-12-11-accueil-google-compteurs-confidentialite";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -10349,6 +10387,12 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Google et compteurs dans l'encart, confidentialité à jour",
+    changes: [
+      "Sur l'accueil, le bouton « Se connecter avec Google » et les compteurs établissements (total, Handicap, Protection de l'enfance, Autres secteurs, en petits chiffres) sont maintenant à l'intérieur de l'encart « Mon Stage en carte ». L'encart reste cliquable pour entrer, et le bouton Google reste cliquable séparément, sans déclencher l'entrée.",
+      "L'encart « Accéder à Moodle APRADIS », juste en dessous, est adapté à la grandeur de l'encart « Mon Stage en carte » : même taille, même style liquid glass.",
+      "Les règles de confidentialité portent le nouveau nom « Mon Stage en carte » à la place de « portail » et sont mises à jour simplement : Moodle APRADIS par lien iCal personnel ou fichier .ics, aucun mot de passe Moodle demandé ni stocké, échéances dans ton compte seulement ; connexion Google (nom, e-mail, photo) ; cloud Google/Firebase gratuit, chaque compte ne voit que ses données ; mails de stage seulement après ton autorisation Gmail en lecture, révocable, aucun mail envoyé ; import Excel ; IA gratuite par défaut, clé personnelle optionnelle, mails générés à relire ; suppression après trois mois sans connexion avec avertissement ; droits RGPD ; aucune donnée vendue ni partagée, pas de publicité."
+    ] },
   { date: "2026-12-11", title: "Accueil allégé : les deux accès en grand",
     changes: [
       "Le gros bloc de présentation en haut de l'accueil est enlevé : il ne reste qu'un petit titre simple, « Mon Stage en carte ».",
@@ -10565,19 +10609,19 @@ function renderTerms() {
   var articles = [
     ["1. Objet", "Mon Stage en carte aide les personnes en formation sociale et médico-sociale à chercher un stage dans les Hauts-de-France. Il réunit une carte interactive des établissements sociaux et médico-sociaux de la région (source : Annuaire de l'action sociale et FINESS) et un suivi de candidature personnel."],
     ["2. Fonctionnement au quotidien", "La carte et la liste montrent les mêmes établissements, filtrables par secteur, département, type et statut. Chaque fiche donne les coordonnées, le trajet depuis ton point de départ et tes actions de suivi : appeler, écrire, mettre un statut, un favori, une priorité, une note ou un rendez-vous."],
-    ["3. Comptes, connexion Google et cloud", "Le portail est multi-utilisateurs : chacun crée son compte, par la connexion Google ou par un compte e-mail. Les données sont toujours sauvegardées dans le navigateur de l'appareil. Si la synchronisation cloud Google Firebase est activée dans cette version, elles sont aussi synchronisées dans l'espace privé du compte pour être retrouvées sur ses différents appareils, avec une fusion qui garde les informations des deux côtés. Chaque compte ne peut accéder qu'à ses propres données. Sans cloud configuré, tout reste uniquement sur l'appareil, avec export puis import du suivi en secours."],
-    ["4. Suivi de candidature", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Tu peux aussi importer ton tableau de suivi Excel ou CSV : l'analyse se fait sur l'appareil (ou avec ta propre clé d'IA si tu en as renseigné une), un résumé est montré avant application, et l'import peut être annulé. Ces données sont privées : aucun autre compte ne les voit, rien n'est partagé entre comptes, et la copie cloud éventuelle est réservée au compte par les règles de sécurité Firebase. Si tu actives l'analyse automatique de tes mails de stage, le portail lit en lecture seule, après ton autorisation Google explicite, tes mails récents liés aux stages pour mettre à jour ce suivi (statuts, rendez-vous, relances, refus, notes et contacts), avec pop-up, historique et annulation possible ; il n'envoie jamais de mail et l'accès est révocable à tout moment. Sans cette autorisation, aucun mail n'est lu et l'import manuel d'un mail reste possible."],
-    ["5. Assistant IA et mails générés par IA", "Le portail intègre un assistant IA qui peut agir dans le portail (recherche, filtres, fiches, statuts et rendez-vous après ta confirmation, brouillons, résumé du suivi) sur ton appareil, et répondre à des questions générales via l'IA gratuite en ligne sans clé ou via ta propre clé d'IA externe si tu en enregistres une. Le portail peut aussi générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie. De même, l'analyse automatique des mails peut se tromper d'établissement ou de statut : vérifie les mises à jour dans Mon suivi, où chacune peut être annulée."],
-    ["6. Rappels automatiques", "En mode automatique, le portail affiche des rappels quand une candidature reste sans réponse depuis quatorze jours. Ces rappels sont des aides-mémoire : ils ne contactent jamais un établissement à ta place."],
-    ["7. Invitation et QR code", "Tu peux inviter un ami avec un lien ou un QR code qui ouvrent directement ce portail, sur sa page de connexion. L'ami crée son propre compte : tes données et les siennes restent totalement séparées."],
-    ["8. Exactitude et responsabilités", "Les informations d'établissements viennent de l'Annuaire de l'action sociale et de FINESS : données à titre indicatif, elles peuvent contenir des erreurs ou des retards de mise à jour. Vérifie les coordonnées auprès de l'établissement. Le portail ne garantit pas l'obtention d'un stage ; chaque utilisateur reste responsable de ses candidatures."],
-    ["9. Données personnelles et RGPD", "Les données de chaque compte (profil, suivi, favoris, notes, rendez-vous, réglages) servent uniquement au fonctionnement du portail : sauvegarde sur l'appareil et, si le cloud Firebase est activé, synchronisation dans l'espace privé du compte. La clé API d'IA personnelle ne part jamais dans le cloud. Tu as un droit d'accès, de rectification et de suppression de tes données personnelles, à tout moment, depuis les Paramètres."],
-    ["10. Sauvegardes et synchronisation", "Le portail sauvegarde automatiquement les données de chaque compte sur l'appareil (au plus une fois par jour), à la demande, et avant chaque restauration ou fusion cloud importante. Ces sauvegardes locales sont privées et propres au compte. La synchronisation cloud, quand elle est activée, envoie les modifications vers l'espace privé du compte et fusionne proprement les données des différents appareils pour ne rien perdre."],
-    ["11. Suppression locale après trois mois", "Sans connexion pendant trois mois, la copie locale des données du compte est supprimée automatiquement de l'appareil. Un avertissement s'affiche dans le portail dès 75 jours sans connexion, avec la date prévue. Une simple connexion avant la date limite annule la suppression locale et la repousse de trois mois. Si le cloud est activé, la copie synchronisée reste disponible à la reconnexion et n'est supprimée que lors de la suppression du compte."],
-    ["12. Utilisation responsable", "Le portail s'utilise de façon personnelle et respectueuse : pas d'envois massifs ou répétés aux établissements, pas de messages abusifs, pas d'utilisation pour un autre but que la recherche de stage, et pas de copie massive des données du portail."],
+    ["3. Comptes, connexion Google et cloud", "Mon Stage en carte est multi-utilisateurs : chacun crée son compte, par la connexion Google ou par un compte e-mail. Les données sont toujours sauvegardées dans le navigateur de l'appareil. Si la synchronisation cloud Google Firebase est activée dans cette version, elles sont aussi synchronisées dans l'espace privé du compte pour être retrouvées sur ses différents appareils, avec une fusion qui garde les informations des deux côtés. Chaque compte ne peut accéder qu'à ses propres données. Sans cloud configuré, tout reste uniquement sur l'appareil, avec export puis import du suivi en secours."],
+    ["4. Suivi de candidature et Moodle APRADIS", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Tu peux aussi importer ton tableau de suivi Excel ou CSV : l'analyse se fait sur l'appareil (ou avec ta propre clé d'IA si tu en as renseigné une), un résumé est montré avant application, et l'import peut être annulé. Ces données sont privées : aucun autre compte ne les voit, rien n'est partagé entre comptes, et la copie cloud éventuelle est réservée au compte par les règles de sécurité Firebase. Si tu relies ton Moodle APRADIS, aucun mot de passe Moodle n'est demandé ni stocké : tu colles ton lien personnel d'export iCal ou tu importes ton fichier .ics, le lien privé reste sur ton appareil, et tes cours, devoirs et échéances sont enregistrés dans ton compte seulement. Si tu actives l'analyse automatique de tes mails de stage, Mon Stage en carte lit en lecture seule, après ton autorisation Google explicite, tes mails récents liés aux stages pour mettre à jour ce suivi (statuts, rendez-vous, relances, refus, notes et contacts), avec pop-up, historique et annulation possible ; il n'envoie jamais de mail et l'accès est révocable à tout moment. Sans cette autorisation, aucun mail n'est lu et l'import manuel d'un mail reste possible."],
+    ["5. Assistant IA et mails générés par IA", "Mon Stage en carte intègre un assistant IA, gratuit par défaut et sans clé, qui peut agir dans le site (recherche, filtres, fiches, statuts et rendez-vous après ta confirmation, brouillons, résumé du suivi) sur ton appareil, et répondre à des questions générales via l'IA gratuite en ligne sans clé ou via ta propre clé d'IA externe si tu en enregistres une. Mon Stage en carte peut aussi générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé personnelle optionnelle). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie. De même, l'analyse automatique des mails peut se tromper d'établissement ou de statut : vérifie les mises à jour dans Mon suivi, où chacune peut être annulée."],
+    ["6. Rappels automatiques", "En mode automatique, Mon Stage en carte affiche des rappels quand une candidature reste sans réponse depuis quatorze jours. Ces rappels sont des aides-mémoire : ils ne contactent jamais un établissement à ta place."],
+    ["7. Invitation et QR code", "Tu peux inviter un ami avec un lien ou un QR code qui ouvrent directement Mon Stage en carte, sur sa page de connexion. L'ami crée son propre compte : tes données et les siennes restent totalement séparées."],
+    ["8. Exactitude et responsabilités", "Les informations d'établissements viennent de l'Annuaire de l'action sociale et de FINESS : données à titre indicatif, elles peuvent contenir des erreurs ou des retards de mise à jour. Vérifie les coordonnées auprès de l'établissement. Mon Stage en carte ne garantit pas l'obtention d'un stage ; chaque utilisateur reste responsable de ses candidatures."],
+    ["9. Données personnelles et RGPD", "Les données de chaque compte (profil, suivi, favoris, notes, rendez-vous, réglages) servent uniquement au fonctionnement de Mon Stage en carte : sauvegarde sur l'appareil et, si le cloud Firebase est activé, synchronisation dans l'espace privé du compte. La clé API d'IA personnelle ne part jamais dans le cloud. Tu as un droit d'accès, de rectification et de suppression de tes données personnelles, à tout moment, depuis les Paramètres."],
+    ["10. Sauvegardes et synchronisation", "Mon Stage en carte sauvegarde automatiquement les données de chaque compte sur l'appareil (au plus une fois par jour), à la demande, et avant chaque restauration ou fusion cloud importante. Ces sauvegardes locales sont privées et propres au compte. La synchronisation cloud, quand elle est activée, envoie les modifications vers l'espace privé du compte et fusionne proprement les données des différents appareils pour ne rien perdre."],
+    ["11. Suppression locale après trois mois", "Sans connexion pendant trois mois, la copie locale des données du compte est supprimée automatiquement de l'appareil. Un avertissement s'affiche dans Mon Stage en carte dès 75 jours sans connexion, avec la date prévue. Une simple connexion avant la date limite annule la suppression locale et la repousse de trois mois. Si le cloud est activé, la copie synchronisée reste disponible à la reconnexion et n'est supprimée que lors de la suppression du compte."],
+    ["12. Utilisation responsable", "Mon Stage en carte s'utilise de façon personnelle et respectueuse : pas d'envois massifs ou répétés aux établissements, pas de messages abusifs, pas d'utilisation pour un autre but que la recherche de stage, et pas de copie massive des données de Mon Stage en carte."],
     ["13. Modification ou suppression du compte", "Tu peux modifier ton profil à tout moment dans les Paramètres. La copie locale est supprimée automatiquement après trois mois sans connexion (voir le point 11) ; tu peux aussi supprimer ton compte à tout moment, sans attendre ce délai, dans la zone sensible des Paramètres, ce qui efface la copie locale et, si tu es connecté au cloud, la copie synchronisée."],
-    ["14. Contact pour tes droits RGPD", "Les Paramètres du portail permettent déjà de voir, corriger, exporter et supprimer tes données, sur ton appareil comme dans ton espace cloud privé."],
-    ["15. Modification des conditions", "Ces conditions peuvent évoluer. La version affichée dans le portail est celle qui s'applique."]
+    ["14. Contact pour tes droits RGPD", "Les Paramètres de Mon Stage en carte permettent déjà de voir, corriger, exporter et supprimer tes données, sur ton appareil comme dans ton espace cloud privé."],
+    ["15. Modification des conditions", "Ces conditions peuvent évoluer. La version affichée dans Mon Stage en carte est celle qui s'applique."]
   ];
   box.innerHTML = articles.map(function (a) {
     return "<h4>" + esc(a[0]) + ".</h4><p>" + esc(a[1]) + "</p>";
