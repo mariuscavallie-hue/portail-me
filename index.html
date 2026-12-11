@@ -95,7 +95,7 @@ window.onGoogleLibraryLoad = function () {
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="icon" href="data:,">
 <title>Mon Stage en carte — Établissements sociaux et médico-sociaux des Hauts-de-France</title>
-<meta name="description" content="Carte interactive des établissements sociaux et médico-sociaux des Hauts-de-France : handicap, protection de l'enfance et autres secteurs. Suivi de candidatures par compte, synchronisable entre appareils via le cloud Google Firebase quand il est configuré, avec sauvegarde locale en secours.">
+<meta name="description" content="Pour toutes les personnes du domaine social et médico-social : carte interactive des établissements sociaux et médico-sociaux des Hauts-de-France, handicap, protection de l'enfance et autres secteurs. Suivi de candidatures par compte, synchronisable entre appareils via le cloud Google Firebase quand il est configuré, avec sauvegarde locale en secours.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
@@ -1981,7 +1981,7 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
       <p class="privacy-date">Mon Stage en carte — Hauts-de-France</p>
       <h1 class="font-display">Règles de confidentialité</h1>
       <p class="privacy-date">Dernière mise à jour : 11 décembre 2026</p>
-      <p>Mon Stage en carte aide les personnes en formation sociale et médico-sociale à chercher un stage dans les Hauts-de-France : carte des établissements, fiches détaillées, suivi de candidatures personnel et accès à Moodle APRADIS. Cette page explique simplement quelles données personnelles le site utilise, où elles sont conservées et quels sont tes droits. Elle est accessible à tout le monde, sans connexion.</p>
+      <p>Mon Stage en carte aide tous les étudiants en formation du social et du médico-social (par exemple moniteur-éducateur, TISF, ES — éducateur spécialisé, etc.) à chercher un stage dans les Hauts-de-France : carte des établissements, fiches détaillées, suivi de candidatures personnel et accès à Moodle APRADIS. Cette page explique simplement quelles données personnelles le site utilise, où elles sont conservées et quels sont tes droits. Elle est accessible à tout le monde, sans connexion.</p>
 
       <h2>1. Les données de ton compte</h2>
       <p>Mon Stage en carte conserve uniquement ce que tu saisis ou génères dans ton compte :</p>
@@ -2047,7 +2047,7 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
             <span class="landing-entry-icon" aria-hidden="true">🗺️</span>
             <span class="landing-entry-text">
               <strong>Mon Stage en carte</strong>
-              <small id="landingLoginSub">Se connecter pour entrer · carte et suivi de candidatures</small>
+              <small id="landingLoginSub">Pour tout le social et le médico-social · carte et suivi de candidatures</small>
             </span>
             <span class="landing-entry-chev" aria-hidden="true">›</span>
           </button>
@@ -2093,7 +2093,7 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
 <div id="authScreen" class="hidden">
   <div class="auth-hero">
     <h1 class="font-display">Mon Stage <span>en carte</span></h1>
-    <p>La carte des établissements sociaux et médico-sociaux des Hauts-de-France, pour trouver ton stage de moniteur-éducateur.</p>
+    <p>La carte des établissements sociaux et médico-sociaux des Hauts-de-France, pour trouver ton stage dans le social et le médico-social.</p>
     <div class="auth-stats" id="authStats"></div>
   </div>
   <div class="auth-wrap">
@@ -2474,7 +2474,7 @@ details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var
             <div class="field"><label for="profName">Nom affiché</label><input id="profName" type="text" autocomplete="name"></div>
             <div class="field"><label for="profEmail">Adresse mail du compte (non modifiable)</label><input id="profEmail" type="email" disabled></div>
             <div class="field"><label for="profPhone">Téléphone (pour tes mails de candidature)</label><input id="profPhone" type="tel" autocomplete="tel" placeholder="06 00 00 00 00"></div>
-            <div class="field"><label for="profFormation">Ta formation (pour tes mails de candidature)</label><input id="profFormation" type="text" placeholder="Ex. : 1re année de moniteur-éducateur à l'APRADIS d'Amiens"></div>
+            <div class="field"><label for="profFormation">Ta formation (pour tes mails de candidature)</label><input id="profFormation" type="text" placeholder="Ex. : 1re année de formation sociale ou médico-sociale"></div>
           </div>
           <button class="btn" type="submit">Enregistrer mon profil</button>
         </form>
@@ -3226,7 +3226,7 @@ function buildSiteSource() {
     var el = q(sel); if (el) el.textContent = "–";
   });
   var lhello = q("#landingHello"); if (lhello) { lhello.textContent = ""; lhello.classList.add("hidden"); }
-  var llogin = q("#landingLoginSub"); if (llogin) llogin.textContent = "Se connecter pour entrer · carte et suivi de candidatures";
+  var llogin = q("#landingLoginSub"); if (llogin) llogin.textContent = "Pour tout le social et le médico-social · carte et suivi de candidatures";
   var lgbox = q("#landingGoogleBtnBox"); if (lgbox) { lgbox.innerHTML = ""; lgbox.classList.add("hidden"); }
   var lgbtn = q("#landingGoogleBtn"); if (lgbtn) lgbtn.classList.remove("hidden");
   var lgmsg = q("#landingGoogleMsg"); if (lgmsg) { lgmsg.classList.add("hidden"); lgmsg.textContent = ""; }
@@ -4914,7 +4914,7 @@ function mailTemplate(e) {
     "",
     "Madame, Monsieur,",
     "",
-    "Je m'appelle " + (me ? me.name : "") + (me && me.formation ? ", " + me.formation : ", en formation de moniteur-éducateur") + ".",
+    "Je m'appelle " + (me ? me.name : "") + (me && me.formation ? ", " + me.formation : ", en formation dans le social et le médico-social") + ".",
     "Je me permets de vous contacter car je recherche un stage pratique, et votre établissement (" + e.category.toLowerCase() + ", secteur " + UNIVERS_LABEL[e.univers].toLowerCase() + ") correspond au domaine dans lequel je souhaite me former : " + mailDomain(e) + ".",
     ""
   ];
@@ -5307,7 +5307,7 @@ function generateMail(e) {
   btn.disabled = true; btn.textContent = "Génération en cours…";
   var cal = calendarLines();
   var prompt = "Rédige un mail de candidature de stage en français, poli et professionnel, prêt à envoyer.\n" +
-    "Expéditeur : " + me.name + (me.formation ? ", " + me.formation : ", en formation de moniteur-éducateur") +
+    "Expéditeur : " + me.name + (me.formation ? ", " + me.formation : ", en formation dans le social et le médico-social") +
     (me.phone ? ", téléphone " + me.phone : "") + ", mail " + me.email + ".\n" +
     "Établissement : " + e.name + " (" + e.category + ", secteur " + UNIVERS_LABEL[e.univers] +
     (effGestionnaire(e) ? ", association gestionnaire " + effGestionnaire(e) : "") + ", " + addrOf(e) + ").\n" +
@@ -5713,11 +5713,11 @@ function renderLanding() {
     var first = acc.name ? String(acc.name).trim().split(/\s+/)[0] : "";
     hello.textContent = "Bon retour" + (first ? ", " + first : "") + " 👋 Tu es déjà connecté sur cet appareil : touche « Mon Stage en carte » pour entrer.";
     hello.classList.remove("hidden");
-    $("landingLoginSub").textContent = "Entrer dans Mon Stage en carte · carte et suivi de candidatures";
+    $("landingLoginSub").textContent = "Pour tout le social et le médico-social · entrer dans Mon Stage en carte";
   } else {
     hello.textContent = "";
     hello.classList.add("hidden");
-    $("landingLoginSub").textContent = "Se connecter pour entrer · carte et suivi de candidatures";
+    $("landingLoginSub").textContent = "Pour tout le social et le médico-social · carte et suivi de candidatures";
   }
 }
 function showLanding() {
@@ -7066,7 +7066,7 @@ function relanceMailto(e, since) {
   var body = [
     "Madame, Monsieur,", "",
     "Je me permets de revenir vers vous au sujet de ma demande de stage envoyée le " + fmtDateFr(since) + ", pour laquelle je n'ai pas encore eu de retour.",
-    "Je suis " + (me && me.formation ? me.formation : "en formation de moniteur-éducateur") + " et je recherche un stage pratique ; votre établissement (" + e.category.toLowerCase() + ") m'intéresse tout particulièrement.",
+    "Je suis " + (me && me.formation ? me.formation : "en formation dans le social et le médico-social") + " et je recherche un stage pratique ; votre établissement (" + e.category.toLowerCase() + ") m'intéresse tout particulièrement.",
     "Je reste à votre disposition et je vous transmets mon CV, ma lettre de motivation et le calendrier détaillé du stage, ou pour convenir d'un rendez-vous.",
     "Je vous remercie par avance pour votre réponse.", "",
     "Cordialement,", me ? me.name : "",
@@ -8543,7 +8543,7 @@ function analyzeMailLocal(mail) {
 function mailAiEnrich(analyses) {
   if (!me || !me.ai || !me.ai.key || !analyses.length) return Promise.resolve(false);
   var batch = analyses.slice(0, 12);
-  var prompt = "Tu analyses des mails liés à une recherche de stage de moniteur-éducateur. " +
+  var prompt = "Tu analyses des mails liés à une recherche de stage dans le social et le médico-social. " +
     "Pour chaque mail, réponds UNIQUEMENT avec un tableau JSON, sans texte autour, au format " +
     "[{\"id\":\"...\",\"status\":\"envoye|contacte|semi_positif|entretien|refuse|confirme|null\"," +
     "\"rdvDate\":\"AAAA-MM-JJ ou null\",\"rdvStart\":\"HH:MM ou null\",\"rdvEnd\":\"HH:MM ou null\"," +
@@ -9905,7 +9905,7 @@ function excelAiEnrich(entries) {
       rendezVous: e.rdv ? new Date(e.rdv.ts).toISOString().slice(0, 16) : "",
       refus: e.refus ? "oui" : "", relance: e.relance ? new Date(e.relance.ts).toISOString().slice(0, 10) : "" };
   });
-  var prompt = "Tu aides à importer un tableau de suivi de candidatures de stage (moniteur-éducateur) " +
+  var prompt = "Tu aides à importer un tableau de suivi de candidatures de stage (social et médico-social) " +
     "dans un portail. Voici les lignes déjà extraites du fichier, en JSON :\n" + JSON.stringify(payload) +
     "\nRéponds UNIQUEMENT avec un tableau JSON de même longueur, un objet par ligne, avec les champs : " +
     "\"nom\", \"ville\", \"codePostal\", \"statut\" (une seule de ces valeurs : a_contacter, envoye, contacte, " +
@@ -10387,6 +10387,11 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Pour tout le social et le médico-social",
+    changes: [
+      "Mon Stage en carte n'est pas que pour les moniteurs-éducateurs : le site aide tous les étudiants en formation du social et du médico-social (par exemple moniteur-éducateur, TISF, ES — éducateur spécialisé, etc.) à trouver un stage. L'accueil, la présentation, les règles de confidentialité et les conditions générales le disent maintenant simplement.",
+      "Les mails de candidature générés utilisent ta formation renseignée dans ton profil ; si tu ne l'as pas renseignée, ils parlent d'une formation dans le social et le médico-social. Tout le reste ne change pas : nom du site, bouton Google et compteurs dans l'encart, encart Moodle de la même grandeur, comptes et données."
+    ] },
   { date: "2026-12-11", title: "Google et compteurs dans l'encart, confidentialité à jour",
     changes: [
       "Sur l'accueil, le bouton « Se connecter avec Google » et les compteurs établissements (total, Handicap, Protection de l'enfance, Autres secteurs, en petits chiffres) sont maintenant à l'intérieur de l'encart « Mon Stage en carte ». L'encart reste cliquable pour entrer, et le bouton Google reste cliquable séparément, sans déclencher l'entrée.",
@@ -10497,7 +10502,7 @@ var CHANGELOG = [
     ] },
   { date: "2026-12-11", title: "Page d'accueil séparée, avant la carte et la connexion",
     changes: [
-      "Le site s'ouvre maintenant d'abord sur une vraie page d'accueil, séparée de la carte : présentation de Mon Stage en carte pour trouver un stage de moniteur-éducateur dans les Hauts-de-France, compteurs principaux, boutons bien visibles « Se connecter » et « Se connecter avec Google », et les entrées vers chaque page, en commençant par la carte interactive, puis Établissements, Hauts-de-France en chiffres, Mon suivi, Refus de stage, Calendrier et Paramètres.",
+      "Le site s'ouvre maintenant d'abord sur une vraie page d'accueil, séparée de la carte : présentation de Mon Stage en carte pour trouver un stage dans le social et le médico-social dans les Hauts-de-France, compteurs principaux, boutons bien visibles « Se connecter » et « Se connecter avec Google », et les entrées vers chaque page, en commençant par la carte interactive, puis Établissements, Hauts-de-France en chiffres, Mon suivi, Refus de stage, Calendrier et Paramètres.",
       "Cliquer sur la carte interactive ou une autre page amène à la connexion si tu n'es pas connecté, puis directement à la page choisie une fois connecté. Si ton compte est déjà connecté sur cet appareil, tu arrives directement sur la page choisie. La page d'accueil interne après connexion, l'onglet Accueil et le bouton Retour à l'accueil restent comme avant, et tout le reste est inchangé."
     ] },
   { date: "2026-12-11", title: "Nouvelle page d'accueil",
@@ -10607,7 +10612,7 @@ function renderTerms() {
   var box = $("termsBody");
   if (!box || box.innerHTML) return;
   var articles = [
-    ["1. Objet", "Mon Stage en carte aide les personnes en formation sociale et médico-sociale à chercher un stage dans les Hauts-de-France. Il réunit une carte interactive des établissements sociaux et médico-sociaux de la région (source : Annuaire de l'action sociale et FINESS) et un suivi de candidature personnel."],
+    ["1. Objet", "Mon Stage en carte aide tous les étudiants en formation du social et du médico-social (par exemple moniteur-éducateur, TISF, ES — éducateur spécialisé, etc.) à chercher un stage dans les Hauts-de-France. Il réunit une carte interactive des établissements sociaux et médico-sociaux de la région (source : Annuaire de l'action sociale et FINESS) et un suivi de candidature personnel."],
     ["2. Fonctionnement au quotidien", "La carte et la liste montrent les mêmes établissements, filtrables par secteur, département, type et statut. Chaque fiche donne les coordonnées, le trajet depuis ton point de départ et tes actions de suivi : appeler, écrire, mettre un statut, un favori, une priorité, une note ou un rendez-vous."],
     ["3. Comptes, connexion Google et cloud", "Mon Stage en carte est multi-utilisateurs : chacun crée son compte, par la connexion Google ou par un compte e-mail. Les données sont toujours sauvegardées dans le navigateur de l'appareil. Si la synchronisation cloud Google Firebase est activée dans cette version, elles sont aussi synchronisées dans l'espace privé du compte pour être retrouvées sur ses différents appareils, avec une fusion qui garde les informations des deux côtés. Chaque compte ne peut accéder qu'à ses propres données. Sans cloud configuré, tout reste uniquement sur l'appareil, avec export puis import du suivi en secours."],
     ["4. Suivi de candidature et Moodle APRADIS", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Tu peux aussi importer ton tableau de suivi Excel ou CSV : l'analyse se fait sur l'appareil (ou avec ta propre clé d'IA si tu en as renseigné une), un résumé est montré avant application, et l'import peut être annulé. Ces données sont privées : aucun autre compte ne les voit, rien n'est partagé entre comptes, et la copie cloud éventuelle est réservée au compte par les règles de sécurité Firebase. Si tu relies ton Moodle APRADIS, aucun mot de passe Moodle n'est demandé ni stocké : tu colles ton lien personnel d'export iCal ou tu importes ton fichier .ics, le lien privé reste sur ton appareil, et tes cours, devoirs et échéances sont enregistrés dans ton compte seulement. Si tu actives l'analyse automatique de tes mails de stage, Mon Stage en carte lit en lecture seule, après ton autorisation Google explicite, tes mails récents liés aux stages pour mettre à jour ce suivi (statuts, rendez-vous, relances, refus, notes et contacts), avec pop-up, historique et annulation possible ; il n'envoie jamais de mail et l'accès est révocable à tout moment. Sans cette autorisation, aucun mail n'est lu et l'import manuel d'un mail reste possible."],
@@ -12156,7 +12161,7 @@ function asstDraftBox(title, text, e, kind) {
 function asstMailPrompt(e) {
   var cal = calendarLines();
   return "Rédige un mail de candidature de stage en français, poli et professionnel, prêt à envoyer.\n" +
-    "Expéditeur : " + me.name + (me.formation ? ", " + me.formation : ", en formation de moniteur-éducateur") +
+    "Expéditeur : " + me.name + (me.formation ? ", " + me.formation : ", en formation dans le social et le médico-social") +
     (me.phone ? ", téléphone " + me.phone : "") + ", mail " + me.email + ".\n" +
     "Établissement : " + e.name + " (" + e.category + ", secteur " + UNIVERS_LABEL[e.univers] +
     (effGestionnaire(e) ? ", association gestionnaire " + effGestionnaire(e) : "") + ", " + addrOf(e) + ").\n" +
@@ -12192,7 +12197,7 @@ function asstRelanceText(e) {
     "Madame, Monsieur,", "",
     "Je me permets de revenir vers vous au sujet de ma demande de stage envoyée le " +
       fmtDateFr(since) + ", pour laquelle je n'ai pas encore eu de retour.",
-    "Je suis " + (me.formation || "en formation de moniteur-éducateur") +
+    "Je suis " + (me.formation || "en formation dans le social et le médico-social") +
       " et je recherche un stage pratique ; votre établissement (" + e.category.toLowerCase() +
       ") m'intéresse tout particulièrement.",
     "Je reste à votre disposition et je vous transmets mon CV, ma lettre de motivation et le calendrier détaillé du stage, ou pour convenir d'un rendez-vous.",
@@ -12435,8 +12440,8 @@ function asstSystemPrompt() {
     counts[s] = (counts[s] || 0) + 1;
   });
   var first = me.name ? String(me.name).trim().split(/\s+/)[0] : "";
-  return "Tu es l'assistant IA intégré à Mon Stage en carte, un site qui aide les étudiants en formation " +
-    "de moniteur-éducateur à trouver un stage dans les établissements sociaux et médico-sociaux " +
+  return "Tu es l'assistant IA intégré à Mon Stage en carte, un site qui aide toutes les personnes du domaine social et médico-social " +
+    "à trouver un stage dans les établissements sociaux et médico-sociaux " +
     "des Hauts-de-France (carte interactive, fiches, suivi de candidatures, calendrier, relances). " +
     "Réponds en français, en tutoyant, de façon claire, courte et concrète. " +
     "N'invente jamais un établissement, une adresse, une date ou un fait : si tu ne sais pas, dis-le. " +
