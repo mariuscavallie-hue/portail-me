@@ -649,6 +649,9 @@ select.code-files{width:100%;border:2px solid var(--border);border-radius:12px;b
 .confirm-card p{white-space:pre-line}
 .pdf-frame{width:100%;height:min(62dvh,560px);border:2px solid var(--border);border-radius:14px;background:#fff}
 .mail-import-result{border:1.5px solid var(--warn);border-radius:14px;padding:.8rem .9rem;background:var(--warn-soft);line-height:1.55;margin:.7rem 0}
+.mail-auto-panel{border-color:var(--accent)}
+#mailPopup{z-index:2200;pointer-events:none}
+#mailPopup .reminder{border-color:var(--accent)}
 textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;background:var(--input);padding:.65rem .75rem;resize:vertical;line-height:1.5}
 
 /* ---------- Page d'accueil ---------- */
@@ -974,7 +977,7 @@ nav.tabs button{
       <p>Les données conservées sur ton appareil sont celles que tu saisis ou génères dans le portail :</p>
       <ul>
         <li>ton profil : nom, adresse e-mail, numéro de téléphone si tu le renseignes, photo ou avatar ;</li>
-        <li>ton suivi de candidatures : statuts, favoris, priorités, notes, rendez-vous, historique des modifications, établissements ajoutés ou masqués ;</li>
+        <li>ton suivi de candidatures : statuts, favoris, priorités, notes, rendez-vous, historique des modifications (y compris les mises à jour issues de tes mails de stage et les identifiants des mails déjà traités, pour ne pas les analyser deux fois), établissements ajoutés ou masqués ;</li>
         <li>tes lieux de départ (nom et adresse) et tes réglages : thème, rappels, calendrier de stages, sauvegardes.</li>
       </ul>
       <p>Un compte créé sur un téléphone ne se retrouve donc pas sur un autre appareil, sauf si tu exportes ton suivi depuis les Paramètres puis l'importes sur l'autre appareil.</p>
@@ -986,11 +989,12 @@ nav.tabs button{
         <li>ton adresse e-mail ;</li>
         <li>ta photo de profil.</li>
       </ul>
-      <p>Ces informations sont enregistrées sur ton appareil pour créer ou retrouver ton compte du Portail ME. Le portail n'a accès ni à ton mot de passe Google, ni à tes mails Gmail, ni à ton Google Drive, ni à ton calendrier Google, ni à tes contacts. Tu peux aussi créer un compte directement sur l'appareil, sans Google.</p>
+      <p>Ces informations sont enregistrées sur ton appareil pour créer ou retrouver ton compte du Portail ME. Le portail n'a accès ni à ton mot de passe Google, ni à ton Google Drive, ni à ton calendrier Google, ni à tes contacts. Tu peux aussi créer un compte directement sur l'appareil, sans Google.</p>
+      <p><strong>Analyse automatique des mails de stage (optionnelle).</strong> Par défaut, le portail ne lit aucun de tes mails. Si tu actives toi-même l'option « Analyser mes mails de stage automatiquement » dans Mon suivi ou les Paramètres, Google te demande alors d'autoriser un accès à Gmail <strong>en lecture seule</strong> (gmail.readonly) : le portail peut uniquement lire tes mails récents liés aux stages pour les analyser sur ton appareil et mettre à jour ton suivi (statuts, rendez-vous, relances, refus, notes et contacts). Il ne peut ni envoyer, ni supprimer, ni modifier aucun mail. Le jeton d'accès Google reste en mémoire le temps de la session et n'est jamais enregistré ; seuls les résultats de l'analyse sont conservés sur ton appareil. Tu peux désactiver l'option et révoquer l'accès à tout moment dans les Paramètres du portail ou dans les autorisations de ton compte Google. Si tu branches ta propre clé d'intelligence artificielle, le texte des mails analysés est alors envoyé à ton fournisseur d'IA, comme pour les brouillons de mail ; sans clé, l'analyse reste sur ton appareil.</p>
 
       <h2>3. Aucune donnée vendue ni partagée</h2>
       <p>Aucune donnée personnelle n'est vendue, louée, partagée ou utilisée pour de la publicité. Il n'y a pas de suivi publicitaire dans le portail. Les autres utilisateurs ne voient jamais ton compte ni ton suivi : chaque compte est séparé, sur l'appareil de chacun.</p>
-      <p>Certains services externes ne reçoivent que le strict nécessaire à ce que tu leur demandes, au moment où tu l'utilises : le fond de carte, l'adresse que tu tapes pour les suggestions d'adresse, les coordonnées de départ et d'arrivée pour calculer un trajet réel, ton identité Google si tu te connectes avec Google, et le texte à générer si tu branches ta propre clé d'intelligence artificielle. Ces services appliquent leurs propres règles de confidentialité.</p>
+      <p>Certains services externes ne reçoivent que le strict nécessaire à ce que tu leur demandes, au moment où tu l'utilises : le fond de carte, l'adresse que tu tapes pour les suggestions d'adresse, les coordonnées de départ et d'arrivée pour calculer un trajet réel, ton identité Google si tu te connectes avec Google, tes mails de stage en lecture seule si tu actives toi-même l'analyse automatique Gmail, et le texte à générer (ou le texte des mails analysés) si tu branches ta propre clé d'intelligence artificielle. Ces services appliquent leurs propres règles de confidentialité.</p>
 
       <h2>4. Durée de conservation et suppression de tes données</h2>
       <p>Tes données sont conservées sur ton appareil tant que tu utilises le portail. <strong>Après trois mois sans connexion, ton compte et ses données sont supprimés automatiquement de l'appareil</strong> ; un avertissement s'affiche dans le portail dès 75 jours sans connexion, avec la date prévue, et une simple connexion avant l'échéance annule la suppression.</p>
@@ -1278,6 +1282,7 @@ nav.tabs button{
       <div class="row-btns" style="margin:.2rem 0 1rem">
         <button type="button" class="btn rdv-add-btn" data-add-rdv>📅 ＋ Ajouter un rendez-vous</button>
       </div>
+      <div class="subpanel mail-auto-panel" id="mailAutoSuivi"></div>
       <div class="subpanel excel-import-panel">
         <h3 class="font-display">📥 Importer un fichier Excel</h3>
         <p>Importe ton tableau de suivi (.xlsx ou .csv) : l'IA du portail reconnaît les colonnes — établissement, ville, statut, date d'envoi, rendez-vous, refus, relance, notes, téléphone, mail — et ajoute tout à ton compte : candidatures, rendez-vous au Calendrier, relances à prévoir, refus de stage et statuts sur la carte et les fiches. Un résumé clair s'affiche avant, et tu peux annuler l'import.</p>
@@ -1368,7 +1373,7 @@ nav.tabs button{
         <details class="more">
           <summary>En savoir plus</summary>
           <div class="more-body">
-            <p>Connexion par compte Google (quand elle est activée sur ce site) ou par compte créé sur l'appareil : dans les deux cas, le suivi, les favoris, les notes, les rendez-vous et les réglages sont enregistrés uniquement dans le navigateur de cet appareil. Aucune donnée n'est vendue, partagée ou utilisée pour de la publicité. Les services externes ne reçoivent que ce que tu leur demandes : l'adresse tapée pour les suggestions (Base Adresse Nationale), les coordonnées pour le trajet réel, les tuiles du fond de carte, ton identité Google si tu te connectes avec Google, et le texte à générer si tu branches ta propre clé IA.</p>
+            <p>Connexion par compte Google (quand elle est activée sur ce site) ou par compte créé sur l'appareil : dans les deux cas, le suivi, les favoris, les notes, les rendez-vous et les réglages sont enregistrés uniquement dans le navigateur de cet appareil. Aucune donnée n'est vendue, partagée ou utilisée pour de la publicité. Les services externes ne reçoivent que ce que tu leur demandes : l'adresse tapée pour les suggestions (Base Adresse Nationale), les coordonnées pour le trajet réel, les tuiles du fond de carte, ton identité Google si tu te connectes avec Google, tes mails de stage en lecture seule si tu actives toi-même l'analyse automatique Gmail (rien n'est lu sans ton autorisation, accès révocable), et le texte à générer — ou le texte des mails analysés — si tu branches ta propre clé IA.</p>
             <p>Droit d'accès, de rectification et de suppression : à tout moment, depuis ce compte — modifie ton profil ci-dessus, exporte tes données dans « Sauvegardes », ou supprime ton compte dans la zone sensible en bas des Paramètres.</p>
             <p>Suppression après trois mois sans connexion : un fichier HTML publié seul ne peut pas envoyer de mail d'avertissement. L'avertissement s'affiche donc dans le portail dès 75 jours sans connexion, avec la date de suppression prévue, pour te laisser le temps d'exporter tes données ou de te reconnecter.</p>
             <p id="privacyDates"></p>
@@ -1451,8 +1456,8 @@ nav.tabs button{
 
       <div class="panel" id="aiPanel">
         <h3 class="font-display">Intelligence artificielle</h3>
-        <p>L’IA t’aide à générer des mails de candidature adaptés à chaque établissement, à compléter et placer les informations des établissements sur la carte, et à proposer un statut à partir d’un mail importé. Elle est gratuite par défaut sans clé ; ta clé personnelle sert seulement à choisir un modèle précis, et il faut toujours relire ce qu’elle génère avant de l’envoyer.</p>
-        <p><strong>Gratuit, sans clé — actif par défaut.</strong> Les brouillons de mail de candidature et les avatars sont générés gratuitement, sans rien à configurer. Si tu as ta propre IA (GPT, Claude, Mistral, Gemini…), tu peux brancher ta clé API en option : elle servira alors aux mails et aux avatars, et elle reste enregistrée uniquement sur cet appareil, affichée masquée.</p>
+        <p>L’IA t’aide à générer des mails de candidature adaptés à chaque établissement et à compléter et placer les informations des établissements sur la carte. Pour tes mails de stage (lus automatiquement si tu autorises Gmail en lecture seule, ou importés à la main), l’analyse est gratuite et automatique sur l’appareil, sans clé et sans envoi extérieur ; si tu renseignes ta clé personnelle, c’est ton IA qui analyse et le texte des mails part alors chez ton fournisseur. Les brouillons sont gratuits par défaut sans clé ; ta clé personnelle sert seulement à choisir un modèle précis, et il faut toujours relire ce qu’elle génère avant de l’envoyer.</p>
+        <p><strong>Gratuit, sans clé — actif par défaut.</strong> Les brouillons de mail de candidature et les avatars sont générés gratuitement, sans rien à configurer. Si tu as ta propre IA (GPT, Claude, Mistral, Gemini…), tu peux brancher ta clé API en option : elle servira alors aux mails, à l'analyse de tes mails de stage (leur texte part alors chez ton fournisseur) et aux avatars, et elle reste enregistrée uniquement sur cet appareil, affichée masquée.</p>
         <div id="aiKeyStatus"></div>
         <form id="aiForm">
           <div class="form-grid">
@@ -1489,13 +1494,13 @@ nav.tabs button{
 
       <div class="panel" id="linkedPanel">
         <h3 class="font-display">Mes services connectés</h3>
-        <p>Un fichier HTML publié seul ne peut pas lire ton Gmail ni ton calendrier Google tout seul : il n'y a pas de serveur pour garder l'autorisation. Ici, tu notes tes adresses pour ouvrir les bons services en un toucher, et tu importes ce qu'il faut à la main — sans fausse connexion.</p>
+        <p>Note tes adresses pour ouvrir Gmail et ton calendrier en un toucher. L'analyse automatique de tes mails de stage se règle juste en dessous : rien n'est lu sans ton autorisation explicite, et l'accès Gmail est en lecture seule.</p>
         <div id="linkedContent"></div>
       </div>
 
       <div class="panel" id="mailSyncPanel">
-        <h3 class="font-display">Mails et statuts automatiques</h3>
-        <p>La lecture automatique de tes mails de stage demande un serveur : impossible dans ce fichier HTML seul. L'équivalent local : importe ou colle un mail reçu, le portail repère l'établissement et le type de réponse (refus, entretien, réponse positive…), et te propose le nouveau statut — rien n'est appliqué sans ta confirmation, et le changement part dans l'historique.</p>
+        <h3 class="font-display">📧 Analyser mes mails de stage automatiquement</h3>
+        <p>Quand cette option est activée, tes informations de stage sont mises à jour automatiquement à partir de tes mails analysés : statut de candidature (envoyé, contacté, semi-positif, entretien décroché, refusé, stage confirmé), rendez-vous au Calendrier avec date et heure, relances à prévoir, refus de stage, notes et contacts sur la fiche. Une petite pop-up te dit ce qui a changé, l'historique est dans Mon suivi et chaque mise à jour peut être annulée. Le portail n'envoie jamais de mail.</p>
         <div id="mailSyncContent"></div>
       </div>
 
@@ -1801,6 +1806,9 @@ nav.tabs button{
 <!-- Bulles de rappel de relance -->
 <div class="reminders pos-bas-droite hidden" id="reminders" aria-live="polite"></div>
 
+<!-- Pop-up discrète des mises à jour depuis les mails de stage -->
+<div class="reminders pos-bas-droite hidden" id="mailPopup" aria-live="polite"></div>
+
 <!-- Tutoriel guidé -->
 <div id="tourLayer" class="hidden" aria-live="polite">
   <div class="tour-dim hidden" id="tourDim"></div>
@@ -1925,6 +1933,8 @@ function newAccount(name, email, pass) {
     tutorialDone: false, googleSub: null, picture: "", customs: [], hidden: {}, history: [],
     calendar: [], calDocs: [], backups: [], appointments: [], modeDefault: "automatique", reminderPos: "bas-droite",
     remindersOn: true, mailConsent: "unknown", gmail: "", gcal: "", lastLogin: Date.now(),
+    mailAuto: { enabled: false, authorizedAt: null, lastCheckAt: null, lastError: "", lastSummary: "", processed: {} },
+    mailUpdates: [],
     lastSeenVersion: typeof PORTAL_VERSION === "string" ? PORTAL_VERSION : "",
     ai: { provider: "openai", model: "gpt-4o-mini", baseUrl: "https://api.openai.com/v1", key: "" }
   };
@@ -1940,7 +1950,8 @@ function setState(finess, patch, source, reason) {
     priority: !!cur.priority, loop: !!cur.loop,
     appointment: cur.appointment || null, mode: cur.mode || null,
     relanceAt: cur.relanceAt || null, importedAt: cur.importedAt || null,
-    statusSince: cur.statusSince || null, corrections: cur.corrections || null
+    statusSince: cur.statusSince || null, corrections: cur.corrections || null,
+    mailContact: cur.mailContact || null, lastMailAt: cur.lastMailAt || null
   };
   Object.keys(patch).forEach(function (k) { next[k] = patch[k]; });
   if (patch.status && patch.status !== cur.status) {
@@ -1954,6 +1965,7 @@ function setState(finess, patch, source, reason) {
   next.updatedAt = Date.now();
   var empty = next.status === "a_contacter" && !next.fav && !next.note && !next.priority &&
     !next.loop && !next.appointment && !next.mode && !next.relanceAt && !next.importedAt &&
+    !next.mailContact && !next.lastMailAt &&
     !(next.corrections && (next.corrections.phone || next.corrections.email || next.corrections.gestionnaire));
   if (empty) delete me.states[finess];
   else me.states[finess] = next;
@@ -2051,7 +2063,7 @@ function buildSiteSource() {
   ["#sectorChips", "#resultCount", "#listCards", "#mapListCards", "#counters", "#suiviCards", "#depList",
    "#suiviExtra", "#suiviBottom", "#refusCards", "#refusCounters", "#reportContent", "#calendarContent",
    "#calPanelContent", "#addCustomZone", "#autresInfoBody", "#legendStatuses", "#aiKeyStatus",
-   "#linkedContent", "#mailSyncContent", "#backupsList", "#changelogList", "#termsBody",
+   "#linkedContent", "#mailSyncContent", "#mailAutoSuivi", "#mailPopup", "#backupsList", "#changelogList", "#termsBody",
    "#accountName", "#accountEmail", "#accountPhone", "#accountSince", "#lastLoginText", "#excelBody", "#rdvEtabResults", "#rdvError",
    "#privacyDates", "#avatarNote", "#reminders", "#patchList", "#gmapsStatus",
    "#devCreateError", "#devLoginError", "#devChangeError"].forEach(function (sel) {
@@ -2598,6 +2610,15 @@ function openFiche(e, pan) {
   html += phone ? "☎ <a href='tel:" + esc(phone.replace(/[^+0-9]/g, "")) + "' id='fichePhoneLink'>" + esc(fmtPhone(phone)) + "</a><br>"
                 : "☎ Téléphone non renseigné<br>";
   html += email ? "✉ <a href='mailto:" + esc(email) + "'>" + esc(email) + "</a>" : "✉ E-mail non renseigné";
+  if (st.mailContact && (st.mailContact.name || st.mailContact.email || st.mailContact.phone)) {
+    html += "<br>👤 Contact repéré dans tes mails : <strong>" +
+      esc([st.mailContact.name, st.mailContact.role].filter(Boolean).join(" — ")) + "</strong>" +
+      (st.mailContact.email ? " · <a href='mailto:" + esc(st.mailContact.email) + "'>" +
+        esc(st.mailContact.email) + "</a>" : "") +
+      (st.mailContact.phone ? " · ☎ <a href='tel:" +
+        esc(st.mailContact.phone.replace(/[^+0-9]/g, "")) + "'>" +
+        esc(fmtPhone(st.mailContact.phone)) + "</a>" : "");
+  }
   html += "</p>";
   if (same.length > 1) {
     html += "<h4>À cette adresse (" + same.length + " établissements)</h4><div class='same-addr'>";
@@ -3050,6 +3071,7 @@ function countersHtml(tracked) {
 }
 function renderSuivi() {
   if (!me) return;
+  renderMailPanels();
   var tracked = trackedEtabs();
   $("counters").innerHTML = countersHtml(tracked);
   updateRefusTabCount();
@@ -3152,6 +3174,25 @@ function renderSuivi() {
 
   /* Historique, masqués, ajoutés */
   var bottom = "";
+  var mailBatches = me.mailUpdates || [];
+  bottom += "<div class='subpanel'><details class='more'" + (mailBatches.length ? " open" : "") +
+    "><summary>📧 Historique des mises à jour depuis les mails (" + mailBatches.length + ")</summary><div class='more-body'>";
+  if (!mailBatches.length) {
+    bottom += "<p>Aucune mise à jour depuis tes mails pour le moment. Active « Analyser mes mails de stage automatiquement » ci-dessus, ou importe un mail à la main : chaque lot de mises à jour apparaîtra ici, avec la possibilité de l'annuler.</p>";
+  } else {
+    bottom += "<ul class='history-list'>";
+    mailBatches.slice(0, 30).forEach(function (b) {
+      bottom += "<li><strong>" + (b.source === "gmail" ? "Mails Gmail analysés automatiquement" : "Mail importé analysé") +
+        "</strong> · " + esc(fmtDateFr(b.at)) + " à " +
+        esc(new Date(b.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })) +
+        (b.undone ? " · <strong>annulé</strong>" : "") + "<br>" +
+        b.changes.map(esc).join("<br>") +
+        (!b.undone ? "<br><button type='button' class='btn' data-mail-undo='" + esc(b.id) +
+          "'>↩ Annuler ces mises à jour</button>" : "") + "</li>";
+    });
+    bottom += "</ul>";
+  }
+  bottom += "</div></details></div>";
   bottom += "<div class='subpanel'><details class='more'><summary>🕘 Historique des modifications de statut (" + me.history.length + ")</summary><div class='more-body'>";
   if (!me.history.length) {
     bottom += "<p>Aucun changement de statut enregistré pour le moment. Chaque changement — manuel dans une fiche, ou depuis un mail importé — apparaîtra ici, avec la date, l'heure et la raison. Cet historique est propre à ton compte et en lecture seule.</p>";
@@ -3159,7 +3200,7 @@ function renderSuivi() {
     bottom += "<ul class='history-list'>";
     me.history.slice(0, 100).forEach(function (h) {
       bottom += "<li><button type='button' data-history-open='" + esc(h.finess) + "'>" + esc(h.name) + "</button> " +
-        "<span class='tag'>" + (h.source === "mail" ? "Mail importé" : h.source === "excel" ? "Import Excel" : "Manuel") + "</span><br>" +
+        "<span class='tag'>" + (h.source === "gmail" ? "Mail Gmail (auto)" : h.source === "mail" ? "Mail importé" : h.source === "excel" ? "Import Excel" : "Manuel") + "</span><br>" +
         "<strong>" + esc(h.oldStatus ? STATUS_META[h.oldStatus].label : "Aucun statut") + " → " +
         esc(h.newStatus ? STATUS_META[h.newStatus].label : "Aucun statut") + "</strong> · " +
         esc(fmtDateFr(h.at)) + " à " + esc(new Date(h.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })) +
@@ -3190,6 +3231,9 @@ function renderSuivi() {
       var e = byId(b.getAttribute("data-history-open"));
       if (e) openFiche(e, true);
     });
+  });
+  $("suiviBottom").querySelectorAll("[data-mail-undo]").forEach(function (b) {
+    b.addEventListener("click", function () { undoMailBatch(b.getAttribute("data-mail-undo")); });
   });
   $("suiviBottom").querySelectorAll("[data-unhide]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -3367,7 +3411,7 @@ function renderSettings() {
   $("profEmail").value = me.email || "";
   $("profPhone").value = me.phone || "";
   $("profFormation").value = me.formation || "";
-  $("accountModeText").textContent = "Ce compte et toutes ses données (suivi, favoris, notes, rendez-vous, lieux de départ, thème, clé IA) sont enregistrés uniquement sur cet appareil, dans ce navigateur. Aucune donnée de compte n'est envoyée sur un serveur. Les seuls envois sont ceux des services que tu déclenches : suggestions d'adresse (adresse tapée), calcul de trajet réel (coordonnées), fond de carte gratuit Plan ou Satellite (OpenStreetMap et Esri, sans clé ; Google Maps seulement si sa clé optionnelle est insérée), connexion Google, et génération par ta propre clé IA (le texte du brouillon part alors chez ton fournisseur). Sur un autre appareil, il faudra créer un nouveau compte (ou exporter puis importer ton suivi).";
+  $("accountModeText").textContent = "Ce compte et toutes ses données (suivi, favoris, notes, rendez-vous, lieux de départ, thème, clé IA) sont enregistrés uniquement sur cet appareil, dans ce navigateur. Aucune donnée de compte n'est envoyée sur un serveur. Les seuls envois sont ceux des services que tu déclenches : suggestions d'adresse (adresse tapée), calcul de trajet réel (coordonnées), fond de carte gratuit Plan ou Satellite (OpenStreetMap et Esri, sans clé ; Google Maps seulement si sa clé optionnelle est insérée), connexion Google, lecture Gmail en lecture seule si tu actives toi-même l'analyse automatique de tes mails de stage, et génération par ta propre clé IA (le texte du brouillon, et celui des mails analysés, part alors chez ton fournisseur). Sur un autre appareil, il faudra créer un nouveau compte (ou exporter puis importer ton suivi).";
   $("deleteModeText").textContent = "La suppression efface définitivement ce compte et son suivi de cet appareil. Les autres comptes du même appareil ne sont pas touchés.";
   $("accountName").textContent = me.name;
   $("accountEmail").textContent = me.email;
@@ -3534,7 +3578,8 @@ $("exportBtn").addEventListener("click", function () {
       return { id: d.id, name: d.name, size: d.size, addedAt: d.addedAt, dataUrl: d.dataUrl };
     }),
     reglages: { modeDefault: me.modeDefault, reminderPos: me.reminderPos, remindersOn: me.remindersOn,
-      mailConsent: me.mailConsent, gmail: me.gmail, gcal: me.gcal }
+      mailConsent: me.mailConsent, gmail: me.gmail, gcal: me.gcal,
+      mailAuto: me.mailAuto, mailUpdates: me.mailUpdates }
   }, null, 2), "application/json;charset=utf-8");
   toast("Suivi complet exporté ⬇ (ta clé API n'est jamais exportée)");
 });
@@ -3565,7 +3610,7 @@ $("importFile").addEventListener("change", function (ev) {
       if (data.profil.picture) me.picture = data.profil.picture;
     }
     if (data.reglages) {
-      ["modeDefault", "reminderPos", "remindersOn", "mailConsent", "gmail", "gcal"].forEach(function (k) {
+      ["modeDefault", "reminderPos", "remindersOn", "mailConsent", "gmail", "gcal", "mailAuto", "mailUpdates"].forEach(function (k) {
         if (data.reglages[k] !== undefined) me[k] = data.reglages[k];
       });
     }
@@ -3578,6 +3623,8 @@ $("importFile").addEventListener("change", function (ev) {
   ev.target.value = "";
 });
 function doLogout() {
+  gmailAccessToken = null; gmailTokenExpiresAt = 0;
+  hideMailUpdatePopup();
   me = null;
   $("reminders").innerHTML = ""; $("reminders").classList.add("hidden");
   $("patchModal").classList.add("hidden");
@@ -3697,6 +3744,14 @@ function enterApp() {
   switchView(chosenView);
   if (map) setTimeout(function () { map.invalidateSize(); renderMarkers(); }, 120);
   renderReminders();
+  renderMailPanels();
+  /* Analyse automatique des mails de stage relancée à l'ouverture,
+     seulement si l'utilisateur l'a autorisée : Google est interrogé
+     sans fenêtre (prompt "none") ; si une confirmation est requise,
+     le bouton « Analyser maintenant » prend le relais. */
+  if (mailAutoState().enabled) {
+    setTimeout(function () { runMailAutoCheck({ auto: true, prompt: "none" }); }, 1600);
+  }
   /* Page choisie depuis la page d'accueil : on y arrive directement,
      le tutoriel attendra une prochaine connexion sans page choisie. */
   if (!hadPendingView) maybeStartTutorial();
@@ -4217,7 +4272,7 @@ document.addEventListener("keydown", function (ev) {
    serveur. Ce qui demandait un serveur (lecture automatique des
    mails Gmail, synchronisation Google Agenda) est remplacé par
    l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-calendrier-bien-visible";
+var PORTAL_VERSION = "2026-12-11-mails-stage-automatiques";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -4239,6 +4294,12 @@ function ensureAccount(acc) {
   if (!acc.mailConsent) acc.mailConsent = "unknown";
   if (acc.gmail === undefined) acc.gmail = "";
   if (acc.gcal === undefined) acc.gcal = "";
+  if (!acc.mailAuto || typeof acc.mailAuto !== "object") {
+    acc.mailAuto = { enabled: false, authorizedAt: null, lastCheckAt: null,
+      lastError: "", lastSummary: "", processed: {} };
+  }
+  if (!acc.mailAuto.processed || typeof acc.mailAuto.processed !== "object") acc.mailAuto.processed = {};
+  if (!Array.isArray(acc.mailUpdates)) acc.mailUpdates = [];
   if (!acc.createdAt) acc.createdAt = Date.now();
   if (!acc.lastLogin) acc.lastLogin = acc.createdAt;
   return acc;
@@ -5645,8 +5706,10 @@ function renderLinked() {
   box.innerHTML =
     "<div class='list-rows'>" +
     "<div class='list-row'><div class='grow'><b>✉ Gmail — mes mails de stage</b><span>" +
-    (me.gmail ? "Adresse notée : " + esc(me.gmail) + " (aucun mail n'est lu automatiquement dans cette version HTML)"
-              : "Note ton adresse Gmail pour ouvrir ta messagerie en un toucher. Aucun mail n'est lu automatiquement dans cette version HTML.") +
+    (mailAutoState().enabled
+      ? "Analyse automatique activée : tes mails de stage récents sont lus en lecture seule, après ton autorisation Google, pour mettre à jour ton suivi. Réglage ci-dessous, dans « Analyser mes mails de stage automatiquement »."
+      : me.gmail ? "Adresse notée : " + esc(me.gmail) + " (analyse automatique désactivée : aucun mail n'est lu)"
+              : "Note ton adresse Gmail pour ouvrir ta messagerie en un toucher. Aucun mail n'est lu tant que tu n'actives pas l'analyse automatique ci-dessous.") +
     "</span></div>" +
     "<a class='btn' href='https://mail.google.com' target='_blank' rel='noopener'>Ouvrir mon Gmail</a></div>" +
     "<div class='list-row'><div class='grow'><b>📅 Google Agenda — mes rendez-vous</b><span>" +
@@ -5671,129 +5734,995 @@ function renderLinked() {
   if (clear) clear.addEventListener("click", function () {
     me.gmail = ""; me.gcal = "";
     persist(); renderLinked();
-    toast("Gmail et calendrier déconnectés de ce compte.");
+    toast("Adresses Gmail et calendrier retirées de ce compte.");
   });
 }
-function analyzeMailText(text) {
-  var t = norm(text);
-  var rules = [
-    ["refuse", ["refus", "ne pouvons pas", "ne pourrons pas", "pas en mesure de vous accueillir",
-      "candidature n'a pas ete retenue", "n'a pas ete retenue", "reponse negative", "complet pour",
-      "aucune place", "pas de place disponible", "nous ne retenons pas"]],
-    ["entretien", ["entretien", "rencontrer", "rendez-vous", "rendez vous", "venir nous voir", "visite de l'etablissement"]],
-    ["semi_positif", ["reviendrons vers vous", "revenir vers vous", "en attente", "nous etudions",
-      "transmis a", "cheffe de service", "chef de service", "direction"]],
-    ["confirme", ["accord pour votre stage", "stage est confirme", "nous vous accueillons", "convention de stage", "bienvenue dans l'equipe"]]
-  ];
-  for (var i = 0; i < rules.length; i++) {
-    for (var j = 0; j < rules[i][1].length; j++) {
-      if (t.indexOf(rules[i][1][j]) !== -1) return rules[i][0];
+/* ---- Mails de stage : analyse automatique (Gmail lecture seule)
+   et import manuel en secours ----
+   Rien n'est lu sans autorisation explicite : l'option « Analyser
+   mes mails de stage automatiquement » demande à Google un accès
+   Gmail EN LECTURE SEULE (scope gmail.readonly) via le compte
+   Google déjà configuré pour le site. Le jeton d'accès reste en
+   mémoire, le temps de la session : il n'est jamais enregistré.
+   Les mails récents liés aux stages sont analysés sur l'appareil
+   gratuitement sur l'appareil, sans clé (ou par la clé IA personnelle si
+   elle est renseignée), l'établissement est reconnu, puis le suivi
+   est mis à jour automatiquement : statut, rendez-vous au
+   Calendrier, relance à prévoir, refus, note et contact sur la
+   fiche. Chaque lot de mises à jour affiche une petite pop-up,
+   part dans l'historique de Mon suivi et peut être annulé.
+   L'analyse repart à l'ouverture du site et avec le bouton
+   « Analyser maintenant ». Le portail n'envoie jamais de mail.
+   Si Gmail n'est pas autorisé, l'import / collage manuel d'un mail
+   reste disponible, avec la même analyse et les mêmes mises à
+   jour automatiques après le résumé. */
+/* MAIL-AUTO-BEGIN */
+var GMAIL_READONLY_SCOPE = "https://www.googleapis.com/auth/gmail.readonly";
+var gmailAccessToken = null, gmailTokenExpiresAt = 0;
+var mailCheckRunning = false, mailAutoStatusMsg = "";
+var mailManualDraft = "", mailManualResult = { suivi: "", parametres: "" };
+var mailPendingAnalysis = { suivi: null, parametres: null };
+
+function mailAutoDefaults() {
+  return { enabled: false, authorizedAt: null, lastCheckAt: null,
+           lastError: "", lastSummary: "", processed: {} };
+}
+function mailAutoState() {
+  if (!me) return mailAutoDefaults();
+  if (!me.mailAuto || typeof me.mailAuto !== "object") me.mailAuto = mailAutoDefaults();
+  if (!me.mailAuto.processed || typeof me.mailAuto.processed !== "object") me.mailAuto.processed = {};
+  if (!Array.isArray(me.mailUpdates)) me.mailUpdates = [];
+  return me.mailAuto;
+}
+function mailHash(text) {
+  var s = String(text || ""), h = 5381;
+  for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+  return "manuel-" + h.toString(36) + "-" + s.length;
+}
+function mailWords(text) {
+  var out = {};
+  norm(text).split(/[^a-z0-9]+/).forEach(function (w) { if (w) out[w] = true; });
+  return out;
+}
+var MAIL_STOPWORDS = {};
+("ime mecs foyer centre service services association accueil etablissement maison enfants enfance " +
+ "handicap jeunes adultes personnes agees ehpad esat sessad itep ditep aemo pjj foyer de la le les du des " +
+ "et en au aux sur saint sainte st ste pour avec dans par chez site pole unite antenne accueil jour " +
+ "residence hopital clinique institut education speciale medico social sociale").split(" ")
+  .forEach(function (w) { MAIL_STOPWORDS[w] = true; });
+function mailDistinctiveTokens(text) {
+  var seen = {}, out = [];
+  norm(text).split(/[^a-z0-9]+/).forEach(function (w) {
+    if (w.length > 3 && !MAIL_STOPWORDS[w] && !seen[w]) { seen[w] = true; out.push(w); }
+  });
+  return out;
+}
+function mailDomainOf(email) {
+  var m = String(email || "").toLowerCase().match(/@([a-z0-9.-]+)/);
+  return m ? m[1] : "";
+}
+var MAIL_GENERIC_DOMAINS = { "gmail.com": 1, "googlemail.com": 1, "orange.fr": 1, "free.fr": 1,
+  "sfr.fr": 1, "laposte.net": 1, "hotmail.fr": 1, "hotmail.com": 1, "outlook.fr": 1,
+  "outlook.com": 1, "yahoo.fr": 1, "yahoo.com": 1, "wanadoo.fr": 1, "bbox.fr": 1 };
+function matchMailEtabDetailed(mail) {
+  var text = [mail.subject, mail.from, mail.to, mail.body].filter(Boolean).join("\n");
+  var t = norm(text), words = mailWords(text);
+  var fromEmail = (String(mail.from || "").match(/[\w.+-]+@[\w.-]+/) || [""])[0].toLowerCase();
+  var toEmail = (String(mail.to || "").match(/[\w.+-]+@[\w.-]+/) || [""])[0].toLowerCase();
+  var otherEmail = mail.sent ? toEmail : fromEmail;
+  var domain = mailDomainOf(otherEmail);
+  var domainRoot = domain && !MAIL_GENERIC_DOMAINS[domain]
+    ? domain.split(".").slice(0, -1).join("").replace(/[^a-z0-9]/g, "") : "";
+  var tracked = {};
+  trackedEtabs().forEach(function (e) { tracked[e.finess] = true; });
+  var scored = [];
+  allEtabs().forEach(function (e) {
+    if (isHidden(e)) return;
+    var score = 0;
+    var email = effEmail(e).toLowerCase();
+    if (email && otherEmail && email === otherEmail) score += 120;
+    else if (email && t.indexOf(norm(email)) !== -1) score += 80;
+    if (!e.__mailTokens) {
+      e.__mailTokens = mailDistinctiveTokens(e.name);
+      e.__mailGestTokens = mailDistinctiveTokens(effGestionnaire(e));
     }
+    if (domainRoot && domainRoot.length > 3) {
+      var domHit = e.__mailTokens.concat(e.__mailGestTokens).some(function (w) {
+        return w.indexOf(domainRoot) !== -1 || domainRoot.indexOf(w) !== -1;
+      });
+      if (domHit) score += 45;
+      else if (email && mailDomainOf(email) === domain) score += 45;
+    }
+    var nameNorm = norm(e.name).replace(/[^a-z0-9]+/g, " ").trim();
+    if (nameNorm.length > 8 && t.replace(/[^a-z0-9]+/g, " ").indexOf(nameNorm) !== -1) score += 70;
+    var hits = 0;
+    e.__mailTokens.forEach(function (w) { if (words[w]) { hits++; score += 12; } });
+    if (e.__mailTokens.length && hits === e.__mailTokens.length && hits > 1) score += 15;
+    e.__mailGestTokens.forEach(function (w) { if (words[w]) score += 8; });
+    if (score > 0 && e.commune && words[norm(e.commune).split(/[^a-z0-9]+/)[0]]) score += 6;
+    if (score > 0 && e.postal && t.indexOf(e.postal) !== -1) score += 4;
+    if (score > 0 && tracked[e.finess]) score += 10;
+    if (score > 0) scored.push({ etab: e, score: score, tracked: !!tracked[e.finess] });
+  });
+  scored.sort(function (a, b) { return b.score - a.score; });
+  if (!scored.length) return { etab: null, score: 0, ambiguous: false };
+  var best = scored[0], second = scored[1] ? scored[1].score : 0;
+  var threshold = best.tracked ? 16 : 26;
+  if (best.score >= 80) return { etab: best.etab, score: best.score, ambiguous: false };
+  if (best.score < threshold) return { etab: null, score: best.score, ambiguous: false, candidate: best.etab };
+  if (best.score - second < 8) {
+    return { etab: null, score: best.score, ambiguous: true, candidate: best.etab };
   }
-  return null;
+  return { etab: best.etab, score: best.score, ambiguous: false };
 }
 function matchMailEtab(text) {
-  var t = norm(text);
-  var tracked = trackedEtabs();
-  var pool = tracked.length ? tracked : allEtabs();
-  var best = null, bestScore = 0;
-  pool.forEach(function (e) {
-    var score = 0;
-    var email = effEmail(e);
-    if (email && t.indexOf(norm(email)) !== -1) score += 10;
-    var nameWords = norm(e.name).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3; });
-    nameWords.forEach(function (w) { if (t.indexOf(w) !== -1) score += 1; });
-    if (e.commune && t.indexOf(norm(e.commune)) !== -1) score += 1;
-    if (score > bestScore) { bestScore = score; best = e; }
+  var r = matchMailEtabDetailed({ subject: "", from: "", to: "", body: text, sent: false });
+  return r.etab;
+}
+function analyzeMailStatus(mail) {
+  var t = norm([mail.subject, mail.body].filter(Boolean).join("\n"));
+  function has(list) {
+    return list.some(function (p) { return t.indexOf(p) !== -1; });
+  }
+  if (mail.sent) {
+    return has(["demande de stage", "candidature", "stage de moniteur", "recherche un stage",
+      "recherche de stage", "lettre de motivation", "curriculum", " mon cv"])
+      ? "envoye" : null;
+  }
+  if (has(["refus", "ne pouvons pas vous accueillir", "ne pourrons pas vous accueillir",
+      "pas en mesure de vous accueillir", "impossible de vous accueillir",
+      "candidature n'a pas ete retenue", "n'a pas ete retenue", "pas ete retenu",
+      "reponse negative", "aucune place", "pas de place disponible", "complet pour",
+      "ne donne pas suite", "ne donnons pas suite", "ne retiendrons pas", "ne retenons pas",
+      "pas de possibilite d'accueil", "sans suite favorable"])) return "refuse";
+  if (has(["stage est confirme", "votre stage est confirme", "nous vous accueillons",
+      "accord pour vous accueillir", "accord pour votre stage", "nous acceptons votre candidature",
+      "candidature est acceptee", "plaisir de vous accueillir", "bienvenue dans l'equipe",
+      "pre-convention", "pre convention", "convention de stage a signer",
+      "signer la convention", "envoyer la convention"])) return "confirme";
+  if (has(["entretien", "rendez-vous", "rendez vous", "rencontrer", "rencontre",
+      "venir nous voir", "visite de l'etablissement", "visiter l'etablissement",
+      "disponible pour", "proposons de vous recevoir", "vous recevoir le"])) return "entretien";
+  if (has(["reviendrons vers vous", "revenir vers vous", "en attente de",
+      "nous etudions", "a l'etude", "transmis a", "transmise a", "cheffe de service",
+      "chef de service", "direction", "gratification", "budget", "nous vous tiendrons informe",
+      "vous tenir informe", "reponse prochainement", "dans les prochains jours",
+      "semaine prochaine"])) return "semi_positif";
+  if (has(["bien recu votre candidature", "bien recu votre demande", "accuse de reception",
+      "nous avons bien recu", "votre candidature", "votre demande de stage",
+      "suite a votre candidature", "suite a votre demande"])) return "contacte";
+  return null;
+}
+function analyzeMailText(text) {
+  return analyzeMailStatus({ subject: "", body: text, sent: false });
+}
+var MAIL_MONTHS = { janvier: 0, fevrier: 1, mars: 2, avril: 3, mai: 4, juin: 5, juillet: 6,
+  aout: 7, septembre: 8, octobre: 9, novembre: 10, decembre: 11 };
+function mailExtractRdv(mail, status) {
+  var text = norm([mail.subject, mail.body].filter(Boolean).join("\n"));
+  var explicit = /entretien|rendez[- ]vous|rencontre|visite|vous recevoir|disponible/.test(text);
+  if (status !== "entretien" && status !== "rendez_vous" && !explicit) return null;
+  var mailDate = new Date(mail.date || Date.now());
+  var candidates = [];
+  var re1 = /\b(\d{1,2})(?:er)?\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)(?:\s+(\d{4}))?/g;
+  var m;
+  while ((m = re1.exec(text)) !== null) {
+    candidates.push({ day: Number(m[1]), month: MAIL_MONTHS[m[2]],
+      year: m[3] ? Number(m[3]) : null, index: m.index });
+  }
+  var re2 = /\b(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})\b/g;
+  while ((m = re2.exec(text)) !== null) {
+    var y = Number(m[3]); if (y < 100) y += 2000;
+    candidates.push({ day: Number(m[1]), month: Number(m[2]) - 1, year: y, index: m.index });
+  }
+  if (!candidates.length) return null;
+  var keywords = [];
+  var reK = /entretien|rendez[- ]vous|rencontre|visite|recevoir|disponible|propos/g;
+  while ((m = reK.exec(text)) !== null) keywords.push(m.index);
+  candidates.forEach(function (c) {
+    c.dist = keywords.length
+      ? Math.min.apply(null, keywords.map(function (k) { return Math.abs(k - c.index); }))
+      : 9999;
+    var year = c.year || mailDate.getFullYear();
+    var d = new Date(year, c.month, c.day);
+    if (!c.year && d.getTime() < mailDate.getTime() - 45 * 24 * 3600 * 1000) {
+      d = new Date(year + 1, c.month, c.day);
+    }
+    c.dateObj = d;
   });
-  return bestScore >= 2 ? best : null;
+  candidates = candidates.filter(function (c) {
+    return c.day >= 1 && c.day <= 31 && c.month >= 0 && c.month <= 11 &&
+      c.dateObj.getDate() === c.day &&
+      c.dateObj.getTime() >= mailDate.getTime() - 24 * 3600 * 1000;
+  });
+  if (!candidates.length) return null;
+  candidates.sort(function (a, b) { return a.dist - b.dist || a.dateObj - b.dateObj; });
+  var chosen = candidates[0];
+  var around = text.slice(Math.max(0, chosen.index - 120), chosen.index + 220);
+  var times = [];
+  var reT = /\b(\d{1,2})\s*h\s*(\d{2})?(?![a-z])|\b(\d{1,2}):(\d{2})\b/g;
+  while ((m = reT.exec(around)) !== null) {
+    var hh = Number(m[1] || m[3]), mm = Number(m[2] || m[4] || 0);
+    if (hh >= 6 && hh <= 21 && mm < 60) {
+      times.push(String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0"));
+    }
+  }
+  if (!times.length) {
+    var reT2 = /\b(\d{1,2})\s*h\s*(\d{2})?(?![a-z])|\b(\d{1,2}):(\d{2})\b/g;
+    while ((m = reT2.exec(text)) !== null) {
+      var h2 = Number(m[1] || m[3]), m2 = Number(m[2] || m[4] || 0);
+      if (h2 >= 6 && h2 <= 21 && m2 < 60) {
+        times.push(String(h2).padStart(2, "0") + ":" + String(m2).padStart(2, "0"));
+      }
+    }
+  }
+  return {
+    date: rdvLocalDateStr(chosen.dateObj),
+    start: times[0] || "09:00",
+    end: times[1] && times[1] > (times[0] || "09:00") ? times[1] : rdvPlusHour(times[0] || "09:00"),
+    timeKnown: !!times[0]
+  };
+}
+function mailExtractRelance(mail, status) {
+  if (["envoye", "contacte", "semi_positif", "en_attente"].indexOf(status) === -1) return null;
+  var base = mail.date || Date.now();
+  var t = norm(mail.body || "");
+  var m = t.match(/(?:dans|d'ici|sous)\s+(\d{1,2})\s+(jours?|semaines?|mois)/);
+  if (m) {
+    var n = Number(m[1]);
+    var days = m[2].indexOf("semaine") === 0 ? n * 7 : m[2] === "mois" ? n * 30 : n;
+    return base + Math.max(1, days) * 24 * 3600 * 1000;
+  }
+  if (t.indexOf("semaine prochaine") !== -1) return base + 7 * 24 * 3600 * 1000;
+  return base + 14 * 24 * 3600 * 1000;
+}
+function mailExtractContact(mail) {
+  var header = mail.sent ? mail.to : mail.from;
+  var email = (String(header || "").match(/[\w.+-]+@[\w.-]+/) || [""])[0];
+  var name = String(header || "").replace(/<[^>]*>/, "").replace(/["']/g, "").trim();
+  if (name === email) name = "";
+  var phone = (String(mail.body || "").match(/\b0[1-9](?:[ .-]?\d{2}){4}\b/) || [""])[0];
+  var role = "";
+  String(mail.body || "").split(/\n/).forEach(function (line) {
+    if (role) return;
+    var l = line.trim();
+    if (l.length > 3 && l.length < 90 &&
+        /chef(fe)? de service|directeur|directrice|educateur|educatrice|assistante? (rh|de direction)|ressources humaines|secretaire|coordinateur|coordinatrice/i.test(l)) {
+      role = l;
+    }
+  });
+  return { name: name, email: email, phone: phone, role: role };
+}
+function mailIsRelevant(mail, status, match) {
+  var t = norm([mail.subject, mail.body].filter(Boolean).join("\n"));
+  if (status) return true;
+  if (/stage|candidature|entretien|convention|moniteur|gratification|relance/.test(t)) return true;
+  return !!(match && match.etab && stateOf(match.etab.finess).status !== "a_contacter");
+}
+function analyzeMailLocal(mail) {
+  var match = matchMailEtabDetailed(mail);
+  var status = analyzeMailStatus(mail);
+  var relevant = mailIsRelevant(mail, status, match);
+  if (relevant && !status && !mail.sent && match.etab &&
+      stateOf(match.etab.finess).status !== "a_contacter") status = "contacte";
+  return {
+    mail: mail, etab: match.etab, ambiguous: match.ambiguous,
+    candidate: match.candidate || null, score: match.score,
+    status: status, relevant: relevant,
+    rdv: match.etab ? mailExtractRdv(mail, status) : null,
+    relanceAt: mailExtractRelance(mail, status),
+    contact: mailExtractContact(mail), summary: ""
+  };
+}
+function mailAiEnrich(analyses) {
+  if (!me || !me.ai || !me.ai.key || !analyses.length) return Promise.resolve(false);
+  var batch = analyses.slice(0, 12);
+  var prompt = "Tu analyses des mails liés à une recherche de stage de moniteur-éducateur. " +
+    "Pour chaque mail, réponds UNIQUEMENT avec un tableau JSON, sans texte autour, au format " +
+    "[{\"id\":\"...\",\"status\":\"envoye|contacte|semi_positif|entretien|refuse|confirme|null\"," +
+    "\"rdvDate\":\"AAAA-MM-JJ ou null\",\"rdvStart\":\"HH:MM ou null\",\"rdvEnd\":\"HH:MM ou null\"," +
+    "\"relanceDays\":nombre ou null,\"summary\":\"résumé en une phrase courte\"}]. " +
+    "N'invente rien : si une information n'est pas dans le mail, mets null.\n\n" +
+    batch.map(function (a) {
+      return "--- MAIL id=" + a.mail.id + " date=" + new Date(a.mail.date).toISOString() +
+        " envoyéParMoi=" + (a.mail.sent ? "oui" : "non") +
+        "\nDe : " + (a.mail.from || "") + "\nÀ : " + (a.mail.to || "") +
+        "\nObjet : " + (a.mail.subject || "") +
+        "\n" + String(a.mail.body || "").slice(0, 2500);
+    }).join("\n\n");
+  return callAiChat(prompt).then(function (text) {
+    var start = text.indexOf("["), end = text.lastIndexOf("]");
+    if (start === -1 || end <= start) throw new Error("format IA");
+    var rows = JSON.parse(text.slice(start, end + 1));
+    if (!Array.isArray(rows)) throw new Error("format IA");
+    var allowed = ["envoye", "contacte", "semi_positif", "entretien", "refuse", "confirme"];
+    rows.forEach(function (row) {
+      var a = batch.filter(function (x) { return String(x.mail.id) === String(row.id); })[0];
+      if (!a) return;
+      if (allowed.indexOf(row.status) !== -1) a.status = row.status;
+      if (row.summary) a.summary = String(row.summary).slice(0, 240);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(row.rdvDate || "") &&
+          (a.status === "entretien" || a.rdv)) {
+        a.rdv = { date: row.rdvDate,
+          start: /^\d{2}:\d{2}$/.test(row.rdvStart || "") ? row.rdvStart : (a.rdv ? a.rdv.start : "09:00"),
+          end: /^\d{2}:\d{2}$/.test(row.rdvEnd || "") ? row.rdvEnd : null,
+          timeKnown: /^\d{2}:\d{2}$/.test(row.rdvStart || "") };
+        if (!a.rdv.end || a.rdv.end <= a.rdv.start) a.rdv.end = rdvPlusHour(a.rdv.start);
+      }
+      if (row.relanceDays && Number(row.relanceDays) > 0 && Number(row.relanceDays) <= 90) {
+        a.relanceAt = (a.mail.date || Date.now()) + Number(row.relanceDays) * 24 * 3600 * 1000;
+      } else if (!a.relanceAt) {
+        a.relanceAt = mailExtractRelance(a.mail, a.status);
+      }
+      a.relevant = true;
+    });
+    return true;
+  });
+}
+var MAIL_STATUS_RANK = { a_contacter: 0, envoye: 1, contacte: 2, semi_positif: 3,
+  en_attente: 3, rendez_vous: 4, entretien: 5, refuse: 6, confirme: 7 };
+function mailStatusCanApply(cur, proposed) {
+  if (!proposed || proposed === cur) return false;
+  if (cur === "confirme") return proposed === "refuse";
+  if (cur === "refuse") return proposed === "confirme";
+  if (proposed === "refuse" || proposed === "confirme") return true;
+  return (MAIL_STATUS_RANK[proposed] || 0) > (MAIL_STATUS_RANK[cur] || 0);
+}
+function mailDescribeAnalysis(a) {
+  if (!a.relevant) return "Mail sans lien clair avec un stage : rien ne sera changé.";
+  if (!a.etab) {
+    return a.ambiguous
+      ? "Plusieurs établissements possibles" + (a.candidate ? " (peut-être « " + a.candidate.name + " »)" : "") +
+        " : rien ne sera appliqué automatiquement, vérifie la fiche à la main."
+      : "Établissement non reconnu : rien ne sera appliqué automatiquement.";
+  }
+  var cur = stateOf(a.etab.finess);
+  var parts = ["Établissement : " + a.etab.name];
+  if (a.status) {
+    parts.push(mailStatusCanApply(cur.status, a.status)
+      ? "statut « " + STATUS_META[cur.status].label + " » → « " + STATUS_META[a.status].label + " »"
+      : "statut repéré « " + STATUS_META[a.status].label + " » (actuel « " +
+        STATUS_META[cur.status].label + " » conservé, pas de retour en arrière)");
+  }
+  if (a.rdv) parts.push("rendez-vous le " + fmtDateFr(new Date(a.rdv.date + "T12:00:00").getTime()) +
+    " à " + a.rdv.start.replace(":", " h ") + " au Calendrier");
+  var effective = mailStatusCanApply(cur.status, a.status) ? a.status : cur.status;
+  if (a.relanceAt && ["envoye", "contacte", "semi_positif", "en_attente"].indexOf(effective) !== -1) {
+    parts.push("relance à prévoir le " + fmtDateFr(a.relanceAt));
+  }
+  if (a.contact && (a.contact.name || a.contact.email || a.contact.phone)) {
+    parts.push("contact noté sur la fiche" +
+      (a.contact.name ? " : " + a.contact.name : "") +
+      (a.contact.email ? " <" + a.contact.email + ">" : ""));
+  }
+  parts.push("note ajoutée sur la fiche");
+  return parts.join(" · ") + ".";
+}
+function applyMailAnalyses(analyses, source) {
+  if (!me || !analyses.length) return null;
+  mailAutoState();
+  var sorted = analyses.slice().sort(function (a, b) { return (a.mail.date || 0) - (b.mail.date || 0); });
+  var prevStates = {}, addedRdvIds = [], changes = [], mailIds = [], skipped = [];
+  var historyBefore = {};
+  me.history.forEach(function (h) { historyBefore[h.id] = true; });
+  sorted.forEach(function (a) {
+    if (a.mail.id) mailIds.push(a.mail.id);
+    if (!a.relevant || !a.etab) {
+      skipped.push({ subject: a.mail.subject || "(sans objet)",
+        reason: !a.relevant ? "sans lien clair avec un stage"
+          : a.ambiguous ? "établissement ambigu" : "établissement non reconnu" });
+      return;
+    }
+    var e = a.etab;
+    if (!(e.finess in prevStates)) {
+      prevStates[e.finess] = me.states[e.finess]
+        ? JSON.parse(JSON.stringify(me.states[e.finess])) : null;
+    }
+    var cur = stateOf(e.finess);
+    var patch = {}, myChanges = [];
+    var statusApplied = mailStatusCanApply(cur.status, a.status);
+    if (statusApplied) {
+      patch.status = a.status;
+      myChanges.push(e.name + " : statut « " + STATUS_META[cur.status].label +
+        " » → « " + STATUS_META[a.status].label + " »");
+    }
+    var effectiveStatus = statusApplied ? a.status : cur.status;
+    if (effectiveStatus === "entretien" || effectiveStatus === "rendez_vous" ||
+        effectiveStatus === "refuse" || effectiveStatus === "confirme") {
+      if (cur.relanceAt) patch.relanceAt = null;
+    } else if (a.relanceAt && a.relanceAt !== cur.relanceAt) {
+      patch.relanceAt = a.relanceAt;
+      myChanges.push(e.name + " : relance à prévoir le " + fmtDateFr(a.relanceAt));
+    }
+    var contact = a.contact || {};
+    if (contact.name || contact.email || contact.phone || contact.role) {
+      var prevContact = cur.mailContact || {};
+      var nextContact = {
+        name: contact.name || prevContact.name || "",
+        email: contact.email || prevContact.email || "",
+        phone: contact.phone || prevContact.phone || "",
+        role: contact.role || prevContact.role || ""
+      };
+      if (JSON.stringify(nextContact) !== JSON.stringify(prevContact)) {
+        patch.mailContact = nextContact;
+        myChanges.push(e.name + " : contact noté" +
+          (nextContact.name ? " (" + nextContact.name + ")" : ""));
+      }
+      var corrections = {};
+      Object.keys(cur.corrections || {}).forEach(function (k) { corrections[k] = cur.corrections[k]; });
+      var corrChanged = false;
+      if (contact.email && !effEmail(e)) { corrections.email = contact.email; corrChanged = true; }
+      if (contact.phone && !effPhone(e)) { corrections.phone = contact.phone; corrChanged = true; }
+      if (corrChanged) patch.corrections = corrections;
+    }
+    var noteLine = "📧 Mail du " + fmtDateFr(a.mail.date || Date.now()) +
+      (a.mail.subject ? " — Objet : " + a.mail.subject : "") +
+      (a.status ? " — Réponse repérée : " + STATUS_META[a.status].label + "." : ".") +
+      (a.summary ? " " + a.summary : "") +
+      (contact.name || contact.email
+        ? " Contact : " + [contact.name, contact.email, contact.phone, contact.role]
+            .filter(Boolean).join(" · ") + "." : "");
+    if (!cur.note || cur.note.indexOf(noteLine) === -1) {
+      patch.note = cur.note ? cur.note + "\n" + noteLine : noteLine;
+      myChanges.push(e.name + " : note du mail ajoutée sur la fiche");
+    }
+    patch.lastMailAt = Math.max(cur.lastMailAt || 0, a.mail.date || Date.now());
+    setState(e.finess, patch, source,
+      (source === "gmail" ? "Mail Gmail analysé automatiquement" : "Mail importé analysé") +
+      (a.mail.subject ? " — Objet : " + a.mail.subject : ""));
+    if (statusApplied && a.mail.date) {
+      setState(e.finess, { statusSince: a.mail.date });
+    }
+    if (a.rdv) {
+      var exists = (me.appointments || []).some(function (r) {
+        return r.finess === e.finess && r.date === a.rdv.date && r.start === a.rdv.start;
+      });
+      if (!exists) {
+        var rdv = {
+          id: uid(), title: "Entretien — " + e.name, finess: e.finess,
+          date: a.rdv.date, start: a.rdv.start, end: a.rdv.end,
+          location: addrOf(e),
+          notes: ["Rendez-vous repéré dans un mail" +
+            (a.mail.subject ? " (objet : " + a.mail.subject + ")" : "") + ".",
+            a.rdv.timeKnown ? "" : "Heure non précisée dans le mail : 9 h mise par défaut, à confirmer.",
+            contact.name ? "Contact : " + [contact.name, contact.email, contact.phone]
+              .filter(Boolean).join(" · ") : ""].filter(Boolean).join("\n"),
+          status: a.status === "entretien" ? "entretien" : "rendez_vous",
+          source: source === "gmail" ? "mail-auto" : "mail-import",
+          createdAt: Date.now(), updatedAt: Date.now()
+        };
+        me.appointments.push(rdv);
+        addedRdvIds.push(rdv.id);
+        syncLegacyAppointment(e.finess);
+        myChanges.push(e.name + " : rendez-vous ajouté au Calendrier le " +
+          fmtDateFr(new Date(a.rdv.date + "T12:00:00").getTime()) +
+          " à " + a.rdv.start.replace(":", " h "));
+      }
+    }
+    changes = changes.concat(myChanges);
+  });
+  var auto = mailAutoState();
+  mailIds.forEach(function (id) { auto.processed[id] = Date.now(); });
+  var processedKeys = Object.keys(auto.processed);
+  if (processedKeys.length > 600) {
+    processedKeys.sort(function (x, y) { return auto.processed[x] - auto.processed[y]; })
+      .slice(0, processedKeys.length - 600)
+      .forEach(function (k) { delete auto.processed[k]; });
+  }
+  if (!changes.length) {
+    persist();
+    return { changes: [], skipped: skipped, mailIds: mailIds };
+  }
+  var historyAdded = me.history.filter(function (h) { return !historyBefore[h.id]; })
+    .map(function (h) { return h.id; });
+  var batch = {
+    id: uid(), at: Date.now(), source: source, changes: changes, skipped: skipped,
+    mailIds: mailIds, prevStates: prevStates, addedRdvIds: addedRdvIds,
+    historyAdded: historyAdded, undone: false
+  };
+  me.mailUpdates.unshift(batch);
+  if (me.mailUpdates.length > 30) me.mailUpdates = me.mailUpdates.slice(0, 30);
+  persist();
+  refreshAfterMailUpdate();
+  return batch;
+}
+function refreshAfterMailUpdate() {
+  applyFilters(); renderSuivi(); renderRefus(); renderCalendar(); renderReminders();
+  if (typeof renderMarkers === "function") renderMarkers();
+  var fiche = $("fiche");
+  if (fiche && !fiche.classList.contains("hidden") && selected) openFiche(selected, false);
+  renderMailPanels();
+}
+function undoMailBatch(batchId) {
+  if (!me) return;
+  var batch = (me.mailUpdates || []).filter(function (b) { return b.id === batchId; })[0];
+  if (!batch || batch.undone) return;
+  confirmAction("Annuler ces mises à jour de mails ?",
+    "Les fiches concernées reviendront comme avant cette analyse, les rendez-vous ajoutés par ces mails seront retirés du Calendrier, et les mails pourront être réanalysés.\n\n" +
+    batch.changes.slice(0, 6).join("\n"),
+    "Annuler ces mises à jour", function () {
+      Object.keys(batch.prevStates || {}).forEach(function (finess) {
+        if (batch.prevStates[finess]) me.states[finess] = batch.prevStates[finess];
+        else delete me.states[finess];
+      });
+      me.appointments = (me.appointments || []).filter(function (r) {
+        return (batch.addedRdvIds || []).indexOf(r.id) === -1;
+      });
+      me.history = me.history.filter(function (h) {
+        return (batch.historyAdded || []).indexOf(h.id) === -1;
+      });
+      var auto = mailAutoState();
+      (batch.mailIds || []).forEach(function (id) { delete auto.processed[id]; });
+      batch.undone = true;
+      persist();
+      refreshAfterMailUpdate();
+      toast("Mises à jour des mails annulées ↩");
+    });
+}
+var mailPopupTimer = null;
+function showMailUpdatePopup(batch) {
+  var box = $("mailPopup");
+  if (!box || !batch || !batch.changes.length) return;
+  box.className = "reminders pos-" + (me.reminderPos || "bas-droite");
+  box.innerHTML = "<div class='reminder' role='alert'><b>📧 Suivi mis à jour depuis tes mails</b>" +
+    "<p>" + batch.changes.slice(0, 4).map(esc).join("<br>") +
+    (batch.changes.length > 4 ? "<br>… et " + (batch.changes.length - 4) + " autre(s) mise(s) à jour." : "") +
+    "</p><div class='row-btns'>" +
+    "<button type='button' class='btn main' id='mailPopupSuivi'>Voir Mon suivi</button>" +
+    "<button type='button' class='btn' id='mailPopupUndo'>↩ Annuler</button>" +
+    "<button type='button' class='btn' id='mailPopupClose' aria-label='Fermer'>✕</button>" +
+    "</div></div>";
+  box.classList.remove("hidden");
+  $("mailPopupClose").addEventListener("click", hideMailUpdatePopup);
+  $("mailPopupSuivi").addEventListener("click", function () {
+    hideMailUpdatePopup(); switchView("suivi");
+  });
+  $("mailPopupUndo").addEventListener("click", function () {
+    hideMailUpdatePopup(); undoMailBatch(batch.id);
+  });
+  clearTimeout(mailPopupTimer);
+  mailPopupTimer = setTimeout(hideMailUpdatePopup, 16000);
+}
+function hideMailUpdatePopup() {
+  var box = $("mailPopup");
+  if (box) { box.innerHTML = ""; box.classList.add("hidden"); }
+  clearTimeout(mailPopupTimer);
+}
+
+/* ---- Gmail en lecture seule (Google Identity Services) ---- */
+function requestGmailToken(promptMode) {
+  return new Promise(function (resolve, reject) {
+    if (gmailAccessToken && Date.now() < gmailTokenExpiresAt - 30000) {
+      resolve(gmailAccessToken); return;
+    }
+    if (!googleConfigured()) {
+      reject(new Error("La connexion Google n'est pas activée sur ce site."));
+      return;
+    }
+    if (!(window.google && google.accounts && google.accounts.oauth2)) {
+      reject(new Error("Le service Google n'a pas pu se charger (réseau ?). Réessaie dans un instant, ou utilise l'import manuel ci-dessous."));
+      return;
+    }
+    var client = google.accounts.oauth2.initTokenClient({
+      client_id: GOOGLE_CLIENT_ID.trim(),
+      scope: GMAIL_READONLY_SCOPE,
+      hint: me ? me.email : "",
+      callback: function (response) {
+        if (response && response.access_token) {
+          if (response.scope && response.scope.indexOf(GMAIL_READONLY_SCOPE) === -1) {
+            reject(new Error("L'accès Gmail en lecture seule n'a pas été accordé."));
+            return;
+          }
+          gmailAccessToken = response.access_token;
+          gmailTokenExpiresAt = Date.now() + (Number(response.expires_in) || 3600) * 1000;
+          resolve(gmailAccessToken);
+        } else {
+          reject(new Error("Google n'a pas accordé l'accès Gmail" +
+            (response && response.error ? " (" + response.error + ")" : "") + "."));
+        }
+      },
+      error_callback: function (err) {
+        var type = err && err.type ? err.type : "";
+        reject(new Error(type === "popup_closed"
+          ? "Fenêtre Google fermée : l'accès Gmail n'a pas été autorisé."
+          : type === "popup_failed_to_open"
+            ? "Google demande une confirmation : clique sur « Analyser maintenant »."
+            : "Google n'a pas pu ouvrir l'autorisation Gmail. Réessaie, ou utilise l'import manuel."));
+      }
+    });
+    client.requestAccessToken({ prompt: promptMode || "" });
+  });
+}
+function gmailApi(token, path) {
+  return fetch("https://gmail.googleapis.com/gmail/v1/users/me/" + path, {
+    headers: { Authorization: "Bearer " + token }
+  }).then(function (r) {
+    if (r.ok) return r.json();
+    return r.json().catch(function () { return {}; }).then(function (j) {
+      var detail = j && j.error && j.error.message ? j.error.message : "erreur " + r.status;
+      var err = new Error(detail);
+      err.status = r.status;
+      throw err;
+    });
+  });
+}
+function gmailDecodeBase64Url(data) {
+  var b64 = String(data || "").replace(/-/g, "+").replace(/_/g, "/");
+  while (b64.length % 4) b64 += "=";
+  try {
+    return decodeURIComponent(atob(b64).split("").map(function (c) {
+      return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(""));
+  } catch (e) {
+    try { return atob(b64); } catch (e2) { return ""; }
+  }
+}
+function gmailPayloadText(payload) {
+  if (!payload) return "";
+  var plain = "", html = "";
+  function walk(part) {
+    if (!part) return;
+    if (part.mimeType === "text/plain" && part.body && part.body.data) {
+      plain += gmailDecodeBase64Url(part.body.data) + "\n";
+    } else if (part.mimeType === "text/html" && part.body && part.body.data) {
+      html += gmailDecodeBase64Url(part.body.data) + "\n";
+    }
+    (part.parts || []).forEach(walk);
+  }
+  walk(payload);
+  if (plain.trim()) return plain;
+  return html.replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n")
+    .replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/[ \t]+/g, " ");
+}
+function gmailMessageToMail(msg) {
+  var headers = {};
+  ((msg.payload && msg.payload.headers) || []).forEach(function (h) {
+    headers[String(h.name || "").toLowerCase()] = h.value || "";
+  });
+  var from = headers.from || "", to = headers.to || "";
+  var sent = (msg.labelIds || []).indexOf("SENT") !== -1 ||
+    (me && from.toLowerCase().indexOf(String(me.email || "").toLowerCase()) !== -1 && me.email);
+  return {
+    id: msg.id, from: from, to: to, subject: headers.subject || "",
+    date: Number(msg.internalDate) || Date.parse(headers.date || "") || Date.now(),
+    body: gmailPayloadText(msg.payload) || msg.snippet || "",
+    sent: !!sent
+  };
+}
+function gmailSearchQuery() {
+  var terms = ["stage", "candidature", "entretien", "convention", "gratification",
+    "\"demande de stage\"", "\"moniteur-éducateur\"", "\"moniteur educateur\""];
+  var domains = {};
+  trackedEtabs().forEach(function (e) {
+    var d = mailDomainOf(effEmail(e));
+    if (d && !MAIL_GENERIC_DOMAINS[d]) domains[d] = true;
+  });
+  Object.keys(domains).slice(0, 10).forEach(function (d) {
+    terms.push("from:" + d, "to:" + d);
+  });
+  return "newer_than:180d -in:spam -in:trash (" + terms.join(" OR ") + ")";
+}
+function fetchGmailStageMails(token) {
+  var q = encodeURIComponent(gmailSearchQuery());
+  return gmailApi(token, "messages?maxResults=50&q=" + q).then(function (list) {
+    var auto = mailAutoState();
+    var ids = (list.messages || []).map(function (m) { return m.id; })
+      .filter(function (id) { return !auto.processed[id]; });
+    var mails = [];
+    var chain = Promise.resolve();
+    for (var i = 0; i < ids.length; i += 5) {
+      (function (chunk) {
+        chain = chain.then(function () {
+          return Promise.all(chunk.map(function (id) {
+            return gmailApi(token, "messages/" + encodeURIComponent(id) + "?format=full")
+              .then(gmailMessageToMail)
+              .catch(function () { return null; });
+          })).then(function (part) {
+            part.filter(Boolean).forEach(function (m) { mails.push(m); });
+          });
+        });
+      })(ids.slice(i, i + 5));
+    }
+    return chain.then(function () { return mails; });
+  });
+}
+function mailFriendlyError(err) {
+  var msg = err && err.message ? err.message : String(err || "");
+  if (err && err.status === 403) {
+    return "Google a refusé la lecture Gmail (403). Causes possibles : l'API Gmail n'est pas encore activée dans le projet Google Cloud « portail-me », ou l'application doit encore être vérifiée par Google pour cet accès. En attendant, l'import manuel d'un mail ci-dessous marche avec la même analyse.";
+  }
+  if (err && err.status === 401) {
+    return "L'autorisation Gmail a expiré : clique sur « Analyser maintenant » pour la renouveler.";
+  }
+  return msg;
+}
+function runMailAutoCheck(opts) {
+  opts = opts || {};
+  if (!me || mailCheckRunning) return Promise.resolve(null);
+  var auto = mailAutoState();
+  if (!auto.enabled && !opts.enabling) return Promise.resolve(null);
+  mailCheckRunning = true;
+  mailAutoStatusMsg = "Analyse de tes mails de stage en cours…";
+  renderMailPanels();
+  return requestGmailToken(opts.prompt || "").then(function (token) {
+    if (opts.enabling) {
+      auto.enabled = true;
+      auto.authorizedAt = Date.now();
+      me.mailConsent = "gmail";
+      persist();
+    }
+    return fetchGmailStageMails(token);
+  }).then(function (mails) {
+    if (!mails.length) {
+      auto.lastCheckAt = Date.now();
+      auto.lastError = "";
+      auto.lastSummary = "Aucun nouveau mail de stage à analyser.";
+      mailAutoStatusMsg = "";
+      persist(); renderMailPanels();
+      if (opts.interactive) toast("Aucun nouveau mail de stage à analyser ✓");
+      return null;
+    }
+    var analyses = mails.map(analyzeMailLocal);
+    var aiPromise = (me.ai && me.ai.key)
+      ? mailAiEnrich(analyses).catch(function () { return false; })
+      : Promise.resolve(false);
+    return aiPromise.then(function () {
+      var batch = applyMailAnalyses(analyses, "gmail");
+      auto.lastCheckAt = Date.now();
+      auto.lastError = "";
+      auto.lastSummary = batch && batch.changes.length
+        ? mails.length + " mail(s) analysé(s), " + batch.changes.length + " mise(s) à jour appliquée(s)."
+        : mails.length + " mail(s) analysé(s), aucune mise à jour nécessaire.";
+      mailAutoStatusMsg = "";
+      persist(); renderMailPanels();
+      if (batch && batch.changes.length) showMailUpdatePopup(batch);
+      else if (opts.interactive) toast(auto.lastSummary);
+      return batch;
+    });
+  }).catch(function (err) {
+    if (err && err.status === 401) { gmailAccessToken = null; gmailTokenExpiresAt = 0; }
+    auto.lastError = mailFriendlyError(err);
+    mailAutoStatusMsg = "";
+    persist(); renderMailPanels();
+    if (opts.interactive || opts.enabling) toast(auto.lastError);
+    return null;
+  }).then(function (result) {
+    mailCheckRunning = false;
+    renderMailPanels();
+    return result;
+  });
+}
+function enableMailAuto() {
+  if (!me) return;
+  confirmAction("Analyser mes mails de stage automatiquement ?",
+    "Google va te demander d'autoriser le Portail ME à LIRE tes mails Gmail (lecture seule) : le portail ne pourra ni envoyer, ni supprimer, ni modifier aucun mail.\n\n" +
+    "Seuls les mails récents liés aux stages (6 derniers mois) seront analysés, sur cet appareil, pour mettre à jour automatiquement ton suivi : statuts, rendez-vous, relances, refus, notes et contacts. Rien n'est lu avant ton autorisation, et tu pourras désactiver et révoquer cet accès à tout moment dans les Paramètres.",
+    "J'autorise la lecture de mes mails de stage", function () {
+      runMailAutoCheck({ enabling: true, interactive: true, prompt: "consent" })
+        .then(function () {
+          if (mailAutoState().enabled) {
+            toast("Analyse automatique des mails de stage activée ✓");
+          }
+          renderMailPanels(); renderLinked();
+        });
+    });
+}
+function disableMailAuto(revoke) {
+  if (!me) return;
+  var auto = mailAutoState();
+  auto.enabled = false;
+  if (me.mailConsent === "gmail") me.mailConsent = "unknown";
+  var token = gmailAccessToken;
+  gmailAccessToken = null; gmailTokenExpiresAt = 0;
+  persist();
+  if (revoke && token && window.google && google.accounts && google.accounts.oauth2) {
+    try { google.accounts.oauth2.revoke(token, function () {}); } catch (e) { /* déjà révoqué */ }
+  }
+  renderMailPanels(); renderLinked();
+  toast(revoke
+    ? "Accès Gmail révoqué : plus aucun mail ne sera lu."
+    : "Analyse automatique des mails désactivée.");
+}
+
+/* ---- Import manuel d'un mail (secours, même analyse) ---- */
+function parseManualMail(raw) {
+  var text = String(raw || "");
+  var head = text.slice(0, 4000);
+  function header(name) {
+    var m = head.match(new RegExp("^" + name + ":\\s*(.+)$", "im"));
+    return m ? m[1].trim() : "";
+  }
+  var from = header("From") || header("De");
+  var to = header("To") || header("À") || header("A");
+  var subject = header("Subject") || header("Objet");
+  var date = Date.parse(header("Date") || "") || Date.now();
+  var body = text;
+  var splitAt = text.indexOf("\n\n");
+  if ((from || subject) && splitAt !== -1 && splitAt < 4000) body = text.slice(splitAt + 2);
+  body = body.replace(/=\r?\n/g, "")
+    .replace(/=([0-9A-F]{2})/gi, function (s, hex) {
+      return String.fromCharCode(parseInt(hex, 16));
+    });
+  if (/<(html|body|p|br|div)[\s>]/i.test(body)) {
+    body = body.replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n")
+      .replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
+  }
+  var sent = !!(me && from && from.toLowerCase().indexOf(String(me.email || "").toLowerCase()) !== -1 && me.email);
+  return { id: mailHash(subject + "|" + from + "|" + body.slice(0, 2000)),
+    from: from, to: to, subject: subject, date: date, body: body, sent: sent };
+}
+function analyzeManualMail(context, raw) {
+  var mail = parseManualMail(raw);
+  var analysis = analyzeMailLocal(mail);
+  var aiPromise = (me.ai && me.ai.key)
+    ? mailAiEnrich([analysis]).catch(function () { return false; })
+    : Promise.resolve(false);
+  return aiPromise.then(function () {
+    mailPendingAnalysis[context] = analysis;
+    mailManualResult[context] =
+      "<div class='mail-import-result'><strong>Résumé de l'analyse :</strong> " +
+      esc(mailDescribeAnalysis(analysis)) +
+      (analysis.etab && analysis.relevant
+        ? "<br>Clique sur « Appliquer ces mises à jour » : statut, rendez-vous, relance, note et contact seront mis à jour automatiquement, avec possibilité d'annuler dans Mon suivi."
+        : "") +
+      "</div>" +
+      (analysis.etab && analysis.relevant
+        ? "<div class='row-btns'><button type='button' class='btn excel-apply' data-mail-apply='" +
+          context + "'>✓ Appliquer ces mises à jour</button>" +
+          "<button type='button' class='btn' data-mail-open-fiche='" + context +
+          "'>Ouvrir la fiche</button></div>"
+        : "");
+    renderMailPanels();
+    bindMailManualResult(context);
+  });
+}
+function bindMailManualResult(context) {
+  document.querySelectorAll("[data-mail-apply='" + context + "']").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var analysis = mailPendingAnalysis[context];
+      if (!analysis) return;
+      var batch = applyMailAnalyses([analysis], "mail");
+      mailPendingAnalysis[context] = null;
+      mailManualResult[context] = batch && batch.changes.length
+        ? "<div class='mail-import-result'>✓ <strong>Mises à jour appliquées :</strong><br>" +
+          batch.changes.map(esc).join("<br>") +
+          "<br>Tu peux annuler depuis Mon suivi → Historique des mises à jour depuis les mails.</div>"
+        : "<div class='mail-import-result'>Aucune mise à jour nécessaire : ton suivi était déjà à jour pour ce mail.</div>";
+      renderMailPanels();
+      if (batch && batch.changes.length) showMailUpdatePopup(batch);
+    });
+  });
+  document.querySelectorAll("[data-mail-open-fiche='" + context + "']").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var analysis = mailPendingAnalysis[context];
+      if (analysis && analysis.etab) openFiche(analysis.etab, true);
+    });
+  });
+}
+
+/* ---- Panneaux Mon suivi + Paramètres ---- */
+function mailAutoPanelHtml(context) {
+  var auto = mailAutoState();
+  var detailed = context === "parametres";
+  var html = "";
+  if (context === "suivi") {
+    html += "<h3 class='font-display'>📧 Mes mails de stage</h3>" +
+      "<p>Active l'analyse automatique : tes mails de stage mettent à jour tout seuls tes statuts, rendez-vous, relances, refus, notes et contacts. Sans autorisation Gmail, importe ou colle un mail ci-dessous : même analyse, mêmes mises à jour après le résumé.</p>";
+  }
+  html += "<label class='check-line'><input type='checkbox' aria-label='Analyser mes mails de stage automatiquement' data-mail-auto-toggle='" + context + "'" +
+    (auto.enabled ? " checked" : "") + "> Analyser mes mails de stage automatiquement</label>";
+  if (auto.enabled) {
+    html += "<p><strong>✓ Activé</strong> — accès Gmail en lecture seule autorisé" +
+      (auto.authorizedAt ? " le " + esc(fmtDateFr(auto.authorizedAt)) : "") +
+      ". Analyse relancée à l'ouverture du site, ou tout de suite avec le bouton ci-dessous. Le portail n'envoie jamais de mail.</p>";
+  } else {
+    html += "<p>Rien n'est lu tant que tu n'as pas coché cette case et autorisé Google. L'accès demandé est en <strong>lecture seule</strong> : aucun envoi, aucune suppression, aucune modification de tes mails.</p>";
+  }
+  if (mailAutoStatusMsg) html += "<p><strong>" + esc(mailAutoStatusMsg) + "</strong></p>";
+  if (auto.lastCheckAt) {
+    html += "<p>Dernière analyse : " + esc(fmtDateFr(auto.lastCheckAt)) + " à " +
+      esc(new Date(auto.lastCheckAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })) +
+      (auto.lastSummary ? " — " + esc(auto.lastSummary) : "") + "</p>";
+  }
+  if (auto.lastError) {
+    html += "<div class='mail-import-result'>⚠ " + esc(auto.lastError) + "</div>";
+  }
+  html += "<div class='row-btns'>";
+  if (auto.enabled) {
+    html += "<button type='button' class='btn excel-apply' data-mail-analyze-now='" + context + "'" +
+      (mailCheckRunning ? " disabled" : "") + ">📧 Analyser maintenant</button>" +
+      "<button type='button' class='btn btn-danger' data-mail-revoke='" + context +
+      "'>Révoquer l'accès Gmail</button>";
+  }
+  html += "</div>";
+  if (detailed) {
+    html += "<details class='more'><summary>En savoir plus : autorisation, lecture seule et révocation</summary>" +
+      "<div class='more-body'>" +
+      "<p><strong>Rien n'est lu sans ton autorisation explicite.</strong> En cochant la case, Google t'affiche sa fenêtre d'autorisation pour ton compte : tu peux refuser, et dans ce cas aucun mail n'est lu.</p>" +
+      "<p><strong>Lecture seule.</strong> L'accès demandé à Google (gmail.readonly) permet uniquement de lire les mails récents liés aux stages (6 derniers mois, 50 plus récents) pour les analyser. Le portail ne peut ni envoyer, ni supprimer, ni modifier, ni marquer tes mails. L'analyse se fait gratuitement sur cet appareil, sans clé et sans envoi extérieur ; si tu as renseigné ta propre clé IA, c'est ton IA personnelle qui analyse et le texte des mails analysés part alors chez ton fournisseur d'IA, comme pour les brouillons de mail.</p>" +
+      "<p><strong>Tes données restent sur l'appareil.</strong> Le jeton d'accès Google reste en mémoire le temps de la session et n'est jamais enregistré. Seuls les résultats (statuts, rendez-vous, relances, notes, contacts, historique et identifiants des mails déjà traités) sont conservés dans ton compte, sur cet appareil.</p>" +
+      "<p><strong>Révocable à tout moment.</strong> Décoche la case ou clique sur « Révoquer l'accès Gmail » ci-dessus ; tu peux aussi retirer l'accès depuis ton compte Google, dans <a href='https://myaccount.google.com/permissions' target='_blank' rel='noopener'>les autorisations de ton compte Google</a>. L'analyse ne tourne que lorsque le site est ouvert : à l'ouverture et avec « Analyser maintenant ».</p>" +
+      "<p>Si Google refuse l'accès (API Gmail à activer dans Google Cloud, ou application à vérifier par Google pour cet accès en lecture), l'import manuel ci-dessous reste disponible avec exactement la même analyse.</p>" +
+      "</div></details>";
+  }
+  html += "<details class='more'" + (auto.enabled ? "" : " open") + ">" +
+    "<summary>Importer ou coller un mail à la main (secours)</summary><div class='more-body'>" +
+    "<p>Colle le texte d'un mail reçu (ou importe un fichier .eml / .txt) : le portail reconnaît l'établissement, le type de réponse, la date de rendez-vous, la relance et le contact, te montre un résumé, puis applique les mêmes mises à jour automatiques.</p>" +
+    "<div class='field'><label for='mailPaste-" + context + "'>Texte du mail</label>" +
+    "<textarea class='wide' id='mailPaste-" + context + "' rows='6' " +
+    "placeholder='Colle ici le mail de réponse de l'établissement…'>" +
+    esc(mailManualDraft) + "</textarea></div>" +
+    "<div class='row-btns'>" +
+    "<button type='button' class='btn' data-mail-manual-analyze='" + context + "'>Analyser ce mail</button>" +
+    "<label class='btn' for='mailFile-" + context + "' style='cursor:pointer'>⬆ Importer un mail (.eml, .txt)</label>" +
+    "<input id='mailFile-" + context + "' type='file' accept='.eml,.txt,message/rfc822,text/plain' class='hidden'>" +
+    "</div><div data-mail-manual-result='" + context + "'>" +
+    (mailManualResult[context] || "") + "</div></div></details>";
+  return html;
+}
+function bindMailAutoPanel(box, context) {
+  if (!box) return;
+  var toggle = box.querySelector("[data-mail-auto-toggle='" + context + "']");
+  if (toggle) toggle.addEventListener("change", function () {
+    if (toggle.checked) {
+      toggle.checked = false;
+      enableMailAuto();
+    } else {
+      disableMailAuto(true);
+    }
+  });
+  var now = box.querySelector("[data-mail-analyze-now='" + context + "']");
+  if (now) now.addEventListener("click", function () {
+    runMailAutoCheck({ interactive: true, prompt: "" });
+  });
+  var revoke = box.querySelector("[data-mail-revoke='" + context + "']");
+  if (revoke) revoke.addEventListener("click", function () {
+    confirmAction("Révoquer l'accès Gmail ?",
+      "Le portail ne lira plus aucun mail et l'autorisation Google sera retirée. Ton suivi déjà mis à jour reste en place, et tu pourras réautoriser plus tard ou utiliser l'import manuel.",
+      "Révoquer l'accès", function () { disableMailAuto(true); });
+  });
+  var area = box.querySelector("#mailPaste-" + context);
+  if (area) area.addEventListener("input", function () { mailManualDraft = area.value; });
+  var analyzeBtn = box.querySelector("[data-mail-manual-analyze='" + context + "']");
+  if (analyzeBtn) analyzeBtn.addEventListener("click", function () {
+    var text = area ? area.value.trim() : "";
+    if (!text) { toast("Colle d'abord le texte du mail reçu."); return; }
+    mailManualDraft = text;
+    analyzeManualMail(context, text);
+  });
+  var file = box.querySelector("#mailFile-" + context);
+  if (file) file.addEventListener("change", function (ev) {
+    var f = ev.target.files[0];
+    ev.target.value = "";
+    if (!f) return;
+    f.text().then(function (t) {
+      mailManualDraft = t.slice(0, 30000);
+      analyzeManualMail(context, t);
+    }).catch(function () { toast("Ce fichier mail n'a pas pu être lu."); });
+  });
+  bindMailManualResult(context);
+}
+function renderMailPanels() {
+  if (!me) return;
+  var suiviBox = $("mailAutoSuivi");
+  if (suiviBox) {
+    suiviBox.innerHTML = mailAutoPanelHtml("suivi");
+    bindMailAutoPanel(suiviBox, "suivi");
+  }
+  var settingsBox = $("mailSyncContent");
+  if (settingsBox && !$("view-parametres").classList.contains("hidden")) {
+    settingsBox.innerHTML = mailAutoPanelHtml("parametres");
+    bindMailAutoPanel(settingsBox, "parametres");
+  }
 }
 function renderMailSync() {
   var box = $("mailSyncContent");
   if (!box || !me) return;
-  var consentText = me.mailConsent === "refused"
-    ? "État : accès aux mails refusé — aucun mail n'est lu pour ce compte, tout reste manuel."
-    : me.mailConsent === "import"
-      ? "État : import manuel activé — tu importes ou colles chaque mail, rien n'est lu tout seul."
-      : "Autorises-tu le portail à t'aider avec tes mails de stage, par import manuel sur cet appareil ?";
-  box.innerHTML =
-    "<p><strong>" + esc(consentText) + "</strong></p>" +
-    "<div class='row-btns'>" +
-    "<button type='button' class='btn' id='mailConsentYes'>J'autorise l'import de mes mails de stage</button>" +
-    "<button type='button' class='btn' id='mailConsentNo'>Non, rester en manuel</button>" +
-    (me.mailConsent !== "unknown" ? "<button type='button' class='btn' id='mailConsentReset'>Révoquer / changer</button>" : "") +
-    "</div>" +
-    (me.mailConsent === "import"
-      ? "<div class='field' style='margin-top:.9rem'><label for='mailPaste'>Colle le texte d'un mail reçu</label>" +
-        "<textarea class='wide' id='mailPaste' rows='6' placeholder='Colle ici le mail de réponse de l'établissement…'></textarea></div>" +
-        "<div class='row-btns'><button type='button' class='btn' id='mailAnalyzeBtn'>Analyser ce mail</button>" +
-        "<label class='btn' for='mailFile' style='cursor:pointer'>⬆ Importer un mail (.eml, .txt)</label>" +
-        "<input id='mailFile' type='file' accept='.eml,.txt,message/rfc822,text/plain' class='hidden'></div>" +
-        "<div id='mailResult'></div>"
-      : "");
-  $("mailConsentYes").addEventListener("click", function () {
-    me.mailConsent = "import"; persist(); renderMailSync();
-    toast("Import manuel activé : colle ou importe un mail reçu.");
-  });
-  $("mailConsentNo").addEventListener("click", function () {
-    me.mailConsent = "refused"; persist(); renderMailSync();
-    toast("C'est noté : aucun mail ne sera lu pour ce compte, tout reste manuel.");
-  });
-  var reset = $("mailConsentReset");
-  if (reset) reset.addEventListener("click", function () {
-    me.mailConsent = "unknown"; persist(); renderMailSync();
-  });
-  if (me.mailConsent !== "import") return;
-  function analyze(text) {
-    var status = analyzeMailText(text);
-    var etab = matchMailEtab(text);
-    var zone = $("mailResult");
-    if (!status && !etab) {
-      zone.innerHTML = "<div class='mail-import-result'>Je n'ai reconnu ni l'établissement ni le type de réponse dans ce mail. Vérifie le texte collé, ou mets le statut à la main dans la fiche.</div>";
-      return;
-    }
-    if (!etab) {
-      zone.innerHTML = "<div class='mail-import-result'>Réponse repérée : <strong>" + esc(STATUS_META[status].label) +
-        "</strong>, mais je n'ai pas reconnu l'établissement. Ouvre sa fiche et pose le statut à la main.</div>";
-      return;
-    }
-    if (!status) {
-      zone.innerHTML = "<div class='mail-import-result'>Établissement reconnu : <strong>" + esc(etab.name) +
-        "</strong>, mais le type de réponse n'est pas clair. Ouvre sa fiche pour choisir le statut.</div>" +
-        "<div class='row-btns'><button type='button' class='btn' id='mailOpenFiche'>Ouvrir la fiche</button></div>";
-      $("mailOpenFiche").addEventListener("click", function () { openFiche(etab, true); });
-      return;
-    }
-    var cur = stateOf(etab.finess).status;
-    zone.innerHTML = "<div class='mail-import-result'>Mail analysé sur l'appareil : établissement <strong>" + esc(etab.name) +
-      "</strong>, réponse de type <strong>" + esc(STATUS_META[status].label) + "</strong>.<br>" +
-      "Statut actuel : " + esc(STATUS_META[cur].label) + " → proposé : <strong>" + esc(STATUS_META[status].label) + "</strong>. " +
-      "Rien n'est appliqué sans ta confirmation.</div>" +
-      "<div class='row-btns'><button type='button' class='btn' id='mailApplyBtn'>Appliquer ce statut</button>" +
-      "<button type='button' class='btn' id='mailOpenFiche'>Ouvrir la fiche</button></div>";
-    $("mailApplyBtn").addEventListener("click", function () {
-      setState(etab.finess, { status: status }, "mail", "Statut proposé depuis un mail importé, confirmé par toi");
-      applyFilters(); renderSuivi(); renderRefus(); renderReminders();
-      toast("Statut mis à jour : " + STATUS_META[status].label + " pour « " + etab.name + " »");
-      zone.innerHTML = "<div class='mail-import-result'>✓ Statut appliqué et noté dans l'historique (source : mail importé).</div>";
-    });
-    $("mailOpenFiche").addEventListener("click", function () { openFiche(etab, true); });
-  }
-  $("mailAnalyzeBtn").addEventListener("click", function () {
-    var text = $("mailPaste").value.trim();
-    if (!text) { toast("Colle d'abord le texte du mail reçu."); return; }
-    analyze(text);
-  });
-  $("mailFile").addEventListener("change", function (ev) {
-    var file = ev.target.files[0];
-    if (!file) return;
-    file.text().then(function (t) {
-      $("mailPaste").value = t.slice(0, 20000);
-      analyze(t);
-    }).catch(function () { toast("Ce fichier mail n'a pas pu être lu."); });
-    ev.target.value = "";
-  });
+  box.innerHTML = mailAutoPanelHtml("parametres");
+  bindMailAutoPanel(box, "parametres");
 }
+/* MAIL-AUTO-END */
 
 /* ---- Import Excel / CSV analysé par l'IA du portail ----
    L'utilisateur importe son tableau de suivi (.xlsx, .xlsm ou .csv) :
@@ -6810,7 +7739,7 @@ function renderBackups() {
           var data = JSON.parse(JSON.stringify(b.data));
           ["name", "phone", "formation", "theme", "departures", "activeDeparture", "states",
            "customs", "hidden", "history", "calendar", "calDocs", "appointments", "ai", "modeDefault",
-           "reminderPos", "remindersOn", "mailConsent", "gmail", "gcal", "picture"].forEach(function (k) {
+           "reminderPos", "remindersOn", "mailConsent", "gmail", "gcal", "mailAuto", "mailUpdates", "picture"].forEach(function (k) {
             if (data[k] !== undefined) me[k] = data[k];
           });
           ensureAccount(me);
@@ -6825,6 +7754,13 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Mails de stage analysés automatiquement",
+    changes: [
+      "Nouvelle option « Analyser mes mails de stage automatiquement », dans Mon suivi et dans les Paramètres : elle ne s'active qu'après ton autorisation explicite dans la fenêtre Google, avec un accès Gmail en lecture seule (le portail ne peut ni envoyer, ni supprimer, ni modifier aucun mail, et il n'envoie jamais de mail).",
+      "Quand elle est activée, tes mails récents liés aux stages sont analysés à l'ouverture du site et avec le bouton « Analyser maintenant », par l'analyse automatique gratuite sur l'appareil, sans clé (ou par ta clé IA personnelle si elle est renseignée, le texte des mails part alors chez ton fournisseur). L'établissement concerné est reconnu et ton suivi est mis à jour automatiquement : statut de candidature (envoyé, contacté, semi-positif, entretien décroché, refusé, stage confirmé), rendez-vous au Calendrier avec date et heure, relances à prévoir, refus de stage, notes et contacts sur la fiche.",
+      "À chaque mise à jour automatique, une petite pop-up discrète dit ce qui a changé. L'historique complet est dans Mon suivi (« Historique des mises à jour depuis les mails »), avec un bouton pour annuler chaque lot de mises à jour. Un statut ne redescend jamais tout seul : un mail ancien ne peut pas écraser un avancement plus récent.",
+      "Rien n'est lu sans autorisation, l'accès est révocable à tout moment (case à décocher, bouton « Révoquer l'accès Gmail », ou autorisations de ton compte Google), le jeton Google reste en mémoire le temps de la session et tes données restent sur l'appareil. Si Gmail n'est pas autorisé, l'import ou le collage manuel d'un mail reste disponible en secours, avec la même analyse et les mêmes mises à jour automatiques après le résumé."
+    ] },
   { date: "2026-12-11", title: "Calendrier bien visible dès l'ouverture de l'onglet",
     changes: [
       "L'onglet du haut s'appelle maintenant « 📅 Calendrier », bien repérable à côté de Carte, Établissements et Mon suivi.",
@@ -6970,8 +7906,8 @@ function renderTerms() {
     ["1. Objet", "Le Portail ME aide les personnes en formation sociale et médico-sociale à chercher un stage dans les Hauts-de-France. Il réunit une carte interactive des établissements sociaux et médico-sociaux de la région (source : Annuaire de l'action sociale et FINESS) et un suivi de candidature personnel."],
     ["2. Fonctionnement au quotidien", "La carte et la liste montrent les mêmes établissements, filtrables par secteur, département, type et statut. Chaque fiche donne les coordonnées, le trajet depuis ton point de départ et tes actions de suivi : appeler, écrire, mettre un statut, un favori, une priorité, une note ou un rendez-vous."],
     ["3. Comptes et connexion Google", "Le portail est multi-utilisateurs : chacun crée son compte, par la connexion Google quand elle est activée pour l'adresse du site publié, ou par un compte créé sur l'appareil. Dans cette version HTML, les comptes et leurs données sont enregistrés uniquement dans le navigateur de l'appareil de chaque personne : un compte créé sur un téléphone ne se retrouve pas sur un autre appareil, sauf export puis import du suivi."],
-    ["4. Suivi de candidature", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Tu peux aussi importer ton tableau de suivi Excel ou CSV : l'analyse se fait sur l'appareil (ou avec ta propre clé d'IA si tu en as renseigné une), un résumé est montré avant application, et l'import peut être annulé. Ces données sont privées : aucun autre compte ne les voit, et rien n'est partagé entre comptes."],
-    ["5. Mails de candidature générés par IA", "Le portail peut générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé d'IA externe si tu en enregistres une). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie."],
+    ["4. Suivi de candidature", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Tu peux aussi importer ton tableau de suivi Excel ou CSV : l'analyse se fait sur l'appareil (ou avec ta propre clé d'IA si tu en as renseigné une), un résumé est montré avant application, et l'import peut être annulé. Ces données sont privées : aucun autre compte ne les voit, et rien n'est partagé entre comptes. Si tu actives l'analyse automatique de tes mails de stage, le portail lit en lecture seule, après ton autorisation Google explicite, tes mails récents liés aux stages pour mettre à jour ce suivi (statuts, rendez-vous, relances, refus, notes et contacts), avec pop-up, historique et annulation possible ; il n'envoie jamais de mail et l'accès est révocable à tout moment. Sans cette autorisation, aucun mail n'est lu et l'import manuel d'un mail reste possible."],
+    ["5. Mails de candidature générés par IA", "Le portail peut générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé d'IA externe si tu en enregistres une). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie. De même, l'analyse automatique des mails peut se tromper d'établissement ou de statut : vérifie les mises à jour dans Mon suivi, où chacune peut être annulée."],
     ["6. Rappels automatiques", "En mode automatique, le portail affiche des rappels quand une candidature reste sans réponse depuis quatorze jours. Ces rappels sont des aides-mémoire : ils ne contactent jamais un établissement à ta place."],
     ["7. Invitation et QR code", "Tu peux inviter un ami avec un lien ou un QR code qui ouvrent directement ce portail, sur sa page de connexion. L'ami crée son propre compte : tes données et les siennes restent totalement séparées."],
     ["8. Exactitude et responsabilités", "Les informations d'établissements viennent de l'Annuaire de l'action sociale et de FINESS : données à titre indicatif, elles peuvent contenir des erreurs ou des retards de mise à jour. Vérifie les coordonnées auprès de l'établissement. Le portail ne garantit pas l'obtention d'un stage ; chaque utilisateur reste responsable de ses candidatures."],
