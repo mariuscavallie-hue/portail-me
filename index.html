@@ -2041,6 +2041,85 @@ details.moodle-course>summary .mc-count{font-size:.74rem;font-weight:900;color:#
 details.moodle-course>summary .mc-next{font-size:.8rem;font-weight:700;color:var(--dim)}
 @media (prefers-reduced-motion:reduce){.landing-entry,.moodle-folder{transition:none}}
 @media (max-width:720px){.moodle-wrap{padding:.8rem .7rem 2.2rem}.moodle-hero{border-radius:22px;padding:.9rem .9rem .85rem}}
+/* Pics 3D des points de la carte : tête ronde ombrée et pointe
+   plantée exactement sur l'adresse (ancre = pointe). La zone
+   tactile invisible fait 44 px, facile au doigt sur téléphone,
+   même si le pic visible reste petit. */
+.poi-wrap{width:44px;height:44px;position:relative}
+.poi-wrap.sel{width:48px;height:52px}
+.poi-spike{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);width:29px;height:39px;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(15,23,42,.35))}
+.poi-wrap.sel .poi-spike{width:35px;height:47px}
+.poi-spike svg{display:block;width:100%;height:100%}
+.poi-wrap .poi-count{top:0;right:1px}
+.dep-spike{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);width:27px;height:36px;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(15,23,42,.4))}
+.dep-spike.active{width:33px;height:44px}
+.dep-spike svg{display:block;width:100%;height:100%}
+/* Moodle : Accueil à gauche, « Mon Stage en carte » plus petit
+   en haut à droite, sur la même ligne, un de chaque côté. */
+.moodle-topbar{flex-wrap:nowrap;align-items:center}
+#moodleBackHome{flex:none}
+#moodleBackPortal{margin-left:auto;flex:none;white-space:nowrap}
+@media (max-width:720px){
+  .moodle-topbar{gap:.5rem}
+  #moodleBackHome{min-height:42px;padding:.45rem .8rem;font-size:.92rem}
+  #moodleBackPortal{min-height:42px;padding:.45rem .7rem;font-size:.82rem}
+}
+/* Bulles « Mes cours » : tout reste dans l'encart, sans déborder.
+   Les lignes d'événements se replient au lieu de pousser dehors. */
+#moodleCoursesPanel,#moodleCoursesPanel *{box-sizing:border-box}
+#moodleCoursesPanel{overflow:hidden}
+#moodleCourses{min-width:0;max-width:100%}
+#moodleCoursesPanel details.moodle-course{max-width:100%;min-width:0;overflow:hidden}
+#moodleCoursesPanel details.moodle-course>summary{max-width:100%;overflow-wrap:anywhere}
+#moodleCoursesPanel .mc-count{flex:none}
+#moodleCoursesPanel .mc-next{min-width:0;overflow-wrap:anywhere}
+#moodleCoursesPanel .list-rows{grid-template-columns:minmax(0,1fr);max-width:100%}
+#moodleCoursesPanel .cal-entry{flex-wrap:wrap;max-width:100%;min-width:0}
+#moodleCoursesPanel .cal-entry .date-badge{min-width:0;flex:0 1 auto}
+#moodleCoursesPanel .cal-entry .grow{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}
+#moodleCoursesPanel .cal-entry .btn{flex:0 1 auto;max-width:100%;white-space:normal;text-align:center}
+#moodleCoursesPanel .row-btns{max-width:100%}
+#moodleCoursesPanel .row-btns>.btn{flex:1 1 120px;min-width:0;white-space:normal;text-align:center}
+.moodle-folder{min-width:0;overflow:hidden}
+.moodle-folder .mf-count{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media (max-width:720px){
+  /* Bulles bien centrées dans leur encart, sans débordement :
+     même marge des deux côtés, contenu centré verticalement. */
+  #moodleScreen .panel{margin-left:auto;margin-right:auto;max-width:100%}
+  #moodleScreen .list-rows{justify-items:center}
+  #moodleScreen .list-rows>*{width:100%;margin-left:auto;margin-right:auto}
+  #moodleScreen .cal-entry{align-items:center;justify-content:center;margin-left:auto;margin-right:auto}
+  #moodleScreen .cal-entry .date-badge{align-self:center;text-align:center}
+  #moodleScreen .cal-entry .grow{align-self:center}
+  #moodleScreen .cal-entry .btn{align-self:center;margin-left:auto;margin-right:auto}
+  #moodleScreen details.moodle-course{margin-left:auto;margin-right:auto}
+  #moodleScreen details.moodle-course>summary{justify-content:center;text-align:center}
+  #moodleScreen .row-btns{justify-content:center}
+  .moodle-folders{justify-items:stretch}
+  .moodle-folder{align-items:center;text-align:center}
+  .moodle-folder .mf-count{align-self:center}
+  /* Les bulles de cours, bien centrées dans l'encart Mes cours */
+  #moodleCoursesPanel details.moodle-course{width:100%;margin-left:auto;margin-right:auto}
+  #moodleCoursesPanel .cal-entry{width:100%}
+}
+/* Boutons « Ouvrir le devoir » / « Voir dans Moodle » : propres,
+   alignés et centrés dans leur bulle, mobile comme PC. Sur PC ils
+   sont à droite, centrés verticalement ; sur mobile ils passent
+   en dessous, centrés, sans déborder. */
+.cal-entry.moodle-entry{align-items:center}
+.cal-entry.moodle-entry .date-badge{align-self:center}
+.cal-entry.moodle-entry .grow{align-self:center;min-width:0}
+.cal-entry.moodle-entry>.btn{
+  flex:none;align-self:center;margin-left:auto;min-width:168px;
+  justify-content:center;text-align:center;white-space:nowrap;
+}
+@media (max-width:720px){
+  .cal-entry.moodle-entry>.btn{
+    flex:1 1 100%;min-width:0;margin-left:auto;margin-right:auto;
+    white-space:normal;
+  }
+}
+
 
 /* ============================================================
    HIVER + LIQUID GLASS TRANSLUCIDE (maquette validée, mobile)
@@ -3027,7 +3106,7 @@ footer.site{
 
     <p class="landing-privacy"><a href="#confidentialite">Règles de confidentialité de Mon Stage en carte</a></p>
   </div>
-  <p class="landing-version" id="landingVersion">Version 2.5</p>
+  <p class="landing-version" id="landingVersion">Version 2.6</p>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
       <span aria-hidden="true">✨</span> Patch notes
@@ -3137,7 +3216,7 @@ footer.site{
   <div class="moodle-wrap">
     <div class="moodle-topbar">
       <button type="button" class="btn" id="moodleBackHome">← Accueil</button>
-      <button type="button" class="btn" id="moodleBackPortal">Entrer dans Mon Stage en carte →</button>
+      <button type="button" class="btn" id="moodleBackPortal">Mon Stage en carte</button>
     </div>
     <div class="moodle-hero">
       <h1 class="font-display">🎓 Moodle <span>APRADIS</span></h1>
@@ -5444,16 +5523,21 @@ function googleMapStyles() {
   return me && me.theme === "light" ? GMAPS_SIMPLE : GMAPS_DARK;
 }
 function svgDotIcon(color, border, glyph, size, glyphSize, inner) {
-  var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'>" +
-    "<circle cx='20' cy='20' r='15' fill='" + color +
-    "' stroke='" + border + "' stroke-width='4'/>" +
-    (inner && !glyph ? "<circle cx='20' cy='20' r='6' fill='" + inner + "' stroke='#ffffff' stroke-width='2'/>" : "") +
-    (glyph ? "<text x='20' y='26' text-anchor='middle' font-size='" + (glyphSize || 15) +
+  /* Pic 3D planté dans la carte : tête ombrée, pointe sur l'adresse. */
+  var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='36' height='48' viewBox='0 0 36 48'>" +
+    "<ellipse cx='18' cy='45.5' rx='7' ry='2.2' fill='rgba(15,23,42,.28)'/>" +
+    "<path d='M18 46 L7.5 24 A12.5 12.5 0 1 1 28.5 24 Z' fill='" + color +
+    "' stroke='" + border + "' stroke-width='2.4' stroke-linejoin='round'/>" +
+    "<path d='M18 46 L28.5 24 A12.5 12.5 0 0 0 18 4.5 Z' fill='rgba(0,0,0,.16)'/>" +
+    "<ellipse cx='13.5' cy='12' rx='4' ry='6' fill='rgba(255,255,255,.45)' transform='rotate(-18 13.5 12)'/>" +
+    (inner && !glyph ? "<circle cx='18' cy='17' r='5.2' fill='" + inner + "' stroke='#ffffff' stroke-width='1.8'/>" : "") +
+    (glyph ? "<text x='18' y='22' text-anchor='middle' font-size='" + (glyphSize || 15) +
     "' font-weight='bold' fill='#ffffff'>" + glyph + "</text>" : "") + "</svg>";
+  var h = Math.round(size * 48 / 36);
   return {
     url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg),
-    scaledSize: new google.maps.Size(size, size),
-    anchor: new google.maps.Point(size / 2, size / 2)
+    scaledSize: new google.maps.Size(size, h),
+    anchor: new google.maps.Point(size / 2, h - 2)
   };
 }
 function gmapsFallback() {
@@ -5515,7 +5599,7 @@ function renderGoogleMarkers() {
       icon = svgDotIcon(SECTORS[e.sector].color,
                         isSel ? "#2563eb" : "#ffffff",
                         group.length > 1 ? String(group.length) : "",
-                        isSel ? 30 : 22, 15,
+                        isSel ? 34 : 27, 15,
                         tracked ? STATUS_META[st.status].color : null);
     } else {
       icon = {
@@ -5546,7 +5630,7 @@ function renderGoogleDepartures() {
     var kindKey = depKindOf(d), kind = DEP_KINDS[kindKey];
     var mk = new google.maps.Marker({
       position: { lat: d.lat, lng: d.lng }, map: gmap,
-      icon: svgDotIcon("#111111", "#ffffff", "", isActive ? 22 : 18, 15),
+      icon: svgDotIcon("#111111", "#ffffff", "", isActive ? 30 : 25, 15),
       title: d.name + " · " + kind.label + (isActive ? " (départ actif)" : ""),
       zIndex: 2000
     });
@@ -5697,7 +5781,7 @@ function initLeafletMap() {
   }
   map = L.map("map", { zoomControl: false }).setView([50.05, 2.85], 8);
   L.control.zoom({ position: "bottomright" }).addTo(map);
-  canvasRenderer = L.canvas({ padding: 0.4 });
+  canvasRenderer = L.canvas({ padding: 0.4, tolerance: 10 });
   makeBaseLayers();
   setMapView(mapView);
   markerLayer = L.layerGroup().addTo(map);
@@ -5712,18 +5796,33 @@ function initLeafletMap() {
 function glyphMode() {
   return !!map && (map.getZoom() >= 12 || filtered.length <= 350);
 }
+function spikeSvg(color, fill) {
+  /* Pic 3D : tête ronde ombrée à la couleur du secteur, centre à la
+     couleur du statut quand l'établissement est suivi, et pointe
+     plantée exactement sur l'adresse. */
+  return "<svg viewBox='0 0 36 48' aria-hidden='true'>" +
+    "<ellipse cx='18' cy='45.5' rx='7' ry='2.2' fill='rgba(15,23,42,.28)'/>" +
+    "<path d='M18 46 L7.5 24 A12.5 12.5 0 1 1 28.5 24 Z' fill='" + color +
+    "' stroke='#ffffff' stroke-width='2.4' stroke-linejoin='round'/>" +
+    "<path d='M18 46 L28.5 24 A12.5 12.5 0 0 0 18 4.5 Z' fill='rgba(0,0,0,.16)'/>" +
+    "<ellipse cx='13.5' cy='12' rx='4' ry='6' fill='rgba(255,255,255,.45)' transform='rotate(-18 13.5 12)'/>" +
+    (fill ? "<circle cx='18' cy='17' r='5.2' fill='" + fill + "' stroke='#ffffff' stroke-width='1.8'/>"
+          : "<circle cx='18' cy='17' r='3.4' fill='rgba(255,255,255,.92)'/>") +
+    "</svg>";
+}
 function poiIcon(sector, isSel, count, fill) {
-  /* Petit point à la couleur du secteur ; le centre prend la couleur
-     du statut quand l'établissement est suivi. Aucun nom écrit sur la
-     carte : le nom apparaît au clic, dans la fiche. */
+  /* Pic à la couleur du secteur, pointe bien à sa place sur
+     l'adresse ; zone tactile invisible de 44 px, facile au doigt
+     sur téléphone. Aucun nom écrit sur la carte : le nom apparaît
+     au clic, dans la fiche. */
   var m = SECTORS[sector];
   return L.divIcon({
     className: "poi-icon",
-    html: "<div class='poi-wrap'><div class='poi" + (isSel ? " sel" : "") + "' style='background:" + m.color + "'>" +
-      (fill ? "<i style='background:" + fill + "'></i>" : "") + "</div>" +
+    html: "<div class='poi-wrap" + (isSel ? " sel" : "") + "'><div class='poi-spike'>" +
+      spikeSvg(m.color, fill) + "</div>" +
       (count > 1 ? "<span class='poi-count'>" + count + "</span>" : "") + "</div>",
-    iconSize: isSel ? [22, 22] : [14, 14],
-    iconAnchor: isSel ? [11, 11] : [7, 7]
+    iconSize: isSel ? [48, 52] : [44, 44],
+    iconAnchor: isSel ? [24, 48] : [22, 40]
   });
 }
 function renderMarkers() {
@@ -5744,7 +5843,7 @@ function renderMarkers() {
     } else {
       mk = L.circleMarker([e.lat, e.lng], {
         renderer: canvasRenderer,
-        radius: tracked || st.fav ? 5.5 : 4,
+        radius: tracked || st.fav ? 6.5 : 5,
         color: "#ffffff",
         weight: tracked ? 2 : 1.4,
         fillColor: tracked ? STATUS_META[st.status].color : SECTORS[e.sector].color,
@@ -5776,12 +5875,12 @@ function renderDeparturesOnMap() {
   me.departures.forEach(function (d) {
     var isActive = activeDeparture() && activeDeparture().id === d.id;
     var kind = DEP_KINDS[depKindOf(d)];
-    var size = isActive ? 18 : 14;
     var icon = L.divIcon({
       className: "poi-icon",
-      html: "<div class='dep-point" + (isActive ? " active" : "") + "' style='width:" + size + "px;height:" + size + "px'></div>",
-      iconSize: [size, size],
-      iconAnchor: [size / 2, size / 2]
+      html: "<div class='poi-wrap'><div class='dep-spike" + (isActive ? " active" : "") + "'>" +
+        spikeSvg("#111111", "#ffffff") + "</div></div>",
+      iconSize: [44, 44],
+      iconAnchor: [22, 40]
     });
     L.marker([d.lat, d.lng], { icon: icon, zIndexOffset: 1000 })
       .bindTooltip(esc(d.name) + " · " + kind.label + (isActive ? " (départ actif)" : ""))
@@ -5811,7 +5910,10 @@ function map3dFeatures() {
         geometry: { type: "Point", coordinates: [e.lng, e.lat] },
         properties: {
           finess: e.finess, count: group.length,
-          color: st.status !== "a_contacter" ? STATUS_META[st.status].color : SECTORS[e.sector].color,
+          color: SECTORS[e.sector].color,
+          inner: st.status !== "a_contacter" ? STATUS_META[st.status].color : "#ffffff",
+          icon: map3dSpikeName(SECTORS[e.sector].color,
+            st.status !== "a_contacter" ? STATUS_META[st.status].color : "#ffffff"),
           selected: selected && group.some(function (x) { return x.finess === selected.finess; }) ? 1 : 0
         }
       };
@@ -5824,12 +5926,69 @@ function map3dDepFeatures() {
     features: (me ? me.departures : []).map(function (d) {
       return { type: "Feature",
         geometry: { type: "Point", coordinates: [d.lng, d.lat] },
-        properties: { name: d.name } };
+        properties: { name: d.name, icon: map3dSpikeName("#111111", "#ffffff") } };
     })
   };
 }
+function map3dSpikeName(color, inner) {
+  return "spike-" + String(color).replace("#", "") + "-" + String(inner).replace("#", "");
+}
+function map3dEnsureSpike(color, inner) {
+  /* Image du pic dessinée une fois par couleur : tête ronde ombrée,
+     reflet, moitié droite assombrie, pointe en bas au centre.
+     Ancrée par la pointe (icon-anchor: bottom), elle reste plantée
+     exactement sur l'adresse, quel que soit l'angle de la carte 3D. */
+  if (!map3d) return;
+  var name = map3dSpikeName(color, inner);
+  if (map3d.hasImage(name)) return;
+  var c = document.createElement("canvas");
+  c.width = 72; c.height = 96;
+  var x = c.getContext("2d");
+  x.scale(2, 2);
+  x.fillStyle = "rgba(15,23,42,.28)";
+  x.beginPath(); x.ellipse(18, 45.5, 7, 2.2, 0, 0, Math.PI * 2); x.fill();
+  function spikePath() {
+    x.beginPath();
+    x.moveTo(18, 46);
+    x.lineTo(7.5, 24);
+    x.arc(18, 17, 12.5, Math.atan2(7, -10.5), Math.atan2(7, 10.5), false);
+    x.closePath();
+  }
+  spikePath();
+  x.fillStyle = color; x.fill();
+  x.save(); spikePath(); x.clip();
+  var grad = x.createRadialGradient(12.5, 10.5, 2, 18, 19, 21);
+  grad.addColorStop(0, "rgba(255,255,255,.55)");
+  grad.addColorStop(0.55, "rgba(255,255,255,0)");
+  grad.addColorStop(1, "rgba(0,0,0,.22)");
+  x.fillStyle = grad; x.fillRect(0, 0, 36, 48);
+  x.fillStyle = "rgba(0,0,0,.16)";
+  x.beginPath();
+  x.moveTo(18, 46); x.lineTo(28.5, 24);
+  x.arc(18, 17, 12.5, Math.atan2(7, 10.5), -Math.PI / 2, true);
+  x.closePath(); x.fill();
+  x.fillStyle = "rgba(255,255,255,.45)";
+  x.beginPath(); x.ellipse(13.5, 12, 4, 6, -0.31, 0, Math.PI * 2); x.fill();
+  x.restore();
+  spikePath();
+  x.strokeStyle = "#ffffff"; x.lineWidth = 2.4; x.lineJoin = "round"; x.stroke();
+  x.beginPath(); x.arc(18, 17, 5.2, 0, Math.PI * 2);
+  x.fillStyle = inner; x.fill();
+  x.strokeStyle = "#ffffff"; x.lineWidth = 1.8; x.stroke();
+  map3d.addImage(name, x.getImageData(0, 0, 72, 96), { pixelRatio: 2 });
+}
+function map3dEnsureSpikes() {
+  if (!map3d) return;
+  groupFiltered().forEach(function (group) {
+    var e = group[0], st = stateOf(e.finess);
+    map3dEnsureSpike(SECTORS[e.sector].color,
+      st.status !== "a_contacter" ? STATUS_META[st.status].color : "#ffffff");
+  });
+  map3dEnsureSpike("#111111", "#ffffff");
+}
 function map3dRefresh() {
   if (!map3d || !map3dReady) return;
+  map3dEnsureSpikes();
   var src = map3d.getSource("etabs3d"), dep = map3d.getSource("deps3d");
   if (src) src.setData(map3dFeatures());
   if (dep) dep.setData(map3dDepFeatures());
@@ -5892,7 +6051,7 @@ function setMapDimension(dim) {
   if (shell) shell.classList.add("map3d-on");
   if (el) el.classList.remove("hidden");
   if (note) {
-    note.textContent = "🏙 Carte 3D : bâtiments en relief et terrain. Zoome dans une ville pour voir les bâtiments, touche un point pour ouvrir sa fiche.";
+    note.textContent = "🏙 Carte 3D : bâtiments en relief et terrain, établissements en petits pics plantés sur leur adresse. Zoome dans une ville pour voir les bâtiments, touche un pic pour ouvrir sa fiche.";
     note.classList.remove("hidden");
   }
   toast("Chargement de la carte 3D…");
@@ -5927,21 +6086,47 @@ function setMapDimension(dim) {
       if (map3d.getLayer("building-3d")) {
         map3d.setPaintProperty("building-3d", "fill-extrusion-opacity", 0.92);
       }
+      map3dEnsureSpikes();
       map3d.addSource("etabs3d", { type: "geojson", data: map3dFeatures() });
       map3d.addSource("deps3d", { type: "geojson", data: map3dDepFeatures() });
-      map3d.addLayer({ id: "deps3d-points", type: "circle", source: "deps3d",
-        paint: { "circle-radius": 8, "circle-color": "#111111",
-          "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 } });
-      map3d.addLayer({ id: "etabs3d-points", type: "circle", source: "etabs3d",
+      /* Petit anneau au sol, exactement sur l'adresse : on voit où
+         la pointe du pic est plantée dans la carte 3D. */
+      map3d.addLayer({ id: "etabs3d-base", type: "circle", source: "etabs3d",
         paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 4, 13, 7, 16, 10],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 3, 14, 4.5, 17, 6],
           "circle-color": ["get", "color"],
-          "circle-stroke-color": "#ffffff", "circle-stroke-width": 2,
-          "circle-opacity": 0.95
+          "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.5,
+          "circle-opacity": 0.9, "circle-pitch-alignment": "map"
+        } });
+      /* Zone tactile invisible et large autour de chaque pic :
+         facile à toucher au doigt sur téléphone. */
+      map3d.addLayer({ id: "etabs3d-hit", type: "circle", source: "etabs3d",
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 16, 13, 20, 16, 24],
+          "circle-color": "#ffffff", "circle-opacity": 0.01
+        } });
+      /* Les pics eux-mêmes, debout dans la carte 3D, pointe ancrée
+         sur l'adresse, assez gros pour être touchés facilement. */
+      map3d.addLayer({ id: "etabs3d-points", type: "symbol", source: "etabs3d",
+        layout: {
+          "icon-image": ["get", "icon"],
+          "icon-anchor": "bottom",
+          "icon-size": ["*", ["interpolate", ["linear"], ["zoom"], 9, 0.5, 12, 0.7, 14, 0.9, 16, 1.1],
+            ["case", ["==", ["get", "selected"], 1], 1.3, 1]],
+          "icon-allow-overlap": true, "icon-ignore-placement": true,
+          "icon-pitch-alignment": "viewport", "icon-rotation-alignment": "viewport"
+        } });
+      map3d.addLayer({ id: "deps3d-points", type: "symbol", source: "deps3d",
+        layout: {
+          "icon-image": ["get", "icon"],
+          "icon-anchor": "bottom",
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 9, 0.6, 14, 0.95, 16, 1.15],
+          "icon-allow-overlap": true, "icon-ignore-placement": true,
+          "icon-pitch-alignment": "viewport", "icon-rotation-alignment": "viewport"
         } });
       map3dReady = true;
       map3dApplyBase();
-      map3d.on("click", "etabs3d-points", function (ev) {
+      var map3dOpenPoint = function (ev) {
         var f = ev.features && ev.features[0];
         if (!f) return;
         var e = byId(f.properties.finess);
@@ -5949,12 +6134,16 @@ function setMapDimension(dim) {
         var group = sameAddressEtabs(e);
         if (group.length > 1) openGroup(group); else openFiche(e, false);
         map3dRefresh();
-      });
-      map3d.on("mouseenter", "etabs3d-points", function () {
-        map3d.getCanvas().style.cursor = "pointer";
-      });
-      map3d.on("mouseleave", "etabs3d-points", function () {
-        map3d.getCanvas().style.cursor = "";
+      };
+      map3d.on("click", "etabs3d-points", map3dOpenPoint);
+      map3d.on("click", "etabs3d-hit", map3dOpenPoint);
+      ["etabs3d-points", "etabs3d-hit"].forEach(function (layerId) {
+        map3d.on("mouseenter", layerId, function () {
+          map3d.getCanvas().style.cursor = "pointer";
+        });
+        map3d.on("mouseleave", layerId, function () {
+          map3d.getCanvas().style.cursor = "";
+        });
       });
       toast("Carte 3D prête 🏙 Bâtiments en relief et terrain, mêmes points et fiches.");
     });
@@ -6732,8 +6921,20 @@ function renderRefus() {
 }
 
 /* ================= Navigation ================= */
+/* L'endroit où on est (carte, suivi, calendrier, paramètres,
+   Moodle, accueil…) est écrit dans l'adresse, après le # :
+   un rafraîchissement rouvre exactement la même page, sans
+   repasser par l'accueil. */
+function rememberPlace(place) {
+  try {
+    if (location.hash !== "#" + place) {
+      history.replaceState(null, "", "#" + place);
+    }
+  } catch (e) { /* adresse non modifiable : la page reste affichée */ }
+}
 function switchView(view) {
   currentView = view;
+  if (VIEWS.indexOf(view) !== -1) rememberPlace(view);
   document.querySelectorAll("nav.tabs button").forEach(function (b) {
     b.setAttribute("aria-selected", b.getAttribute("data-view") === view ? "true" : "false");
   });
@@ -6812,6 +7013,7 @@ function showLanding() {
   $("moodleScreen").classList.add("hidden");
   $("app").classList.add("hidden");
   $("landingScreen").classList.remove("hidden");
+  rememberPlace("accueil");
   renderLanding();
   window.scrollTo({ top: 0 });
 }
@@ -6821,6 +7023,7 @@ function showAuth() {
   $("moodleScreen").classList.add("hidden");
   $("app").classList.add("hidden");
   $("authScreen").classList.remove("hidden");
+  rememberPlace(pendingView || "connexion");
   setAuthTab(false);
   var note = $("authPendingNote");
   if (pendingView) {
@@ -6873,7 +7076,7 @@ function showMoodlePage() {
   $("moodleScreen").classList.remove("hidden");
   if (typeof renderMoodlePage === "function") renderMoodlePage();
   if (typeof moodleAutoSync === "function") setTimeout(moodleAutoSync, 400);
-  if (location.hash !== "#moodle") location.hash = "moodle";
+  rememberPlace("moodle");
   window.scrollTo({ top: 0 });
 }
 function openMoodlePage() {
@@ -6884,16 +7087,13 @@ function openMoodlePage() {
 }
 $("moodleBackHome").addEventListener("click", function () {
   pendingView = null;
-  if (location.hash) location.hash = "accueil";
   showLanding();
 });
 $("moodleBackPortal").addEventListener("click", function () {
-  if (location.hash) location.hash = "portail";
   goToPage(typeof currentView === "string" && currentView ? currentView : "carte");
 });
 $("authBackHome").addEventListener("click", function () {
   pendingView = null;
-  if (location.hash) location.hash = "accueil";
   showLanding();
 });
 $("settingsBtn").addEventListener("click", function () { closeFicheSilent(); switchView("parametres"); });
@@ -8075,7 +8275,7 @@ document.addEventListener("keydown", function (ev) {
    l'autorisation Google de l'utilisateur (lecture seule) quand
    il l'active ; la synchronisation Google Agenda est remplacée
    par l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-qr-codes-adresse-exacte-parametres-en-haut";
+var PORTAL_VERSION = "2026-12-11-pics-3d-moodle-mobile-rafraichissement-meme-page";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -12180,6 +12380,13 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Version 2.6 : pics 3D sur la carte, Moodle mobile corrigé, rafraîchissement sans retour à l'accueil",
+    changes: [
+      "Les points de la carte deviennent des petits pics en 3D : tête ronde ombrée à la couleur du secteur (centre à la couleur du statut quand tu suis l'établissement) et pointe plantée exactement sur l'adresse, bien à sa place. Sur la carte 3D, les pics sont debout dans le relief, avec un petit anneau au sol à l'endroit exact ; sur la carte normale aussi. Ils restent assez gros et la zone à toucher autour de chaque pic est large, pour cliquer facilement au doigt sur téléphone comme à la souris. Les lieux de départ sont des pics noirs plantés de la même façon.",
+      "Dans Moodle sur téléphone, le bouton en haut à droite s'appelle maintenant juste « Mon Stage en carte », en plus petit, au même niveau que le bouton Accueil : un de chaque côté, sur la même ligne.",
+      "Toujours dans Moodle sur téléphone, les bulles restent dans leur encart sans déborder et sont bien centrées : dans « Mes cours », « Devoirs à rendre » et « Échéances », chaque petite bulle est centrée dans la grosse, avec la même marge des deux côtés, y compris les bulles de cours dans « Mes cours ». Les boutons « Ouvrir le devoir » et « Voir dans Moodle » sont propres, bien alignés et centrés dans leur bulle, sur mobile comme sur PC.",
+      "Quand tu rafraîchis le site, tu restes à l'endroit où tu étais : Paramètres, carte, Moodle, Mon suivi, calendrier, établissements… La page est écrite dans l'adresse du site (par exemple #parametres), donc le rafraîchissement rouvre la même page au lieu de te remettre à l'accueil. L'accueil reste la première page quand tu ouvres le site sans page précisée, ou quand tu touches Accueil."
+    ] },
   { date: "2026-12-11", title: "Version 2.5 : les deux QR codes pointent vers la bonne adresse",
     changes: [
       "Les deux QR codes, celui de l'accueil et celui des Paramètres, pointent maintenant exactement vers l'adresse du site : https://mariuscavallie-hue.github.io/portail-me/ , rien après. Cette adresse exacte est affichée juste en dessous de chaque QR code.",
@@ -15072,7 +15279,26 @@ function normalizedHash() {
 }
 function applyHashRoute() {
   var hash = normalizedHash();
-  if (hash === "#moodle") {
+  var place = hash.slice(1);
+  if (VIEWS.indexOf(place) !== -1) {
+    /* Rafraîchissement (ou lien direct) sur une page du portail :
+       on rouvre cette page, pas l'accueil. Compte déjà connecté
+       sur l'appareil : entrée directe ; sinon connexion d'abord,
+       puis arrivée directe sur la page demandée. */
+    if (me) {
+      $("landingScreen").classList.add("hidden");
+      $("authScreen").classList.add("hidden");
+      $("privacyScreen").classList.add("hidden");
+      $("moodleScreen").classList.add("hidden");
+      $("app").classList.remove("hidden");
+      switchView(place);
+    } else {
+      pendingView = place;
+      var acc = sessionAccount();
+      if (acc) { me = ensureAccount(acc); enterApp(); }
+      else showAuth();
+    }
+  } else if (hash === "#moodle") {
     openMoodlePage();
   } else if (hash === "#confidentialite") {
     $("landingScreen").classList.add("hidden");
@@ -15090,17 +15316,24 @@ function applyHashRoute() {
     /* Lien partagé / QR code : directement la page de connexion. */
     pendingView = null;
     showAuth();
-  } else if (hash === "#portail" && me) {
-    $("landingScreen").classList.add("hidden");
-    $("authScreen").classList.add("hidden");
-    $("privacyScreen").classList.add("hidden");
-    $("moodleScreen").classList.add("hidden");
-    $("app").classList.remove("hidden");
-    if (map) setTimeout(function () { map.invalidateSize(); renderMarkers(); }, 120);
-    window.scrollTo({ top: 0 });
+  } else if (hash === "#portail") {
+    if (me) {
+      $("landingScreen").classList.add("hidden");
+      $("authScreen").classList.add("hidden");
+      $("privacyScreen").classList.add("hidden");
+      $("moodleScreen").classList.add("hidden");
+      $("app").classList.remove("hidden");
+      switchView(typeof currentView === "string" && currentView ? currentView : "carte");
+      if (map) setTimeout(function () { map.invalidateSize(); renderMarkers(); }, 120);
+    } else {
+      var acc2 = sessionAccount();
+      if (acc2) { pendingView = "carte"; me = ensureAccount(acc2); enterApp(); }
+      else showLanding();
+    }
   } else {
-    /* Accueil séparé d'abord, même si un compte est déjà connecté
-       sur cet appareil : la carte n'est plus la première page. */
+    /* Accueil séparé d'abord quand l'adresse ne désigne aucune
+       page (première visite, ou retour volontaire à l'accueil),
+       même si un compte est déjà connecté sur cet appareil. */
     showLanding();
   }
 }
