@@ -2787,7 +2787,7 @@ details.moodle-course>summary .mc-count{background:var(--pine)}
       <div class="subpanel mail-auto-panel" id="mailAutoSuivi"></div>
       <div class="subpanel excel-import-panel">
         <h3 class="font-display">📥 Importer un fichier Excel</h3>
-        <p>Importe ton tableau de suivi (.xlsx ou .csv) : l'IA du portail reconnaît les colonnes — établissement, ville, statut, date d'envoi, rendez-vous, refus, relance, notes, téléphone, mail — et ajoute tout à ton compte : candidatures, rendez-vous au Calendrier, relances à prévoir, refus de stage et statuts sur la carte et les fiches. Un résumé clair s'affiche avant, et tu peux annuler l'import.</p>
+        <p>Importe ton tableau de suivi (.xlsx ou .csv) : l'IA du portail reconnaît les colonnes — établissement, ville, statut, date d'envoi, rendez-vous, refus, relance, notes, téléphone, mail — et ajoute tout à ton compte : candidatures, rendez-vous au Calendrier, relances à prévoir, refus de stage et statuts sur la carte et les fiches. Si un établissement est déjà répertorié sur la carte, sa fiche existante est mise à jour : aucun doublon n'est créé. Un résumé clair s'affiche avant, et tu peux annuler l'import.</p>
         <div class="row-btns">
           <button type="button" class="btn excel-import-btn" data-excel-import>📥 Importer un fichier Excel / CSV</button>
         </div>
@@ -3030,7 +3030,7 @@ details.moodle-course>summary .mc-count{background:var(--pine)}
 
       <div class="panel excel-import-panel" id="excelImportPanel">
         <h3 class="font-display">Importer un fichier Excel ou CSV</h3>
-        <p>Ton tableau de suivi de candidatures (.xlsx ou .csv), analysé par l'IA du portail : suivi, rendez-vous, relances, refus de stage et statuts des établissements sont ajoutés automatiquement à ton compte, après un résumé à confirmer, avec possibilité d'annuler. Analyse gratuite sur l'appareil, sans clé ; si ta clé IA personnelle est renseignée ci-dessus, elle est utilisée.</p>
+        <p>Ton tableau de suivi de candidatures (.xlsx ou .csv), analysé par l'IA du portail : suivi, rendez-vous, relances, refus de stage et statuts des établissements sont ajoutés automatiquement à ton compte, après un résumé à confirmer, avec possibilité d'annuler. Un établissement déjà sur la carte n'est jamais ajouté en double : c'est sa fiche existante qui est mise à jour. Analyse gratuite sur l'appareil, sans clé ; si ta clé IA personnelle est renseignée ci-dessus, elle est utilisée.</p>
         <div class="row-btns">
           <button type="button" class="btn excel-import-btn" data-excel-import>📥 Importer un fichier Excel / CSV</button>
         </div>
@@ -3146,10 +3146,10 @@ service cloud.firestore {
       </div>
       <div class="panel">
         <h3 class="font-display">Aide et partage</h3>
-        <p>Revois le tutoriel guidé quand tu veux, ou partage le portail à tes amis : le lien et le QR code ouvrent la page de connexion, chacun se connecte ensuite à son propre compte.</p>
+        <p>Revois le tutoriel guidé quand tu veux, ou partage Mon Stage en carte à tes amis : le QR code, toujours à jour, ouvre directement la page de connexion du site (https://mariuscavallie-hue.github.io/portail-me/), chacun se connecte ensuite à son propre compte.</p>
         <div class="row-btns">
           <button class="btn" type="button" id="tutoBtn2">🎓 Revoir le tutoriel</button>
-          <button class="btn" type="button" id="shareBtn2">🔗 Partager le portail</button>
+          <button class="btn" type="button" id="shareBtn2">🔗 Partager Mon Stage en carte</button>
         </div>
       </div>
 
@@ -3181,8 +3181,8 @@ service cloud.firestore {
 <div class="modal-back hidden" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
   <div class="modal-card">
     <button type="button" class="icon-btn modal-close" id="shareClose" aria-label="Fermer">✕</button>
-    <h2 class="font-display" id="shareTitle">Partager le <span>portail</span></h2>
-    <p>Envoie ce lien à tes amis, ou fais-leur scanner le QR code : ils arriveront directement sur la page de connexion, et chacun se connectera à son propre compte. Ton compte et ton suivi ne sont pas partagés.</p>
+    <h2 class="font-display" id="shareTitle">Partager <span>Mon Stage en carte</span></h2>
+    <p>Fais scanner ce QR code à tes amis : ils arriveront directement sur la page de connexion du site, toujours sur la dernière version avec les nouveautés, et chacun se connectera à son propre compte. Ton compte et ton suivi ne sont pas partagés. La bonne adresse du site est écrite sous le QR code, tu peux aussi la copier et l'envoyer.</p>
     <div class="qr-box"><canvas id="qrCanvas" width="512" height="512" aria-label="QR code du portail"></canvas></div>
     <p class="share-url" id="shareUrl"></p>
     <p class="share-warn hidden" id="shareWarn"></p>
@@ -6830,11 +6830,20 @@ $("googleBtn").addEventListener("click", function () {
 if (window.__gisLoaded) initGoogle();
 
 /* ================= Partager / QR code =================
-   Le lien et le QR pointent vers le site publié sur GitHub Pages, avec #connexion pour ouvrir directement sur la page de
-   connexion / choix de compte, jamais sur le compte de la personne
-   qui partage. Le QR est dessiné sur l'appareil. */
+   Adresse permanente du site publié. Le QR code est régénéré à
+   chaque ouverture de la fenêtre Partager (et à chaque
+   téléchargement) depuis cette adresse, avec #connexion pour ouvrir
+   directement sur la page de connexion / choix de compte, jamais
+   sur le compte de la personne qui partage, sans code de parrainage
+   ni note d'instructions. Comme l'adresse ne change jamais, le QR
+   n'a jamais besoin d'être refait : les personnes qui le scannent
+   arrivent toujours sur la dernière version publiée, avec les
+   nouveautés. Sous le QR, la bonne adresse du site est affichée en
+   texte lisible, avec le bouton Copier. Le QR est dessiné sur
+   l'appareil, aucune adresse n'est envoyée à un service extérieur. */
+var SHARE_SITE_URL = "https://mariuscavallie-hue.github.io/portail-me/";
 function shareUrl() {
-  return "https://mariuscavallie-hue.github.io/portail-me/#connexion";
+  return SHARE_SITE_URL + "#connexion";
 }
 function drawQr(canvas, text) {
   var qr = qrcode(0, "M");
@@ -6869,11 +6878,12 @@ function copyText(txt, msg) {
   } else fallback();
 }
 function openShare() {
+  /* QR régénéré à chaque ouverture depuis l'adresse permanente. */
   var url = shareUrl();
-  $("shareUrl").textContent = url;
+  $("shareUrl").textContent = SHARE_SITE_URL;
   var warn = $("shareWarn");
   if (location.protocol === "file:") {
-    warn.textContent = "Tu ouvres le fichier depuis ton appareil : ce lien et ce QR code ouvrent le site publié sur GitHub Pages, directement sur la page de connexion.";
+    warn.textContent = "Tu ouvres le fichier depuis ton appareil : ce QR code et cette adresse ouvrent le site publié, directement sur la page de connexion.";
     warn.classList.remove("hidden");
   } else {
     warn.classList.add("hidden");
@@ -6891,7 +6901,7 @@ $("shareModal").addEventListener("click", function (ev) {
   if (ev.target === $("shareModal")) closeShare();
 });
 $("copyLinkBtn").addEventListener("click", function () {
-  copyText(shareUrl(), "Lien copié 📋 Envoie-le à tes amis !");
+  copyText(SHARE_SITE_URL, "Adresse copiée 📋 Envoie-la à tes amis !");
 });
 $("nativeShareBtn").addEventListener("click", function () {
   if (!navigator.share) return;
@@ -6902,9 +6912,10 @@ $("nativeShareBtn").addEventListener("click", function () {
   }).catch(function () { /* partage annulé */ });
 });
 $("dlQrBtn").addEventListener("click", function () {
+  try { drawQr($("qrCanvas"), shareUrl()); } catch (e) { /* QR déjà dessiné */ }
   var a = document.createElement("a");
   a.href = $("qrCanvas").toDataURL("image/png");
-  a.download = "qr-portail-me.png";
+  a.download = "qr-mon-stage-en-carte.png";
   document.body.appendChild(a); a.click(); a.remove();
   toast("QR code téléchargé ⬇");
 });
@@ -7163,7 +7174,7 @@ document.addEventListener("keydown", function (ev) {
    l'autorisation Google de l'utilisateur (lecture seule) quand
    il l'active ; la synchronisation Google Agenda est remplacée
    par l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-maquette-hiver-validee";
+var PORTAL_VERSION = "2026-12-11-anti-doublon-qr-a-jour";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -8692,9 +8703,47 @@ function mailHash(text) {
   for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
   return "manuel-" + h.toString(36) + "-" + s.length;
 }
+/* Anti-doublon : un mail (comme une ligne Excel) doit toujours retomber
+   sur la fiche déjà présente sur la carte quand l'établissement y est
+   répertorié, même si le nom est écrit autrement (« Maison d'enfance »
+   pour « FE EDEF … LA CLAIRIÈRE », « St-Quentin » pour « Saint-Quentin »).
+   On normalise donc les abréviations de ville et on croise plusieurs
+   indices : mail, téléphone, adresse de signature, gestionnaire, type
+   d'établissement, commune et code postal. Un mail ne crée jamais
+   d'établissement : sans reconnaissance sûre, rien n'est appliqué. */
+function mailCanonWord(w) {
+  if (w === "st") return "saint";
+  if (w === "ste") return "sainte";
+  return w;
+}
 function mailWords(text) {
   var out = {};
-  norm(text).split(/[^a-z0-9]+/).forEach(function (w) { if (w) out[w] = true; });
+  norm(text).split(/[^a-z0-9]+/).forEach(function (w) {
+    if (w) { out[w] = true; out[mailCanonWord(w)] = true; }
+  });
+  /* « Maison d'enfance » et « Foyer de l'enfance » désignent souvent le
+     même établissement départemental : on les rapproche. */
+  if (out.maison && out.enfance) out.foyer = true;
+  if (out.foyer && out.enfance) out.maison = true;
+  return out;
+}
+function mailCanonText(text) {
+  return norm(text).replace(/[^a-z0-9]+/g, " ").trim().split(" ")
+    .map(mailCanonWord).join(" ");
+}
+function mailPhoneDigits(s) {
+  var d = String(s || "").replace(/\D/g, "");
+  if (d.indexOf("0033") === 0) d = "0" + d.slice(4);
+  else if (d.length === 11 && d.indexOf("33") === 0) d = "0" + d.slice(2);
+  return d;
+}
+function mailPhonesIn(text) {
+  var out = {}, m;
+  var re = /(?:\+33|0033|0)\s*[1-9](?:[ .-]?\d{2}){4}/g;
+  while ((m = re.exec(String(text || ""))) !== null) {
+    var d = mailPhoneDigits(m[0]);
+    if (d.length === 10) out[d] = true;
+  }
   return out;
 }
 var MAIL_STOPWORDS = {};
@@ -8720,6 +8769,8 @@ var MAIL_GENERIC_DOMAINS = { "gmail.com": 1, "googlemail.com": 1, "orange.fr": 1
 function matchMailEtabDetailed(mail) {
   var text = [mail.subject, mail.from, mail.to, mail.body].filter(Boolean).join("\n");
   var t = norm(text), words = mailWords(text);
+  var canon = " " + mailCanonText(text) + " ";
+  var phones = mailPhonesIn(text);
   var fromEmail = (String(mail.from || "").match(/[\w.+-]+@[\w.-]+/) || [""])[0].toLowerCase();
   var toEmail = (String(mail.to || "").match(/[\w.+-]+@[\w.-]+/) || [""])[0].toLowerCase();
   var otherEmail = mail.sent ? toEmail : fromEmail;
@@ -8735,9 +8786,27 @@ function matchMailEtabDetailed(mail) {
     var email = effEmail(e).toLowerCase();
     if (email && otherEmail && email === otherEmail) score += 120;
     else if (email && t.indexOf(norm(email)) !== -1) score += 80;
+    /* Téléphone de la fiche présent dans le mail (signature) : indice fort,
+       même si le nom de l'établissement est écrit autrement. */
+    var phone = mailPhoneDigits(effPhone(e));
+    if (phone.length === 10 && phones[phone]) score += 90;
     if (!e.__mailTokens) {
       e.__mailTokens = mailDistinctiveTokens(e.name);
       e.__mailGestTokens = mailDistinctiveTokens(effGestionnaire(e));
+      /* Type d'établissement : « foyer de l'enfance », « maison d'enfants »…
+         Les mots génériques comptent ici, mais seulement tous ensemble. */
+      e.__mailCatTokens = mailCanonText(e.category || "").split(" ").filter(function (w) {
+        return w.length > 2 && ["de", "des", "du", "la", "le", "les", "et", "en", "au", "aux", "pour"].indexOf(w) === -1;
+      });
+      e.__mailCommuneTokens = mailCanonText(e.commune || "").split(" ").filter(function (w) {
+        return w.length > 2 && w !== "cedex";
+      });
+      var addrTokens = mailCanonText(e.address || "").split(" ").filter(Boolean);
+      e.__mailAddrNum = addrTokens.length && /^\d+$/.test(addrTokens[0]) ? addrTokens[0] : "";
+      e.__mailAddrTokens = addrTokens.filter(function (w) {
+        return w.length > 3 && ["rue", "avenue", "boulevard", "impasse", "chemin", "route",
+          "place", "allee", "residence", "zone", "parc"].indexOf(w) === -1;
+      });
     }
     if (domainRoot && domainRoot.length > 3) {
       var domHit = e.__mailTokens.concat(e.__mailGestTokens).some(function (w) {
@@ -8746,27 +8815,44 @@ function matchMailEtabDetailed(mail) {
       if (domHit) score += 45;
       else if (email && mailDomainOf(email) === domain) score += 45;
     }
-    var nameNorm = norm(e.name).replace(/[^a-z0-9]+/g, " ").trim();
-    if (nameNorm.length > 8 && t.replace(/[^a-z0-9]+/g, " ").indexOf(nameNorm) !== -1) score += 70;
+    var nameNorm = mailCanonText(e.name);
+    if (nameNorm.length > 8 && canon.indexOf(" " + nameNorm + " ") !== -1) score += 70;
     var hits = 0;
     e.__mailTokens.forEach(function (w) { if (words[w]) { hits++; score += 12; } });
     if (e.__mailTokens.length && hits === e.__mailTokens.length && hits > 1) score += 15;
-    e.__mailGestTokens.forEach(function (w) { if (words[w]) score += 8; });
-    if (score > 0 && e.commune && words[norm(e.commune).split(/[^a-z0-9]+/)[0]]) score += 6;
-    if (score > 0 && e.postal && t.indexOf(e.postal) !== -1) score += 4;
+    var gestHits = 0;
+    e.__mailGestTokens.forEach(function (w) { if (words[w]) { gestHits++; score += 8; } });
+    if (e.__mailGestTokens.length > 1 && gestHits === e.__mailGestTokens.length) score += 14;
+    /* Type complet repéré dans le mail : « foyer de l'enfance » reconnaît
+       la fiche « FE EDEF … » même sans son nom exact. */
+    if (e.__mailCatTokens.length > 1 &&
+        e.__mailCatTokens.every(function (w) { return words[w]; })) score += 26;
+    var communeHit = e.__mailCommuneTokens.length > 0 &&
+      e.__mailCommuneTokens.every(function (w) { return words[w]; });
+    if (score > 0 && communeHit) score += 10;
+    if (score > 0 && e.postal && t.indexOf(e.postal) !== -1) score += 6;
+    /* Adresse de signature : numéro + rue + (ville ou code postal). */
+    if (e.__mailAddrNum && words[e.__mailAddrNum] && e.__mailAddrTokens.length &&
+        e.__mailAddrTokens.some(function (w) { return words[w]; }) &&
+        (communeHit || (e.postal && t.indexOf(e.postal) !== -1))) score += 55;
     if (score > 0 && tracked[e.finess]) score += 10;
     if (score > 0) scored.push({ etab: e, score: score, tracked: !!tracked[e.finess] });
   });
   scored.sort(function (a, b) { return b.score - a.score; });
-  if (!scored.length) return { etab: null, score: 0, ambiguous: false };
+  var candidates = scored.slice(0, 5);
+  if (!scored.length) return { etab: null, score: 0, ambiguous: false, candidates: candidates };
   var best = scored[0], second = scored[1] ? scored[1].score : 0;
   var threshold = best.tracked ? 16 : 26;
-  if (best.score >= 80) return { etab: best.etab, score: best.score, ambiguous: false };
-  if (best.score < threshold) return { etab: null, score: best.score, ambiguous: false, candidate: best.etab };
-  if (best.score - second < 8) {
-    return { etab: null, score: best.score, ambiguous: true, candidate: best.etab };
+  if (best.score >= 80 && best.score - second >= 8) {
+    return { etab: best.etab, score: best.score, ambiguous: false, candidates: candidates };
   }
-  return { etab: best.etab, score: best.score, ambiguous: false };
+  if (best.score < threshold) {
+    return { etab: null, score: best.score, ambiguous: false, candidate: best.etab, candidates: candidates };
+  }
+  if (best.score - second < 8) {
+    return { etab: null, score: best.score, ambiguous: true, candidate: best.etab, candidates: candidates };
+  }
+  return { etab: best.etab, score: best.score, ambiguous: false, candidates: candidates };
 }
 function matchMailEtab(text) {
   var r = matchMailEtabDetailed({ subject: "", from: "", to: "", body: text, sent: false });
@@ -8921,6 +9007,7 @@ function analyzeMailLocal(mail) {
   return {
     mail: mail, etab: match.etab, ambiguous: match.ambiguous,
     candidate: match.candidate || null, score: match.score,
+    candidates: match.candidates || [],
     status: status, relevant: relevant,
     rdv: match.etab ? mailExtractRdv(mail, status) : null,
     relanceAt: mailExtractRelance(mail, status),
@@ -8932,13 +9019,23 @@ function mailAiEnrich(analyses) {
   var batch = analyses.slice(0, 12);
   var prompt = "Tu analyses des mails liés à une recherche de stage dans le social et le médico-social. " +
     "Pour chaque mail, réponds UNIQUEMENT avec un tableau JSON, sans texte autour, au format " +
-    "[{\"id\":\"...\",\"status\":\"envoye|contacte|semi_positif|entretien|refuse|confirme|null\"," +
+    "[{\"id\":\"...\",\"etabFiness\":\"numéro FINESS choisi parmi les candidats fournis, ou null\"," +
+    "\"status\":\"envoye|contacte|semi_positif|entretien|refuse|confirme|null\"," +
     "\"rdvDate\":\"AAAA-MM-JJ ou null\",\"rdvStart\":\"HH:MM ou null\",\"rdvEnd\":\"HH:MM ou null\"," +
     "\"relanceDays\":nombre ou null,\"summary\":\"résumé en une phrase courte\"}]. " +
-    "N'invente rien : si une information n'est pas dans le mail, mets null.\n\n" +
+    "Les candidats sont les établissements déjà présents sur la carte qui peuvent correspondre au mail : " +
+    "choisis-en un uniquement si le mail parle clairement de cet établissement (nom, ville, adresse, téléphone, " +
+    "association gestionnaire ou type), sinon mets null. Ne crée jamais d'établissement et n'invente aucun numéro. " +
+    "N'invente rien d'autre : si une information n'est pas dans le mail, mets null.\n\n" +
     batch.map(function (a) {
+      var cands = (a.candidates || []).map(function (c) {
+        return c.etab.finess + " = " + c.etab.name +
+          (c.etab.commune ? " (" + c.etab.commune + ")" : "") +
+          (effGestionnaire(c.etab) ? ", gestionnaire : " + effGestionnaire(c.etab) : "");
+      }).join(" ; ");
       return "--- MAIL id=" + a.mail.id + " date=" + new Date(a.mail.date).toISOString() +
         " envoyéParMoi=" + (a.mail.sent ? "oui" : "non") +
+        "\nCandidats déjà sur la carte : " + (cands || "aucun") +
         "\nDe : " + (a.mail.from || "") + "\nÀ : " + (a.mail.to || "") +
         "\nObjet : " + (a.mail.subject || "") +
         "\n" + String(a.mail.body || "").slice(0, 2500);
@@ -8952,7 +9049,23 @@ function mailAiEnrich(analyses) {
     rows.forEach(function (row) {
       var a = batch.filter(function (x) { return String(x.mail.id) === String(row.id); })[0];
       if (!a) return;
+      /* Anti-doublon : l'IA ne peut que désigner une fiche déjà sur la
+         carte, parmi les candidats fournis, et seulement quand la
+         reconnaissance automatique n'était pas sûre d'elle. */
+      if (row.etabFiness && (!a.etab || a.ambiguous)) {
+        var chosen = (a.candidates || []).filter(function (c) {
+          return String(c.etab.finess) === String(row.etabFiness);
+        })[0];
+        if (chosen) {
+          a.etab = chosen.etab;
+          a.ambiguous = false;
+          a.candidate = null;
+          a.score = Math.max(a.score || 0, chosen.score);
+          if (!a.rdv) a.rdv = mailExtractRdv(a.mail, a.status);
+        }
+      }
       if (allowed.indexOf(row.status) !== -1) a.status = row.status;
+      if (a.etab && !a.rdv) a.rdv = mailExtractRdv(a.mail, a.status);
       if (row.summary) a.summary = String(row.summary).slice(0, 240);
       if (/^\d{4}-\d{2}-\d{2}$/.test(row.rdvDate || "") &&
           (a.status === "entretien" || a.rdv)) {
@@ -8990,7 +9103,8 @@ function mailDescribeAnalysis(a) {
       : "Établissement non reconnu : rien ne sera appliqué automatiquement.";
   }
   var cur = stateOf(a.etab.finess);
-  var parts = ["Établissement : " + a.etab.name];
+  var parts = ["Déjà sur la carte : " + a.etab.name +
+    " (sa fiche sera mise à jour, aucun doublon)"];
   if (a.status) {
     parts.push(mailStatusCanApply(cur.status, a.status)
       ? "statut « " + STATUS_META[cur.status].label + " » → « " + STATUS_META[a.status].label + " »"
@@ -9614,7 +9728,7 @@ function mailAutoPanelHtml(context) {
   var html = "";
   if (context === "suivi") {
     html += "<h3 class='font-display'>📧 Mes mails de stage</h3>" +
-      "<p>Tes mails de stage mettent à jour tout seuls tes statuts, rendez-vous, relances et refus. Sans autorisation Gmail, importe ou colle un mail ci-dessous : même analyse.</p>";
+      "<p>Tes mails de stage mettent à jour tout seuls tes statuts, rendez-vous, relances et refus, sur la fiche déjà présente sur la carte : aucun doublon n'est créé. Sans autorisation Gmail, importe ou colle un mail ci-dessous : même analyse.</p>";
   }
   html += "<label class='check-line'><input type='checkbox' aria-label='Analyser mes mails de stage automatiquement' data-mail-auto-toggle='" + context + "'" +
     (auto.enabled ? " checked" : "") + "> Analyser mes mails de stage automatiquement</label>";
@@ -10157,7 +10271,8 @@ function excelMergeDuplicates(entries) {
   var byKey = {}, out = [], merged = 0;
   entries.forEach(function (entry) {
     var key = entry.matched ? "f:" + entry.matched.finess
-      : "n:" + excelKey(entry.name) + "|" + excelKey(entry.commune);
+      : "n:" + excelKey(entry.name) + "|" +
+        excelCommuneKey(entry.commune || entry.communeKey || "");
     var prev = byKey[key];
     if (!prev) { byKey[key] = entry; out.push(entry); return; }
     merged++;
@@ -10190,19 +10305,77 @@ var EXCEL_EXPAND = {
   mas: ["maison", "accueil", "specialisee"], fam: ["foyer", "accueil", "medicalise"],
   sessad: ["service", "education", "speciale", "soins", "domicile"],
   ehpad: ["etablissement", "hebergement", "personnes", "agees", "dependantes"],
+  fe: ["foyer", "enfance"], fh: ["foyer", "hebergement"],
+  edef: ["enfance", "famille"], camsp: ["centre", "action", "medico", "sociale", "precoce"],
+  cmpp: ["centre", "medico", "psycho", "pedagogique"],
+  cada: ["centre", "accueil", "demandeurs", "asile"],
+  chrs: ["centre", "hebergement", "reinsertion", "sociale"],
+  ssiad: ["service", "soins", "infirmiers", "domicile"],
+  saad: ["service", "autonomie", "aide", "domicile"],
+  savs: ["service", "accompagnement", "vie", "sociale"],
+  aemo: ["action", "educative", "milieu", "ouvert"],
+  assoc: ["association"], ets: ["etablissement"], ctr: ["centre"],
+  hop: ["hopital"], chu: ["centre", "hospitalier"], ch: ["centre", "hospitalier"],
   st: ["saint"], ste: ["sainte"]
 };
-var EXCEL_SYNONYMS = { enfants: "enfance", enfant: "enfance", jeunes: "jeune",
-  adultes: "adulte", personnes: "personne", agees: "agee", handicapes: "handicap",
-  handicap: "handicap", medico: "medico", educative: "educatif", educatives: "educatif" };
+var EXCEL_SYNONYMS = { jeunes: "jeune", adultes: "adulte", personnes: "personne",
+  agees: "agee", handicapes: "handicap", educative: "educatif", educatives: "educatif" };
+function excelCanonToken(t) {
+  if (EXCEL_SYNONYMS[t]) return EXCEL_SYNONYMS[t];
+  /* Pluriel léger : « enfants » -> « enfant », distinct de « enfance »
+     (« maison d'enfants » MECS et « foyer de l'enfance » ne sont pas
+     le même type d'établissement). */
+  if (t.length > 4 && /s$/.test(t) && !/ss$/.test(t)) t = t.slice(0, -1);
+  return EXCEL_SYNONYMS[t] || t;
+}
 function excelNameTokens(name) {
   var tokens = [];
   excelKey(name).split(" ").forEach(function (t) {
     if (!t || EXCEL_STOPWORDS[t]) return;
-    if (EXCEL_EXPAND[t]) tokens = tokens.concat(EXCEL_EXPAND[t]);
-    else if (t.length >= 2) tokens.push(EXCEL_SYNONYMS[t] || t);
+    /* « adapei80 » collé dans le catalogue = « adapei » + « 80 ». */
+    var glued = t.match(/^([a-z]{3,})(\d{2})$/);
+    if (glued) { tokens.push(excelCanonToken(glued[1])); tokens.push(glued[2]); return; }
+    if (EXCEL_EXPAND[t]) tokens = tokens.concat(EXCEL_EXPAND[t].map(excelCanonToken));
+    else if (t.length >= 2) tokens.push(excelCanonToken(t));
   });
+  /* « Maison d'enfance » = souvent le « Foyer de l'enfance » du catalogue. */
+  if (tokens.indexOf("maison") !== -1 && tokens.indexOf("enfance") !== -1 &&
+      tokens.indexOf("foyer") === -1) tokens.push("foyer");
+  if (tokens.indexOf("foyer") !== -1 && tokens.indexOf("enfance") !== -1 &&
+      tokens.indexOf("maison") === -1) tokens.push("maison");
   return tokens;
+}
+function excelCommuneKey(s) {
+  return excelKey(s).split(" ").map(function (w) {
+    if (w === "st") return "saint";
+    if (w === "ste") return "sainte";
+    return w;
+  }).filter(function (w) { return w && w !== "cedex"; }).join(" ");
+}
+function excelTokenSim(a, b) {
+  if (a === b) return 1;
+  var la = a.length, lb = b.length;
+  if (la < 5 || lb < 5) return 0;
+  if (a.indexOf(b) === 0 || b.indexOf(a) === 0) return 0.85;
+  /* Distance d'édition bornée : une faute de frappe ne doit pas créer
+     un doublon (« Ercheux » pour « Ercheu »). */
+  var prev = [], cur = [], i, j;
+  for (j = 0; j <= lb; j++) prev[j] = j;
+  for (i = 1; i <= la; i++) {
+    cur[0] = i;
+    var rowMin = cur[0];
+    for (j = 1; j <= lb; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1,
+        prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (cur[j] < rowMin) rowMin = cur[j];
+    }
+    if (rowMin > 2) return 0;
+    var tmp = prev; prev = cur; cur = tmp;
+  }
+  var d = prev[lb];
+  if (d === 1) return 0.82;
+  if (d === 2 && Math.max(la, lb) >= 8) return 0.65;
+  return 0;
 }
 var EXCEL_GENERIC = { maison: 1, foyer: 1, centre: 1, service: 1, etablissement: 1,
   accueil: 1, institut: 1, association: 1, residence: 1, unite: 1, antenne: 1,
@@ -10210,74 +10383,198 @@ var EXCEL_GENERIC = { maison: 1, foyer: 1, centre: 1, service: 1, etablissement:
 function excelBuildIndex() {
   var etabs = allEtabs();
   var tokenIndex = {}, phoneMap = {}, emailMap = {}, communeCoords = {};
+  var byFiness = {}, communeIndex = {}, postalIndex = {}, communeKeys = {};
   etabs.forEach(function (e) {
+    byFiness[e.finess] = e;
     e.__xlTokens = excelNameTokens(e.name);
+    e.__xlGestTokens = excelNameTokens(effGestionnaire(e));
+    e.__xlCatTokens = excelNameTokens(e.category || "");
+    e.__xlAllTokens = e.__xlTokens.concat(e.__xlGestTokens, e.__xlCatTokens);
+    e.__xlCommuneKey = excelCommuneKey(e.commune);
+    var addrTokens = excelKey(e.address || "").split(" ").filter(Boolean);
+    e.__xlAddrNum = addrTokens.length && /^\d+$/.test(addrTokens[0]) ? addrTokens[0] : "";
+    e.__xlAddrTokens = addrTokens.filter(function (w) {
+      return w.length > 3 && ["rue", "avenue", "boulevard", "impasse", "chemin",
+        "route", "place", "allee", "residence"].indexOf(w) === -1;
+    });
     var seen = {};
-    e.__xlTokens.forEach(function (t) {
+    e.__xlAllTokens.forEach(function (t) {
       if (seen[t]) return;
       seen[t] = 1;
       (tokenIndex[t] = tokenIndex[t] || []).push(e);
     });
     var phone = String(effPhone(e) || "").replace(/\D/g, "");
-    if (phone.length >= 9) phoneMap[phone] = e;
+    if (phone.length >= 9) (phoneMap[phone] = phoneMap[phone] || []).push(e);
     var email = norm(effEmail(e) || "").trim();
-    if (email) emailMap[email] = e;
-    if (e.commune && e.lat && !communeCoords[excelKey(e.commune)]) {
-      communeCoords[excelKey(e.commune)] = { lat: e.lat, lng: e.lng };
+    if (email) (emailMap[email] = emailMap[email] || []).push(e);
+    if (e.__xlCommuneKey) {
+      (communeIndex[e.__xlCommuneKey] = communeIndex[e.__xlCommuneKey] || []).push(e);
+      communeKeys[e.__xlCommuneKey] = true;
+      if (e.lat && !communeCoords[e.__xlCommuneKey]) {
+        communeCoords[e.__xlCommuneKey] = { lat: e.lat, lng: e.lng };
+      }
     }
+    if (e.postal) (postalIndex[e.postal] = postalIndex[e.postal] || []).push(e);
   });
   return { etabs: etabs, tokenIndex: tokenIndex, phoneMap: phoneMap,
-           emailMap: emailMap, communeCoords: communeCoords };
+           emailMap: emailMap, communeCoords: communeCoords, byFiness: byFiness,
+           communeIndex: communeIndex, postalIndex: postalIndex,
+           communeKeys: Object.keys(communeKeys).sort(function (a, b) {
+             return b.length - a.length;
+           }) };
 }
+function excelClearIndexProps() {
+  allEtabs().forEach(function (e) {
+    delete e.__xlTokens; delete e.__xlGestTokens; delete e.__xlCatTokens;
+    delete e.__xlAllTokens; delete e.__xlCommuneKey;
+    delete e.__xlAddrNum; delete e.__xlAddrTokens;
+  });
+}
+/* Anti-doublon : une ligne Excel est d'abord cherchée parmi les
+   établissements DÉJÀ sur la carte (catalogue + établissements
+   personnels du compte) en croisant nom (variantes, sigles, fautes de
+   frappe), ville (« St-Quentin » = « Saint-Quentin », ville collée au
+   nom), code postal, adresse, téléphone, mail, association
+   gestionnaire et type. Un établissement personnel n'est créé que si
+   aucun candidat plausible n'existe déjà ; en cas de doute entre
+   fiches existantes, la plus probable est proposée dans le résumé
+   avec « Rapprochement à vérifier », jamais un doublon silencieux. */
 function excelMatch(entry, index) {
-  if (entry.finess && BY_FINESS[entry.finess]) {
-    entry.matched = BY_FINESS[entry.finess]; entry.matchScore = 1; return;
+  entry.matched = null;
+  entry.uncertain = false;
+  entry.matchReason = "";
+  entry.candidates = [];
+  if (entry.finess && index.byFiness[entry.finess]) {
+    entry.matched = index.byFiness[entry.finess];
+    entry.matchScore = 1; entry.matchReason = "même numéro FINESS";
+    return;
   }
+  var communeKey = excelCommuneKey(entry.commune);
+  if (!communeKey) {
+    /* Ville collée au nom : « IME Ercheu », « Maison d'enfance Saint-Quentin ». */
+    var padded = " " + excelCommuneKey(entry.name) + " ";
+    for (var ci = 0; ci < index.communeKeys.length; ci++) {
+      if (padded.indexOf(" " + index.communeKeys[ci] + " ") !== -1) {
+        communeKey = index.communeKeys[ci];
+        break;
+      }
+    }
+  }
+  entry.communeKey = communeKey;
+  var nameTokens = excelNameTokens(entry.name);
+  var gestTokens = excelNameTokens(entry.gestionnaire || "");
+  var typeTokens = excelNameTokens(entry.type || "");
+  var entryTokens = nameTokens.concat(gestTokens, typeTokens);
+  if (!entryTokens.length && !entry.phone && !entry.email && !entry.address) return;
   var phone = String(entry.phone || "").replace(/\D/g, "");
-  if (phone.length >= 9 && index.phoneMap[phone]) {
-    entry.matched = index.phoneMap[phone]; entry.matchScore = 1; return;
-  }
+  if (phone.indexOf("33") === 0 && phone.length === 11) phone = "0" + phone.slice(2);
   var email = norm(entry.email || "").trim();
-  if (email && index.emailMap[email]) {
-    entry.matched = index.emailMap[email]; entry.matchScore = 1; return;
+  var phoneHits = phone.length >= 9 ? (index.phoneMap[phone] || []) : [];
+  var emailHits = email ? (index.emailMap[email] || []) : [];
+  var addrTokens = excelKey(entry.address || "").split(" ").filter(Boolean);
+  var addrNum = addrTokens.length && /^\d+$/.test(addrTokens[0]) ? addrTokens[0] : "";
+  var addrWords = addrTokens.filter(function (w) {
+    return w.length > 3 && ["rue", "avenue", "boulevard", "impasse", "chemin",
+      "route", "place", "allee", "residence"].indexOf(w) === -1;
+  });
+  var candidates = {};
+  function addCandidate(e) { if (e) candidates[e.finess] = e; }
+  entryTokens.forEach(function (t) {
+    (index.tokenIndex[t] || []).forEach(addCandidate);
+  });
+  /* Fautes de frappe : aucun token exact commun, mais la ville ou le
+     code postal ramènent les fiches du secteur à comparer. */
+  if (communeKey) (index.communeIndex[communeKey] || []).forEach(addCandidate);
+  if (entry.postal) (index.postalIndex[entry.postal] || []).forEach(addCandidate);
+  phoneHits.forEach(addCandidate);
+  emailHits.forEach(addCandidate);
+  if (entry.geo && !entry.geoApprox) {
+    index.etabs.forEach(function (e) {
+      if (e.lat && Math.abs(e.lat - entry.geo.lat) < 0.01 &&
+          Math.abs(e.lng - entry.geo.lng) < 0.015) addCandidate(e);
+    });
   }
-  var tokens = excelNameTokens(entry.name);
-  if (!tokens.length) return;
-  var candidates = {}, total = index.etabs.length;
+  var total = index.etabs.length;
   var weights = {}, totalWeight = 0;
-  tokens.forEach(function (t) {
+  nameTokens.forEach(function (t) {
+    if (weights[t] !== undefined) return;
     var df = (index.tokenIndex[t] || []).length;
     weights[t] = (df ? Math.log(1 + total / df) : Math.log(1 + total)) *
       (EXCEL_GENERIC[t] ? 0.25 : 1);
     totalWeight += weights[t];
-    (index.tokenIndex[t] || []).forEach(function (e) { candidates[e.finess] = e; });
   });
-  var communeKey = excelKey(entry.commune);
+  function coverage(tokens, haveTokens, weighted) {
+    var got = 0, sum = 0, seenTok = {};
+    tokens.forEach(function (t) {
+      if (seenTok[t]) return;
+      seenTok[t] = 1;
+      var w = weighted ? (weights[t] || 1) : (EXCEL_GENERIC[t] ? 0.25 : 1);
+      sum += w;
+      var best = 0;
+      haveTokens.forEach(function (h) {
+        var sim = excelTokenSim(t, h);
+        if (sim > best) best = sim;
+      });
+      got += w * best;
+    });
+    return sum ? got / sum : 0;
+  }
   var scored = Object.keys(candidates).map(function (finess) {
     var e = candidates[finess];
-    var have = {};
-    (e.__xlTokens || []).forEach(function (t) { have[t] = 1; });
-    var got = 0;
-    tokens.forEach(function (t) { if (have[t]) got += weights[t]; });
-    var score = totalWeight ? got / totalWeight : 0;
-    if (excelKey(e.name) === excelKey(entry.name)) score = Math.max(score, 0.97);
-    if (communeKey) {
-      if (excelKey(e.commune) === communeKey) score += 0.18;
-      else if (e.commune) score -= 0.12;
+    var reasons = [];
+    var nameCov = coverage(nameTokens, e.__xlAllTokens, true);
+    var candCov = coverage(e.__xlTokens, entryTokens, false);
+    var score = Math.max(nameCov, candCov * 0.92);
+    if (gestTokens.length) {
+      var gestCov = coverage(gestTokens,
+        e.__xlGestTokens.concat(e.__xlTokens), false);
+      if (gestCov > 0.6) { score = Math.max(score, gestCov * 0.9); reasons.push("même association gestionnaire"); }
+      else if (gestCov > 0) score += 0.06;
     }
-    if (entry.postal && e.postal === entry.postal) score += 0.15;
+    if (excelKey(e.name) === excelKey(entry.name)) {
+      score = Math.max(score, 0.97); reasons.push("même nom");
+    }
+    if (communeKey) {
+      if (e.__xlCommuneKey === communeKey) { score += 0.18; reasons.push("même ville"); }
+      else if (e.__xlCommuneKey) score -= 0.12;
+    }
+    if (entry.postal && e.postal === entry.postal) { score += 0.15; reasons.push("même code postal"); }
     else if (entry.postal && e.dept === entry.postal.slice(0, 2)) score += 0.03;
-    return { etab: e, score: score };
+    else if (entry.postal && e.dept && e.dept !== entry.postal.slice(0, 2)) score -= 0.08;
+    if (phoneHits.indexOf(e) !== -1) { score += 0.8; reasons.push("même téléphone"); }
+    if (emailHits.indexOf(e) !== -1) { score += 0.8; reasons.push("même adresse mail"); }
+    if (addrNum && e.__xlAddrNum === addrNum && addrWords.length &&
+        addrWords.some(function (w) { return e.__xlAddrTokens.indexOf(w) !== -1; }) &&
+        (e.__xlCommuneKey === communeKey || (entry.postal && e.postal === entry.postal))) {
+      score += 0.6; reasons.push("même adresse");
+    }
+    if (entry.geo && !entry.geoApprox && e.lat) {
+      var dLat = (e.lat - entry.geo.lat) * 111000;
+      var dLng = (e.lng - entry.geo.lng) * 70000;
+      var dist = Math.sqrt(dLat * dLat + dLng * dLng);
+      if (dist < 150) { score += 0.6; reasons.push("même point sur la carte"); }
+      else if (dist < 500) score += 0.08;
+    }
+    var sector = excelSectorGuess(entry.name + " " + entry.type + " " + entry.secteurText);
+    if (sector && e.sector === sector) score += 0.03;
+    return { etab: e, score: score, reasons: reasons };
   }).sort(function (a, b) { return b.score - a.score; });
+  entry.candidates = scored.slice(0, 5);
   if (!scored.length) return;
   var top = scored[0], second = scored[1];
-  var supported = communeKey || entry.postal;
+  var supported = !!(communeKey || entry.postal || phoneHits.length ||
+                     emailHits.length || entry.address);
   var threshold = supported ? 0.55 : 0.75;
-  if (top.score >= threshold) {
+  var plausible = supported && top.score >= 0.42 &&
+    (!second || top.score - second.score >= 0.08 || second.score < 0.42);
+  if (top.score >= threshold || plausible) {
     entry.matched = top.etab;
     entry.matchScore = top.score;
-    entry.uncertain = !!(second && second.score >= threshold && top.score - second.score < 0.06 &&
-      excelKey(second.etab.commune) !== communeKey);
+    entry.matchReason = top.reasons.join(", ");
+    entry.uncertain = top.score < threshold ||
+      !!(second && second.score >= threshold && top.score - second.score < 0.06 &&
+         second.etab.__xlCommuneKey !== communeKey) ||
+      !!(second && top.score - second.score < 0.04 && second.score >= 0.55);
   }
 }
 
@@ -10335,6 +10632,61 @@ function excelAiEnrich(entries) {
     return entries.length > 150
       ? "Ta clé IA personnelle a normalisé les 150 premières lignes ; le reste a été analysé gratuitement sur l'appareil."
       : "Lignes normalisées avec ta clé IA personnelle (" + me.ai.model + ").";
+  });
+}
+
+/* IA personnelle : pour les lignes encore sans fiche ou incertaines,
+   elle choisit parmi les établissements DÉJÀ sur la carte (candidats
+   du rapprochement automatique) ou répond « aucun ». Elle ne peut
+   donc jamais faire créer un doublon d'une fiche existante. */
+function excelAiMatch(entries) {
+  if (!me || !me.ai || !me.ai.key) return Promise.resolve(null);
+  var todo = entries.filter(function (e) {
+    return (!e.matched || e.uncertain) && e.candidates && e.candidates.length;
+  }).slice(0, 60);
+  if (!todo.length) return Promise.resolve(null);
+  var payload = todo.map(function (e, i) {
+    return { ligne: i, nom: e.name, ville: e.commune, codePostal: e.postal,
+      adresse: e.address, telephone: e.phone, mail: e.email,
+      gestionnaire: e.gestionnaire, type: e.type,
+      candidats: e.candidates.map(function (c) {
+        return { finess: c.etab.finess, nom: c.etab.name,
+          ville: c.etab.commune, codePostal: c.etab.postal,
+          adresse: c.etab.address, type: c.etab.category,
+          gestionnaire: effGestionnaire(c.etab) };
+      }) };
+  });
+  var prompt = "Tu aides à importer un tableau de suivi de candidatures de stage (social et médico-social). " +
+    "Chaque ligne du tableau doit être rapprochée d'un établissement DÉJÀ présent sur la carte, parmi les " +
+    "candidats fournis pour cette ligne, quand il s'agit du même établissement même si le nom est écrit " +
+    "autrement (sigle, nom d'usage, ville collée au nom, faute de frappe). Réponds UNIQUEMENT avec un " +
+    "tableau JSON, sans texte autour : [{\"ligne\":0,\"finess\":\"numéro du candidat choisi ou null\"}]. " +
+    "Mets null uniquement si aucun candidat n'est le même établissement. N'invente aucun numéro.\n" +
+    JSON.stringify(payload);
+  return callAiChat(prompt).then(function (text) {
+    var start = text.indexOf("["), end = text.lastIndexOf("]");
+    if (start === -1 || end <= start) throw new Error("format IA");
+    var rows = JSON.parse(text.slice(start, end + 1));
+    if (!Array.isArray(rows)) throw new Error("format IA");
+    var chosenCount = 0;
+    rows.forEach(function (row) {
+      var e = todo[Number(row.ligne)];
+      if (!e || !row.finess) return;
+      var chosen = (e.candidates || []).filter(function (c) {
+        return String(c.etab.finess) === String(row.finess);
+      })[0];
+      if (chosen && chosen.etab !== e.matched) {
+        e.matched = chosen.etab;
+        e.matchScore = Math.max(e.matchScore || 0, chosen.score);
+        e.matchReason = "reconnu par ton IA parmi les fiches déjà sur la carte";
+        e.uncertain = false;
+        chosenCount++;
+      }
+    });
+    return chosenCount
+      ? "Ton IA personnelle a reconnu " + chosenCount + " établissement" +
+        (chosenCount > 1 ? "s" : "") + " déjà sur la carte : aucun doublon créé."
+      : null;
   });
 }
 
@@ -10441,10 +10793,17 @@ function excelRenderPreview() {
     html += "<div class='excel-line" + (e.ignored ? " ignored" : "") + "'>" +
       "<div class='grow'><b>" + esc(e.name) + "</b>" +
       "<span>" + (e.matched
-        ? "→ rapproché de <strong>" + esc(e.matched.name) + "</strong>" +
-          (e.matched.commune ? " (" + esc(e.matched.commune) + ")" : "") + " dans le catalogue"
-        : "→ ajouté comme établissement personnel" +
-          (e.commune ? " à " + esc(e.commune) : "")) + "</span>" +
+        ? "→ déjà sur la carte : <strong>" + esc(e.matched.name) + "</strong>" +
+          (e.matched.commune ? " (" + esc(e.matched.commune) + ")" : "") +
+          " — pas de doublon, sa fiche sera mise à jour" +
+          (e.matchReason ? " (" + esc(e.matchReason) + ")" : "")
+        : "→ absent de la carte : ajouté comme établissement personnel" +
+          (e.commune ? " à " + esc(e.commune) : "") +
+          (e.candidates && e.candidates.length && e.candidates[0].score >= 0.3
+            ? "<br>⚠ Peut-être déjà sur la carte : " + esc(e.candidates[0].etab.name) +
+              (e.candidates[0].etab.commune ? " (" + esc(e.candidates[0].etab.commune) + ")" : "") +
+              " — si c'est le même, clique sur « Ignorer » pour ne pas créer de doublon"
+            : "")) + "</span>" +
       "<span class='excel-tags'>" + excelEntryTags(e) + "</span></div>" +
       "<button type='button' class='btn' data-excel-toggle='" + idx + "'>" +
       (e.ignored ? "Réinclure" : "Ignorer") + "</button></div>";
@@ -10493,6 +10852,14 @@ function excelApply() {
   var applied = 0;
   imp.entries.filter(function (e) { return !e.ignored; }).forEach(function (entry) {
     var etab = entry.matched;
+    if (!etab) {
+      /* Dernière vérification anti-doublon, au moment d'ajouter : si
+         l'établissement est déjà sur la carte (catalogue, ton compte,
+         ou créé par une ligne précédente de ce même import), on
+         réutilise sa fiche et on ne crée aucun point en double. */
+      excelMatch(entry, excelBuildIndex());
+      etab = entry.matched;
+    }
     if (!etab) {
       var sector = excelSectorGuess(entry.name + " " + entry.type + " " + entry.secteurText);
       etab = {
@@ -10560,6 +10927,7 @@ function excelApply() {
     }
     applied++;
   });
+  excelClearIndexProps();
   imp.applied = true;
   persist();
   applyFilters(); renderSuivi(); renderRefus(); renderCalendar(); renderReminders();
@@ -10653,47 +11021,69 @@ function excelHandleFile(file) {
     });
   }).then(function () {
     if (!excelImport) return null;
-    excelProgress("Rapprochement avec les établissements du catalogue…");
+    excelProgress("Vérification des établissements déjà sur la carte…");
     var index = excelBuildIndex();
     excelImport.entries.forEach(function (entry) { excelMatch(entry, index); });
-    var merged = excelMergeDuplicates(excelImport.entries);
-    excelImport.entries = merged.entries;
-    excelImport.merged = merged.merged;
-    /* Placement sur la carte des établissements inconnus du catalogue. */
-    var toPlace = excelImport.entries.filter(function (e) { return !e.matched; });
-    var chain = Promise.resolve();
-    var geocoded = 0;
-    toPlace.forEach(function (entry) {
-      var query = [entry.address, entry.postal, entry.commune].filter(Boolean).join(" ");
-      var communeGeo = entry.commune ? index.communeCoords[excelKey(entry.commune)] : null;
-      if (!query || geocoded >= 25) {
-        entry.geo = communeGeo || { lat: 50.05, lng: 2.85 };
-        entry.geoApprox = true;
-        return;
-      }
-      geocoded++;
-      chain = chain.then(function () {
-        excelProgress("Placement des nouveaux établissements sur la carte…");
-        return Promise.race([
-          geocodeAddress(query),
-          new Promise(function (_, reject) { setTimeout(reject, 7000); })
-        ]).then(function (p) {
-          entry.geo = { lat: p.lat, lng: p.lng };
-          if (!entry.postal && p.postal) entry.postal = p.postal;
-          if (!entry.commune && p.commune) entry.commune = p.commune;
-        }).catch(function () {
+    /* Ton IA personnelle, si elle est branchée, tranche les cas
+       incertains parmi les fiches déjà sur la carte. */
+    return excelAiMatch(excelImport.entries).then(function (note) {
+      if (note && excelImport) excelImport.notes.push(note);
+    }).catch(function () { /* analyse gratuite sur l'appareil conservée */ })
+    .then(function () {
+      if (!excelImport) return null;
+      var merged = excelMergeDuplicates(excelImport.entries);
+      excelImport.entries = merged.entries;
+      excelImport.merged = merged.merged;
+      /* Placement sur la carte des seuls établissements vraiment
+         absents du catalogue et de ton compte. */
+      var toPlace = excelImport.entries.filter(function (e) { return !e.matched; });
+      var chain = Promise.resolve();
+      var geocoded = 0;
+      toPlace.forEach(function (entry) {
+        var query = [entry.address, entry.postal, entry.commune].filter(Boolean).join(" ");
+        var communeGeo = entry.communeKey ? index.communeCoords[entry.communeKey] : null;
+        if (!query || geocoded >= 25) {
           entry.geo = communeGeo || { lat: 50.05, lng: 2.85 };
           entry.geoApprox = true;
+          return;
+        }
+        geocoded++;
+        chain = chain.then(function () {
+          excelProgress("Placement des nouveaux établissements sur la carte…");
+          return Promise.race([
+            geocodeAddress(query),
+            new Promise(function (_, reject) { setTimeout(reject, 7000); })
+          ]).then(function (p) {
+            entry.geo = { lat: p.lat, lng: p.lng };
+            entry.geoApprox = false;
+            if (!entry.postal && p.postal) entry.postal = p.postal;
+            if (!entry.commune && p.commune) entry.commune = p.commune;
+          }).catch(function () {
+            entry.geo = communeGeo || { lat: 50.05, lng: 2.85 };
+            entry.geoApprox = true;
+          });
         });
       });
+      return chain.then(function () {
+        if (!excelImport) return;
+        /* Après géocodage, on revérifie : si le point tombe sur un
+           établissement déjà sur la carte (même adresse, même point),
+           on réutilise sa fiche au lieu de créer un doublon. */
+        var index2 = excelBuildIndex();
+        excelImport.entries.forEach(function (entry) {
+          if (!entry.matched) excelMatch(entry, index2);
+        });
+        var merged2 = excelMergeDuplicates(excelImport.entries);
+        excelImport.entries = merged2.entries;
+        excelImport.merged += merged2.merged;
+      });
     });
-    return chain;
   }).then(function () {
     if (!excelImport) return;
-    allEtabs().forEach(function (e) { delete e.__xlTokens; });
+    excelClearIndexProps();
     excelRenderPreview();
   }).catch(function () {
-    if (typeof allEtabs === "function") allEtabs().forEach(function (e) { delete e.__xlTokens; });
+    if (typeof excelClearIndexProps === "function") excelClearIndexProps();
     excelError("Ce fichier n'a pas pu être lu. Vérifie que c'est bien un tableau Excel (.xlsx) ou .csv " +
       "de ton suivi de candidatures, puis réessaie. Rien n'a été ajouté à ton compte.");
   });
@@ -10774,6 +11164,12 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Plus de doublons (Excel et mails) et QR code toujours à jour",
+    changes: [
+      "Quand l'IA analyse un fichier Excel ou un mail, elle cherche d'abord l'établissement parmi ceux déjà répertoriés sur la carte : si elle le trouve, c'est sa fiche existante qui est mise à jour (statut, rendez-vous, relance, refus, note) et aucun point en double n'est ajouté. Un nouvel établissement personnel n'est créé que s'il est vraiment absent de la carte.",
+      "La reconnaissance croise le nom même écrit autrement (sigle, nom d'usage comme « Maison d'enfance » pour le foyer de l'enfance, faute de frappe), la ville (« St-Quentin » et « Saint-Quentin » sont reconnus pareils, ville collée au nom comprise), le code postal, l'adresse, le téléphone, l'adresse mail, l'association gestionnaire et le type d'établissement. Dans le résumé d'import Excel, chaque ligne dit « déjà sur la carte — pas de doublon » ou signale un rapprochement à vérifier avant que tu confirmes.",
+      "QR code de partage mis à jour : il pointe toujours vers l'adresse permanente du site, https://mariuscavallie-hue.github.io/portail-me/ , et ouvre directement la page de connexion. Il est régénéré automatiquement à chaque ouverture de la fenêtre Partager, donc il n'a jamais besoin d'être refait : les personnes qui le scannent arrivent toujours sur la dernière version du site, avec les nouveautés. La bonne adresse est affichée en texte lisible sous le QR code, avec le bouton Copier. Sans code de parrainage, sans note d'instructions, et ton compte n'est jamais partagé."
+    ] },
   { date: "2026-12-11", title: "Mon Stage en carte devient une application installable, gratuitement",
     changes: [
       "Nouveau bouton « Installer l'application » sur l'écran d'accueil : Mon Stage en carte s'installe directement depuis le site, sans Google Play, sans App Store et sans rien payer. Une icône « Mon Stage » arrive sur ton écran d'accueil, l'application s'ouvre en plein écran, comme une vraie application, sur téléphone comme sur PC.",
@@ -12807,11 +13203,11 @@ var ASST_FEATURES = [
   [/filtre|secteur|departement|type/, "⚙ **Les filtres** : bouton « Filtres » au-dessus de la carte ou de la liste — secteur, département, type, tes statuts, favoris. Ou demande-moi : « Cherche les IME à Amiens ».", "etablissements"],
   [/suivi|candidature|statut/, "🎯 **Mon suivi** : tes candidatures, statuts colorés, favoris, priorités, rendez-vous, relances et refus, avec les compteurs. Le statut se change sur chaque fiche, ou demande-moi : « Passe l'IME d'Ercheu en envoyé ».", "suivi"],
   [/calendrier|apradis|pdf|date de stage/, "📅 **Le Calendrier** : grille du mois, tes rendez-vous, tes dates de stage APRADIS (à la main ou par import PDF), export/import .ics. Tes dates sont reprises dans tes mails de candidature.", "calendrier"],
-  [/excel|tableau|csv|import/, "📥 **Import Excel / CSV** : dans Mon suivi et les Paramètres. Ton tableau est analysé, un résumé s'affiche avant, rien n'est appliqué sans ta confirmation, et tu peux annuler.", "suivi"],
-  [/mail.*automatique|gmail|analyser.*mail/, "📧 **Analyse des mails de stage** : option dans Mon suivi et les Paramètres, seulement après ton autorisation Google (lecture seule). Les statuts et rendez-vous se mettent à jour tout seuls, avec historique et annulation possible.", "suivi"],
+  [/excel|tableau|csv|import/, "📥 **Import Excel / CSV** : dans Mon suivi et les Paramètres. Ton tableau est analysé, un résumé s'affiche avant, rien n'est appliqué sans ta confirmation, et tu peux annuler. Si un établissement est déjà sur la carte, sa fiche existante est mise à jour : aucun doublon n'est créé.", "suivi"],
+  [/mail.*automatique|gmail|analyser.*mail/, "📧 **Analyse des mails de stage** : option dans Mon suivi et les Paramètres, seulement après ton autorisation Google (lecture seule). Les statuts et rendez-vous se mettent à jour tout seuls sur la fiche déjà sur la carte, sans doublon, avec historique et annulation possible.", "suivi"],
   [/parametre|reglage|theme|nuit|jour|avatar|profil/, "⚙ **Les Paramètres** (engrenage en haut) : compte en gros, cloud, profil et avatar, confidentialité, lieux de départ, calendrier APRADIS, thème jour/nuit, rappels, intelligence artificielle, sauvegardes et patch notes. Sections repliables : touche un titre pour l'ouvrir.", "parametres"],
   [/cloud|synchronis|telephone et.*pc|plusieurs appareils/, "☁️ **Le cloud Google** : quand Firebase est configuré, ton suivi te suit sur ton téléphone et ton PC avec le même compte. L'état et le bouton « Synchroniser maintenant » sont dans Paramètres → Synchronisation cloud Google.", "parametres"],
-  [/partag|qr|ami|invit/, "🔗 **Partager** : dans Paramètres → Aide et partage. Le lien et le QR code ouvrent la page de connexion ; chacun se connecte à son propre compte, ton suivi n'est pas partagé.", "parametres"],
+  [/partag|qr|ami|invit/, "🔗 **Partager** : dans Paramètres → Aide et partage. Le QR code, toujours à jour, ouvre directement la page de connexion du site https://mariuscavallie-hue.github.io/portail-me/ (adresse affichée sous le QR, à copier) ; chacun se connecte à son propre compte, ton suivi n'est pas partagé.", "parametres"],
   [/tutoriel|guide|apprendre/, "🎓 **Le tutoriel guidé** : Paramètres → Aide et partage → « Revoir le tutoriel ». Des bulles te montrent chaque fonctionnalité sur l'écran.", "parametres"],
   [/relance|rappel/, "🔔 **Les relances** : après 14 jours sans réponse à une candidature « Envoyé » ou « Contacté », une bulle te rappelle de relancer (position réglable dans les Paramètres). Demande-moi « Quelles relances je dois faire ? ».", "suivi"],
   [/lieu de depart|distance|trajet|domicile/, "⌂ **Les lieux de départ** : Paramètres → Mes lieux de départ (domicile, école…). Point noir sur la carte, distances et trajets calculés depuis le lieu actif.", "parametres"],
