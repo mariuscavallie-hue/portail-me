@@ -467,6 +467,11 @@ main .mode-banner{margin-left:0;margin-right:0}
 }
 .modal-card .row-btns{justify-content:center;margin-top:.8rem}
 .share-warn{color:var(--warn);font-weight:700}
+.share-edit{text-align:left;margin:.9rem 0 .2rem}
+.share-edit input{font-size:1rem;word-break:break-all}
+.share-edit-hint{font-size:.88rem;margin:.45rem 0 0}
+.share-edit-hint.share-invalid{color:var(--warn);font-weight:700}
+.share-reset{margin-top:.55rem}
 
 /* ---------- Tutoriel guidé ----------
    Fond plein et opaque garanti, sans dépendre des variables de thème
@@ -2292,7 +2297,7 @@ details.moodle-course>summary .mc-count{background:var(--pine)}
       <ul>
         <li>ton profil : nom, adresse e-mail, numéro de téléphone si tu le renseignes, photo ou avatar ;</li>
         <li>ton suivi de candidatures : statuts, favoris, priorités, notes, rendez-vous, relances, refus, historique des modifications, établissements ajoutés ou masqués ;</li>
-        <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (thème, rappels, sauvegardes) ;</li>
+        <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (thème, rappels, sauvegardes, lien de partage du QR code si tu le modifies) ;</li>
         <li>tes cours, devoirs et échéances Moodle récupérés, si tu relies ton Moodle APRADIS ;</li>
         <li>les résultats d'un import Excel ou d'une analyse de mails de stage, si tu utilises ces options.</li>
       </ul>
@@ -3078,7 +3083,7 @@ service cloud.firestore {
       </div>
       <div class="panel">
         <h3 class="font-display">Aide et partage</h3>
-        <p>Revois le tutoriel guidé quand tu veux, ou partage Mon Stage en carte à tes amis : le QR code, toujours à jour, ouvre directement la page de connexion du site (https://mariuscavallie-hue.github.io/portail-me/), chacun se connecte ensuite à son propre compte.</p>
+        <p>Revois le tutoriel guidé quand tu veux, ou partage Mon Stage en carte à tes amis : par défaut, le QR code ouvre directement la page de connexion du site (https://mariuscavallie-hue.github.io/portail-me/#connexion) et chacun se connecte ensuite à son propre compte. Tu peux aussi modifier toi-même le lien du QR code dans la fenêtre Partager : le QR et l'adresse affichée se mettent à jour aussitôt.</p>
         <div class="row-btns">
           <button class="btn" type="button" id="tutoBtn2">🎓 Revoir le tutoriel</button>
           <button class="btn" type="button" id="shareBtn2">🔗 Partager Mon Stage en carte</button>
@@ -3114,10 +3119,16 @@ service cloud.firestore {
   <div class="modal-card">
     <button type="button" class="icon-btn modal-close" id="shareClose" aria-label="Fermer">✕</button>
     <h2 class="font-display" id="shareTitle">Partager <span>Mon Stage en carte</span></h2>
-    <p>Fais scanner ce QR code à tes amis : ils arriveront directement sur la page de connexion du site, toujours sur la dernière version avec les nouveautés, et chacun se connectera à son propre compte. Ton compte et ton suivi ne sont pas partagés. La bonne adresse du site est écrite sous le QR code, tu peux aussi la copier et l'envoyer.</p>
+    <p>Fais scanner ce QR code à tes amis : par défaut, il ouvre directement la page de connexion du site, toujours sur la dernière version avec les nouveautés, et chacun se connectera à son propre compte. Ton compte et ton suivi ne sont pas partagés. L'adresse exacte contenue dans le QR code est écrite juste en dessous, et tu peux modifier toi-même ce lien : le QR code et l'adresse se mettent à jour aussitôt.</p>
     <div class="qr-box"><canvas id="qrCanvas" width="512" height="512" aria-label="QR code du portail"></canvas></div>
     <p class="share-url" id="shareUrl"></p>
     <p class="share-warn hidden" id="shareWarn"></p>
+    <div class="field share-edit">
+      <label for="shareLinkInput">✏️ Lien du QR code (modifiable)</label>
+      <input id="shareLinkInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://mariuscavallie-hue.github.io/portail-me/#connexion" aria-describedby="shareEditHint">
+      <p class="share-edit-hint" id="shareEditHint">Modifie ce lien : le QR code et l'adresse ci-dessus se mettent à jour aussitôt, et ton lien est gardé dans ton compte.</p>
+      <button type="button" class="btn share-reset hidden" id="shareResetBtn">↩ Remettre l'adresse du site</button>
+    </div>
     <div class="row-btns">
       <button type="button" class="btn" id="copyLinkBtn">📋 Copier le lien</button>
       <button type="button" class="btn hidden" id="nativeShareBtn">↗ Partager…</button>
@@ -3444,7 +3455,7 @@ function newAccount(name, email, pass) {
     departures: [], activeDeparture: null, states: {}, createdAt: Date.now(),
     tutorialDone: false, googleSub: null, picture: "", customs: [], hidden: {}, history: [],
     calendar: [], calDocs: [], backups: [], appointments: [], modeDefault: "automatique", reminderPos: "bas-droite",
-    remindersOn: true, mailConsent: "unknown", gmail: "", gcal: "", lastLogin: Date.now(),
+    remindersOn: true, mailConsent: "unknown", gmail: "", gcal: "", shareUrl: "", lastLogin: Date.now(),
     mailAuto: { enabled: false, authorizedAt: null, lastCheckAt: null, lastError: "", lastSummary: "", processed: {} },
     mailUpdates: [],
     moodle: { url: "https://moodle.apradis.eu/", feedUrl: "", events: [], lastSyncAt: null, lastError: "", updatedAt: 0 },
@@ -3677,7 +3688,7 @@ var CLOUD_COLLECTIONS = ["departures", "customs", "calendar", "appointments",
   "history", "mailUpdates", "calDocs"];
 var CLOUD_SCALARS = ["name", "email", "phone", "formation", "theme", "picture",
   "googleSub", "activeDeparture", "modeDefault", "reminderPos", "remindersOn",
-  "mailConsent", "gmail", "gcal", "mailAuto", "ai", "moodle", "tutorialDone", "lastSeenVersion"];
+  "mailConsent", "gmail", "gcal", "shareUrl", "mailAuto", "ai", "moodle", "tutorialDone", "lastSeenVersion"];
 var cloudState = {
   status: "waiting", message: "", uid: null, revision: "", chunkCount: 0,
   dirty: false, authReady: false, connecting: null, uploading: null,
@@ -3746,6 +3757,7 @@ function cloudPayloadFromAccount(acc) {
     reminderPos: acc.reminderPos || "bas-droite",
     remindersOn: acc.remindersOn !== false,
     mailConsent: acc.mailConsent || "unknown", gmail: acc.gmail || "", gcal: acc.gcal || "",
+    shareUrl: acc.shareUrl || "",
     mailAuto: acc.mailAuto || {}, mailUpdates: acc.mailUpdates || [],
     moodle: { url: (acc.moodle && acc.moodle.url) || "https://moodle.apradis.eu/",
       events: (acc.moodle && acc.moodle.events) || [],
@@ -6762,20 +6774,52 @@ $("googleBtn").addEventListener("click", function () {
 if (window.__gisLoaded) initGoogle();
 
 /* ================= Partager / QR code =================
-   Adresse permanente du site publié. Le QR code est régénéré à
-   chaque ouverture de la fenêtre Partager (et à chaque
-   téléchargement) depuis cette adresse, avec #connexion pour ouvrir
-   directement sur la page de connexion / choix de compte, jamais
-   sur le compte de la personne qui partage, sans code de parrainage
-   ni note d'instructions. Comme l'adresse ne change jamais, le QR
-   n'a jamais besoin d'être refait : les personnes qui le scannent
-   arrivent toujours sur la dernière version publiée, avec les
-   nouveautés. Sous le QR, la bonne adresse du site est affichée en
-   texte lisible, avec le bouton Copier. Le QR est dessiné sur
-   l'appareil, aucune adresse n'est envoyée à un service extérieur. */
+   Par défaut, le QR code pointe vers l'adresse permanente du site
+   publié, avec #connexion pour ouvrir directement sur la page de
+   connexion / choix de compte, jamais sur le compte de la personne
+   qui partage, sans code de parrainage ni note d'instructions :
+   les personnes qui le scannent arrivent toujours sur la dernière
+   version publiée, avec les nouveautés. L'utilisateur peut modifier
+   lui-même ce lien dans la fenêtre Partager : à chaque frappe, le
+   QR code et l'adresse affichée juste en dessous se mettent à jour
+   aussitôt, et le lien choisi est gardé dans son compte (me.shareUrl,
+   synchronisé comme ses autres réglages). Le bouton « Remettre
+   l'adresse du site » revient à l'adresse par défaut. Le QR est
+   dessiné sur l'appareil, aucune adresse n'est envoyée à un
+   service extérieur. */
 var SHARE_SITE_URL = "https://mariuscavallie-hue.github.io/portail-me/";
+var SHARE_DEFAULT_URL = SHARE_SITE_URL + "#connexion";
+var shareUrlOverride = ""; /* lien modifié sans compte connecté (session seulement) */
+function normalizeShareUrl(raw) {
+  var txt = String(raw || "").trim();
+  if (!txt) return "";
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(txt)) txt = "https://" + txt;
+  try {
+    var u = new URL(txt);
+    if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+    if (!u.hostname || u.hostname.indexOf(".") === -1) return "";
+    return u.href;
+  } catch (e) { return ""; }
+}
 function shareUrl() {
-  return SHARE_SITE_URL + "#connexion";
+  var custom = normalizeShareUrl(me && me.shareUrl ? me.shareUrl : shareUrlOverride);
+  return custom || SHARE_DEFAULT_URL;
+}
+function setShareUrl(url) {
+  /* url vide = retour à l'adresse par défaut du site. */
+  if (me) { me.shareUrl = url || ""; persist(); }
+  else shareUrlOverride = url || "";
+}
+function refreshShareQr(url) {
+  try { drawQr($("qrCanvas"), url); }
+  catch (e) { return false; }
+  $("shareUrl").textContent = url;
+  return true;
+}
+function shareHint(msg, invalid) {
+  var hint = $("shareEditHint");
+  hint.textContent = msg;
+  hint.classList.toggle("share-invalid", !!invalid);
 }
 function drawQr(canvas, text) {
   var qr = qrcode(0, "M");
@@ -6810,18 +6854,20 @@ function copyText(txt, msg) {
   } else fallback();
 }
 function openShare() {
-  /* QR régénéré à chaque ouverture depuis l'adresse permanente. */
+  /* QR régénéré à chaque ouverture depuis le lien du compte,
+     ou l'adresse permanente du site par défaut. */
   var url = shareUrl();
-  $("shareUrl").textContent = SHARE_SITE_URL;
+  $("shareLinkInput").value = url;
+  $("shareResetBtn").classList.toggle("hidden", url === SHARE_DEFAULT_URL);
+  shareHint("Modifie ce lien : le QR code et l'adresse ci-dessus se mettent à jour aussitôt, et ton lien est gardé dans ton compte.", false);
   var warn = $("shareWarn");
-  if (location.protocol === "file:") {
+  if (location.protocol === "file:" && url === SHARE_DEFAULT_URL) {
     warn.textContent = "Tu ouvres le fichier depuis ton appareil : ce QR code et cette adresse ouvrent le site publié, directement sur la page de connexion.";
     warn.classList.remove("hidden");
   } else {
     warn.classList.add("hidden");
   }
-  try { drawQr($("qrCanvas"), url); }
-  catch (e) { toast("Le QR code n'a pas pu être généré, mais le lien ci-dessous fonctionne."); }
+  if (!refreshShareQr(url)) toast("Le QR code n'a pas pu être généré, mais le lien ci-dessous fonctionne.");
   $("nativeShareBtn").classList.toggle("hidden", !navigator.share);
   $("shareModal").classList.remove("hidden");
   $("shareClose").focus();
@@ -6833,7 +6879,43 @@ $("shareModal").addEventListener("click", function (ev) {
   if (ev.target === $("shareModal")) closeShare();
 });
 $("copyLinkBtn").addEventListener("click", function () {
-  copyText(SHARE_SITE_URL, "Adresse copiée 📋 Envoie-la à tes amis !");
+  copyText(shareUrl(), "Adresse copiée 📋 Envoie-la à tes amis !");
+});
+$("shareLinkInput").addEventListener("input", function () {
+  var raw = $("shareLinkInput").value.trim();
+  if (!raw) {
+    /* Champ vidé : on garde le QR actuel et on explique, sans rien casser. */
+    shareHint("Colle ou écris une adresse complète (https://…) : le QR code se mettra à jour aussitôt. Pour revenir à l'adresse du site, utilise le bouton ci-dessous.", true);
+    $("shareResetBtn").classList.remove("hidden");
+    return;
+  }
+  var url = normalizeShareUrl(raw);
+  if (!url) {
+    shareHint("Cette adresse n'est pas valide : écris une adresse complète, par exemple https://mariuscavallie-hue.github.io/portail-me/#connexion — le QR code garde pour l'instant le lien précédent.", true);
+    return;
+  }
+  if (!refreshShareQr(url)) {
+    shareHint("Ce lien est trop long pour tenir dans un QR code : raccourcis-le, le QR garde pour l'instant le lien précédent.", true);
+    return;
+  }
+  setShareUrl(url === SHARE_DEFAULT_URL ? "" : url);
+  $("shareResetBtn").classList.toggle("hidden", url === SHARE_DEFAULT_URL);
+  shareHint(url === SHARE_DEFAULT_URL
+    ? "C'est l'adresse du site : le QR code ouvre directement la page de connexion."
+    : "✓ QR code et adresse mis à jour aussitôt. Ton lien est gardé dans ton compte.", false);
+});
+$("shareLinkInput").addEventListener("blur", function () {
+  /* À la sortie du champ, on réaffiche le lien réellement encodé. */
+  $("shareLinkInput").value = shareUrl();
+});
+$("shareResetBtn").addEventListener("click", function () {
+  setShareUrl("");
+  $("shareLinkInput").value = SHARE_DEFAULT_URL;
+  $("shareResetBtn").classList.add("hidden");
+  $("shareWarn").classList.add("hidden");
+  refreshShareQr(SHARE_DEFAULT_URL);
+  shareHint("Adresse du site remise : le QR code ouvre directement la page de connexion.", false);
+  toast("Adresse du site remise dans le QR code ✓");
 });
 $("nativeShareBtn").addEventListener("click", function () {
   if (!navigator.share) return;
@@ -7106,7 +7188,7 @@ document.addEventListener("keydown", function (ev) {
    l'autorisation Google de l'utilisateur (lecture seule) quand
    il l'active ; la synchronisation Google Agenda est remplacée
    par l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-version-accueil";
+var PORTAL_VERSION = "2026-12-11-qr-modifiable";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -7127,6 +7209,7 @@ function ensureAccount(acc) {
   if (acc.remindersOn === undefined) acc.remindersOn = true;
   if (!acc.mailConsent) acc.mailConsent = "unknown";
   if (acc.gmail === undefined) acc.gmail = "";
+  if (acc.shareUrl === undefined) acc.shareUrl = "";
   if (acc.gcal === undefined) acc.gcal = "";
   if (!acc.mailAuto || typeof acc.mailAuto !== "object") {
     acc.mailAuto = { enabled: false, authorizedAt: null, lastCheckAt: null,
@@ -11081,7 +11164,7 @@ function renderBackups() {
           var data = JSON.parse(JSON.stringify(b.data));
           ["name", "phone", "formation", "theme", "departures", "activeDeparture", "states",
            "customs", "hidden", "history", "calendar", "calDocs", "appointments", "ai", "modeDefault",
-           "reminderPos", "remindersOn", "mailConsent", "gmail", "gcal", "mailAuto", "mailUpdates", "picture"].forEach(function (k) {
+           "reminderPos", "remindersOn", "mailConsent", "gmail", "gcal", "shareUrl", "mailAuto", "mailUpdates", "picture"].forEach(function (k) {
             if (data[k] !== undefined) me[k] = data[k];
           });
           ensureAccount(me);
@@ -11096,6 +11179,11 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "QR code de partage : lien modifiable par toi-même",
+    changes: [
+      "Dans Paramètres → Aide et partage → Partager, tu peux maintenant modifier toi-même le lien contenu dans le QR code : écris ou colle ton adresse dans le champ « Lien du QR code (modifiable) », et le QR code ainsi que l'adresse affichée juste en dessous se mettent à jour aussitôt, à chaque frappe. Le bouton Copier, le partage et le téléchargement du QR utilisent ce même lien.",
+      "Par défaut, le QR code pointe vers la bonne adresse du site publié, https://mariuscavallie-hue.github.io/portail-me/#connexion , directement sur la page de connexion. Si tu changes le lien, il est gardé dans ton compte (et synchronisé comme tes autres réglages) ; le bouton « Remettre l'adresse du site » revient à l'adresse par défaut quand tu veux. Les règles de confidentialité mentionnent ce réglage."
+    ] },
   { date: "2026-12-11", title: "Version affichée sur l'accueil, installation retirée",
     changes: [
       "La version du site est maintenant affichée en bas à droite de l'écran d'accueil, pour vérifier d'un coup d'œil que tu es bien sur la dernière version publiée.",
@@ -11359,7 +11447,7 @@ function renderTerms() {
     ["4. Suivi de candidature et Moodle APRADIS", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Tu peux aussi importer ton tableau de suivi Excel ou CSV : l'analyse se fait sur l'appareil (ou avec ta propre clé d'IA si tu en as renseigné une), un résumé est montré avant application, et l'import peut être annulé. Ces données sont privées : aucun autre compte ne les voit, rien n'est partagé entre comptes, et la copie cloud éventuelle est réservée au compte par les règles de sécurité Firebase. Si tu relies ton Moodle APRADIS, aucun mot de passe Moodle n'est demandé ni stocké : tu colles ton lien personnel d'export iCal ou tu importes ton fichier .ics, le lien privé reste sur ton appareil, et tes cours, devoirs et échéances sont enregistrés dans ton compte seulement. Si tu actives l'analyse automatique de tes mails de stage, Mon Stage en carte lit en lecture seule, après ton autorisation Google explicite, tes mails récents liés aux stages pour mettre à jour ce suivi (statuts, rendez-vous, relances, refus, notes et contacts), avec pop-up, historique et annulation possible ; il n'envoie jamais de mail et l'accès est révocable à tout moment. Sans cette autorisation, aucun mail n'est lu et l'import manuel d'un mail reste possible."],
     ["5. Assistant IA et mails générés par IA", "Mon Stage en carte intègre un assistant IA, gratuit par défaut et sans clé, qui peut agir dans le site (recherche, filtres, fiches, statuts et rendez-vous après ta confirmation, brouillons, résumé du suivi) sur ton appareil, et répondre à des questions générales via l'IA gratuite en ligne sans clé ou via ta propre clé d'IA externe si tu en enregistres une. Mon Stage en carte peut aussi générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé personnelle optionnelle). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie. De même, l'analyse automatique des mails peut se tromper d'établissement ou de statut : vérifie les mises à jour dans Mon suivi, où chacune peut être annulée."],
     ["6. Rappels automatiques", "En mode automatique, Mon Stage en carte affiche des rappels quand une candidature reste sans réponse depuis quatorze jours. Ces rappels sont des aides-mémoire : ils ne contactent jamais un établissement à ta place."],
-    ["7. Invitation et QR code", "Tu peux inviter un ami avec un lien ou un QR code qui ouvrent directement Mon Stage en carte, sur sa page de connexion. L'ami crée son propre compte : tes données et les siennes restent totalement séparées."],
+    ["7. Invitation et QR code", "Tu peux inviter un ami avec un lien ou un QR code qui ouvrent directement Mon Stage en carte, sur sa page de connexion. Tu peux modifier toi-même le lien contenu dans le QR code dans la fenêtre Partager ; il est alors gardé dans ton compte, et tu peux revenir à l'adresse du site à tout moment. L'ami crée son propre compte : tes données et les siennes restent totalement séparées."],
     ["8. Exactitude et responsabilités", "Les informations d'établissements viennent de l'Annuaire de l'action sociale et de FINESS : données à titre indicatif, elles peuvent contenir des erreurs ou des retards de mise à jour. Vérifie les coordonnées auprès de l'établissement. Mon Stage en carte ne garantit pas l'obtention d'un stage ; chaque utilisateur reste responsable de ses candidatures."],
     ["9. Données personnelles et RGPD", "Les données de chaque compte (profil, suivi, favoris, notes, rendez-vous, réglages) servent uniquement au fonctionnement de Mon Stage en carte : sauvegarde sur l'appareil et, si le cloud Firebase est activé, synchronisation dans l'espace privé du compte. La clé API d'IA personnelle ne part jamais dans le cloud. Tu as un droit d'accès, de rectification et de suppression de tes données personnelles, à tout moment, depuis les Paramètres."],
     ["10. Sauvegardes et synchronisation", "Mon Stage en carte sauvegarde automatiquement les données de chaque compte sur l'appareil (au plus une fois par jour), à la demande, et avant chaque restauration ou fusion cloud importante. Ces sauvegardes locales sont privées et propres au compte. La synchronisation cloud, quand elle est activée, envoie les modifications vers l'espace privé du compte et fusionne proprement les données des différents appareils pour ne rien perdre."],
@@ -13144,7 +13232,7 @@ var ASST_FEATURES = [
   [/mail.*automatique|gmail|analyser.*mail/, "📧 **Analyse des mails de stage** : option dans Mon suivi et les Paramètres, seulement après ton autorisation Google (lecture seule). Les statuts et rendez-vous se mettent à jour tout seuls sur la fiche déjà sur la carte, sans doublon, avec historique et annulation possible.", "suivi"],
   [/parametre|reglage|theme|nuit|jour|avatar|profil/, "⚙ **Les Paramètres** (engrenage en haut) : compte en gros, cloud, profil et avatar, confidentialité, lieux de départ, calendrier APRADIS, thème jour/nuit, rappels, intelligence artificielle, sauvegardes et patch notes. Sections repliables : touche un titre pour l'ouvrir.", "parametres"],
   [/cloud|synchronis|telephone et.*pc|plusieurs appareils/, "☁️ **Le cloud Google** : quand Firebase est configuré, ton suivi te suit sur ton téléphone et ton PC avec le même compte. L'état et le bouton « Synchroniser maintenant » sont dans Paramètres → Synchronisation cloud Google.", "parametres"],
-  [/partag|qr|ami|invit/, "🔗 **Partager** : dans Paramètres → Aide et partage. Le QR code, toujours à jour, ouvre directement la page de connexion du site https://mariuscavallie-hue.github.io/portail-me/ (adresse affichée sous le QR, à copier) ; chacun se connecte à son propre compte, ton suivi n'est pas partagé.", "parametres"],
+  [/partag|qr|ami|invit/, "🔗 **Partager** : dans Paramètres → Aide et partage → Partager. Par défaut, le QR code ouvre directement la page de connexion du site https://mariuscavallie-hue.github.io/portail-me/#connexion (adresse exacte affichée sous le QR, à copier). Tu peux modifier toi-même ce lien dans le champ « Lien du QR code (modifiable) » : le QR et l'adresse se mettent à jour aussitôt, ton lien est gardé dans ton compte, et « Remettre l'adresse du site » revient à l'adresse par défaut. Chacun se connecte à son propre compte, ton suivi n'est pas partagé.", "parametres"],
   [/tutoriel|guide|apprendre/, "🎓 **Le tutoriel guidé** : Paramètres → Aide et partage → « Revoir le tutoriel ». Des bulles te montrent chaque fonctionnalité sur l'écran.", "parametres"],
   [/relance|rappel/, "🔔 **Les relances** : après 14 jours sans réponse à une candidature « Envoyé » ou « Contacté », une bulle te rappelle de relancer (position réglable dans les Paramètres). Demande-moi « Quelles relances je dois faire ? ».", "suivi"],
   [/lieu de depart|distance|trajet|domicile/, "⌂ **Les lieux de départ** : Paramètres → Mes lieux de départ (domicile, école…). Point noir sur la carte, distances et trajets calculés depuis le lieu actif.", "parametres"],
