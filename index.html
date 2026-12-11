@@ -17,8 +17,13 @@
    il faudra autoriser la nouvelle adresse dans Google Cloud
    Console (API et services → Identifiants), sinon Google
    refusera la connexion.
-   Règles de confidentialité publiques du portail :
-   https://cheerful-rabanadas-ac85dc.netlify.app/#confidentialite
+   Règles de confidentialité publiques du portail (page intégrée
+   à ce fichier unique, lisible sans connexion) :
+   https://mariuscavallie-hue.github.io/portail-me/#confidentialite
+   (ou https://cheerful-rabanadas-ac85dc.netlify.app/#confidentialite)
+   C'est cette adresse, avec #confidentialite, qu'il faut déclarer
+   à Google : il n'existe pas de page de confidentialité séparée,
+   une telle adresse renverrait une erreur 404.
    ============================================================ */
 var GOOGLE_CLIENT_ID = "770350267640-qs0cgt50ufahuekcrs9nq3on1kneli4p.apps.googleusercontent.com";
 /* ============================================================
@@ -645,6 +650,40 @@ select.code-files{width:100%;border:2px solid var(--border);border-radius:12px;b
 .pdf-frame{width:100%;height:min(62dvh,560px);border:2px solid var(--border);border-radius:14px;background:#fff}
 .mail-import-result{border:1.5px solid var(--warn);border-radius:14px;padding:.8rem .9rem;background:var(--warn-soft);line-height:1.55;margin:.7rem 0}
 textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;background:var(--input);padding:.65rem .75rem;resize:vertical;line-height:1.5}
+
+/* ---------- Page d'accueil ---------- */
+.home-hero{
+  text-align:center;padding:2rem 1.1rem 1.4rem;margin:.9rem 0 0;border:2px solid var(--border);
+  border-radius:22px;background:linear-gradient(180deg,var(--accent-soft) 0%,var(--surface) 100%);
+}
+.home-hero h2{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;margin:.2rem 0 .5rem}
+.home-hero p{color:var(--dim);line-height:1.6;max-width:44rem;margin:.3rem auto;font-size:1.02rem}
+.home-stats{margin:1.1rem 0 .4rem}
+.home-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:.85rem;margin:1.1rem 0 1.4rem}
+.home-card{
+  display:flex;gap:.9rem;align-items:flex-start;text-align:left;width:100%;
+  background:var(--surface);border:2px solid var(--border);border-radius:20px;
+  padding:1.15rem 1.15rem 1.05rem;box-shadow:var(--shadow);
+}
+.home-card:hover,.home-card:focus-visible{border-color:var(--accent)}
+.home-card:active{transform:scale(.99)}
+.home-card .home-ico{
+  width:52px;height:52px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:1.55rem;color:#ffffff;background:var(--btn);
+}
+.home-card .home-txt{flex:1;min-width:0}
+.home-card h3{margin:.15rem 0 .35rem;font-size:1.22rem;line-height:1.15}
+.home-card p{margin:0;color:var(--dim);line-height:1.5;font-size:.95rem}
+.home-card .home-go{flex:none;align-self:center;font-size:1.35rem;font-weight:900;color:var(--accent)}
+.home-card .home-count{
+  display:inline-block;margin-top:.55rem;border-radius:999px;padding:.18rem .65rem;
+  background:var(--surface2);border:1.5px solid var(--border);font-weight:800;font-size:.82rem;
+}
+@media (max-width:720px){
+  .home-hero{padding:1.4rem .9rem 1.1rem}
+  .home-card{padding:1rem}
+  .home-card .home-ico{width:46px;height:46px;font-size:1.35rem}
+}
 @media (max-width:720px){
   nav.tabs{gap:.3rem;padding:.5rem .5rem}
   nav.tabs button{flex:1 1 30%;padding:.48rem .3rem;font-size:.74rem}
@@ -715,7 +754,7 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
       <h2>8. Modification de ces règles</h2>
       <p>Ces règles peuvent évoluer avec le portail. La version affichée sur cette page est celle qui s'applique, avec sa date de mise à jour en haut de la page.</p>
 
-      <p class="privacy-back"><a class="btn" href="#connexion">← Retour à la connexion</a></p>
+      <p class="privacy-back"><a class="btn" id="privacyBackLink" href="#connexion">← Retour à la connexion</a></p>
     </article>
   </div>
 </div>
@@ -779,7 +818,7 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
 
       <p class="auth-note" id="authModeNote"></p>
       <p class="auth-note">🔒 Tes données restent privées, sur ton appareil : droit d'accès, de rectification et de suppression à tout moment depuis les Paramètres (RGPD), suppression automatique après trois mois sans connexion.</p>
-      <p class="auth-note"><a href="#confidentialite">Règles de confidentialité du Portail ME</a></p>
+      <p class="auth-note"><a id="authPrivacyLink" href="#confidentialite">Règles de confidentialité du Portail ME</a></p>
       <div class="auth-download dev-only">
         <button type="button" class="linklike" data-download-html>⬇ Télécharger ce site en un seul fichier HTML</button>
       </div>
@@ -822,7 +861,8 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
       </div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Sections du portail">
-      <button type="button" role="tab" data-view="carte" aria-selected="true">🗺 Carte</button>
+      <button type="button" role="tab" data-view="accueil" aria-selected="true">🏠 Accueil</button>
+      <button type="button" role="tab" data-view="carte" aria-selected="false">🗺 Carte</button>
       <button type="button" role="tab" data-view="etablissements" aria-selected="false">🏢 Établissements</button>
       <button type="button" role="tab" data-view="hautsdefrance" aria-selected="false">📊 Hauts-de-France</button>
       <button type="button" role="tab" data-view="suivi" aria-selected="false">🎯 Mon suivi</button>
@@ -834,7 +874,58 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
 
   <main>
     <p class="mode-banner" id="modeBanner">🔒 Ton compte et ton suivi sont enregistrés uniquement sur cet appareil, dans ce navigateur : aucune donnée de compte n'est envoyée sur un serveur. Seuls les services que tu utilises envoient ce qu'il faut pour répondre : adresse tapée pour les suggestions, coordonnées pour le trajet réel, fond de carte, et ton texte si tu branches ta propre clé IA. Sur un autre appareil, crée un nouveau compte (ou exporte ton suivi depuis les Paramètres).</p>
-    <div id="filtersBlock">
+    <!-- Vue accueil : porte d'entrée vers les pages du portail -->
+    <section id="view-accueil">
+      <div class="home-hero">
+        <h2 class="font-display" id="homeTitle">Bienvenue sur le Portail ME</h2>
+        <p>Le Portail ME rassemble les établissements sociaux et médico-sociaux des Hauts-de-France pour t'aider à trouver ton stage de moniteur-éducateur : explore la carte, ouvre les fiches, suis tes candidatures et garde tes dates de stage au même endroit.</p>
+        <div class="counters home-stats">
+          <div class="counter"><b id="homeCountTotal">–</b><span>Établissements au total</span><div class="bar" style="background:var(--btn)"></div></div>
+          <div class="counter"><b id="homeCountHandicap" style="color:#7c3aed">–</b><span>● Handicap</span><div class="bar" style="background:#7c3aed"></div></div>
+          <div class="counter"><b id="homeCountEnfance" style="color:#dc2626">–</b><span>● Protection de l'enfance</span><div class="bar" style="background:#dc2626"></div></div>
+          <div class="counter"><b id="homeCountAutres" style="color:#64748b">–</b><span>● Autres secteurs</span><div class="bar" style="background:#64748b"></div></div>
+        </div>
+      </div>
+      <div class="home-cards">
+        <button type="button" class="home-card" data-go="carte">
+          <span class="home-ico" aria-hidden="true">🗺</span>
+          <span class="home-txt"><h3>Carte interactive</h3><p>Vois tous les établissements sur la carte des Hauts-de-France, en Plan ou en Satellite. Zoome, filtre par secteur, et touche un point pour ouvrir sa fiche.</p></span>
+          <span class="home-go" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="home-card" data-go="etablissements">
+          <span class="home-ico" style="background:#7c3aed" aria-hidden="true">🏢</span>
+          <span class="home-txt"><h3>Établissements</h3><p>Le catalogue complet en liste, filtrable par secteur, département et type, avec recherche par nom, ville ou association.</p></span>
+          <span class="home-go" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="home-card" data-go="hautsdefrance">
+          <span class="home-ico" style="background:#0369a1" aria-hidden="true">📊</span>
+          <span class="home-txt"><h3>Hauts-de-France en chiffres</h3><p>Les grands chiffres de la région par secteur et par département, et les listes IME, MECS, AEMO et PJJ, cliquables vers la carte.</p></span>
+          <span class="home-go" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="home-card" data-go="suivi">
+          <span class="home-ico" style="background:#15803d" aria-hidden="true">🎯</span>
+          <span class="home-txt"><h3>Mon suivi des candidatures</h3><p>Tes établissements suivis, tes statuts, favoris, rendez-vous et relances à prévoir, avec les compteurs de ta recherche de stage.</p><span class="home-count" id="homeSuiviCount"></span></span>
+          <span class="home-go" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="home-card" data-go="refus">
+          <span class="home-ico" style="background:#dc2626" aria-hidden="true">✕</span>
+          <span class="home-txt"><h3>Refus de stage</h3><p>Les établissements qui t'ont répondu non, en rouge et barrés, pour garder une vue claire de ta recherche.</p><span class="home-count" id="homeRefusCount"></span></span>
+          <span class="home-go" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="home-card" data-go="calendrier">
+          <span class="home-ico" style="background:#1d4ed8" aria-hidden="true">📅</span>
+          <span class="home-txt"><h3>Calendrier</h3><p>Tes dates de stage APRADIS, tes rendez-vous et le PDF de ton calendrier, repris automatiquement dans tes mails de candidature.</p></span>
+          <span class="home-go" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="home-card" data-go="parametres">
+          <span class="home-ico" style="background:#334155" aria-hidden="true">⚙</span>
+          <span class="home-txt"><h3>Paramètres</h3><p>Ton compte, ton profil et ton avatar, tes lieux de départ, le thème jour / nuit, les rappels, l'IA et tes sauvegardes.</p></span>
+          <span class="home-go" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="filtersBlock" class="hidden">
       <div class="report-banner hidden" id="reportBanner">
         <span id="reportBannerText"></span>
         <button type="button" class="btn" id="reportBannerClear">Tout afficher</button>
@@ -870,7 +961,7 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
     </div>
 
     <!-- Vue carte -->
-    <section id="view-carte">
+    <section id="view-carte" class="hidden">
       <p class="map-note dev-only hidden" id="mapModeNote">🗺 Carte gratuite active : Plan clair ou Satellite avec le bouton sur la carte, sans clé API ni compte de facturation.</p>
       <div class="map-shell">
         <div id="map" aria-label="Carte des établissements"></div>
@@ -997,6 +1088,7 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
       <div class="panel" id="privacyPanel">
         <h3 class="font-display">Confidentialité (RGPD)</h3>
         <p>Tes données sont privées : personne d'autre ne les voit. Dans cette version HTML, elles restent sur cet appareil, dans ce navigateur — aucune donnée de compte n'est envoyée sur un serveur. Elles sont conservées trois mois après ta dernière connexion, puis supprimées de cet appareil ; te reconnecter avant l'échéance annule la suppression et remet le compteur à zéro pour trois mois.</p>
+        <p><a href="#confidentialite">Lire les règles de confidentialité complètes du Portail ME</a></p>
         <details class="more">
           <summary>En savoir plus</summary>
           <div class="more-body">
@@ -1586,12 +1678,18 @@ function buildSiteSource() {
   ["#userName", "#userEmail"].forEach(function (sel) { var el = q(sel); if (el) el.textContent = ""; });
   var av = q("#userAvatar"); if (av) av.textContent = "?";
   qa("nav.tabs button").forEach(function (b) {
-    b.setAttribute("aria-selected", b.getAttribute("data-view") === "carte" ? "true" : "false");
+    b.setAttribute("aria-selected", b.getAttribute("data-view") === "accueil" ? "true" : "false");
   });
-  ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"].forEach(function (v) {
-    var sec = q("#view-" + v); if (sec) sec.classList.toggle("hidden", v !== "carte");
+  ["accueil", "carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"].forEach(function (v) {
+    var sec = q("#view-" + v); if (sec) sec.classList.toggle("hidden", v !== "accueil");
   });
-  var fb = q("#filtersBlock"); if (fb) fb.classList.remove("hidden");
+  var fb = q("#filtersBlock"); if (fb) fb.classList.add("hidden");
+  var mb = q("#modeBanner"); if (mb) mb.classList.add("hidden");
+  var ht = q("#homeTitle"); if (ht) ht.textContent = "Bienvenue sur le Portail ME";
+  ["#homeCountTotal", "#homeCountHandicap", "#homeCountEnfance", "#homeCountAutres",
+   "#homeSuiviCount", "#homeRefusCount"].forEach(function (sel) {
+    var el = q(sel); if (el) el.textContent = sel.indexOf("Count") !== -1 && sel.indexOf("homeCount") !== -1 ? "–" : "";
+  });
   var mapEl = q("#map");
   if (mapEl) { mapEl.innerHTML = ""; mapEl.removeAttribute("class"); mapEl.removeAttribute("style"); }
   ["#sectorChips", "#resultCount", "#listCards", "#mapListCards", "#counters", "#suiviCards", "#depList",
@@ -1666,7 +1764,7 @@ var filters = { q: "", dept: "", type: "", sort: "name", status: "", favOnly: fa
 var filtered = ETABS.slice();
 var listShown = 80;
 var selected = null; /* établissement ouvert en fiche */
-var currentView = "carte";
+var currentView = "accueil";
 
 function applyFilters() {
   var q = norm(filters.q).trim();
@@ -2719,6 +2817,27 @@ function renderRefus() {
 }
 
 /* ================= Navigation ================= */
+/* Page d'accueil : compteurs principaux et accès aux pages.
+   Les chiffres viennent du catalogue (ETABS) et du suivi du compte
+   connecté, recalculés à chaque ouverture de l'accueil. */
+function renderHome() {
+  var counts = { handicap: 0, enfance: 0, autres: 0 };
+  ETABS.forEach(function (e) { counts[e.sector]++; });
+  $("homeCountTotal").textContent = ETABS.length.toLocaleString("fr-FR");
+  $("homeCountHandicap").textContent = counts.handicap.toLocaleString("fr-FR");
+  $("homeCountEnfance").textContent = counts.enfance.toLocaleString("fr-FR");
+  $("homeCountAutres").textContent = counts.autres.toLocaleString("fr-FR");
+  var first = me && me.name ? String(me.name).trim().split(/\s+/)[0] : "";
+  $("homeTitle").textContent = first ? "Bienvenue, " + first + " 👋" : "Bienvenue sur le Portail ME";
+  var tracked = me ? trackedEtabs() : [];
+  var refus = tracked.filter(function (e) { return stateOf(e.finess).status === "refuse"; }).length;
+  $("homeSuiviCount").textContent = tracked.length
+    ? tracked.length + " établissement" + (tracked.length > 1 ? "s" : "") + " dans ton suivi"
+    : "Aucun établissement suivi pour le moment";
+  $("homeRefusCount").textContent = refus
+    ? refus + " refus pour le moment"
+    : "Aucun refus pour le moment 🎉";
+}
 function switchView(view) {
   currentView = view;
   document.querySelectorAll("nav.tabs button").forEach(function (b) {
@@ -2728,6 +2847,8 @@ function switchView(view) {
     $("view-" + v).classList.toggle("hidden", v !== view);
   });
   $("filtersBlock").classList.toggle("hidden", view !== "carte" && view !== "etablissements");
+  $("modeBanner").classList.toggle("hidden", view === "accueil");
+  if (view === "accueil") renderHome();
   if (view === "carte" && map) setTimeout(function () { map.invalidateSize(); }, 60);
   if (view === "carte" && mapMode === "google" && gmap && window.google) {
     setTimeout(function () { google.maps.event.trigger(gmap, "resize"); }, 60);
@@ -2742,6 +2863,9 @@ function switchView(view) {
 document.querySelectorAll("nav.tabs button").forEach(function (b) {
   b.addEventListener("click", function () { switchView(b.getAttribute("data-view")); });
 });
+document.querySelectorAll(".home-card[data-go]").forEach(function (card) {
+  card.addEventListener("click", function () { switchView(card.getAttribute("data-go")); });
+});
 $("homeBtn").addEventListener("click", function () {
   closeFicheSilent();
   filters.q = ""; filters.dept = ""; filters.type = ""; filters.status = ""; filters.favOnly = false;
@@ -2751,7 +2875,7 @@ $("homeBtn").addEventListener("click", function () {
   document.querySelectorAll("#sectorChips .chip").forEach(function (c) { c.setAttribute("aria-pressed", "true"); });
   if (reportFilter) setReportFilter(reportFilter, false);
   applyFilters();
-  switchView("carte");
+  switchView("accueil");
   toast("Retour à l'accueil du portail 🏠");
 });
 
@@ -3093,7 +3217,7 @@ function enterApp() {
   renderRefus();
   renderReport();
   renderCalendar();
-  switchView("carte");
+  switchView("accueil");
   if (map) setTimeout(function () { map.invalidateSize(); renderMarkers(); }, 120);
   renderReminders();
   maybeStartTutorial();
@@ -3420,7 +3544,7 @@ var TOUR_STEPS = [
   {
     target: "#shareBtn", color: "#2563eb",
     title: "Partage avec tes amis 🔗",
-    text: "Le bouton Partager, en haut, te donne le lien du portail et un QR code à faire scanner : tes amis arriveront sur la page de connexion et créeront leur propre compte sur leur appareil. Le bouton Retour à l'accueil te ramène à la carte, et le bouton Tutoriel rouvre ce guide quand tu veux.",
+    text: "Le bouton Partager, en haut, te donne le lien du portail et un QR code à faire scanner : tes amis arriveront sur la page de connexion et créeront leur propre compte sur leur appareil. Le bouton Retour à l'accueil et l'onglet Accueil te ramènent à la page d'accueil, avec les grandes cartes vers chaque page du portail, et le bouton Tutoriel rouvre ce guide quand tu veux.",
     cheer: "Dernière étape, tu as tout compris ! 🌈",
     prepare: function () { closeFicheSilent(); switchView("carte"); }
   }
@@ -3587,8 +3711,8 @@ document.addEventListener("keydown", function (ev) {
    serveur. Ce qui demandait un serveur (lecture automatique des
    mails Gmail, synchronisation Google Agenda) est remplacé par
    l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-plan-corrige-openstreetmap";
-var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
+var PORTAL_VERSION = "2026-12-11-page-accueil";
+var VIEWS = ["accueil", "carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
 function ensureAccount(acc) {
@@ -4704,6 +4828,16 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Nouvelle page d'accueil",
+    changes: [
+      "Après la connexion, tu arrives sur une vraie page d'accueil : elle présente le Portail ME, affiche les compteurs principaux (total, handicap, protection de l'enfance et autres secteurs), puis de grandes cartes cliquables vers chaque page — carte interactive, Établissements, Hauts-de-France en chiffres, Mon suivi des candidatures, Refus de stage, Calendrier et Paramètres. Les cartes Mon suivi et Refus de stage montrent aussi tes compteurs personnels.",
+      "Un onglet « Accueil » bien visible est ajouté en premier dans la navigation, et le bouton « Retour à l'accueil » ramène lui aussi à cette page, depuis n'importe quel onglet. Tout le reste est inchangé : comptes, connexion Google, carte Plan / Satellite gratuite, tutoriel, Partager / QR et lien de confidentialité."
+    ] },
+  { date: "2026-12-11", title: "Lien de confidentialité corrigé",
+    changes: [
+      "Le lien « Règles de confidentialité du Portail ME », en bas de l'écran de connexion, ouvre de nouveau la page de confidentialité intégrée au site, lisible sans connexion, avec un retour à la connexion : plus d'erreur 404 vers une page séparée qui n'existe pas.",
+      "Le même lien vers les règles complètes est aussi dans les Paramètres, section « Confidentialité (RGPD) », avec un retour direct au portail quand tu es déjà connecté. Tout le reste est inchangé."
+    ] },
   { date: "2026-12-11", title: "Vue Plan corrigée : le plan s'affiche de nouveau",
     changes: [
       "La vue Plan ne s'affichait plus (le Satellite, lui, marchait) : son ancien fournisseur de tuiles exige maintenant une clé. Le Plan utilise désormais les tuiles OpenStreetMap standard, gratuites et sans clé, en thème jour comme en thème nuit (fond sombre la nuit, routes et noms bien visibles).",
@@ -5280,17 +5414,29 @@ $("footerModeText").textContent = "Comptes et suivi enregistrés uniquement sur 
 purgeExpiredAccounts();
 /* Page publique des règles de confidentialité : accessible sans
    connexion à l'adresse du site suivie de #confidentialite (c'est
-   l'URL déclarée à Google pour l'application OAuth). Le lien
-   « Retour à la connexion » ramène à l'écran de connexion. */
+   l'URL déclarée à Google pour l'application OAuth). Elle est
+   intégrée à ce fichier unique : aucun lien ne doit pointer vers
+   une page de confidentialité séparée, qui
+   n'existe pas et renverrait une erreur 404. Le lien de retour
+   ramène à l'écran de connexion, ou au portail si un compte est
+   déjà connecté (lien lu depuis les Paramètres). */
+function normalizedHash() {
+  return location.hash.replace(/\/+$/, "").toLowerCase();
+}
 function applyHashRoute() {
-  if (location.hash === "#confidentialite") {
+  if (normalizedHash() === "#confidentialite") {
     $("authScreen").classList.add("hidden");
     $("app").classList.add("hidden");
     $("privacyScreen").classList.remove("hidden");
+    var back = $("privacyBackLink");
+    if (back) {
+      if (me) { back.textContent = "← Retour au portail"; back.setAttribute("href", "#portail"); }
+      else { back.textContent = "← Retour à la connexion"; back.setAttribute("href", "#connexion"); }
+    }
     window.scrollTo({ top: 0 });
   } else if (!$("privacyScreen").classList.contains("hidden")) {
     $("privacyScreen").classList.add("hidden");
-    if (me && location.hash !== "#connexion") {
+    if (me && normalizedHash() !== "#connexion") {
       $("authScreen").classList.add("hidden");
       $("app").classList.remove("hidden");
       if (map) setTimeout(function () { map.invalidateSize(); renderMarkers(); }, 120);
@@ -5302,9 +5448,9 @@ function applyHashRoute() {
   }
 }
 window.addEventListener("hashchange", applyHashRoute);
-if (location.hash === "#confidentialite") {
+if (normalizedHash() === "#confidentialite") {
   applyHashRoute();
-} else if (store.session && location.hash !== "#connexion") {
+} else if (store.session && normalizedHash() !== "#connexion") {
   var acc = store.accounts.filter(function (a) { return a.id === store.session; })[0];
   if (acc) { me = ensureAccount(acc); enterApp(); }
 }
