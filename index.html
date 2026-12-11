@@ -2408,6 +2408,26 @@ body::after{opacity:.4}
 @media (prefers-reduced-motion:reduce){
   .landing-qr,.landing-qr-box,.landing-qr-more,.landing-patch,.landing-patch-chev{transition:none}
 }
+/* --- Logo jour / nuit sur l'écran d'accueil : rond en verre,
+   en haut à droite, lune en thème jour et soleil en thème nuit --- */
+.landing-theme-btn{
+  position:fixed;right:.9rem;z-index:8;width:54px;height:54px;padding:0;border-radius:50%;
+  top:calc(.9rem + env(safe-area-inset-top,0px));
+  display:flex;align-items:center;justify-content:center;color:var(--text);cursor:pointer;
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
+  border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%);
+  transition:transform .18s ease;
+}
+.landing-theme-btn svg{width:27px;height:27px;flex:none}
+.landing-theme-btn .ico-sun{display:none}
+:root[data-theme="dark"] .landing-theme-btn .ico-sun{display:block;color:#ffd98a}
+:root[data-theme="dark"] .landing-theme-btn .ico-moon{display:none}
+.landing-theme-btn:hover{transform:translateY(-2px)}
+.landing-theme-btn:active{transform:scale(.95)}
+.landing-theme-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:560px){.landing-theme-btn{width:50px;height:50px;right:.7rem;top:calc(.7rem + env(safe-area-inset-top,0px))}}
+@media (prefers-reduced-motion:reduce){.landing-theme-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -2439,7 +2459,7 @@ body::after{opacity:.4}
       <ul>
         <li>ton profil : nom, adresse e-mail, numéro de téléphone si tu le renseignes, photo ou avatar ;</li>
         <li>ton suivi de candidatures : statuts, favoris, priorités, notes, rendez-vous, relances, refus, historique des modifications, établissements ajoutés ou masqués ;</li>
-        <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (thème, rappels, sauvegardes, lien de partage du QR code si tu le modifies et affichage ou non de ce QR code sur la page d'accueil) ;</li>
+        <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (thème jour / nuit, y compris choisi depuis le bouton de l'écran d'accueil et gardé dans ton compte quand tu es connecté, rappels, sauvegardes, lien de partage du QR code si tu le modifies et affichage ou non de ce QR code sur la page d'accueil ; par défaut, ce QR code contient seulement l'adresse du site avec son numéro de version, qui se met à jour à chaque modification du site, sans aucune donnée personnelle) ;</li>
         <li>tes cours, devoirs et échéances Moodle récupérés, si tu relies ton Moodle APRADIS ;</li>
         <li>les résultats d'un import Excel ou d'une analyse de mails de stage, si tu utilises ces options.</li>
       </ul>
@@ -2488,6 +2508,10 @@ body::after{opacity:.4}
 
 <!-- ===================== PAGE D'ACCUEIL SÉPARÉE (avant la carte et la connexion) ===================== -->
 <div id="landingScreen">
+  <button type="button" class="landing-theme-btn" id="landingThemeBtn" aria-pressed="false" aria-label="Passer en mode nuit" title="Passer en mode nuit">
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z"/></svg>
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg>
+  </button>
   <div class="winter-scene" aria-hidden="true">
     <div class="winter-orb"></div>
     <svg class="winter-hills" viewBox="0 0 1440 420" preserveAspectRatio="none" focusable="false">
@@ -2553,15 +2577,15 @@ body::after{opacity:.4}
         <div class="landing-qr-box"><canvas id="landingQrCanvas" width="384" height="384" aria-label="QR code de partage de Mon Stage en carte"></canvas></div>
         <div class="landing-qr-more">
           <p class="landing-qr-label">Partager le site</p>
-          <p class="landing-qr-hint">Fais scanner ce QR code pour ouvrir Mon Stage en carte</p>
-          <p class="landing-qr-url" id="landingQrUrl">https://mariuscavallie-hue.github.io/portail-me/#connexion</p>
+          <p class="landing-qr-hint">Fais scanner ce QR code pour ouvrir Mon Stage en carte, toujours sur la dernière version : il se met à jour à chaque modification du site.</p>
+          <p class="landing-qr-url" id="landingQrUrl">https://mariuscavallie-hue.github.io/portail-me/?v=2026-12-11-accueil-jour-nuit-qr-auto#connexion</p>
         </div>
       </div>
     </div>
 
     <p class="landing-privacy"><a href="#confidentialite">Règles de confidentialité de Mon Stage en carte</a></p>
   </div>
-  <p class="landing-version" id="landingVersion">Version 2026-12-11-maquette1-qr-patch</p>
+  <p class="landing-version" id="landingVersion">Version 2026-12-11-accueil-jour-nuit-qr-auto</p>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
       <span aria-hidden="true">✨</span> Patch notes
@@ -3248,7 +3272,7 @@ service cloud.firestore {
       </div>
       <div class="panel">
         <h3 class="font-display">Aide et partage</h3>
-        <p>Revois le tutoriel guidé quand tu veux, ou partage Mon Stage en carte à tes amis : par défaut, le QR code ouvre directement la page de connexion du site (https://mariuscavallie-hue.github.io/portail-me/#connexion) et chacun se connecte ensuite à son propre compte. Tu peux aussi modifier toi-même le lien du QR code dans la fenêtre Partager : le QR et l'adresse affichée se mettent à jour aussitôt. Le même QR code, avec la bonne adresse en dessous, peut s'afficher à l'entrée sur la page d'accueil du site : active ou désactive-le ci-dessous, ton choix est gardé dans ton compte.</p>
+        <p>Revois le tutoriel guidé quand tu veux, ou partage Mon Stage en carte à tes amis : par défaut, le QR code ouvre directement la page de connexion du site et chacun se connecte ensuite à son propre compte ; son adresse contient la version du site, donc il se met à jour tout seul à chaque modification et ouvre toujours la dernière version. Tu peux aussi modifier toi-même le lien du QR code dans la fenêtre Partager : le QR et l'adresse affichée se mettent à jour aussitôt. Le même QR code, avec la bonne adresse en dessous, peut s'afficher à l'entrée sur la page d'accueil du site : active ou désactive-le ci-dessous, ton choix est gardé dans ton compte.</p>
         <div class="row-btns">
           <button class="btn" type="button" id="tutoBtn2">🎓 Revoir le tutoriel</button>
           <button class="btn" type="button" id="shareBtn2">🔗 Partager Mon Stage en carte</button>
@@ -3285,7 +3309,7 @@ service cloud.firestore {
   <div class="modal-card">
     <button type="button" class="icon-btn modal-close" id="shareClose" aria-label="Fermer">✕</button>
     <h2 class="font-display" id="shareTitle">Partager <span>Mon Stage en carte</span></h2>
-    <p>Fais scanner ce QR code à tes amis : par défaut, il ouvre directement la page de connexion du site, toujours sur la dernière version avec les nouveautés, et chacun se connectera à son propre compte. Ton compte et ton suivi ne sont pas partagés. L'adresse exacte contenue dans le QR code est écrite juste en dessous, et tu peux modifier toi-même ce lien : le QR code et l'adresse se mettent à jour aussitôt.</p>
+    <p>Fais scanner ce QR code à tes amis : par défaut, il ouvre directement la page de connexion du site, toujours sur la dernière version avec les nouveautés — il se met à jour tout seul à chaque modification du site — et chacun se connectera à son propre compte. Ton compte et ton suivi ne sont pas partagés. L'adresse exacte contenue dans le QR code est écrite juste en dessous, et tu peux modifier toi-même ce lien : le QR code et l'adresse se mettent à jour aussitôt.</p>
     <div class="qr-box"><canvas id="qrCanvas" width="512" height="512" aria-label="QR code du portail"></canvas></div>
     <p class="share-url" id="shareUrl"></p>
     <p class="share-warn hidden" id="shareWarn"></p>
@@ -3801,6 +3825,8 @@ function buildSiteSource() {
   var lqr = q("#landingQr"); if (lqr) { lqr.classList.remove("is-open"); lqr.setAttribute("aria-expanded", "false"); }
   var lpatch = q("#landingPatch"); if (lpatch) lpatch.classList.remove("is-open");
   var lpatchBtn = q("#landingPatchBtn"); if (lpatchBtn) lpatchBtn.setAttribute("aria-expanded", "false");
+  var ltheme = q("#landingThemeBtn");
+  if (ltheme) { ltheme.setAttribute("aria-pressed", "false"); ltheme.setAttribute("aria-label", "Passer en mode nuit"); ltheme.setAttribute("title", "Passer en mode nuit"); }
   var apn = q("#authPendingNote"); if (apn) { apn.classList.add("hidden"); apn.textContent = ""; }
   var priv = q("#privacyScreen"); if (priv) priv.classList.add("hidden");
   var app = q("#app"); if (app) app.classList.add("hidden");
@@ -6280,6 +6306,9 @@ function renderLanding() {
   $("landingCountEnfance").textContent = counts.enfance.toLocaleString("fr-FR");
   $("landingCountAutres").textContent = counts.autres.toLocaleString("fr-FR");
   var acc = me || sessionAccount();
+  /* Le thème choisi (accueil ou Paramètres) s'applique aussi à
+     l'écran d'accueil dès qu'un compte est connecté sur l'appareil. */
+  if (acc && acc.theme) applyTheme(acc.theme);
   var hello = $("landingHello");
   if (acc) {
     var first = acc.name ? String(acc.name).trim().split(/\s+/)[0] : "";
@@ -6395,17 +6424,31 @@ function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   var themeBtn2 = $("themeBtn2");
   if (themeBtn2) themeBtn2.textContent = theme === "dark" ? "☀️ Basculer en thème jour" : "🌙 Basculer en thème nuit";
+  var landingThemeBtn = $("landingThemeBtn");
+  if (landingThemeBtn) {
+    var label = theme === "dark" ? "Passer en mode jour" : "Passer en mode nuit";
+    landingThemeBtn.setAttribute("aria-label", label);
+    landingThemeBtn.setAttribute("title", label);
+    landingThemeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+  }
   if (planLayer) planLayer.setUrl(planTileUrl(theme));
   if (mapMode === "google" && gmap) gmap.setOptions({ styles: googleMapStyles() });
 }
 function toggleTheme() {
-  if (!me) return;
-  me.theme = me.theme === "dark" ? "light" : "dark";
-  applyTheme(me.theme);
-  persist();
-  toast(me.theme === "dark" ? "Thème nuit 🌙" : "Thème jour ☀️");
+  /* Depuis l'accueil comme depuis les Paramètres : si un compte est
+     connecté sur l'appareil, son choix est gardé dans son compte
+     (et synchronisé) ; sans compte, le thème change pour la session. */
+  var acc = me || sessionAccount();
+  var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  if (acc) {
+    acc.theme = next;
+    if (me) persist(); else saveStore();
+  }
+  applyTheme(next);
+  toast(next === "dark" ? "Thème nuit 🌙" : "Thème jour ☀️");
 }
 $("themeBtn2").addEventListener("click", toggleTheme);
+$("landingThemeBtn").addEventListener("click", toggleTheme);
 
 /* ================= Paramètres ================= */
 function renderSettings() {
@@ -7031,7 +7074,15 @@ if (window.__gisLoaded) initGoogle();
    dessiné sur l'appareil, aucune adresse n'est envoyée à un
    service extérieur. */
 var SHARE_SITE_URL = "https://mariuscavallie-hue.github.io/portail-me/";
-var SHARE_DEFAULT_URL = SHARE_SITE_URL + "#connexion";
+/* Adresse par défaut du QR code : elle contient la version du site
+   (PORTAL_VERSION, relevée à chaque modification publiée), donc le
+   QR code se met à jour tout seul à chaque modification et les
+   personnes qui le scannent arrivent toujours sur la dernière
+   version, sans ancienne page gardée en cache. */
+function shareDefaultUrl() {
+  var v = (typeof PORTAL_VERSION === "string" && PORTAL_VERSION) ? PORTAL_VERSION : "";
+  return SHARE_SITE_URL + (v ? "?v=" + encodeURIComponent(v) : "") + "#connexion";
+}
 var shareUrlOverride = ""; /* lien modifié sans compte connecté (session seulement) */
 function normalizeShareUrl(raw) {
   var txt = String(raw || "").trim();
@@ -7046,7 +7097,10 @@ function normalizeShareUrl(raw) {
 }
 function shareUrlFor(acc) {
   var custom = normalizeShareUrl(acc && acc.shareUrl ? acc.shareUrl : (acc ? "" : shareUrlOverride));
-  return custom || SHARE_DEFAULT_URL;
+  /* Ancienne adresse par défaut enregistrée dans un compte : on la
+     remplace par l'adresse versionnée, toujours à jour. */
+  if (custom === SHARE_SITE_URL || custom === SHARE_SITE_URL + "#connexion") custom = "";
+  return custom || shareDefaultUrl();
 }
 function shareUrl() {
   return shareUrlFor(me);
@@ -7144,10 +7198,10 @@ function openShare() {
   var url = shareUrl();
   $("shareLinkInput").value = url;
   syncLandingQrChecks();
-  $("shareResetBtn").classList.toggle("hidden", url === SHARE_DEFAULT_URL);
+  $("shareResetBtn").classList.toggle("hidden", url === shareDefaultUrl());
   shareHint("Modifie ce lien : le QR code et l'adresse ci-dessus se mettent à jour aussitôt, et ton lien est gardé dans ton compte.", false);
   var warn = $("shareWarn");
-  if (location.protocol === "file:" && url === SHARE_DEFAULT_URL) {
+  if (location.protocol === "file:" && url === shareDefaultUrl()) {
     warn.textContent = "Tu ouvres le fichier depuis ton appareil : ce QR code et cette adresse ouvrent le site publié, directement sur la page de connexion.";
     warn.classList.remove("hidden");
   } else {
@@ -7188,9 +7242,9 @@ $("shareLinkInput").addEventListener("input", function () {
     shareHint("Ce lien est trop long pour tenir dans un QR code : raccourcis-le, le QR garde pour l'instant le lien précédent.", true);
     return;
   }
-  setShareUrl(url === SHARE_DEFAULT_URL ? "" : url);
-  $("shareResetBtn").classList.toggle("hidden", url === SHARE_DEFAULT_URL);
-  shareHint(url === SHARE_DEFAULT_URL
+  setShareUrl(url === shareDefaultUrl() ? "" : url);
+  $("shareResetBtn").classList.toggle("hidden", url === shareDefaultUrl());
+  shareHint(url === shareDefaultUrl()
     ? "C'est l'adresse du site : le QR code ouvre directement la page de connexion."
     : "✓ QR code et adresse mis à jour aussitôt. Ton lien est gardé dans ton compte.", false);
 });
@@ -7200,10 +7254,10 @@ $("shareLinkInput").addEventListener("blur", function () {
 });
 $("shareResetBtn").addEventListener("click", function () {
   setShareUrl("");
-  $("shareLinkInput").value = SHARE_DEFAULT_URL;
+  $("shareLinkInput").value = shareDefaultUrl();
   $("shareResetBtn").classList.add("hidden");
   $("shareWarn").classList.add("hidden");
-  refreshShareQr(SHARE_DEFAULT_URL);
+  refreshShareQr(shareDefaultUrl());
   shareHint("Adresse du site remise : le QR code ouvre directement la page de connexion.", false);
   toast("Adresse du site remise dans le QR code ✓");
 });
@@ -7478,7 +7532,7 @@ document.addEventListener("keydown", function (ev) {
    l'autorisation Google de l'utilisateur (lecture seule) quand
    il l'active ; la synchronisation Google Agenda est remplacée
    par l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-maquette1-qr-patch";
+var PORTAL_VERSION = "2026-12-11-accueil-jour-nuit-qr-auto";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -11504,6 +11558,11 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Bouton jour / nuit sur l'accueil et QR code toujours à jour",
+    changes: [
+      "Nouveau logo rond en haut à droite de l'écran d'accueil pour changer de mode : une lune en thème jour, un soleil en thème nuit, dans le même verre translucide que le reste de l'accueil. Touche-le pour basculer tout le site en mode nuit ou revenir en mode jour, sans passer par les Paramètres. Si ton compte est connecté sur l'appareil, ton choix est gardé dans ton compte (et synchronisé sur tes appareils) ; le bouton des Paramètres continue de marcher pareil.",
+      "Le QR code de partage se met à jour à chaque modification du site : son adresse contient maintenant la version du site, relevée à chaque mise à jour, donc le QR de l'accueil et celui de la fenêtre Partager sont régénérés tout seuls et les personnes qui le scannent arrivent toujours sur la dernière version, directement sur la page de connexion, sans ancienne page gardée en cache. L'adresse exacte reste écrite sous le QR code, et si tu as mis ton propre lien dans le QR, il est conservé tel quel."
+    ] },
   { date: "2026-12-11", title: "Accueil maquette 1, mini QR code et pop-up patch notes",
     changes: [
       "L'écran d'accueil reprend le style de la maquette 1 : fond hiver bleu très clair translucide, sapins gris-bleu, neige discrète, « Bonjour » et encarts blancs translucides en liquid glass. Le site s'ouvre en thème jour comme la maquette ; ton thème nuit reste disponible dans les Paramètres et ton choix enregistré ne change pas.",
