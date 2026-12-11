@@ -22,16 +22,25 @@
    ============================================================ */
 var GOOGLE_CLIENT_ID = "770350267640-qs0cgt50ufahuekcrs9nq3on1kneli4p.apps.googleusercontent.com";
 /* ============================================================
-   CONFIGURATION — FOND DE CARTE GOOGLE MAPS
+   CONFIGURATION — CARTE GRATUITE (PLAN + SATELLITE), SANS CLÉ
    ------------------------------------------------------------
-   Pour afficher Google Maps comme fond de carte, il faut une
-   clé API Google Maps, créée pour l'adresse du site publié
-   (les étapes sont expliquées dans le compte développeur du
-   site). Colle la clé entre les guillemets ci-dessous, à la
-   place de l'exemple. Elle commence par « AIza ».
-   Tant que l'exemple n'est pas remplacé, la carte actuelle
-   (OpenStreetMap) reste affichée en secours, avec les mêmes
-   repères, filtres et fiches.
+   Par défaut, la carte est 100 % gratuite et ne demande
+   AUCUNE clé API, aucun compte de facturation et aucune
+   validation de paiement :
+   - « Plan » : fond clair lisible OpenStreetMap / CARTO
+     Voyager le jour, fond nuit CARTO la nuit ;
+   - « Satellite » : imagerie Esri World Imagery, avec les
+     noms de rues et de villes par-dessus.
+   Le bouton Plan / Satellite est directement sur la carte.
+   Les boutons « Ouvrir dans Google Maps » et « Itinéraire »
+   des fiches sont eux aussi gratuits, sans clé.
+   La clé Google Maps ci-dessous est donc OPTIONNELLE : ne la
+   remplis que si tu veux remplacer le fond gratuit par le
+   vrai fond Google Maps (Google demande alors une validation
+   de facturation, même dans le quota gratuit). Tant que
+   l'exemple n'est pas remplacé par une vraie clé, c'est la
+   carte gratuite qui s'affiche, avec les mêmes repères,
+   filtres et fiches.
    ============================================================ */
 var GOOGLE_MAPS_API_KEY = "COLLE_ICI_TA_CLE_API_GOOGLE_MAPS";
 window.onGoogleLibraryLoad = function () {
@@ -234,6 +243,16 @@ main{max-width:1400px;margin:0 auto;padding:0 .9rem 2.5rem}
 }
 .dep-point.active{box-shadow:0 0 0 3px #ffffff,0 0 0 6px #111111,0 4px 14px rgba(0,0,0,.5)}
 .leaflet-container{font-family:inherit}
+.map-view-toggle{
+  position:absolute;top:.7rem;right:.7rem;z-index:850;display:flex;gap:2px;padding:3px;
+  background:var(--surface);border:1.5px solid var(--border);border-radius:999px;box-shadow:var(--shadow);
+}
+.map-view-toggle button{
+  border:none;background:transparent;color:var(--dim);font:inherit;font-weight:800;font-size:.88rem;
+  padding:.45rem .85rem;border-radius:999px;cursor:pointer;min-height:2.4rem;white-space:nowrap;
+}
+.map-view-toggle button[aria-pressed="true"]{background:var(--btn);color:#ffffff}
+.map-view-toggle button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* Fiche établissement */
 #fiche{
@@ -500,6 +519,7 @@ html,body{overflow-x:clip}
     padding-bottom:calc(1.3rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   }
   .legend{bottom:auto;top:.7rem}
+  .map-view-toggle{top:auto;bottom:2.9rem;right:.7rem}
   .auth-hero{
   position:relative;overflow:hidden;text-align:center;
   padding:2.6rem 1.25rem 2rem;
@@ -847,9 +867,13 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
 
     <!-- Vue carte -->
     <section id="view-carte">
-      <p class="map-note dev-only hidden" id="mapModeNote">🗺 Fond de carte actuel : OpenStreetMap. Google Maps s'activera dès que la clé gratuite sera insérée dans le fichier — les étapes sont dans Paramètres → Carte Google Maps.</p>
+      <p class="map-note dev-only hidden" id="mapModeNote">🗺 Carte gratuite active : Plan clair ou Satellite avec le bouton sur la carte, sans clé API ni compte de facturation.</p>
       <div class="map-shell">
         <div id="map" aria-label="Carte des établissements"></div>
+        <div class="map-view-toggle" role="group" aria-label="Fond de carte gratuit">
+          <button type="button" id="mapPlanBtn" aria-pressed="true">🗺 Plan</button>
+          <button type="button" id="mapSatBtn" aria-pressed="false">🛰 Satellite</button>
+        </div>
         <div class="legend">
           <h3>Légende</h3>
           <ul>
@@ -1122,7 +1146,7 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
 
       <div class="panel dev-only" id="devPanel">
         <h3 class="font-display">🛠 Mode développeur actif</h3>
-        <p>Tu es connecté au compte développeur de cet appareil : les outils de publication et de copie du site ci-dessous (code de l'application, publier ce site, carte Google Maps) ne sont visibles que par toi. Verrouille le mode développeur quand tu as fini, surtout sur un appareil partagé.</p>
+        <p>Tu es connecté au compte développeur de cet appareil : les outils de publication et de copie du site ci-dessous (code de l'application, publier ce site, carte gratuite et clé Google Maps optionnelle) ne sont visibles que par toi. Verrouille le mode développeur quand tu as fini, surtout sur un appareil partagé.</p>
         <div class="row-btns">
           <button class="btn" type="button" id="devOpenFromSettings">Ouvrir le compte développeur</button>
           <button class="btn btn-danger" type="button" id="devLockFromSettings">🔒 Verrouiller le mode développeur</button>
@@ -1160,20 +1184,25 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
       </div>
 
       <div class="panel dev-only" id="gmapsPanel">
-        <h3 class="font-display">Carte Google Maps</h3>
+        <h3 class="font-display">Carte gratuite — Plan et Satellite, sans clé</h3>
         <p id="gmapsStatus"></p>
-        <p>Pour afficher Google Maps comme fond de carte (avec les mêmes repères, filtres et fiches), il faut une <strong>clé API Google Maps</strong> créée pour l'adresse de ce site une fois publié :</p>
-        <ol style="line-height:1.65;padding-left:1.35rem">
-          <li><strong>Publie d'abord le site</strong> et note son adresse exacte, du genre <code>https://ton-site.netlify.app</code>.</li>
-          <li>Va sur <a href="https://console.cloud.google.com" target="_blank" rel="noopener">console.cloud.google.com</a> et choisis ton projet (le même que pour la connexion Google, ou un nouveau).</li>
-          <li>Ouvre <strong>API et services → Bibliothèque</strong>, cherche <strong>Maps JavaScript API</strong> et clique <strong>Activer</strong>. Google demande un compte de facturation pour Maps, mais l'usage normal d'un petit site reste dans le crédit gratuit mensuel ; ajoute une alerte de budget pour être tranquille.</li>
-          <li>Ouvre <strong>API et services → Identifiants</strong>, clique <strong>Créer des identifiants → Clé API</strong>.</li>
-          <li>Sur la clé créée, mets une <strong>restriction « Sites web »</strong> avec l'adresse du site publié (par exemple <code>https://ton-site.netlify.app/*</code>) : comme ça, personne d'autre ne peut utiliser ta clé.</li>
-          <li>Copie la clé (elle commence par <code>AIza</code>) et <strong>donne-la à Muse</strong> : il l'insérera dans le fichier final, à la place de l'exemple dans <code>GOOGLE_MAPS_API_KEY</code> tout en haut du fichier. Tu pourras ensuite republier le fichier mis à jour.</li>
-        </ol>
-        <p>Tant que la clé n'est pas insérée, la carte OpenStreetMap reste affichée en secours et tout fonctionne pareil. Les boutons Google Maps des fiches, eux, fonctionnent déjà sans clé.</p>
+        <p><strong>La carte fonctionne gratuitement, sans clé API, sans compte de facturation et sans validation de paiement.</strong> Le bouton <strong>Plan / Satellite</strong> sur la carte bascule entre le plan clair lisible (OpenStreetMap / CARTO Voyager le jour, fond nuit CARTO la nuit, routes et noms bien visibles) et la vue satellite gratuite (imagerie Esri World Imagery, avec les noms de rues et de villes par-dessus). Les repères, filtres et fiches sont les mêmes dans les deux vues, en thème jour comme en thème nuit.</p>
+        <p>Les boutons « Ouvrir dans Google Maps » et « Itinéraire Google Maps » des fiches restent eux aussi gratuits, sans clé : ils ouvrent simplement Google Maps dans un nouvel onglet.</p>
+        <details class="more">
+          <summary>Optionnel seulement : remplacer le fond gratuit par le vrai fond Google Maps</summary>
+          <div class="more-body">
+            <p>Ce n'est pas nécessaire pour utiliser le portail. Google demande une validation de facturation pour sa carte, même dans le quota gratuit : c'est exactement ce que la carte gratuite ci-dessus évite. Si tu veux quand même le fond Google Maps, il faut une <strong>clé API Google Maps</strong> créée pour l'adresse de ce site une fois publié :</p>
+            <ol style="line-height:1.65;padding-left:1.35rem">
+              <li><strong>Publie d'abord le site</strong> et note son adresse exacte, du genre <code>https://ton-site.netlify.app</code>.</li>
+              <li>Va sur <a href="https://console.cloud.google.com" target="_blank" rel="noopener">console.cloud.google.com</a> et choisis ton projet (le même que pour la connexion Google, ou un nouveau).</li>
+              <li>Ouvre <strong>API et services → Bibliothèque</strong>, cherche <strong>Maps JavaScript API</strong> et clique <strong>Activer</strong> (Google demandera sa validation de facturation à cette étape).</li>
+              <li>Ouvre <strong>API et services → Identifiants</strong>, clique <strong>Créer des identifiants → Clé API</strong>, puis mets une <strong>restriction « Sites web »</strong> avec l'adresse du site publié (par exemple <code>https://ton-site.netlify.app/*</code>).</li>
+              <li>Copie la clé (elle commence par <code>AIza</code>) et <strong>donne-la à Muse</strong> : il l'insérera dans le fichier final, à la place de l'exemple dans <code>GOOGLE_MAPS_API_KEY</code> tout en haut du fichier. Le bouton Plan / Satellite continuera de marcher, sur le fond Google cette fois.</li>
+            </ol>
+            <p>Sans cette clé, rien ne manque : la carte gratuite Plan / Satellite reste affichée et tout fonctionne pareil.</p>
+          </div>
+        </details>
       </div>
-
       <div class="panel">
         <h3 class="font-display">Aide et partage</h3>
         <p>Revois le tutoriel guidé quand tu veux, ou partage le portail à tes amis : le lien et le QR code ouvrent la page de connexion, chacun crée ensuite son compte sur son appareil.</p>
@@ -1231,7 +1260,7 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
     <h2 class="font-display" id="devTitle">Compte <span>développeur</span></h2>
 
     <div id="devCreateBox" class="hidden">
-      <p><strong>Première fois sur cet appareil :</strong> crée le compte développeur avec ton code spécial. C'est lui, et lui seul, qui donne accès aux outils de publication et de copie du site : téléchargement du fichier HTML, code de l'application avec les boutons Copier, et instructions de configuration Google et Google Maps.</p>
+      <p><strong>Première fois sur cet appareil :</strong> crée le compte développeur avec ton code spécial. C'est lui, et lui seul, qui donne accès aux outils de publication et de copie du site : téléchargement du fichier HTML, code de l'application avec les boutons Copier, et instructions de configuration Google et de la carte gratuite.</p>
       <p class="dev-warn">🔐 Un seul compte développeur possible sur cet appareil : une fois créé, il est verrouillé et on ne pourra plus en créer un autre ici, seulement s'y connecter avec ton code spécial. Ce code est <strong>propre à cet appareil et à ce navigateur</strong> : ne le partage avec personne, il sera demandé à chaque connexion au compte développeur, et il est enregistré haché, jamais en clair. Si tu l'oublies, il n'y a pas de récupération possible sur cet appareil : choisis un code que tu retiendras, et note-le dans un endroit privé et sûr. Sur un autre appareil ou un autre navigateur, tu devras créer le compte développeur là aussi la première fois.</p>
       <form id="devCreateForm" autocomplete="off">
         <div class="field">
@@ -1264,7 +1293,7 @@ textarea.wide{width:100%;border:2px solid var(--border);border-radius:12px;backg
       <ul>
         <li>téléchargement du site en un seul fichier HTML (ici, sur la page de connexion et dans les Paramètres) ;</li>
         <li>« Code de l'application » fichier par fichier avec les boutons Copier, et le tutoriel pour remettre un fichier corrigé via Claude (Paramètres) ;</li>
-        <li>« Publier ce site » et la configuration de la carte Google Maps (Paramètres) ;</li>
+        <li>« Publier ce site » et la carte gratuite Plan / Satellite, avec la clé Google Maps optionnelle (Paramètres) ;</li>
         <li>les instructions de configuration de la connexion Google (page de connexion, tant qu'elle n'est pas activée).</li>
       </ul>
       <p>Les comptes normaux ne voient rien de tout ça. Pense à verrouiller le mode développeur quand tu as fini, surtout sur un appareil partagé : ton code spécial sera redemandé à la prochaine connexion.</p>
@@ -1678,10 +1707,15 @@ function applyFilters() {
 }
 
 /* ================= Carte =================
-   Fond Google Maps si GOOGLE_MAPS_API_KEY est configurée en haut
-   du fichier, sinon carte OpenStreetMap en secours. Mêmes
-   mêmes repères, mêmes filtres, mêmes fiches dans les deux cas. */
-var map = null, markerLayer = null, depLayer = null, tileLayer = null, canvasRenderer = null;
+   Carte 100 % gratuite par défaut, sans clé API : Plan clair
+   OpenStreetMap / CARTO Voyager le jour (fond nuit CARTO la
+   nuit) et Satellite Esri World Imagery avec les noms par
+   dessus, bascule Plan / Satellite sur la carte. Le fond
+   Google Maps ne remplace ce fond gratuit que si la clé
+   optionnelle GOOGLE_MAPS_API_KEY est configurée en haut du
+   fichier. Mêmes repères, mêmes filtres, mêmes fiches. */
+var map = null, markerLayer = null, depLayer = null, canvasRenderer = null;
+var planLayer = null, satLayer = null, labelLayer = null, mapView = "plan";
 var mapMode = "leaflet", gmap = null, gMarkers = [], gDepMarkers = [];
 var gmapsLoading = false, gmapsFailed = false;
 function googleMapsConfigured() {
@@ -1692,22 +1726,22 @@ function updateMapNote() {
   var note = $("mapModeNote"), status = $("gmapsStatus");
   if (mapMode === "google" && gmap) {
     if (note) note.classList.add("hidden");
-    if (status) status.textContent = "✅ Google Maps est actif comme fond de carte, avec les mêmes repères, filtres et fiches.";
+    if (status) status.textContent = "✅ Le fond Google Maps optionnel est actif (clé insérée dans le fichier), avec les mêmes repères, filtres et fiches. Sans cette clé, la carte gratuite Plan / Satellite fonctionnerait aussi, sans compte de facturation.";
     return;
   }
   if (note) note.classList.remove("hidden");
   if (gmapsLoading) {
-    if (note) note.textContent = "🗺 Chargement de Google Maps…";
-    if (status) status.textContent = "Chargement de Google Maps…";
+    if (note) note.textContent = "🗺 Chargement du fond Google Maps optionnel… la carte gratuite Plan / Satellite reste disponible.";
+    if (status) status.textContent = "Chargement du fond Google Maps optionnel…";
   } else if (gmapsFailed) {
-    if (note) note.textContent = "🗺 Google Maps n'a pas pu se charger (clé ou adresse du site à vérifier dans la console Google) : la carte OpenStreetMap reste affichée en secours, tout fonctionne pareil.";
-    if (status) status.textContent = "⚠ Google Maps n'a pas pu se charger : vérifie la clé et l'adresse autorisée dans la console Google. La carte OpenStreetMap est affichée en secours.";
+    if (note) note.textContent = "🗺 Le fond Google Maps optionnel n'a pas pu se charger : la carte gratuite Plan / Satellite est affichée, tout fonctionne pareil, sans clé.";
+    if (status) status.textContent = "⚠ Le fond Google Maps optionnel n'a pas pu se charger (clé ou adresse du site à vérifier seulement si tu veux l'utiliser). La carte gratuite Plan / Satellite est affichée, sans clé ni facturation.";
   } else if (googleMapsConfigured()) {
-    if (note) note.textContent = "🗺 Google Maps va se charger…";
-    if (status) status.textContent = "La clé Google Maps est insérée : le fond Google Maps se charge à l'ouverture de la carte.";
+    if (note) note.textContent = "🗺 Clé Google Maps optionnelle insérée : le fond Google Maps se charge à l'ouverture de la carte. Sans elle, la carte gratuite Plan / Satellite s'afficherait.";
+    if (status) status.textContent = "La clé Google Maps optionnelle est insérée : le fond Google Maps se charge à l'ouverture de la carte. Elle n'est pas nécessaire : sans clé, la carte gratuite Plan / Satellite fonctionne sans facturation.";
   } else {
-    if (note) note.textContent = "🗺 Fond de carte actuel : OpenStreetMap. Google Maps s'activera dès que la clé gratuite sera insérée dans le fichier — les étapes sont dans Paramètres → Carte Google Maps.";
-    if (status) status.textContent = "La clé Google Maps n'est pas encore insérée : la carte OpenStreetMap est affichée en secours.";
+    if (note) note.textContent = "🗺 Carte gratuite active : Plan clair ou Satellite avec le bouton sur la carte, sans clé API ni compte de facturation.";
+    if (status) status.textContent = "✅ La carte fonctionne gratuitement, sans clé : Plan clair (OpenStreetMap / CARTO) et Satellite (Esri), avec le bouton Plan / Satellite sur la carte, en thème jour et nuit. La clé Google Maps reste optionnelle et n'est pas nécessaire.";
   }
 }
 var GMAPS_DARK = [
@@ -1755,8 +1789,9 @@ function loadGoogleMaps() {
       mapMode = "google";
       gmap = new google.maps.Map($("map"), {
         center: { lat: 50.05, lng: 2.85 }, zoom: 8,
-        styles: me && me.theme === "light" ? null : GMAPS_DARK,
-        mapTypeControl: true, streetViewControl: false, fullscreenControl: true
+        mapTypeId: mapView === "satellite" ? "hybrid" : "roadmap",
+        styles: mapView === "plan" && !(me && me.theme === "light") ? GMAPS_DARK : null,
+        mapTypeControl: false, streetViewControl: false, fullscreenControl: false
       });
       var lastGlyph = null;
       gmap.addListener("zoom_changed", function () {
@@ -1831,9 +1866,56 @@ function renderGoogleDepartures() {
   });
 }
 var markerByFiness = {};
-function tileUrl(theme) {
-  return "https://{s}.basemaps.cartocdn.com/" + (theme === "light" ? "light_all" : "dark_all") + "/{z}/{x}/{y}{r}.png";
+function planTileUrl(theme) {
+  /* Jour : CARTO Voyager, plan clair proche de Google Maps (routes
+     et noms bien visibles). Nuit : CARTO Dark, noir et bleus foncés. */
+  return theme === "light"
+    ? "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+    : "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
 }
+function makeBaseLayers() {
+  if (planLayer || typeof L === "undefined") return;
+  planLayer = L.tileLayer(planTileUrl(me ? me.theme : "dark"), {
+    maxZoom: 20, subdomains: "abcd",
+    attribution: "&copy; <a href='https://www.openstreetmap.org/copyright' target='_blank' rel='noopener'>OpenStreetMap</a> &copy; <a href='https://carto.com/attributions' target='_blank' rel='noopener'>CARTO</a>"
+  });
+  satLayer = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 19, maxNativeZoom: 18,
+    attribution: "Imagerie &copy; Esri, Maxar, Earthstar Geographics"
+  });
+  labelLayer = L.tileLayer(
+    "https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png", {
+    maxZoom: 20, subdomains: "abcd",
+    attribution: "&copy; <a href='https://www.openstreetmap.org/copyright' target='_blank' rel='noopener'>OpenStreetMap</a> &copy; <a href='https://carto.com/attributions' target='_blank' rel='noopener'>CARTO</a>"
+  });
+}
+function setMapView(view) {
+  mapView = view === "satellite" ? "satellite" : "plan";
+  var planBtn = $("mapPlanBtn"), satBtn = $("mapSatBtn");
+  if (planBtn) planBtn.setAttribute("aria-pressed", mapView === "plan" ? "true" : "false");
+  if (satBtn) satBtn.setAttribute("aria-pressed", mapView === "satellite" ? "true" : "false");
+  if (mapMode === "google" && gmap) {
+    gmap.setMapTypeId(mapView === "satellite" ? "hybrid" : "roadmap");
+    gmap.setOptions({ styles: mapView === "plan" && !(me && me.theme === "light") ? GMAPS_DARK : null });
+    return;
+  }
+  if (!map) return;
+  makeBaseLayers();
+  if (!planLayer) return;
+  if (mapView === "satellite") {
+    if (map.hasLayer(planLayer)) map.removeLayer(planLayer);
+    if (!map.hasLayer(satLayer)) satLayer.addTo(map);
+    if (!map.hasLayer(labelLayer)) labelLayer.addTo(map);
+  } else {
+    if (map.hasLayer(satLayer)) map.removeLayer(satLayer);
+    if (map.hasLayer(labelLayer)) map.removeLayer(labelLayer);
+    if (!map.hasLayer(planLayer)) planLayer.addTo(map);
+    planLayer.bringToBack();
+  }
+}
+$("mapPlanBtn").addEventListener("click", function () { setMapView("plan"); });
+$("mapSatBtn").addEventListener("click", function () { setMapView("satellite"); });
 function initMap() {
   updateMapNote();
   if (googleMapsConfigured() && !gmapsFailed) {
@@ -1849,10 +1931,8 @@ function initLeafletMap() {
   }
   map = L.map("map", { zoomControl: true }).setView([50.05, 2.85], 8);
   canvasRenderer = L.canvas({ padding: 0.4 });
-  tileLayer = L.tileLayer(tileUrl(me ? me.theme : "dark"), {
-    maxZoom: 19, subdomains: "abcd",
-    attribution: "&copy; <a href='https://www.openstreetmap.org/copyright' target='_blank' rel='noopener'>OpenStreetMap</a> &copy; <a href='https://carto.com/attributions' target='_blank' rel='noopener'>CARTO</a>"
-  }).addTo(map);
+  makeBaseLayers();
+  setMapView(mapView);
   markerLayer = L.layerGroup().addTo(map);
   depLayer = L.layerGroup().addTo(map);
   var lastGlyphMode = null;
@@ -2668,8 +2748,8 @@ $("homeBtn").addEventListener("click", function () {
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   $("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
-  if (map && tileLayer) tileLayer.setUrl(tileUrl(theme));
-  if (mapMode === "google" && gmap) gmap.setOptions({ styles: theme === "light" ? null : GMAPS_DARK });
+  if (planLayer) planLayer.setUrl(planTileUrl(theme));
+  if (mapMode === "google" && gmap) gmap.setOptions({ styles: mapView === "plan" && theme !== "light" ? GMAPS_DARK : null });
 }
 function toggleTheme() {
   if (!me) return;
@@ -2689,7 +2769,7 @@ function renderSettings() {
   $("profEmail").value = me.email || "";
   $("profPhone").value = me.phone || "";
   $("profFormation").value = me.formation || "";
-  $("accountModeText").textContent = "Ce compte et toutes ses données (suivi, favoris, notes, rendez-vous, lieux de départ, thème, clé IA) sont enregistrés uniquement sur cet appareil, dans ce navigateur. Aucune donnée de compte n'est envoyée sur un serveur. Les seuls envois sont ceux des services que tu déclenches : suggestions d'adresse (adresse tapée), calcul de trajet réel (coordonnées), fond de carte Google Maps ou OpenStreetMap, connexion Google, et génération par ta propre clé IA (le texte du brouillon part alors chez ton fournisseur). Sur un autre appareil, il faudra créer un nouveau compte (ou exporter puis importer ton suivi).";
+  $("accountModeText").textContent = "Ce compte et toutes ses données (suivi, favoris, notes, rendez-vous, lieux de départ, thème, clé IA) sont enregistrés uniquement sur cet appareil, dans ce navigateur. Aucune donnée de compte n'est envoyée sur un serveur. Les seuls envois sont ceux des services que tu déclenches : suggestions d'adresse (adresse tapée), calcul de trajet réel (coordonnées), fond de carte gratuit Plan ou Satellite (OpenStreetMap, CARTO et Esri, sans clé ; Google Maps seulement si sa clé optionnelle est insérée), connexion Google, et génération par ta propre clé IA (le texte du brouillon part alors chez ton fournisseur). Sur un autre appareil, il faudra créer un nouveau compte (ou exporter puis importer ton suivi).";
   $("deleteModeText").textContent = "La suppression efface définitivement ce compte et son suivi de cet appareil. Les autres comptes du même appareil ne sont pas touchés.";
   $("accountName").textContent = me.name;
   $("accountEmail").textContent = me.email;
@@ -3258,7 +3338,7 @@ var TOUR_STEPS = [
   {
     target: ".map-shell", color: "#2563eb",
     title: "Bienvenue sur la carte 🗺",
-    text: "Voici les établissements des Hauts-de-France : point violet pour le handicap, point rouge pour la protection de l'enfance, point gris pour les autres secteurs, et tes lieux de départ en points noirs. Zoome et déplace la carte, puis touche un repère pour ouvrir sa fiche. Un nombre sur le point = plusieurs établissements à la même adresse, chacun avec sa fiche.",
+    text: "Voici les établissements des Hauts-de-France : point violet pour le handicap, point rouge pour la protection de l'enfance, point gris pour les autres secteurs, et tes lieux de départ en points noirs. Zoome et déplace la carte, puis touche un repère pour ouvrir sa fiche. Un nombre sur le point = plusieurs établissements à la même adresse, chacun avec sa fiche. Le bouton Plan / Satellite sur la carte bascule gratuitement entre le plan clair et la vue satellite, sans clé.",
     cheer: "Super début, tu es au bon endroit ! 🎉",
     prepare: function () { closeFicheSilent(); switchView("carte"); }
   },
@@ -3496,7 +3576,7 @@ document.addEventListener("keydown", function (ev) {
    serveur. Ce qui demandait un serveur (lecture automatique des
    mails Gmail, synchronisation Google Agenda) est remplacé par
    l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-connexion-google";
+var PORTAL_VERSION = "2026-12-11-carte-gratuite-plan-satellite";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -4613,6 +4693,11 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-11", title: "Carte gratuite Plan et Satellite, sans clé Google",
+    changes: [
+      "Plus besoin de la clé Google Maps ni de sa validation de facturation : la carte est maintenant 100 % gratuite, sans clé API. Le bouton Plan / Satellite, directement sur la carte, bascule entre le plan clair lisible (routes et noms bien visibles, fond nuit en thème nuit) et la vue satellite avec les noms de rues et de villes par-dessus.",
+      "Tous les points, fiches, filtres et repères restent exactement les mêmes dans les deux vues, en thème jour comme en thème nuit. Les boutons « Ouvrir dans Google Maps » et « Itinéraire Google Maps » des fiches restent gratuits sans clé, et la clé Google Maps devient seulement optionnelle, dans le compte développeur."
+    ] },
   { date: "2026-12-11", title: "Connexion Google activée et page de confidentialité publique",
     changes: [
       "Le bouton « Se connecter avec Google » fonctionne pour de vrai sur le site publié : choisis ton compte Google, ton compte du portail est créé ou retrouvé automatiquement sur l'appareil (nom, adresse e-mail et photo de profil), avec ton suivi, tes favoris et tes réglages toujours enregistrés uniquement dans ton navigateur.",
