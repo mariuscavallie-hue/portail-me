@@ -29,7 +29,7 @@ Mon Stage en carte aide les étudiants en formation dans le secteur social et m�
 
 ## Aperçu
 
-Captures de la version 2.30 en préparation.
+**Accueil** ![Accueil — version 2.31](captures/accueil-2.31.png) **Établissements** ![Établissements — version 2.31](captures/etablissements-2.31.png)
 
 ## Confidentialité
 
