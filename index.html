@@ -4842,6 +4842,17 @@ nav.tabs button[aria-selected="true"],.filters-toggle[aria-expanded="true"],
 #aiVoicePreview:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ai-voice-settings input[type="range"]{min-height:44px}
 #aiVoiceNote{flex:1 1 100%;margin:0;font-size:.8rem;line-height:1.45;font-weight:700;color:var(--dim)}
+#aiVoiceNaturalBtn{
+  min-height:48px;padding:.55rem 1rem;border-radius:999px;cursor:pointer;align-self:flex-start;
+  font:inherit;font-weight:900;color:#063f37;border:1.5px solid rgba(11,95,82,.55);
+  background:radial-gradient(130% 110% at 18% -20%,rgba(255,255,255,.6),transparent 48%),
+    linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 8px 20px rgba(11,95,82,.18);
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+#aiVoiceNaturalBtn:active{transform:scale(.97)}
+#aiVoiceNaturalBtn:focus-visible{outline:3px solid #0b5f52;outline-offset:2px}
+:root[data-theme="dark"] #aiVoiceNaturalBtn{color:#5eead4;border-color:rgba(94,234,212,.55)}
 
 /* ===== Version 2.17 (suite) : revue « tous les bugs » =====
    Le liquid glass très transparent de la 2.16 laissait voir les
@@ -5622,7 +5633,7 @@ details.more>summary{padding-left:.35rem}
 #asstPanel .ai-voice-pick-wrap{display:flex;flex-direction:column;gap:.45rem}
 #asstPanel .ai-voice-label{font-weight:900}
 #aiVoiceBubbles{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:.5rem;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:.5rem;
   max-height:196px;overflow-y:auto;overscroll-behavior:contain;padding:.15rem;
 }
 .ai-voice-bubble{
@@ -5659,8 +5670,8 @@ details.more>summary{padding-left:.35rem}
 }
 .ai-voice-bubble.is-selected .ai-voice-bubble-check{display:inline-flex}
 .ai-voice-bubble-play{
-  flex:none;width:44px;min-height:48px;cursor:pointer;border-radius:15px;
-  display:flex;align-items:center;justify-content:center;font-size:.95rem;
+  flex:none;min-width:44px;min-height:48px;padding:.45rem .7rem;cursor:pointer;border-radius:15px;
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:900;white-space:nowrap;
   color:#063f37;border:1.5px solid rgba(11,95,82,.5);
   background:radial-gradient(130% 110% at 18% -20%,rgba(255,255,255,.6),transparent 48%),
     linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
@@ -7887,7 +7898,7 @@ button.notif-item:hover,button.notif-item:focus-visible{border-color:var(--glass
      porte déjà le numéro) : numéro automatique
      (siteVersionLabel, depuis le journal des mises à jour),
      mis à jour tout seul à chaque version. -->
-<p class="site-version" id="siteVersion">V.2.28</p>
+<p class="site-version" id="siteVersion">V.2.29</p>
 <div class="sky-day" aria-hidden="true"></div>
 <div class="winter-scene winter-scene-global" aria-hidden="true">
   <div class="winter-orb"></div>
@@ -7963,7 +7974,7 @@ button.notif-item:hover,button.notif-item:focus-visible{border-color:var(--glass
       <p>Si tu importes ton tableau de suivi (.xlsx ou .csv), le fichier est analysé <strong>sur ton appareil</strong> : un résumé te montre ce qui va être ajouté ou mis à jour avant que quoi que ce soit soit appliqué, et tu peux annuler l'import. Seuls les résultats que tu confirmes entrent dans ton compte. Si tu as renseigné ta propre clé d'IA, elle peut être utilisée pour reconnaître les colonnes, et le contenu du tableau part alors chez ton fournisseur d'IA.</p>
 
       <h2>7. Intelligence artificielle</h2>
-      <p>L'IA de Mon Stage en carte est <strong>gratuite par défaut, sans clé</strong> : l'assistant intégré et les brouillons de mail fonctionnent sans que tu aies à payer ni à t'inscrire ailleurs, et les actions dans le site (chercher, filtrer, ouvrir une fiche, changer un statut après ta confirmation, ajouter un rendez-vous, résumer ton suivi) sont traitées sur ton appareil, sans que la conversation soit enregistrée. Si tu le souhaites, tu peux brancher <strong>ta propre clé API</strong> (GPT-4o mini, Claude, Mistral, Gemini ou autre modèle) dans les Paramètres : ta clé reste sur ton appareil, et seuls les textes à traiter partent chez le fournisseur que tu as choisi. L'IA peut se tromper : <strong>relis toujours un mail généré par IA avant de l'envoyer</strong>, et vérifie les mises à jour automatiques de ton suivi. L'assistant peut aussi <strong>lire ses réponses à voix haute</strong> : les voix proposées sont celles de ton navigateur sur ton appareil (synthèse vocale du navigateur, femmes et hommes, de la plus naturelle à la plus simple ; selon la voix choisie, ton navigateur peut faire traiter le texte lu par son propre service de voix, avec ses propres règles, et le site ne promet pas une voix que ton appareil n'a pas), elle ne parle que lorsque tu l'interroges, tu peux choisir ta voix, écouter un aperçu et régler sa vitesse et sa hauteur dans la discussion, et couper ou remettre la voix à tout moment avec le bouton 🔊 ; ces choix sont gardés dans ton compte.</p>
+      <p>L'IA de Mon Stage en carte est <strong>gratuite par défaut, sans clé</strong> : l'assistant intégré et les brouillons de mail fonctionnent sans que tu aies à payer ni à t'inscrire ailleurs, et les actions dans le site (chercher, filtrer, ouvrir une fiche, changer un statut après ta confirmation, ajouter un rendez-vous, résumer ton suivi) sont traitées sur ton appareil, sans que la conversation soit enregistrée. Si tu le souhaites, tu peux brancher <strong>ta propre clé API</strong> (GPT-4o mini, Claude, Mistral, Gemini ou autre modèle) dans les Paramètres : ta clé reste sur ton appareil, et seuls les textes à traiter partent chez le fournisseur que tu as choisi. L'IA peut se tromper : <strong>relis toujours un mail généré par IA avant de l'envoyer</strong>, et vérifie les mises à jour automatiques de ton suivi. L'assistant peut aussi <strong>lire ses réponses à voix haute</strong> : les voix proposées sont celles de ton navigateur sur ton appareil (synthèse vocale du navigateur, femmes et hommes, de la plus naturelle à la plus simple ; selon la voix choisie, ton navigateur peut faire traiter le texte lu par son propre service de voix, avec ses propres règles, et le site ne promet pas une voix que ton appareil n'a pas : si ton navigateur ne propose aucune voix vraiment naturelle, Lia peut sonner robotique, et elle te le dit dans ses réglages de voix), elle lit phrase par phrase et ne parle que lorsque tu l'interroges, tu peux choisir ta voix, écouter un aperçu et régler sa vitesse et sa hauteur dans la discussion, et couper ou remettre la voix à tout moment avec le bouton 🔊 ; ces choix sont gardés dans ton compte.</p>
       <p>Tu peux aussi <strong>parler à Lia à l'oral</strong> avec le seul petit bouton micro rond en bas à droite de la zone d'écriture : le micro ne s'active que lorsque tu touches ce bouton et que tu l'autorises dans ton navigateur, et tu peux arrêter l'écoute à tout moment avec le même bouton. La reconnaissance de ta voix est faite par ton navigateur (selon le navigateur et l'appareil, son service de reconnaissance vocale peut traiter ta voix hors de l'appareil, avec ses propres règles) : pour la discussion, <strong>Mon Stage en carte n'enregistre, ne conserve et n'envoie aucun fichier audio</strong>. Seul le texte reconnu est traité comme une question tapée au clavier (actions dans le site sur ton appareil, question générale envoyée à l'IA gratuite sans clé ou à ton modèle si tu as branché ta propre clé), et la conversation n'est pas enregistrée. Si le service vocal de ton navigateur ne répond pas, le site réessaie automatiquement une seule fois, sans conserver d'audio, puis te propose l'écrit sans perdre ta question. Si ton navigateur ou ton appareil ne propose pas la reconnaissance vocale, le site te le dit clairement et tu continues simplement à l'écrit. Lia ne parle jamais toute seule à l'ouverture : elle répond à voix haute seulement quand tu l'interroges et que la voix est activée, et le bouton 🔊 la coupe à tout moment.</p>
       <p>Tu peux couper complètement le micro dans le site, pour ton compte sur cet appareil, depuis <strong>Paramètres → Confidentialité → Micro de Lia</strong> uniquement : Lia ne demandera plus l'autorisation et n'écoutera plus tant que tu ne le réactives pas. Ce choix reste sur cet appareil et n'est pas synchronisé dans le cloud. Un site ne peut pas retirer lui-même l'autorisation déjà donnée dans ton navigateur : le bouton de réinitialisation coupe le micro dans le site, puis le pas-à-pas pour retirer l'autorisation dans Chrome, sur téléphone et sur PC, est affiché dans les Paramètres ; après ce retrait et une réactivation dans le site, le navigateur redemande l'autorisation au prochain toucher du micro.</p>
       <p>Dans les réglages de voix de Lia, l'option <strong>« Ma voix »</strong> te permet, si tu le choisis, d'enregistrer une courte phrase test avec le micro de ton appareil. Cette phrase est gardée <strong>uniquement dans un stockage local séparé de ce navigateur, sur cet appareil, pour ton compte</strong> : elle n'est jamais envoyée, jamais synchronisée dans le cloud et jamais partagée. Tu peux l'écouter, la réenregistrer ou la supprimer à tout moment dans les réglages de voix, et elle est supprimée quand tu supprimes ton compte. Ce n'est pas un clonage de voix : Lia ne dit pas ses réponses avec ta voix, elle parle avec les voix françaises de ton navigateur, que tu peux régler en hauteur et en vitesse.</p>
@@ -9491,6 +9502,7 @@ service cloud.firestore {
     <div class="ai-voice-pick-wrap">
       <span class="ai-voice-label" id="aiVoiceLabel">Voix</span>
       <div id="aiVoiceBubbles" role="radiogroup" aria-labelledby="aiVoiceLabel"></div>
+      <button type="button" id="aiVoiceNaturalBtn">✨ Voix la plus naturelle</button>
     </div>
     <label>Vitesse
       <input type="range" id="aiVoiceRate" min="0.7" max="1.4" step="0.05" value="1" aria-label="Vitesse d'élocution de l'assistant">
@@ -10342,7 +10354,7 @@ document.querySelectorAll("[data-download-html]").forEach(function (b) {
    navigateur de cet appareil (localStorage), en secours ; si le
    cloud Firebase est configuré, ils sont en plus synchronisés
    dans l'espace privé de chaque compte (voir ci-dessous). */
-function persist() { if (me) saveStore(); }
+function persist() { if (me && !me.previewGuest) saveStore(); }
 
 /* ============================================================
    SYNCHRONISATION CLOUD GOOGLE (FIREBASE) — PAR COMPTE
@@ -11068,7 +11080,7 @@ function cloudStartListener(fb, user, acc) {
 }
 async function cloudConnectAfterLogin() {
   renderCloudStatus();
-  if (!me) return false;
+  if (!me || me.previewGuest) return false;
   if (!cloudConfigured()) {
     cloudSetStatus("waiting", "");
     return false;
@@ -19027,6 +19039,15 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-12", title: "🎙 Version 2.29 : Lia parle plus naturellement",
+    subtitle: "Version 2.29 — les voix françaises les plus naturelles d’abord, lecture phrase par phrase, et un message honnête quand l’appareil n’a aucune voix naturelle",
+    changes: [
+      "🎙 Pourquoi Lia sonnait robotique ? Parce qu’elle parle avec les voix de ton navigateur, sur ton appareil : le site ne peut pas inventer une voix humaine qu’il n’a pas, comme celle d’un assistant vocal payant. En revanche, il choisit maintenant encore mieux : les voix « Natural » et neurales, les voix premium ou améliorées, Google et Siri passent nettement devant les anciennes voix locales, en français de France d’abord, et la plus naturelle reste choisie par défaut.",
+      "💬 Lia lit désormais phrase par phrase, au lieu de longs blocs monotones : l’intonation repart à chaque phrase, et une phrase trop longue est coupée naturellement aux virgules et points-virgules. Les retours à la ligne de ses réponses deviennent de vraies pauses.",
+      "▶ Dans Réglages de la voix, chaque voix a maintenant un bouton « ▶ Écouter » bien visible pour comparer avant de choisir, avec la vitesse et la hauteur toujours réglables par curseurs, gardées dans ton compte, et un aperçu dès que tu touches un curseur. Le bouton « ✨ Voix la plus naturelle » fait tout en un toucher : meilleure voix de l’appareil, vitesse légèrement adoucie, hauteur naturelle, et aperçu immédiat. Lia respire aussi entre ses phrases, relève à peine l’intonation sur les questions, et lit proprement les pourcentages, les euros et les heures.",
+      "🗺️ Cet aperçu s’ouvre directement sur l’onglet Carte, points visibles et barre « Demander à Lia » en bas, pour tester la voix tout de suite sans repasser par l’accueil (qui reste accessible par le bouton Accueil). Dans l’aperçu, même sans compte connecté, la carte s’ouvre directement avec un compte d’aperçu éphémère, jamais enregistré ni synchronisé ; sur le site publié, la connexion normale reste demandée, puis tu arrives directement sur la carte.",
+      "🙂 Et si ton appareil ne propose aucune voix vraiment naturelle, Lia te le dit honnêtement dans les réglages de la voix, au lieu de faire semblant : elle t’explique pourquoi ça peut sonner robotique et quoi essayer — comparer les voix avec ▶ Écouter, baisser un peu la vitesse, ou ouvrir le site dans un autre navigateur, qui propose souvent d’autres voix."
+    ] },
   { date: "2026-12-12", title: "🗺️ Version 2.28 : les points de la carte reviennent pour de vrai, barre « Demander à Lia », Notifications",
     subtitle: "Version 2.28 — la vraie cause des points invisibles est réparée, Lia devient une barre où tu écris, et un onglet Notifications garde l'historique",
     changes: [
@@ -22483,19 +22504,33 @@ function asstVoiceGenderOf(v) {
   if (ASST_MALE_NAMES.some(function (x) { return n.indexOf(x) >= 0; })) return "homme";
   return "";
 }
+function asstVoiceIsNatural(v) {
+  /* Voix vraiment plus naturelle : neurale / « Natural » /
+     premium / améliorée, voix en ligne du navigateur (Google,
+     Microsoft en ligne) ou Siri. Une simple voix locale ancienne
+     n'en est pas une, même si elle est la seule proposée. */
+  var n = String(v.name || "").toLowerCase();
+  if (/compact|eloquence|espeak|festival|robot/.test(n)) return false;
+  return /natural|naturel|neural|neurale|premium|enhanced|amélior|amelior|google|siri/.test(n) ||
+    v.localService === false;
+}
 function asstVoiceScore(v) {
   var n = String(v.name || "").toLowerCase(), s = 0;
-  if (/natural|naturel|neural|neurale/.test(n)) s += 60;
-  if (/online|en ligne/.test(n)) s += 35;
-  if (/premium|enhanced|amélior|amelior/.test(n)) s += 30;
-  if (/google/.test(n)) s += 30;
-  if (/microsoft/.test(n)) s += 15;
-  if (/siri/.test(n)) s += 25;
-  if (v.localService === false) s += 10;
-  if (/fr[-_]FR/i.test(v.lang || "")) s += 15;
-  if (v.default) s += 5;
-  if (/compact|eloquence|espeak|festival|robot/.test(n)) s -= 60;
-  if (asstVoiceGenderOf(v) === asstVoiceGender()) s += 8;
+  if (/natural|naturel|neural|neurale/.test(n)) s += 80;
+  if (/online|en ligne/.test(n)) s += 40;
+  if (/premium|enhanced|amélior|amelior/.test(n)) s += 45;
+  if (/google/.test(n)) s += 40;
+  if (/siri/.test(n)) s += 35;
+  if (/microsoft/.test(n)) s += 10;
+  if (v.localService === false) s += 15;
+  if (/fr[-_]FR/i.test(v.lang || "")) s += 20;
+  else if (/^fr/i.test(v.lang || "")) s += 5;
+  if (v.default) s += 3;
+  if (/compact|eloquence|espeak|festival|robot/.test(n)) s -= 80;
+  if (/desktop/.test(n)) s -= 10; /* anciennes voix locales */
+  /* Femme/homme : simple départage à qualité égale, jamais
+     devant une voix plus naturelle. */
+  if (asstVoiceGenderOf(v) === asstVoiceGender()) s += 6;
   return s;
 }
 function asstVoiceLabel(v) {
@@ -22506,7 +22541,7 @@ function asstVoiceLabel(v) {
     .replace(/\s*\(fran[çc]ais.*\)$/i, "")
     .trim() || "Voix française";
   var low = String(v.name || "").toLowerCase();
-  if (/natural|naturel|neural|neurale/.test(low)) n += " · naturelle";
+  if (/natural|naturel|neural|neurale|premium|enhanced|amélior|amelior|siri/.test(low)) n += " · naturelle";
   else if (/google/.test(low)) n += " · en ligne";
   else if (v.localService === false) n += " · en ligne";
   return n;
@@ -22522,6 +22557,7 @@ function asstVoiceList() {
       if (seen[k]) return;
       seen[k] = true;
       out.push({ voice: v, key: k, gender: asstVoiceGenderOf(v),
+        natural: asstVoiceIsNatural(v),
         score: asstVoiceScore(v), label: asstVoiceLabel(v) });
     });
   out.sort(function (a, b) { return b.score - a.score; });
@@ -22547,7 +22583,7 @@ function asstVoicePick(entry) {
   }
   asstVoiceSyncBtn();
   if (asstVoiceSupported())
-    asstSpeak("Bonjour, je suis Lia. Voici ma voix.", true);
+    asstSpeak("Bonjour, je suis Lia. Voici ma voix, à ton rythme.", true);
   else toast("🔇 La voix n'est pas disponible sur cet appareil.");
 }
 function asstVoiceSyncSelect() {
@@ -22593,7 +22629,7 @@ function asstVoiceSyncSelect() {
       var play = document.createElement("button");
       play.type = "button";
       play.className = "ai-voice-bubble-play";
-      play.textContent = "▶";
+      play.textContent = "▶ Écouter";
       play.title = "Écouter";
       play.setAttribute("aria-label", "Écouter la voix " + e.label);
       play.addEventListener("click", function () {
@@ -22616,10 +22652,15 @@ function asstVoiceSyncSelect() {
       note.textContent = "Pas de voix ici : Lia répond à l'écrit.";
     else if (!list.length)
       note.textContent = "Aucune voix française ici : voix par défaut de l'appareil.";
+    else if (!list.some(function (e) { return e.natural; }))
+      note.textContent = (list.length === 1
+        ? "Une seule voix française ici, et elle n'est pas vraiment naturelle"
+        : list.length + " voix françaises ici, mais aucune vraiment naturelle") +
+        " : c'est pour ça que Lia peut sonner robotique. Le site utilise les voix de ton navigateur, il ne peut pas ajouter une voix humaine qu'il n'a pas. Essaie ▶ Écouter sur chaque voix, baisse un peu la vitesse, ou ouvre le site dans un autre navigateur, qui propose souvent d'autres voix.";
     else if (list.length === 1)
-      note.textContent = "Une seule voix française ici. Règle hauteur et vitesse pour l'adoucir.";
+      note.textContent = "Une seule voix française ici, naturelle. Règle hauteur et vitesse pour l'adoucir.";
     else
-      note.textContent = list.length + " voix françaises ici. Touche une bulle, ▶ pour écouter.";
+      note.textContent = list.length + " voix françaises ici, les plus naturelles en premier. Touche ▶ Écouter pour comparer.";
     if (me && me.aiVoiceName && !chosen && list.length)
       note.textContent += " Ta voix choisie n'est pas ici : la plus naturelle est utilisée.";
   }
@@ -22652,13 +22693,27 @@ function asstSpeakStop() {
 }
 function asstCleanSpeech(text) {
   var t = String(text || "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/\n+/g, ". ")
+    .replace(/\b(M|Mme|Mlle|Dr|Pr|etc)\.(?=\s|$)/g, "$1")
+    .replace(/\s*[—–]\s*/g, ", ")
+    .replace(/(\d)\s*%/g, "$1 pour cent")
+    .replace(/(\d)\s*€/g, "$1 euros")
+    .replace(/\bn°\s*/gi, "numéro ")
+    .replace(/(\d{1,2})h(\d{2})\b/g, "$1 heures $2")
+    .replace(/(\d{1,2})h\b/g, "$1 heures")
+    .replace(/\s+\/\s+/g, ", ")
+    .replace(/\s*&\s*/g, " et ")
     .replace(/https?:\/\/\S+/g, " ")
     .replace(/\*\*([^*]+)\*\*/g, "$1")
     .replace(/[*#`_~>|]/g, " ")
     .replace(/[•·▪◦]/g, ", ")
     .replace(/[←→↺✕✓➤›▾✨]/g, " ")
     .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, " ")
-    .replace(/\s+/g, " ").trim();
+    .replace(/\s+/g, " ")
+    .replace(/([.!?…])\s*\./g, "$1")
+    .replace(/^\.\s*/, "")
+    .trim();
   if (t.length > 1000) {
     t = t.slice(0, 1000);
     var cut = Math.max(t.lastIndexOf(". "), t.lastIndexOf("! "), t.lastIndexOf("? "));
@@ -22673,6 +22728,27 @@ function asstPickVoice() {
   var chosen = asstChosenVoiceEntry(list);
   return (chosen || list[0]).voice;
 }
+/* Découpage naturel : une phrase = une lecture, pour que
+   l'intonation reparte à chaque phrase au lieu d'un long bloc
+   monotone. Une phrase trop longue est coupée aux virgules,
+   points-virgules et deux-points, en morceaux d'environ
+   150 caractères maximum, sans jamais fusionner deux phrases. */
+function asstSpeechChunks(clean) {
+  var sentences = clean.match(/[^.!?…]+(?:[.!?…]+["»)]?|$)/g) || [clean];
+  var chunks = [];
+  sentences.forEach(function (sentence) {
+    var s = sentence.trim();
+    if (!s) return;
+    if (s.length <= 170) { chunks.push(s); return; }
+    var pieces = s.match(/[^,;:]+[,;:]?\s*/g) || [s], cur = "";
+    pieces.forEach(function (piece) {
+      if (cur && (cur + piece).length > 150) { chunks.push(cur.trim()); cur = piece; }
+      else cur += piece;
+    });
+    if (cur.trim()) chunks.push(cur.trim());
+  });
+  return chunks.length ? chunks : [clean];
+}
 function asstSpeak(text, force) {
   if (!asstVoiceSupported()) return;
   if (!force && (!asstVoiceOn() || !asst.open)) return;
@@ -22681,33 +22757,43 @@ function asstSpeak(text, force) {
   asstSpeakStop();
   var token = asstVoiceToken;
   var voice = asstPickVoice();
-  var parts = clean.match(/[^.!?…]+[.!?…]+["»)]?\s*|[^.!?…]+$/g) || [clean];
-  var chunks = [], cur = "";
-  parts.forEach(function (part) {
-    if ((cur + part).length > 190 && cur) { chunks.push(cur); cur = part; }
-    else cur += part;
-  });
-  if (cur.trim()) chunks.push(cur);
+  var chunks = asstSpeechChunks(clean);
   var panel = $("asstPanel");
-  chunks.forEach(function (chunk, idx) {
-    var u = new window.SpeechSynthesisUtterance(chunk.trim());
-    u.lang = "fr-FR"; u.rate = asstVoiceRate();
-    u.pitch = asstVoicePitch(); /* 1 = hauteur naturelle de la voix */
+  /* Lecture enchaînée à la main : une petite respiration entre
+     les phrases (plus courte après une virgule), et une
+     intonation à peine relevée sur les questions — le réglage
+     vitesse/hauteur de l'utilisateur reste la base. */
+  var speakChunk = function (idx) {
+    if (token !== asstVoiceToken || idx >= chunks.length) {
+      if (token === asstVoiceToken && panel) {
+        panel.classList.remove("ai-speaking");
+        if (typeof asstPanelSyncState === "function") asstPanelSyncState();
+      }
+      return;
+    }
+    var chunk = chunks[idx].trim();
+    var u = new window.SpeechSynthesisUtterance(chunk);
+    u.lang = "fr-FR";
+    u.rate = asstVoiceRate() * (chunk.length > 120 ? 0.98 : 1);
+    u.pitch = Math.min(1.3, asstVoicePitch() + (chunk.endsWith("?") ? 0.03 : 0));
     if (voice) u.voice = voice;
+    var advanced = false;
+    var next = function () {
+      if (advanced) return; advanced = true;
+      if (token !== asstVoiceToken) return;
+      var pause = /[.!?…]["»)]?$/.test(chunk) ? 160 : 80;
+      setTimeout(function () { speakChunk(idx + 1); }, idx === chunks.length - 1 ? 0 : pause);
+    };
     u.onstart = function () {
       if (token === asstVoiceToken && panel) {
         panel.classList.add("ai-speaking");
         if (typeof asstPanelSyncState === "function") asstPanelSyncState();
       }
     };
-    u.onend = u.onerror = function () {
-      if (token === asstVoiceToken && idx === chunks.length - 1 && panel) {
-        panel.classList.remove("ai-speaking");
-        if (typeof asstPanelSyncState === "function") asstPanelSyncState();
-      }
-    };
-    try { window.speechSynthesis.speak(u); } catch (e) {}
-  });
+    u.onend = u.onerror = next;
+    try { window.speechSynthesis.speak(u); } catch (e) { next(); }
+  };
+  speakChunk(0);
 }
 if (asstVoiceSupported() && window.speechSynthesis.addEventListener) {
   window.speechSynthesis.addEventListener("voiceschanged", function () { asstVoiceSyncBtn(); });
@@ -24909,6 +24995,23 @@ function asstSend(text) {
       asstSpeak("Voici ma vitesse d'élocution.", true);
     });
   }
+  var naturalBtn = $("aiVoiceNaturalBtn");
+  if (naturalBtn) naturalBtn.addEventListener("click", function () {
+    var list = asstVoiceList(), best = list[0] || null;
+    if (me) {
+      if (best) {
+        me.aiVoiceName = best.key;
+        if (best.gender) me.aiVoiceGender = best.gender;
+      }
+      me.aiVoiceRate = 0.95; me.aiVoicePitch = 1;
+      persist();
+    }
+    asstVoiceSyncBtn();
+    if (!asstVoiceSupported()) { toast("🔇 La voix n'est pas disponible sur cet appareil."); return; }
+    if (best && !best.natural)
+      toast("🎙 Aucune voix vraiment naturelle ici : je prends la meilleure possible, un peu plus lentement.");
+    asstSpeak("Bonjour, je suis Lia. Voici la voix la plus naturelle de ton appareil, à ton rythme.", true);
+  });
   var openBtn = $("aiOpenBtn");
   if (openBtn) openBtn.addEventListener("click", asstOpen);
   $("asstForm").addEventListener("submit", function (ev) {
@@ -25032,10 +25135,27 @@ function applyHashRoute() {
       if (acc2) { pendingView = "carte"; me = ensureAccount(acc2); enterApp(); }
       else showLanding();
     }
+  } else if (hash === "" || hash === "#") {
+    /* Aperçu 2.29 : ouverture directe sur l'onglet Carte, points
+       visibles et barre « Demander à Lia », pour tester la voix
+       tout de suite. Compte déjà connecté : entrée directe.
+       Hors site publié (github.io), sans compte, un compte
+       d'aperçu éphémère ouvre la carte : il n'est jamais
+       enregistré sur l'appareil ni synchronisé dans le cloud,
+       et le site publié garde la connexion normale. L'accueil
+       reste accessible par le bouton Accueil et par #accueil. */
+    if (me || sessionAccount()) goToPage("carte");
+    else if (!/(^|\.)github\.io$/i.test(location.hostname)) {
+      me = newAccount("Aperçu (test voix)", "apercu@exemple.fr", uid());
+      me.previewGuest = true;
+      me.tutorialDone = true;
+      me.aiVoiceRate = 0.95;
+      pendingView = "carte";
+      enterApp();
+    } else goToPage("carte");
   } else {
-    /* Accueil séparé d'abord quand l'adresse ne désigne aucune
-       page (première visite, ou retour volontaire à l'accueil),
-       même si un compte est déjà connecté sur cet appareil. */
+    /* Retour volontaire à l'accueil (#accueil ou adresse
+       inconnue), même si un compte est déjà connecté. */
     showLanding();
   }
 }
@@ -25959,7 +26079,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Les deux barres, en haut à gauche", "Le bouton à deux barres, tout en haut à gauche de Lia, ouvre ses raccourcis : couper ou remettre la voix, démarrer une nouvelle conversation, ouvrir ce tutoriel (entrée « Tutoriel » de la liste), et les réglages de la voix. Touche ailleurs dans la discussion, ou retouche les deux barres, pour refermer les raccourcis et revenir à la conversation.", "settings", "Raccourcis"],
       ["Touche le micro rond", "Il n’y a qu’un seul micro : le micro rond tout à droite de la barre « Demander à Lia ». Touche-le pour parler au lieu d’écrire ; autorise le micro si ton navigateur te le demande. Quand il se teinte en rouge et pulse, Lia écoute vraiment. Le micro ne s’active jamais tout seul, et l’écriture n’est jamais cachée par le bouton.", "ai", "Micro"],
       ["Parle, puis arrête", "Quand le micro est rouge, parle en français : ce que Lia entend s’écrit en direct dans la zone d’écriture. Retouche le micro rond ou laisse un petit silence : Lia comprend, l’orbe tourne pendant qu’elle réfléchit, puis elle te répond à l’écrit, et à voix haute si la voix est activée, avec les ondes turquoise.", "reread", "À l’oral"],
-      ["Voix, vitesse et hauteur", "Dans les raccourcis (les deux barres en haut à gauche), le bouton « Voix activée / Voix coupée » coupe ou remet la voix à tout moment. Juste en dessous, « Réglages de la voix » te laisse choisir parmi les voix françaises de ton navigateur (femme ou homme, en pilules, classées de la plus naturelle à la plus simple), toucher « ▶ Écouter » pour un aperçu, et régler la vitesse et la hauteur (grave à douce) avec les curseurs : c’est gardé dans ton compte, et la voix la plus naturelle est choisie par défaut. Les voix disponibles dépendent de ton navigateur et de ton appareil : s’il n’y en a qu’une, Lia te le dit. Lia ne parle jamais toute seule à l’ouverture, seulement quand tu l’interroges.", "settings", "Réglages"],
+      ["Voix, vitesse et hauteur", "Dans les raccourcis (les deux barres en haut à gauche), le bouton « Voix activée / Voix coupée » coupe ou remet la voix à tout moment. Juste en dessous, « Réglages de la voix » te laisse choisir parmi les voix françaises de ton navigateur (femme ou homme, en pilules, classées de la plus naturelle à la plus simple), toucher « ▶ Écouter » pour un aperçu, le bouton « ✨ Voix la plus naturelle » pour tout régler en un toucher, et régler la vitesse et la hauteur (grave à douce) avec les curseurs : c’est gardé dans ton compte, et la voix la plus naturelle est choisie par défaut. Lia lit phrase par phrase, pour une intonation plus naturelle. Les voix disponibles dépendent de ton navigateur et de ton appareil : s’il n’y a aucune voix vraiment naturelle sur ton appareil, Lia te le dit honnêtement dans les réglages, au lieu de promettre une voix qu’elle n’a pas. Lia ne parle jamais toute seule à l’ouverture, seulement quand tu l’interroges.", "settings", "Réglages"],
       ["Ma voix, en local", "Dans les raccourcis, sous « Réglages de la voix », l’option « Ma voix » te permet d’enregistrer une courte phrase test sur ton appareil, de l’écouter, de la réenregistrer ou de la supprimer. Elle reste uniquement dans ce navigateur, pour ton compte : jamais envoyée, jamais synchronisée, jamais partagée. Ce n’est pas un clonage : Lia ne peut pas dire ses réponses avec ta voix, la phrase sert de repère pour régler sa voix, sa hauteur et sa vitesse.", "privacy", "Ma voix"],
       ["Réinitialiser le micro", "Le bouton « Réinitialiser / révoquer l’accès au micro » est uniquement dans Paramètres → Confidentialité → Micro de Lia, pas dans la fenêtre de Lia. Il coupe complètement le micro dans le site, pour ton compte sur cet appareil. Un site ne peut pas retirer lui-même l’autorisation de ton navigateur : retire-la aussi dans Chrome (cadenas ou réglages du site → Microphone → Bloquer ou Réinitialiser), puis touche « Réactiver le micro » et le micro rond : le navigateur redemandera alors l’autorisation.", "privacy", "Réinitialiser"],
       ["Si le micro ne marche pas", "Si le micro est refusé, bloqué ou non disponible, Lia te le dit clairement dès que tu touches le micro rond, sans faire semblant. Si tu as autorisé le micro mais que le service vocal de ton navigateur ne répond pas, ce n’est pas ton autorisation : Lia réessaie automatiquement deux fois, et si ça persiste, elle garde ta question dans la zone d’écriture et te propose d’écrire. Pour la discussion, le site n’enregistre aucun audio : seul le texte reconnu est traité, comme une question tapée.", "privacy", "Sans micro"]
