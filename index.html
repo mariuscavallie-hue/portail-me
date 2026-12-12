@@ -7497,6 +7497,245 @@ main h2.section{padding-right:0!important;max-width:100%;overflow-wrap:anywhere}
   #asstPanel .ai-foot{flex:0 1 auto;max-height:22%;overflow-y:auto}
 }
 
+/* ===== Version 2.27 : discussion Lia sobre, ni trop grosse
+   ni trop petite, raccourcis par les deux barres =====
+   D'après la capture montrée : panneau de discussion de taille
+   moyenne, fond uni clair (sombre la nuit), bulles grises
+   sobres, la mienne en bleu-gris doux, barre d'écriture en
+   pilule blanche en bas. En haut à gauche, un bouton à deux
+   barres ouvre les raccourcis : voix activée/coupée, nouvelle
+   conversation, tutoriel et réglages de la voix. Fini les
+   dégradés bleu-violet dans la discussion. */
+#asstPanel{
+  --lia-ink:#23272f;--lia-muted:#6a707c;--lia-line:rgba(35,39,47,.14);
+  --lia-card:rgba(250,250,251,.98);--lia-inset:#eff0f3;--lia-bar:#ffffff;
+  --lia-bar-ink:#23272f;--lia-chip:#eff0f3;--lia-me:#c6d4e8;--lia-me-ink:#1e2a3c;
+  --lia-solid:#2f333b;--lia-solid-ink:#ffffff;
+  --lia-shadow:0 24px 60px rgba(35,39,47,.28);
+  color:var(--lia-ink)!important;border:1px solid var(--lia-line)!important;
+  background:var(--lia-card)!important;border-radius:24px!important;
+  box-shadow:var(--lia-shadow)!important;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  right:1rem;bottom:calc(6.4rem + var(--safe-bottom,0px));top:auto!important;
+  width:min(402px,calc(100vw - 1.5rem))!important;
+  height:min(648px,calc(100dvh - 8.6rem))!important;
+  max-height:calc(100dvh - 8.6rem)!important;min-height:0;
+}
+:root[data-theme="dark"] #asstPanel{
+  --lia-ink:#f2f3f5;--lia-muted:#a7adb8;--lia-line:rgba(255,255,255,.15);
+  --lia-card:rgba(31,33,39,.98);--lia-inset:rgba(255,255,255,.07);
+  --lia-bar:#26292f;--lia-bar-ink:#f2f3f5;--lia-chip:rgba(255,255,255,.08);
+  --lia-me:#42536e;--lia-me-ink:#ffffff;
+  --lia-solid:#e9ebef;--lia-solid-ink:#22252c;
+  --lia-shadow:0 24px 60px rgba(0,0,0,.55);
+  background:var(--lia-card)!important;border-color:var(--lia-line)!important;
+}
+#asstPanel::before{display:none!important}
+/* En-tête sobre : deux barres à gauche, Lia, croix à droite */
+#asstPanel .ai-head{
+  gap:.6rem;padding:.65rem .8rem .55rem;align-items:center;
+  border-bottom:1px solid var(--lia-line)!important;background:transparent!important;
+}
+#asstPanel .ai-shortcuts-btn{
+  width:42px;height:42px;min-height:42px;flex:none;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  background:var(--lia-chip);border:1px solid var(--lia-line);cursor:pointer;padding:0;
+}
+#asstPanel .ai-shortcuts-btn span{
+  display:block;width:18px;height:2.5px;border-radius:99px;background:var(--lia-ink);
+}
+#asstPanel .ai-shortcuts-btn:hover,#asstPanel .ai-shortcuts-btn:focus-visible,
+#asstPanel .ai-shortcuts-btn[aria-expanded="true"]{background:var(--lia-inset);outline:2px solid var(--lia-line)}
+#asstPanel .ai-avatar.ai-orb{width:32px;height:32px}
+#asstPanel .ai-orb-core{
+  width:30px;height:30px;border-radius:50%!important;border:none!important;
+  background:var(--lia-solid)!important;box-shadow:none!important;
+}
+#asstPanel .ai-orb-core svg{width:17px;height:17px;fill:var(--lia-solid-ink)}
+#asstPanel[data-state="listening"] .ai-orb-core,
+#asstPanel[data-state="recording"] .ai-orb-core{background:#c2413a!important}
+#asstPanel[data-state="listening"] .ai-orb-core svg,
+#asstPanel[data-state="recording"] .ai-orb-core svg{fill:#fff}
+#asstPanel[data-state="thinking"] .ai-orb-core,
+#asstPanel[data-state="starting"] .ai-orb-core,
+#asstPanel[data-state="retrying"] .ai-orb-core{background:var(--lia-muted)!important}
+#asstPanel .ai-head-txt{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;min-width:0}
+#asstPanel .ai-head-txt b{font-size:1.08rem;font-weight:750;color:var(--lia-ink)}
+#asstPanel #aiModeLine{font-size:.76rem;font-weight:600;color:var(--lia-muted)}
+#asstPanel #aiStatePill{
+  padding:.14rem .55rem;font-size:.72rem;font-weight:700;color:var(--lia-muted);
+  background:transparent;border:1px solid var(--lia-line);border-radius:999px;
+}
+#asstPanel .ai-head .icon-btn{
+  width:42px;height:42px;min-height:42px;margin-left:auto;flex:none;border-radius:50%;
+  border:none!important;background:transparent!important;box-shadow:none!important;
+  color:var(--lia-ink);font-size:1rem;
+}
+#asstPanel .ai-head .icon-btn:hover,#asstPanel .ai-head .icon-btn:focus-visible{background:var(--lia-chip)!important}
+/* Tiroir des raccourcis, sous les deux barres */
+#asstPanel .ai-shortcuts{
+  position:absolute;z-index:30;top:3.85rem;left:.6rem;
+  width:min(332px,calc(100% - 1.2rem));max-height:calc(100% - 5.2rem);
+  overflow-y:auto;overscroll-behavior:contain;padding:.6rem;
+  background:var(--lia-bar);border:1px solid var(--lia-line);border-radius:20px;
+  box-shadow:0 20px 48px rgba(35,39,47,.30);
+}
+:root[data-theme="dark"] #asstPanel .ai-shortcuts{box-shadow:0 20px 48px rgba(0,0,0,.55)}
+#asstPanel .ai-shortcuts-actions{display:grid;gap:.45rem}
+#asstPanel .ai-shortcut-row{
+  width:100%;min-height:48px;padding:.6rem .85rem;border-radius:14px;text-align:left;
+  display:flex;align-items:center;gap:.5rem;cursor:pointer;
+  background:var(--lia-chip);border:1px solid transparent;
+  color:var(--lia-ink);font:inherit;font-weight:700;font-size:.95rem;
+}
+#asstPanel .ai-shortcut-row:hover,#asstPanel .ai-shortcut-row:focus-visible{border-color:var(--lia-line)}
+#asstPanel #aiVoiceBtn[aria-pressed="true"],#asstPanel #aiVoiceBtn[aria-pressed="false"]{
+  background:var(--lia-chip)!important;color:var(--lia-ink)!important;border:1px solid transparent!important;
+}
+#asstPanel .ai-voice-details{
+  margin:.55rem 0 0!important;max-height:none;border:1px solid var(--lia-line);
+  border-radius:16px!important;background:var(--lia-inset)!important;box-shadow:none;
+  overflow:hidden;
+}
+#asstPanel .ai-voice-details>summary{
+  min-height:48px;padding:.6rem .85rem;border-radius:16px!important;
+  color:var(--lia-ink);font-weight:700;
+}
+#asstPanel .ai-voice-details[open]>summary{border-radius:16px 16px 0 0!important}
+#asstPanel .ai-voice-settings{padding:.5rem .8rem .85rem;gap:.6rem;color:var(--lia-ink)}
+#asstPanel .ai-voice-label,#asstPanel .ai-voice-settings label{color:var(--lia-ink);font-weight:700}
+#aiVoiceBubbles{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:150px!important}
+.ai-voice-bubble{background:var(--lia-bar);border:1px solid var(--lia-line);color:var(--lia-ink);box-shadow:none}
+.ai-voice-bubble.is-selected{
+  border:2px solid var(--lia-solid);background:var(--lia-chip);box-shadow:none;color:var(--lia-ink);
+}
+.ai-voice-bubble-check{background:var(--lia-solid);color:var(--lia-solid-ink)}
+.ai-voice-bubble-play{background:var(--lia-bar);border:1px solid var(--lia-line);color:var(--lia-ink)}
+.ai-voice-bubble-tag{color:var(--lia-muted);border-color:var(--lia-line)}
+#asstPanel .ai-voice-settings input[type="range"]::-webkit-slider-runnable-track{background:#c9ccd4}
+#asstPanel .ai-voice-settings input[type="range"]::-moz-range-track{background:#c9ccd4}
+#asstPanel .ai-voice-settings input[type="range"]::-webkit-slider-thumb{background:var(--lia-bar);border:2px solid var(--lia-solid)}
+#asstPanel .ai-voice-settings input[type="range"]::-moz-range-thumb{background:var(--lia-bar);border:2px solid var(--lia-solid)}
+#asstPanel .ai-voice-settings .ai-rate-val{background:var(--lia-bar);border-color:var(--lia-line);color:var(--lia-ink)}
+#aiVoiceNote{color:var(--lia-muted)!important}
+#asstPanel .own-voice{background:var(--lia-bar);border:1px solid var(--lia-line);color:var(--lia-ink)}
+#asstPanel .own-voice p{color:var(--lia-muted)}
+#asstPanel .own-voice-actions button{background:var(--lia-chip);border:1px solid var(--lia-line);color:var(--lia-ink)}
+#asstPanel .ai-shortcuts .tut-link{
+  width:100%;min-height:48px;margin-top:.55rem;border-radius:14px!important;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--lia-chip)!important;border:1px solid transparent!important;
+  color:var(--lia-ink)!important;font-weight:700;
+}
+/* Discussion : bulles sobres, comme la capture */
+#asstPanel #aiMessages{padding:.85rem .85rem .5rem;gap:.6rem}
+#asstPanel .ai-msg{
+  max-width:86%;padding:.65rem .85rem;font-size:.98rem;line-height:1.5;
+  color:var(--lia-ink)!important;background:var(--lia-inset)!important;
+  border:none!important;border-radius:18px 18px 18px 6px!important;box-shadow:none;
+  overflow-wrap:anywhere;
+}
+#asstPanel .ai-msg.me{
+  align-self:flex-end;color:var(--lia-me-ink)!important;background:var(--lia-me)!important;
+  border:none!important;border-radius:18px 18px 6px 18px!important;
+}
+#asstPanel .ai-msg .ai-actions button{
+  background:var(--lia-bar);border:1px solid var(--lia-line);color:var(--lia-ink);
+  border-radius:999px;font-weight:700;box-shadow:none;
+}
+#asstPanel .ai-msg .ai-actions button.primary{
+  background:var(--lia-solid)!important;border-color:var(--lia-solid)!important;color:var(--lia-solid-ink)!important;
+}
+#asstPanel .ai-listen-btn{
+  width:38px;height:38px;min-width:38px;min-height:38px;padding:0;border-radius:50%;
+  background:var(--lia-bar);border:1px solid var(--lia-line);color:var(--lia-muted);box-shadow:none;
+}
+#asstPanel #aiChips{padding:.35rem .85rem .1rem;gap:.4rem}
+#asstPanel #aiChips button{
+  min-height:38px;padding:.4rem .75rem;border-radius:999px;font-size:.86rem;font-weight:600;
+  background:transparent;border:1px solid var(--lia-line);color:var(--lia-ink);box-shadow:none;
+  white-space:normal;text-align:center;line-height:1.3;
+}
+/* Barre micro : seulement quand elle sert (écoute ou erreur) */
+#asstPanel #aiVoiceBar{display:none;padding:.35rem .9rem .1rem}
+#asstPanel[data-state="listening"] #aiVoiceBar,
+#asstPanel[data-state="starting"] #aiVoiceBar,
+#asstPanel[data-state="retrying"] #aiVoiceBar,
+#asstPanel[data-state="recording"] #aiVoiceBar,
+#asstPanel:has(#aiMicStatus.is-error) #aiVoiceBar{display:flex}
+#asstPanel .ai-voice-meter{background:var(--lia-chip);border-color:var(--lia-line)}
+#asstPanel #aiMicStatus{color:var(--lia-muted)!important;background:transparent!important;border:none!important;font-weight:600}
+#asstPanel #aiMicStatus.is-listening,#asstPanel #aiMicStatus.is-error{color:#b3372f!important}
+:root[data-theme="dark"] #asstPanel #aiMicStatus.is-listening,
+:root[data-theme="dark"] #asstPanel #aiMicStatus.is-error{color:#f0a49e!important}
+/* Barre d'écriture en pilule blanche, micro et envoi sobres */
+#asstPanel #asstForm{
+  margin:.55rem .8rem .6rem;padding:0;border-radius:28px!important;overflow:hidden;
+  background:var(--lia-bar);border:1px solid var(--lia-line);
+  box-shadow:0 8px 22px rgba(35,39,47,.10);
+}
+#asstPanel #asstForm:focus-within{border-color:var(--lia-muted);box-shadow:0 0 0 3px var(--lia-line)}
+#asstPanel #aiInput{
+  min-height:54px!important;height:54px;max-height:112px!important;
+  padding:.85rem 6.3rem .85rem 1.1rem!important;border-radius:28px!important;
+  background:transparent!important;border:none!important;box-shadow:none!important;
+  color:var(--lia-bar-ink)!important;font-size:1rem!important;line-height:1.4!important;
+}
+#asstPanel #aiInput::placeholder{color:var(--lia-muted)!important;opacity:1}
+#asstPanel #aiMicRoundBtn{
+  right:.38rem!important;bottom:.38rem!important;width:44px!important;height:44px!important;
+  min-height:44px;border-radius:50%;border:none!important;
+  background:var(--lia-chip)!important;color:var(--lia-ink)!important;box-shadow:none!important;
+}
+#asstPanel #aiMicRoundBtn svg{width:23px;height:23px}
+#asstPanel #aiMicRoundBtn svg rect{fill:currentColor;stroke:currentColor}
+#asstPanel #aiMicRoundBtn svg path{stroke:currentColor}
+#asstPanel #aiMicRoundBtn:hover,#asstPanel #aiMicRoundBtn:focus-visible{background:var(--lia-inset)!important}
+#asstPanel #aiMicRoundBtn.is-listening{background:rgba(194,65,58,.16)!important;color:#b3372f!important}
+#asstPanel #aiSendBtn{
+  right:3.35rem!important;bottom:.38rem!important;width:44px!important;height:44px!important;
+  min-height:44px;border-radius:50%;border:none!important;
+  background:var(--lia-solid)!important;color:var(--lia-solid-ink)!important;box-shadow:none!important;
+}
+#asstPanel #aiSendBtn svg{width:21px;height:21px}
+#asstPanel .ai-foot{padding:.05rem .95rem .65rem;color:var(--lia-muted)!important;font-size:.78rem}
+#asstPanel .ai-foot{flex:0 0 auto;max-height:none;overflow:visible}
+#asstPanel .ai-foot p{margin:.15rem 0}
+#asstPanel .ai-more>summary{min-height:34px;padding:.3rem .7rem}
+#asstPanel .ai-more>summary{color:var(--lia-muted);background:transparent;border-color:var(--lia-line)}
+/* Bouton Lia assorti, sobre lui aussi */
+#aiFab{
+  color:#23272f;background:rgba(250,250,251,.96);border:1px solid rgba(35,39,47,.16);
+  box-shadow:0 16px 38px rgba(35,39,47,.26);
+}
+:root[data-theme="dark"] #aiFab{
+  color:#f2f3f5;background:rgba(31,33,39,.96);border-color:rgba(255,255,255,.18);
+  box-shadow:0 16px 38px rgba(0,0,0,.5);
+}
+#aiFab .ai-fab-ico{background:#2f333b;color:#fff}
+:root[data-theme="dark"] #aiFab .ai-fab-ico{background:#e9ebef;color:#22252c}
+#aiFab .ai-fab-txt small{color:#6a707c}
+:root[data-theme="dark"] #aiFab .ai-fab-txt small{color:#a7adb8}
+/* Téléphone : même discussion, taille moyenne ancrée en bas */
+@media (max-width:720px){
+  #asstPanel{
+    left:.6rem!important;right:.6rem!important;width:auto!important;
+    bottom:calc(5.35rem + var(--safe-bottom,0px))!important;top:auto;
+    height:min(84dvh,calc(100dvh - 6.4rem))!important;
+    max-height:calc(100dvh - 6.4rem)!important;border-radius:24px!important;
+  }
+  #asstPanel .ai-head{padding:.6rem .7rem .5rem}
+  #asstPanel .ai-shortcuts{top:3.7rem;left:.5rem;width:min(332px,calc(100% - 1rem))}
+  #asstPanel #aiMessages{padding:.75rem .75rem .45rem}
+  #asstPanel .ai-msg{max-width:88%}
+  #asstPanel #aiChips{padding-left:.75rem;padding-right:.75rem}
+  #asstPanel #asstForm{margin:.5rem .65rem .55rem}
+  #asstPanel .ai-foot{padding:.05rem .85rem .55rem}
+}
+@media (prefers-reduced-transparency:reduce){
+  #asstPanel{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
 </style>
 </head>
 <body>
@@ -7505,7 +7744,7 @@ main h2.section{padding-right:0!important;max-width:100%;overflow-wrap:anywhere}
      porte déjà le numéro) : numéro automatique
      (siteVersionLabel, depuis le journal des mises à jour),
      mis à jour tout seul à chaque version. -->
-<p class="site-version" id="siteVersion">V.2.26</p>
+<p class="site-version" id="siteVersion">V.2.27</p>
 <div class="sky-day" aria-hidden="true"></div>
 <div class="winter-scene winter-scene-global" aria-hidden="true">
   <div class="winter-orb"></div>
@@ -7717,7 +7956,7 @@ main h2.section{padding-right:0!important;max-width:100%;overflow-wrap:anywhere}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.26</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.27</span></span>
       <span class="landing-patch-badge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -9073,6 +9312,7 @@ service cloud.firestore {
 </button>
 <section id="asstPanel" class="hidden" role="dialog" aria-label="Lia, assistant IA de Mon Stage en carte" data-state="idle">
   <div class="ai-head">
+    <button type="button" class="ai-shortcuts-btn" id="aiShortcutsBtn" aria-expanded="false" aria-controls="aiShortcuts" aria-label="Ouvrir les raccourcis de Lia" title="Raccourcis"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
     <div class="ai-avatar ai-orb" aria-hidden="true">
       <span class="ai-orb-ring ai-orb-ring-2"></span>
       <span class="ai-orb-ring ai-orb-ring-1"></span>
@@ -9083,10 +9323,13 @@ service cloud.firestore {
       <span id="aiModeLine">Gratuit, sans clé</span>
       <span id="aiStatePill" role="status">Prête</span>
     </div>
-    <button type="button" class="icon-btn" id="aiVoiceBtn" aria-pressed="true" title="Couper la voix de l'assistant" aria-label="Couper la voix de l'assistant">🔊</button>
-    <button type="button" class="icon-btn" id="aiClearBtn" title="Nouvelle conversation" aria-label="Nouvelle conversation">↺</button>
     <button type="button" class="icon-btn" id="aiCloseBtn" title="Fermer l'assistant" aria-label="Fermer l'assistant">✕</button>
   </div>
+  <div class="ai-shortcuts hidden" id="aiShortcuts" aria-label="Raccourcis de Lia">
+    <div class="ai-shortcuts-actions">
+      <button type="button" class="ai-shortcut-row" id="aiVoiceBtn" aria-pressed="true" title="Couper la voix de l'assistant" aria-label="Couper la voix de l'assistant">🔊 Voix activée</button>
+      <button type="button" class="ai-shortcut-row" id="aiClearBtn" title="Nouvelle conversation" aria-label="Nouvelle conversation">↺ Nouvelle conversation</button>
+    </div>
   <details class="ai-voice-details">
     <summary>Réglages de la voix</summary>
     <div class="ai-voice-settings" aria-label="Réglages de la voix de l'assistant">
@@ -9123,6 +9366,7 @@ service cloud.firestore {
     <button type="button" class="tut-link" data-tut-open="16" aria-label="Ouvrir le tutoriel : Parler avec Lia, l'assistant IA">🎓 Tutoriel</button>
     </div>
   </details>
+  </div>
   <div id="aiMessages" aria-live="polite"></div>
   <div id="aiChips" aria-label="Suggestions"></div>
   <div id="aiVoiceBar">
@@ -11301,6 +11545,7 @@ function initLeafletMap() {
   map.on("moveend", function () {
     if (glyphMode()) renderMarkers();
   });
+  map.on("resize", function () { renderMarkers(); });
   lastGlyphMode = glyphMode();
 }
 function glyphMode() {
@@ -11358,6 +11603,16 @@ function renderMarkersNow() {
   if (typeof mapDimension !== "undefined" && mapDimension === "3d") map3dRefresh();
   if (mapMode === "google") { renderGoogleMarkers(); return; }
   if (!map || !markerLayer) return;
+  var mapSize = map.getSize ? map.getSize() : null;
+  if (mapSize && (!mapSize.x || !mapSize.y)) {
+    /* Carte encore cachée : dessiner maintenant donnerait des
+       points invisibles. On réessaie dès qu'elle a une vraie
+       taille (l'arrivée sur l'onglet Carte redessine aussi). */
+    var carteView = $("view-carte");
+    if (carteView && !carteView.classList.contains("hidden"))
+      setTimeout(renderMarkers, 250);
+    return;
+  }
   markerLayer.clearLayers();
   markerByFiness = {};
   var glyphs = glyphMode();
@@ -12564,7 +12819,14 @@ function switchView(view) {
     $("view-" + v).classList.toggle("hidden", v !== view);
   });
   $("filtersBlock").classList.toggle("hidden", view !== "carte" && view !== "etablissements");
-  if (view === "carte" && map) setTimeout(function () { map.invalidateSize(); }, 60);
+  if (view === "carte" && map) {
+    /* La carte démarre souvent cachée (taille 0) : sans redessin
+       après le recalcul de taille, les points canvas restaient
+       invisibles jusqu'au premier zoom. On redessine donc les
+       points à chaque arrivée sur l'onglet Carte, en deux temps. */
+    setTimeout(function () { map.invalidateSize(); renderMarkers(); }, 60);
+    setTimeout(function () { map.invalidateSize(); renderMarkers(); }, 350);
+  }
   if (view === "carte" && mapMode === "google" && gmap && window.google) {
     setTimeout(function () { google.maps.event.trigger(gmap, "resize"); }, 60);
   }
@@ -18469,6 +18731,15 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-12", title: "💬 Version 2.27 : discussion Lia sobre, raccourcis par les deux barres",
+    subtitle: "Version 2.27 — Lia devient une discussion de taille moyenne, sobre comme la capture montrée, avec les raccourcis en haut à gauche",
+    changes: [
+      "💬 La discussion avec Lia change de taille et de style, d'après la capture montrée : ni trop grosse ni trop petite. Sur PC, c'est un panneau de discussion de taille moyenne en bas à droite ; sur téléphone, il prend environ les quatre cinquièmes de l'écran, ancré au-dessus de la navigation, sans tout recouvrir. Fond uni clair le jour, sombre la nuit, fini les dégradés bleu-violet dans la discussion.",
+      "☰ En haut à gauche de Lia, un nouveau bouton à deux barres ouvre les raccourcis : voix activée ou coupée, nouvelle conversation, tutoriel, et les réglages de la voix (choix de la voix, vitesse, hauteur et Ma voix). Tout est rangé là : l'en-tête ne garde que les deux barres, le nom de Lia, son état et la croix pour fermer. Un toucher ailleurs, la croix ou la touche Échap referme les raccourcis.",
+      "🫧 Les bulles sont sobres comme sur la capture : les réponses de Lia en gris clair, tes messages en bleu-gris doux à droite, le jour comme la nuit. La barre « Demander à Lia » reste une pilule blanche bien visible dès l'ouverture, avec le micro rond à droite et l'envoi en bouton plein discret juste à côté. La ligne d'état du micro ne s'affiche plus que quand Lia écoute ou quand il y a un souci : le reste du temps, la discussion reste épurée.",
+      "🗺️ Et la carte cassée est réparée pour de vrai : les points des établissements réapparaissent. La carte démarrait cachée, avec une taille de zéro, et ses points étaient dessinés dans ce vide : en arrivant sur l'onglet Carte, ils restaient invisibles jusqu'au premier zoom. Maintenant, à chaque arrivée sur la Carte, la taille est recalculée et les points sont redessinés, et ils ne sont jamais dessinés tant que la carte n'a pas sa vraie taille.",
+      "🎓 Le tutoriel « Parler avec Lia » décrit les deux barres de raccourcis et la discussion sobre. Le badge discret de l'accueil affiche « Patch notes 2.27 », les autres pages « V.2.27 » en bas à droite, et les QR codes pointent automatiquement vers ?v=2.27. Aucune nouvelle donnée n'est collectée : mêmes voix de ton navigateur, micro seulement au toucher, et la réinitialisation du micro reste uniquement dans Paramètres → Confidentialité."
+    ] },
   { date: "2026-12-12", title: "🗺️ Version 2.26 : carte réparée, textes recentrés, micro dans les Paramètres",
     subtitle: "Version 2.26 — le bouton plein écran ne recouvre plus le + / −, les textes ne sont plus décalés sur le côté, et la barre de Lia s'affiche directement",
     changes: [
@@ -22042,7 +22313,7 @@ function asstVoiceSyncBtn() {
   var b = $("aiVoiceBtn");
   if (!b) return;
   var on = asstVoiceOn() && asstVoiceSupported();
-  b.textContent = on ? "🔊" : "🔇";
+  b.textContent = on ? "🔊 Voix activée" : "🔇 Voix coupée";
   b.setAttribute("aria-pressed", on ? "true" : "false");
   var label = !asstVoiceSupported()
     ? "La voix n'est pas disponible sur cet appareil"
@@ -22859,10 +23130,16 @@ function asstViewportSync() {
   }
   var vv = window.visualViewport;
   var keyboardOpen = vv.height < window.innerHeight * 0.78;
-  var topInset = 8;
   var bottomReserve = keyboardOpen ? 8 : 86;
-  panel.style.top = (vv.offsetTop + topInset) + "px";
-  panel.style.height = Math.max(320, vv.height - topInset - bottomReserve) + "px";
+  var maxH = Math.max(300, vv.height - 10 - bottomReserve);
+  /* Ni trop gros ni trop petit : environ 84 % de la hauteur
+     visible, ancré en bas au-dessus de la navigation ; clavier
+     ouvert, toute la hauteur visible pour garder la barre
+     « Demander à Lia » juste au-dessus du clavier. */
+  var h = keyboardOpen ? maxH
+    : Math.min(maxH, Math.max(430, Math.round(vv.height * 0.84)));
+  panel.style.height = h + "px";
+  panel.style.top = (vv.offsetTop + vv.height - bottomReserve - h) + "px";
   if (document.activeElement === $("aiInput")) asstScroll();
 }
 if (window.visualViewport) {
@@ -22892,8 +23169,20 @@ function asstInputGrow() {
     }, 60);
   });
 })();
+function asstShortcutsSet(open) {
+  var drawer = $("aiShortcuts"), btn = $("aiShortcutsBtn");
+  if (!drawer || !btn) return;
+  drawer.classList.toggle("hidden", !open);
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  btn.setAttribute("aria-label", open ? "Fermer les raccourcis de Lia" : "Ouvrir les raccourcis de Lia");
+}
+function asstShortcutsOpen() {
+  var drawer = $("aiShortcuts");
+  return !!drawer && !drawer.classList.contains("hidden");
+}
 function asstOpen() {
   if (!me) return;
+  asstShortcutsSet(false);
   asstSyncVisibility();
   asst.open = true;
   $("asstPanel").classList.remove("hidden");
@@ -22908,11 +23197,11 @@ function asstOpen() {
     asst.greeted = true;
     asst.voiceReply = false; /* jamais de voix surprise à l'ouverture */
     var first = me.name ? String(me.name).trim().split(/\s+/)[0] : "";
-    asstBot("Bonjour" + (first ? " " + first : "") + " 👋 Je suis Lia. " +
+    asstBot("Bonjour" + (first ? " " + first : "") + ". Je suis Lia. " +
       (!asstMicEnabled()
         ? "Écris-moi : le micro est coupé (Paramètres → Confidentialité)."
         : asstMicSupported()
-          ? "Écris-moi, ou touche le micro 🎙"
+          ? "Écris-moi, ou touche le micro."
           : "Écris-moi ta question."));
   }
   asstRenderChips();
@@ -22927,6 +23216,7 @@ function asstOpen() {
     setTimeout(function () { $("aiInput").focus(); asstScroll(); }, 60);
 }
 function asstClose() {
+  asstShortcutsSet(false);
   asstMicStop(false);
   if (typeof ownVoiceStopRecording === "function") ownVoiceStopRecording(true);
   if (typeof ownVoiceStopPlayback === "function") ownVoiceStopPlayback();
@@ -24099,6 +24389,18 @@ function asstSend(text) {
     if (asst.open) asstClose(); else asstOpen();
   });
   $("aiCloseBtn").addEventListener("click", asstClose);
+  var shortcutsBtn = $("aiShortcutsBtn");
+  if (shortcutsBtn) shortcutsBtn.addEventListener("click", function () {
+    asstShortcutsSet(!asstShortcutsOpen());
+  });
+  $("asstPanel").addEventListener("click", function (ev) {
+    if (!asstShortcutsOpen()) return;
+    if (ev.target.closest("#aiShortcuts, #aiShortcutsBtn")) return;
+    asstShortcutsSet(false);
+  });
+  document.querySelectorAll("#aiShortcuts .tut-link").forEach(function (b) {
+    b.addEventListener("click", function () { asstShortcutsSet(false); });
+  });
   /* Un seul micro : le petit bouton rond en bas à droite de
      la zone d'écriture. Plus de gros bouton « Parler à Lia ». */
   var micRoundBtn = $("aiMicRoundBtn");
@@ -24152,6 +24454,7 @@ function asstSend(text) {
     if (asstVoiceOn()) asstSpeak("D'accord, je parle à voix haute.", true);
   });
   $("aiClearBtn").addEventListener("click", function () {
+    asstShortcutsSet(false);
     asstMicStop(false);
     asstSpeakStop();
     asst.voiceReply = false;
@@ -24200,7 +24503,8 @@ function asstSend(text) {
     ev.target.style.height = Math.min(ev.target.scrollHeight, 112) + "px";
   });
   document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape" && asst.open) asstClose();
+    if (ev.key !== "Escape" || !asst.open) return;
+    if (asstShortcutsOpen()) asstShortcutsSet(false); else asstClose();
   });
   /* Bouton visible seulement dans le portail, compte connecté. */
   var app = $("app");
@@ -25228,11 +25532,12 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Léger sur téléphone", "Les animations restent légères pour ne pas ralentir ton téléphone, et les encarts translucides gardent tout lisible, jour et nuit.", "devices", "Fluide"]
     ]],
     ["Parler avec Lia, l’assistant IA", "#0e7a78", [
-      ["Ouvre Lia", "Touche la pilule givrée « Lia · Assistant IA » en bas à droite, claire le jour et sombre la nuit. Sur téléphone comme sur PC, Lia s’ouvre en carte givrée contenue, sans cacher les onglets de navigation. Dans les deux cas, tu retrouves son logo et son nom en haut à gauche, et la barre pilule « Demander à Lia » s’affiche directement en bas, visible et prête à écrire ou à parler, toujours au-dessus du clavier sur téléphone, avec le micro bleu-violet tout à droite, bien contenu dans la barre. Les réglages de la voix sont repliés à l’ouverture pour laisser la barre bien en vue. Le bouton se masque tout seul quand une fenêtre ou une fiche est ouverte, pour ne rien cacher. En haut de sa fenêtre, l’orbe qui respire et la pastille d’état te disent où elle en est : « Prête », « Je t’écoute », « Je réfléchis », « Je te réponds » ou « Micro coupé ».", "ai", "Lia"],
-      ["Touche le micro rond", "Il n’y a qu’un seul micro : le micro bleu-violet tout à droite de la barre « Demander à Lia ». Touche-le pour parler au lieu d’écrire ; autorise le micro si ton navigateur te le demande. Quand il se teinte en rouge et pulse, Lia écoute vraiment. Le micro ne s’active jamais tout seul, et l’écriture n’est jamais cachée par le bouton.", "ai", "Micro"],
+      ["Ouvre Lia", "Touche le bouton « Lia · Assistant IA » en bas à droite. Lia s’ouvre en discussion sobre, ni trop grosse ni trop petite : panneau de taille moyenne sur PC, environ les quatre cinquièmes de l’écran sur téléphone, sans cacher la navigation. En haut à gauche, le bouton à deux barres ouvre les raccourcis ; à côté, le nom de Lia et sa pastille d’état (« Prête », « Je t’écoute », « Je réfléchis », « Je te réponds » ou « Micro coupé »), et la croix à droite pour fermer. La barre pilule « Demander à Lia » s’affiche directement en bas, visible et prête à écrire ou à parler, toujours au-dessus du clavier sur téléphone, avec le micro rond tout à droite. Le bouton Lia se masque tout seul quand une fenêtre ou une fiche est ouverte, pour ne rien cacher.", "ai", "Lia"],
+      ["Les deux barres, en haut à gauche", "Le bouton à deux barres, tout en haut à gauche de Lia, ouvre ses raccourcis : couper ou remettre la voix, démarrer une nouvelle conversation, ouvrir ce tutoriel, et les réglages de la voix. Touche ailleurs dans la discussion, ou retouche les deux barres, pour refermer les raccourcis et revenir à la conversation.", "settings", "Raccourcis"],
+      ["Touche le micro rond", "Il n’y a qu’un seul micro : le micro rond tout à droite de la barre « Demander à Lia ». Touche-le pour parler au lieu d’écrire ; autorise le micro si ton navigateur te le demande. Quand il se teinte en rouge et pulse, Lia écoute vraiment. Le micro ne s’active jamais tout seul, et l’écriture n’est jamais cachée par le bouton.", "ai", "Micro"],
       ["Parle, puis arrête", "Quand le micro est rouge, parle en français : ce que Lia entend s’écrit en direct dans la zone d’écriture. Retouche le micro rond ou laisse un petit silence : Lia comprend, l’orbe tourne pendant qu’elle réfléchit, puis elle te répond à l’écrit, et à voix haute si la voix est activée, avec les ondes turquoise.", "reread", "À l’oral"],
-      ["Voix, vitesse et hauteur", "Le bouton 🔊 coupe ou remet la voix à tout moment. Dans « Réglages de la voix », dans le même style givré que la barre, choisis parmi les voix françaises de ton navigateur (femme ou homme, en pilules, classées de la plus naturelle à la plus simple), touche « ▶ Écouter » pour un aperçu, et règle la vitesse et la hauteur (grave à douce) avec les curseurs en dégradé : c’est gardé dans ton compte, et la voix la plus naturelle est choisie par défaut. Les voix disponibles dépendent de ton navigateur et de ton appareil : s’il n’y en a qu’une, Lia te le dit. Lia ne parle jamais toute seule à l’ouverture, seulement quand tu l’interroges.", "settings", "Réglages"],
-      ["Ma voix, en local", "Dans « Réglages de la voix », l’option « Ma voix » te permet d’enregistrer une courte phrase test sur ton appareil, de l’écouter, de la réenregistrer ou de la supprimer. Elle reste uniquement dans ce navigateur, pour ton compte : jamais envoyée, jamais synchronisée, jamais partagée. Ce n’est pas un clonage : Lia ne peut pas dire ses réponses avec ta voix, la phrase sert de repère pour régler sa voix, sa hauteur et sa vitesse.", "privacy", "Ma voix"],
+      ["Voix, vitesse et hauteur", "Dans les raccourcis (les deux barres en haut à gauche), le bouton « Voix activée / Voix coupée » coupe ou remet la voix à tout moment. Juste en dessous, « Réglages de la voix » te laisse choisir parmi les voix françaises de ton navigateur (femme ou homme, en pilules, classées de la plus naturelle à la plus simple), toucher « ▶ Écouter » pour un aperçu, et régler la vitesse et la hauteur (grave à douce) avec les curseurs : c’est gardé dans ton compte, et la voix la plus naturelle est choisie par défaut. Les voix disponibles dépendent de ton navigateur et de ton appareil : s’il n’y en a qu’une, Lia te le dit. Lia ne parle jamais toute seule à l’ouverture, seulement quand tu l’interroges.", "settings", "Réglages"],
+      ["Ma voix, en local", "Dans les raccourcis, sous « Réglages de la voix », l’option « Ma voix » te permet d’enregistrer une courte phrase test sur ton appareil, de l’écouter, de la réenregistrer ou de la supprimer. Elle reste uniquement dans ce navigateur, pour ton compte : jamais envoyée, jamais synchronisée, jamais partagée. Ce n’est pas un clonage : Lia ne peut pas dire ses réponses avec ta voix, la phrase sert de repère pour régler sa voix, sa hauteur et sa vitesse.", "privacy", "Ma voix"],
       ["Réinitialiser le micro", "Le bouton « Réinitialiser / révoquer l’accès au micro » est uniquement dans Paramètres → Confidentialité → Micro de Lia, pas dans la fenêtre de Lia. Il coupe complètement le micro dans le site, pour ton compte sur cet appareil. Un site ne peut pas retirer lui-même l’autorisation de ton navigateur : retire-la aussi dans Chrome (cadenas ou réglages du site → Microphone → Bloquer ou Réinitialiser), puis touche « Réactiver le micro » et le micro rond : le navigateur redemandera alors l’autorisation.", "privacy", "Réinitialiser"],
       ["Si le micro ne marche pas", "Si le micro est refusé, bloqué ou non disponible, Lia te le dit clairement dès que tu touches le micro rond, sans faire semblant. Si tu as autorisé le micro mais que le service vocal de ton navigateur ne répond pas, ce n’est pas ton autorisation : Lia réessaie automatiquement une seule fois, et si ça persiste, elle garde ta question dans la zone d’écriture et te propose d’écrire. Pour la discussion, le site n’enregistre aucun audio : seul le texte reconnu est traité, comme une question tapée.", "privacy", "Sans micro"]
     ]],
