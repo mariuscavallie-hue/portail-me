@@ -1302,7 +1302,7 @@ details.more>summary{display:flex;align-items:center}
 @media (max-width:420px){
   .topbar-in{padding:1rem .8rem 1.15rem;row-gap:.85rem}
   .home-btn{padding:.8rem 1.2rem;min-height:54px;font-size:1rem}
-  .settings-btn{width:54px;height:54px}
+  .settings-btn{width:54px}
   nav.tabs button{padding:.85rem .45rem;font-size:.96rem;min-height:58px;border-radius:18px}
   .landing-hero h1{font-size:2.55rem}
   .auth-hero{padding:2rem .9rem 1.5rem}
@@ -3279,6 +3279,7 @@ footer.site{
 @media (max-width:760px){
   .feedback-card{padding:1.1rem .9rem 1rem}
   .feedback-head{margin-right:2.4rem;flex-direction:column}
+  .feedback-head{margin-right:2.4rem}
   .feedback-head .tut-link{align-self:flex-start}
   .feedback-form-grid{grid-template-columns:1fr}
   .feedback-types{grid-template-columns:1fr}
@@ -3474,6 +3475,152 @@ body::after{
 @media (prefers-reduced-motion:reduce){
   .autumn-leaves{display:none}
 }
+
+/* ============================================================
+   ALIGNEMENT DES BOUTONS (tout le site, téléphone et PC)
+   Boutons voisins : même hauteur sur la ligne, centrés
+   verticalement, icônes et textes centrés, écarts réguliers.
+   Ne change ni les fonctionnalités ni le design automne /
+   liquid glass : seulement l'alignement.
+   ============================================================ */
+.btn,.tut-link,.chip,.filters-toggle,.landing-tutorials-btn,
+.landing-patch-btn,.g-btn,.tut-back,.suggestion-report,
+.suggestion-dev-btn,.feedback-star,.icon-btn,.settings-btn,
+.home-btn,nav.tabs button,.auth-tabs button,.cal-nav,.cal-today,
+.map-view-toggle button,.map-dim-toggle button{
+  line-height:1.2;text-align:center;
+}
+.btn,.tut-link,.chip,.filters-toggle,.landing-tutorials-btn,
+.g-btn,.tut-back,.suggestion-report,.suggestion-dev-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+}
+/* Rangées de boutons : tous les voisins prennent la hauteur du
+   plus grand de la ligne, contenu centré (avant, le bouton
+   « Tutoriel » restait plus petit et centré à part). */
+.row-btns,.suggestion-dev-row,.tour-foot{align-items:stretch}
+.row-btns>.btn,.row-btns>label.btn,.row-btns>.tut-link,
+.suggestion-dev-row>*{align-self:stretch}
+.tut-link{min-height:48px}
+.tut-head{align-items:center}
+.tut-head>h2,.tut-head>h3{margin:0}
+.rdv-panel-head{align-items:center}
+.rdv-panel-head h3{margin:0}
+.rdv-panel-head .row-btns{align-items:stretch}
+/* Paramètres : titre de section et bouton Tutoriel centrés
+   sur la même ligne, flèche de la section centrée aussi. */
+.settings-head-row{align-items:center}
+.settings-head-row .tut-link{align-self:center}
+.settings-head{align-items:center}
+/* Donner mon avis : le bouton Tutoriel est aligné, même
+   hauteur et même centre vertical, avec la croix de fermeture
+   juste à côté (avant, il était décalé vers le bas). */
+.feedback-head{align-items:flex-start;margin-right:calc(48px + 2rem)}
+.feedback-head .tut-link{margin-top:0;min-height:48px}
+.feedback-card .modal-close{
+  top:1.35rem;right:1.35rem;width:48px;height:48px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.modal-card .modal-close{
+  width:44px;height:44px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.feedback-types{align-items:stretch}
+.feedback-type span{height:100%}
+.feedback-stars{align-items:center}
+.feedback-star{display:inline-flex;align-items:center;justify-content:center;padding:0}
+.feedback-stars .linklike{align-self:center;min-height:52px}
+/* Accueil : Tutoriels / Suggestions & avis / confidentialité
+   sur la même ligne, même hauteur ; patch notes centré. */
+.landing-help-row{align-items:stretch}
+.landing-tutorials-btn{min-height:48px}
+.landing-help-row .landing-privacy{display:flex;align-items:center}
+.landing-patch-btn{min-height:44px;justify-content:center}
+.landing-patch-badge{display:inline-flex;align-items:center}
+/* En-tête : Accueil, onglets et engrenage même hauteur. */
+.topbar-in{align-items:stretch}
+.home-btn,.settings-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;align-self:stretch;
+}
+.settings-btn{width:48px}
+nav.tabs{align-items:stretch}
+nav.tabs button{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;
+}
+.auth-tabs{align-items:stretch}
+.auth-tabs button{
+  flex:1 1 0;display:inline-flex;align-items:center;
+  justify-content:center;min-height:48px;
+}
+/* Carte et établissements : recherche, Filtres et Tutoriel
+   même hauteur ; chips de secteur alignées. */
+.filters-bar{align-items:stretch}
+.filters-bar .search{display:flex}
+.filters-bar .search input{flex:1 1 auto;min-height:48px}
+.filters-bar .filters-toggle,.filters-bar .tut-link{
+  align-self:stretch;min-height:48px;
+}
+.sector-chips,.status-grid{align-items:stretch}
+.sector-chips .chip,.status-grid button{
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.map-view-toggle,.map-dim-toggle{display:flex;align-items:stretch}
+.map-view-toggle button,.map-dim-toggle button{
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.leaflet-control-zoom a{
+  display:flex!important;align-items:center;justify-content:center;
+}
+/* Calendrier : flèches et bouton du jour même hauteur. */
+.cal-head{align-items:center}
+.cal-head h3{margin:0}
+.cal-nav,.cal-today{
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.cal-today{min-height:48px}
+.cal-entry{align-items:center}
+.cal-entry>.btn{align-self:center}
+/* Moodle : Accueil / Mon Stage en carte même hauteur,
+   boutons du héros et dossiers alignés. */
+.moodle-topbar{align-items:stretch}
+.moodle-topbar .btn{align-self:stretch}
+.moodle-hero .row-btns{align-items:stretch;justify-content:center}
+.moodle-folders{align-items:stretch}
+.moodle-folder{align-items:center;justify-content:flex-start}
+/* Fiches, listes, suivi : actions de même hauteur. */
+#fiche .fiche-actions,#fiche .fiche-quick,#fiche .toggle-row{
+  align-items:stretch;
+}
+.dep-row,.list-row{align-items:center}
+.dep-row .btn,.list-row .btn{align-self:center}
+.bloc-notes-toolbar{align-items:end}
+.bloc-notes-toolbar .btn,.bloc-notes-toolbar select{min-height:48px}
+.tour-foot .btn{min-height:48px;align-self:stretch}
+.tour-skip{align-self:center}
+.tut-detail-head{align-items:center}
+.ai-head{align-items:center}
+.ai-head .icon-btn{flex:none;align-self:center}
+@media (max-width:720px){
+  .tut-link{min-height:50px}
+  .filters-bar .filters-toggle,.filters-bar .tut-link{min-height:52px}
+  .filters-bar .search input{min-height:52px}
+  .home-btn,.settings-btn{min-height:44px}
+  .settings-btn{width:44px}
+  nav.tabs button{min-height:58px}
+  .cal-nav{width:46px;height:46px}
+  .cal-today{min-height:46px}
+  .feedback-card .modal-close{top:1.1rem;right:.9rem;width:44px;height:44px}
+  .feedback-head{margin-right:2.4rem}
+  .feedback-head .tut-link{align-self:flex-start}
+  .dep-row,.list-row{align-items:stretch}
+  .dep-row .btn,.list-row .btn{align-self:stretch}
+  .landing-help-row .landing-privacy{justify-content:center}
+}
+@media (max-width:420px){
+  .home-btn,.settings-btn{min-height:54px}
+  .settings-btn{width:54px}
+}
 </style>
 </head>
 <body>
@@ -3523,7 +3670,7 @@ body::after{
       <p class="privacy-date">Mon Stage en carte — Hauts-de-France</p>
       <h1 class="font-display">Règles de <span>confidentialité</span></h1>
       <p class="privacy-date">Dernière mise à jour : 12 décembre 2026</p>
-      <p>Mon Stage en carte aide les étudiants en formation dans le secteur social et médico-social à chercher un stage dans les Hauts-de-France : carte des établissements, fiches détaillées, suivi de candidatures personnel et accès à Moodle APRADIS. Cette page explique simplement quelles données personnelles le site utilise, où elles sont conservées et quels sont tes droits. Elle est accessible à tout le monde, sans connexion.</p>
+      <p>Mon Stage en carte aide les étudiants en formation dans le secteur social et médico-social à chercher un stage dans les Hauts-de-France : carte des établissements, fiches détaillées, suivi de candidatures personnel et accès à ton Moodle (nom et adresse de ton école, modifiables dans les Paramètres ; par défaut, simplement « Moodle »). Cette page explique simplement quelles données personnelles le site utilise, où elles sont conservées et quels sont tes droits. Elle est accessible à tout le monde, sans connexion.</p>
 
       <h2>1. Les données de ton compte</h2>
       <p>Mon Stage en carte conserve uniquement ce que tu saisis ou génères dans ton compte :</p>
@@ -3531,7 +3678,7 @@ body::after{
         <li>ton profil : nom, adresse e-mail, numéro de téléphone si tu le renseignes, photo ou avatar ;</li>
         <li>ton suivi de candidatures : statuts, favoris, priorités, notes, rendez-vous, relances, refus, historique des modifications, établissements ajoutés ou masqués ;</li>
         <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (thème jour / nuit, y compris choisi depuis le bouton de l'écran d'accueil et gardé dans ton compte quand tu es connecté, rappels, sauvegardes, voix de l'assistant IA (activée ou coupée, femme ou homme, vitesse d'élocution), lien de partage du QR code si tu le modifies et affichage ou non de ce QR code sur la page d'accueil ; par défaut, ce QR code contient seulement l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.11) pour ouvrir toujours la dernière version sans ancienne page gardée en cache, et sans aucune donnée personnelle) ;</li>
-        <li>tes cours, devoirs et échéances Moodle récupérés, si tu relies ton Moodle APRADIS ;</li>
+        <li>le nom et l'adresse de ton Moodle que tu renseignes dans les Paramètres (par exemple « Moodle APRADIS » ou « Moodle IRTS »), et tes cours, devoirs et échéances Moodle récupérés, si tu relies ton Moodle ;</li>
         <li>les résultats d'un import Excel ou d'une analyse de mails de stage, si tu utilises ces options.</li>
       </ul>
 
@@ -3540,8 +3687,8 @@ body::after{
 
       <h2>3. Cloud Google / Firebase gratuit</h2>
       <p>Ton compte est toujours sauvegardé <strong>sur ton appareil</strong>, dans ton navigateur, en secours et pour fonctionner sans réseau. Si tu te connectes, tes données sont aussi synchronisées dans le cloud gratuit Google Firebase, dans un espace privé réservé à ton compte : tu retrouves ainsi ton suivi, tes rendez-vous, tes échéances Moodle et tes réglages sur ton téléphone et ton PC. <strong>Chaque compte ne voit que ses propres données</strong> : aucun autre utilisateur ne voit ton compte ni ton suivi. Ta clé API d'IA personnelle et ton lien privé Moodle restent sur ton appareil et ne partent jamais dans le cloud.</p>
-      <h2>4. Moodle APRADIS</h2>
-      <p>Mon Stage en carte ne demande et ne stocke <strong>jamais ton mot de passe Moodle</strong> : tes identifiants APRADIS se saisissent uniquement sur le vrai Moodle. Pour retrouver tes échéances ici, tu colles ton <strong>lien personnel d'export iCal</strong> de ton calendrier Moodle, ou tu importes le <strong>fichier .ics</strong> téléchargé depuis Moodle. Ton lien privé reste sur ton appareil ; les cours, devoirs et échéances récupérés sont enregistrés <strong>dans ton compte seulement</strong>, synchronisés dans ton espace cloud privé comme le reste de ton suivi, et jamais partagés avec les autres comptes. Tu peux retirer Moodle à tout moment depuis la page Moodle.</p>
+      <h2>4. Ton Moodle (nom et adresse modifiables)</h2>
+      <p>Mon Stage en carte ne demande et ne stocke <strong>jamais ton mot de passe Moodle</strong> : tes identifiants de ton école se saisissent uniquement sur le vrai Moodle. Le nom affiché (par défaut, simplement « Moodle ») et l'adresse de ton Moodle se modifient dans Paramètres → section 🎓 Moodle : ils sont enregistrés dans ton compte seulement, synchronisés dans ton espace cloud privé comme tes autres réglages, et s'appliquent à l'accueil, à la page Moodle, au Calendrier et aux tutoriels. Pour retrouver tes échéances ici, tu colles ton <strong>lien personnel d'export iCal</strong> de ton calendrier Moodle, ou tu importes le <strong>fichier .ics</strong> téléchargé depuis Moodle. Ton lien privé reste sur ton appareil ; les cours, devoirs et échéances récupérés sont enregistrés <strong>dans ton compte seulement</strong>, synchronisés dans ton espace cloud privé comme le reste de ton suivi, et jamais partagés avec les autres comptes. Tu peux retirer Moodle à tout moment depuis la page Moodle.</p>
 
       <h2>5. Analyse des mails de stage (optionnelle)</h2>
       <p>Par défaut, Mon Stage en carte ne lit aucun de tes mails. L'analyse automatique ne démarre que si tu l'actives toi-même et que tu autorises, dans la fenêtre Google, un accès à Gmail <strong>en lecture seule</strong> : tes mails récents liés aux stages sont alors analysés pour mettre à jour ton suivi (statuts, rendez-vous, relances, refus, notes et contacts). Mon Stage en carte <strong>n'envoie, ne supprime et ne modifie jamais aucun mail</strong>. Le jeton d'accès Google reste en mémoire le temps de la session et n'est jamais enregistré ; seuls les résultats de l'analyse sont conservés dans ton compte. Tu peux désactiver l'option et révoquer l'accès à tout moment, dans les Paramètres ou dans les autorisations de ton compte Google.</p>
@@ -3554,11 +3701,11 @@ body::after{
 
       <h2>8. Avis, suggestions et signalements</h2>
       <p>Tu peux donner ton avis, proposer une suggestion d'amélioration et signaler un bug ou une information fausse sur une fiche, directement depuis Mon Stage en carte. <strong>Ces retours sont envoyés uniquement au créateur du site, et ne sont jamais affichés publiquement</strong> : les autres utilisateurs ne voient jamais les retours des autres. Aucune donnée personnelle n'est obligatoire : le prénom ou pseudo et le contact pour te répondre sont facultatifs.</p>
-      <p>Quand la réception directe est activée côté serveur et que tu es connecté, ton retour part dans une collection privée Firebase (type de retour, note en étoiles, texte, pseudo et contact facultatifs, catégorie, établissement concerné, date et identifiant technique de ton compte), que seul le créateur du site peut lire dans son bloc-notes privé. Sinon, le site ouvre ton application mail avec un message pré-rempli vers l'adresse support du site, createur.sites.support@gmail.com (alias de la boîte mail du créateur du site), et rien n'est envoyé tant que tu n'appuies pas sur « Envoyer » dans ton application mail ; ton adresse e-mail d'expéditeur est alors visible par le créateur du site, comme pour tout e-mail.</p>
+      <p>Quand la réception directe est activée côté serveur et que tu es connecté, ton retour part dans une collection privée Firebase (type de retour, note en étoiles, texte, pseudo et contact facultatifs, catégorie, établissement concerné, date et identifiant technique de ton compte), que seul le créateur du site peut lire dans son bloc-notes privé. Sinon, le site ouvre ton application mail avec un message pré-rempli vers l'adresse support du site, createur.sites.support@gmail.com (boîte mail du créateur du site), et rien n'est envoyé tant que tu n'appuies pas sur « Envoyer » dans ton application mail ; ton adresse e-mail d'expéditeur est alors visible par le créateur du site, comme pour tout e-mail.</p>
       <p>Ton retour est conservé dans le bloc-notes privé du créateur du site ou dans sa boîte mail, le temps de le traiter et d'améliorer le site. Il peut l'archiver ou le supprimer, et tu peux demander sa suppression à tout moment en écrivant à createur.sites.support@gmail.com.</p>
 
       <h2>9. Aucune donnée vendue ni partagée, pas de publicité</h2>
-      <p>Aucune donnée personnelle n'est vendue, louée, partagée ou utilisée pour de la publicité, et il n'y a pas de suivi publicitaire dans Mon Stage en carte. Certains services externes ne reçoivent que le strict nécessaire à ce que tu leur demandes, au moment où tu l'utilises : le fond de carte, l'adresse que tu tapes pour les suggestions d'adresse, les coordonnées de départ et d'arrivée pour calculer un trajet, ton identité Google si tu te connectes avec Google, tes données de compte vers ton espace privé Firebase, tes mails de stage en lecture seule si tu actives toi-même l'analyse Gmail, ton lien iCal vers Moodle APRADIS si tu relies ton Moodle, et les textes à traiter si tu branches ta propre clé d'IA. Ces services appliquent leurs propres règles de confidentialité. Les tutoriels intégrés au site sont de simples guides d’utilisation : ils ne collectent aucune donnée et leurs illustrations ne contiennent aucune information personnelle.</p>
+      <p>Aucune donnée personnelle n'est vendue, louée, partagée ou utilisée pour de la publicité, et il n'y a pas de suivi publicitaire dans Mon Stage en carte. Certains services externes ne reçoivent que le strict nécessaire à ce que tu leur demandes, au moment où tu l'utilises : le fond de carte, l'adresse que tu tapes pour les suggestions d'adresse, les coordonnées de départ et d'arrivée pour calculer un trajet, ton identité Google si tu te connectes avec Google, tes données de compte vers ton espace privé Firebase, tes mails de stage en lecture seule si tu actives toi-même l'analyse Gmail, ton lien iCal vers l'adresse Moodle que tu as renseignée si tu relies ton Moodle, et les textes à traiter si tu branches ta propre clé d'IA. Ces services appliquent leurs propres règles de confidentialité. Les tutoriels intégrés au site sont de simples guides d’utilisation : ils ne collectent aucune donnée et leurs illustrations ne contiennent aucune information personnelle.</p>
 
       <h2>10. Durée de conservation et suppression</h2>
       <p>Tes données sont conservées tant que tu utilises Mon Stage en carte. <strong>Après trois mois sans connexion, la copie locale de ton compte est supprimée automatiquement de l'appareil</strong> ; un avertissement s'affiche dès 75 jours sans connexion, avec la date prévue, et une simple connexion avant l'échéance annule cette suppression et remet le compteur à zéro. La copie synchronisée dans le cloud reste dans ton espace privé jusqu'à ce que tu supprimes ton compte.</p>
@@ -3633,7 +3780,7 @@ body::after{
           <button type="button" class="landing-entry-main" id="landingMoodleBtn">
             <span class="landing-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 18V5.5"/><path d="M8 7h8"/></svg></span>
             <span class="landing-entry-text">
-              <strong>Accéder à Moodle APRADIS</strong>
+              <strong id="landingMoodleTitle">Accéder à Moodle</strong>
               <small>Tes cours, devoirs et échéances</small>
             </span>
             <span class="landing-entry-chev" aria-hidden="true">›</span>
@@ -3761,7 +3908,7 @@ body::after{
 </div>
 
 
-<!-- ===================== PAGE MOODLE APRADIS (liquid glass, hors Paramètres) ===================== -->
+<!-- ===================== PAGE MOODLE (nom modifiable par compte, liquid glass, hors Paramètres) ===================== -->
 <div id="moodleScreen" class="hidden">
   <div class="moodle-wrap">
     <div class="moodle-topbar">
@@ -3769,12 +3916,12 @@ body::after{
       <button type="button" class="btn" id="moodleBackPortal">Mon Stage en carte</button>
     </div>
     <div class="moodle-hero">
-      <h1 class="font-display">🎓 Moodle <span>APRADIS</span></h1>
+      <h1 class="font-display" id="moodleHeroTitle">🎓 Moodle</h1>
       <p>Tes cours, devoirs et échéances, rangés en dossiers.</p>
       <div class="row-btns">
         <button type="button" class="btn btn-primary" id="moodleHeroSyncBtn">🔗 Connecter Moodle</button>
         <button type="button" class="tut-link" data-tut-open="0" aria-label="Ouvrir le tutoriel : Moodle, télécharger et importer le fichier .ics">🎓 Tutoriel</button>
-        <a class="btn" id="moodleHeroOpenBtn" href="https://moodle.apradis.eu/" target="_blank" rel="noopener">Ouvrir Moodle ↗</a>
+        <a class="btn hidden" id="moodleHeroOpenBtn" href="#" target="_blank" rel="noopener">Ouvrir Moodle ↗</a>
       </div>
       <div class="moodle-stats counters" id="moodleStats"></div>
     </div>
@@ -3818,11 +3965,11 @@ body::after{
       <div id="moodleDeadlines"></div>
     </div>
       <div class="panel" id="moodlePanel">
-        <div class="tut-head"><h3 class="font-display">🔗 Connecter Moodle</h3><button type="button" class="tut-link" data-tut-open="0" aria-label="Ouvrir le tutoriel : Moodle, télécharger et importer le fichier .ics">🎓 Tutoriel</button></div>
+        <div class="tut-head"><h3 class="font-display" id="moodleConnectTitle">🔗 Connecter Moodle</h3><button type="button" class="tut-link" data-tut-open="0" aria-label="Ouvrir le tutoriel : Moodle, télécharger et importer le fichier .ics">🎓 Tutoriel</button></div>
         <div id="moodleStatus" role="status" aria-live="polite"></div>
         <form id="moodleForm">
-          <input id="moodleUrl" type="hidden" value="https://moodle.apradis.eu/">
-          <div class="field"><label for="moodleFeedUrl">Ton lien Moodle</label>
+          <input id="moodleUrl" type="hidden" value="">
+          <div class="field"><label for="moodleFeedUrl" id="moodleFeedLabel">Ton lien privé d'export Moodle</label>
             <input id="moodleFeedUrl" type="password" autocomplete="off" placeholder="Colle ton lien ici">
           </div>
           <p class="hidden" id="moodleError" style="color:var(--danger);font-weight:700"></p>
@@ -3835,14 +3982,16 @@ body::after{
         <details class="more">
           <summary>En savoir plus — où trouver ton lien ?</summary>
           <div class="more-body">
-            <p><strong>1.</strong> Ouvre Moodle et connecte-toi avec tes identifiants APRADIS.</p>
+            <p>Le nom affiché et l'adresse de ton Moodle se changent dans <strong>Paramètres → section 🎓 Moodle</strong> (par défaut, simplement « Moodle »).</p>
+            <div class="row-btns"><button class="btn" type="button" id="moodleGoSettingsBtn">✏️ Modifier le nom et l'adresse</button></div>
+            <p><strong>1.</strong> Ouvre ton Moodle et connecte-toi avec tes identifiants de ton école, uniquement là-bas.</p>
             <p><strong>2.</strong> Va dans <strong>Calendrier → Exporter le calendrier</strong>.</p>
             <p><strong>3.</strong> Choisis <strong>Tous les événements</strong>, puis <strong>Obtenir l'URL du calendrier</strong>.</p>
             <p><strong>4.</strong> Copie le lien et colle-le ci-dessus. C'est tout, une seule fois.</p>
             <p>Pas de mot de passe demandé ici. Ton lien reste sur cet appareil : ne le partage pas.</p>
             <p>Si ça bloque, télécharge le fichier <strong>.ics</strong> sur la même page Moodle et importe-le ci-dessus.</p>
             <div class="row-btns">
-              <a class="btn" id="moodleOpenBtn" href="https://moodle.apradis.eu/" target="_blank" rel="noopener">Ouvrir Moodle ↗</a>
+              <a class="btn hidden" id="moodleOpenBtn" href="#" target="_blank" rel="noopener">Ouvrir Moodle ↗</a>
               <button class="btn" type="button" id="moodleSyncBtn">↻ Synchroniser</button>
               <button class="btn btn-danger hidden" type="button" id="moodleRemoveBtn">Retirer Moodle</button>
             </div>
@@ -4133,7 +4282,7 @@ body::after{
         <details class="more">
           <summary>En savoir plus</summary>
           <div class="more-body">
-            <p>Connexion par compte Google ou par compte e-mail : dans les deux cas, le suivi, les favoris, les notes, les rendez-vous et les réglages sont sauvegardés dans le navigateur de cet appareil et, si le cloud Firebase est activé, synchronisés dans ton espace privé, réservé à ton compte par les règles de sécurité Firestore. Aucune donnée n'est vendue, partagée ou utilisée pour de la publicité. Les services externes ne reçoivent que ce que tu leur demandes : l'adresse tapée pour les suggestions (Base Adresse Nationale), les coordonnées pour le trajet réel, les tuiles du fond de carte, ton identité Google si tu te connectes avec Google, tes mails de stage en lecture seule si tu actives toi-même l'analyse automatique Gmail (rien n'est lu sans ton autorisation, accès révocable), et le texte à générer — ou le texte des mails analysés — si tu branches ta propre clé IA (gratuite par défaut, sans clé). Si tu relies ton Moodle APRADIS, aucun mot de passe Moodle n'est demandé ni stocké : tu colles ton lien personnel d'export iCal ou tu importes ton fichier .ics, le lien privé reste sur cet appareil, et tes cours, devoirs et échéances sont enregistrés dans ton compte seulement. Un import Excel est analysé sur cet appareil, avec un résumé à confirmer avant application.</p>
+            <p>Connexion par compte Google ou par compte e-mail : dans les deux cas, le suivi, les favoris, les notes, les rendez-vous et les réglages sont sauvegardés dans le navigateur de cet appareil et, si le cloud Firebase est activé, synchronisés dans ton espace privé, réservé à ton compte par les règles de sécurité Firestore. Aucune donnée n'est vendue, partagée ou utilisée pour de la publicité. Les services externes ne reçoivent que ce que tu leur demandes : l'adresse tapée pour les suggestions (Base Adresse Nationale), les coordonnées pour le trajet réel, les tuiles du fond de carte, ton identité Google si tu te connectes avec Google, tes mails de stage en lecture seule si tu actives toi-même l'analyse automatique Gmail (rien n'est lu sans ton autorisation, accès révocable), et le texte à générer — ou le texte des mails analysés — si tu branches ta propre clé IA (gratuite par défaut, sans clé). Si tu relies ton Moodle, aucun mot de passe Moodle n'est demandé ni stocké : le nom affiché (par défaut « Moodle ») et l'adresse de ton école se modifient dans la section 🎓 Moodle ci-dessous et sont gardés dans ton compte seulement, tu colles ton lien personnel d'export iCal ou tu importes ton fichier .ics, le lien privé reste sur cet appareil, et tes cours, devoirs et échéances sont enregistrés dans ton compte seulement. Un import Excel est analysé sur cet appareil, avec un résumé à confirmer avant application.</p>
             <p>Droit d'accès, de rectification et de suppression : à tout moment, depuis ce compte — modifie ton profil ci-dessus, exporte tes données dans « Sauvegardes », ou supprime ton compte dans la zone sensible en bas des Paramètres.</p>
             <p>Suppression locale après trois mois sans connexion : l'avertissement s'affiche dans Mon Stage en carte dès 75 jours sans connexion, avec la date de suppression prévue, pour te laisser le temps d'exporter tes données ou de te reconnecter. Si le cloud est activé, ta copie synchronisée reste disponible à la reconnexion et n'est supprimée que si tu supprimes ton compte.</p>
             <p id="privacyDates"></p>
@@ -4182,6 +4331,29 @@ body::after{
         <div class="row-btns" style="margin-top:.7rem">
           <button class="btn" type="button" id="goCalendarBtn">📅 Ouvrir l'onglet Calendrier</button>
         </div>
+      </div>
+
+      <div class="panel" id="moodleSettingsPanel">
+        <div class="tut-head"><h3 class="font-display" id="moodleSettingsTitle">🎓 Moodle</h3><button type="button" class="tut-link" data-tut-open="0" aria-label="Ouvrir le tutoriel : Moodle, télécharger et importer le fichier .ics">🎓 Tutoriel</button></div>
+        <p>Par défaut, simplement « Moodle ». Mets le nom et l'adresse de ton école : ils s'afficheront partout pour ton compte.</p>
+        <form id="moodleSettingsForm">
+          <div class="form-grid">
+            <div class="field"><label for="moodleLabelInput">Nom affiché de ton Moodle</label>
+              <input id="moodleLabelInput" type="text" maxlength="60" autocomplete="off" placeholder="Ex. : Moodle APRADIS, Moodle IRTS…">
+            </div>
+            <div class="field"><label for="moodleAddressInput">Adresse de ton Moodle</label>
+              <input id="moodleAddressInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://moodle.ton-ecole.fr/">
+            </div>
+          </div>
+          <p class="hidden" id="moodleSettingsError" style="color:var(--danger);font-weight:700"></p>
+          <div class="row-btns">
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn hidden" id="moodleSettingsOpenBtn" href="#" target="_blank" rel="noopener">Ouvrir Moodle ↗</a>
+            <button class="btn" type="button" id="moodleSettingsResetBtn">Remettre « Moodle »</button>
+          </div>
+        </form>
+        <p id="moodleSettingsStatus" role="status" aria-live="polite"></p>
+        <p>Enregistré pour ton compte seulement, sur l'accueil, la page Moodle, le Calendrier et les tutoriels. Aucun mot de passe Moodle n'est demandé ni stocké.</p>
       </div>
 
       <div class="panel">
@@ -4354,7 +4526,7 @@ body::after{
           <li>Teste ensuite avec le même compte Google sur ton téléphone et ton PC : les Paramètres doivent afficher « Cloud activé » et l'heure de la dernière synchronisation, et un statut changé sur un appareil doit apparaître sur l'autre.</li>
         </ol>
         <p><strong>Avis, suggestions et signalements — ton Bloc-notes privé (version 2.11) :</strong> les retours des utilisateurs sont privés, seul toi les vois. Tant que les règles ci-dessous ne sont pas publiées, la réception directe n'est pas active côté serveur : le site le dit honnêtement et ouvre l'application mail de l'utilisateur avec un message pré-rempli vers createur.sites.support@gmail.com, pour que chaque retour te parvienne quand même dans ta boîte mail. Ton Bloc-notes ci-dessous affiche alors un état vide honnête, avec des notes « Exemple » pour montrer le rendu.</p>
-        <p><strong>Pour que ton Bloc-notes se remplisse tout seul :</strong> console Firebase → projet « portail-me » → Build → Firestore Database → onglet <strong>Règles</strong> : remplace tout le texte par les règles ci-dessous, puis clique <strong>Publier</strong>. Rien à remplacer dedans : la lecture, l'archivage et la suppression des retours sont réservés à tes deux adresses vérifiées (createur.sites.support@gmail.com et createur.sites.support@gmail.com, connexion Google ; l'alias createur.sites.support@gmail.com sert seulement à recevoir les mails de retour). Ensuite, connecté au site avec ton compte Google, l'onglet « 📝 Mon bloc-notes » apparaît dans la navigation, seulement pour toi, et lit la collection privée <code>feedback</code> : tu pourras archiver ou supprimer chaque note directement là. Les utilisateurs peuvent seulement créer un retour : ils ne peuvent ni lire, ni modifier, ni supprimer ceux des autres, et les règles <code>users/{uid}</code> ne sont pas affaiblies.</p>
+        <p><strong>Pour que ton Bloc-notes se remplisse tout seul :</strong> console Firebase → projet « portail-me » → Build → Firestore Database → onglet <strong>Règles</strong> : remplace tout le texte par les règles ci-dessous, puis clique <strong>Publier</strong>. Rien à remplacer dedans : la lecture, l'archivage et la suppression des retours sont réservés à ton adresse d'administrateur vérifiée (createur.sites.support@gmail.com, connexion Google ; cette même adresse reçoit aussi les mails de retour). Ensuite, connecté au site avec ce compte Google, l'onglet « 📝 Mon bloc-notes » apparaît dans la navigation, seulement pour toi, et lit la collection privée <code>feedback</code> : tu pourras archiver ou supprimer chaque note directement là. Les utilisateurs peuvent seulement créer un retour : ils ne peuvent ni lire, ni modifier, ni supprimer ceux des autres, et les règles <code>users/{uid}</code> ne sont pas affaiblies.</p>
         <p><strong>Archiver / supprimer :</strong> sur chaque note de ton Bloc-notes, « Archiver » la range (elle reste dans Firestore avec le statut <code>archive</code>, filtrable), « Supprimer » l'efface définitivement. En secours, tu peux aussi tout faire dans Firestore → <strong>Données</strong> → collection <code>feedback</code>.</p>
         <p><strong>Règles Firestore à publier :</strong></p>
         <pre class="firebase-rules" id="firebaseRulesText">rules_version = '2';
@@ -4410,13 +4582,11 @@ service cloud.firestore {
       allow read, delete: if request.auth != null
         &amp;&amp; request.auth.token.email_verified == true
         &amp;&amp; request.auth.token.email in
-          ["createur.sites.support@gmail.com",
-           "createur.sites.support@gmail.com"];
+          ["createur.sites.support@gmail.com"];
       allow update: if request.auth != null
         &amp;&amp; request.auth.token.email_verified == true
         &amp;&amp; request.auth.token.email in
-          ["createur.sites.support@gmail.com",
-           "createur.sites.support@gmail.com"]
+          ["createur.sites.support@gmail.com"]
         &amp;&amp; request.resource.data.diff(resource.data)
           .affectedKeys().hasOnly(["status"])
         &amp;&amp; request.resource.data.status in
@@ -5021,6 +5191,44 @@ function hashPass(pass, salt) {
   }
   return h1.toString(16) + "-" + h2.toString(16);
 }
+/* Nom affiché du Moodle, propre à chaque compte : par défaut,
+   simplement « Moodle » pour tout le monde. Chacun peut mettre
+   celui de son école (ex. « Moodle APRADIS », « Moodle IRTS »)
+   et son adresse dans Paramètres → section 🎓 Moodle ; le nom choisi
+   s'applique à l'accueil, à la page Moodle, au Calendrier, à
+   Mon suivi, aux rappels, à l'assistant et aux tutoriels. */
+function cleanMoodleLabel(v) {
+  var s = String(v || "").replace(/\s+/g, " ").trim().slice(0, 60);
+  return s || "Moodle";
+}
+function moodleLabelFor(acc) {
+  return cleanMoodleLabel(acc && acc.moodle && acc.moodle.label);
+}
+function moodleLabel() {
+  var acc = me;
+  if (!acc && typeof sessionAccount === "function") acc = sessionAccount();
+  return moodleLabelFor(acc);
+}
+function normalizeMoodleUrl(v) {
+  var s = String(v || "").trim().replace(/\s+/g, "");
+  if (!s) return "";
+  if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+  return s.replace(/\/?$/, "/");
+}
+function applyMoodleLabel() {
+  var label = moodleLabel();
+  var lt = $("landingMoodleTitle");
+  if (lt) lt.textContent = "Accéder à " + label;
+  var ht = $("moodleHeroTitle");
+  if (ht) ht.textContent = "🎓 " + label;
+  var ct = $("moodleConnectTitle");
+  if (ct) ct.textContent = "🔗 Connecter " + label;
+  var fl = $("moodleFeedLabel");
+  if (fl) fl.textContent = "Ton lien privé d'export " + label;
+  var head = document.querySelector("#moodleSettingsPanel .settings-head-txt b");
+  if (head) head.textContent = "🎓 " + label;
+  else { var st = $("moodleSettingsTitle"); if (st) st.textContent = "🎓 " + label; }
+}
 function newAccount(name, email, pass) {
   var salt = uid();
   return {
@@ -5032,7 +5240,7 @@ function newAccount(name, email, pass) {
     remindersOn: true, mailConsent: "unknown", gmail: "", gcal: "", shareUrl: "", landingQr: true, aiVoice: true, aiVoiceGender: "femme", aiVoiceRate: 1, lastLogin: Date.now(),
     mailAuto: { enabled: false, authorizedAt: null, lastCheckAt: null, lastError: "", lastSummary: "", processed: {} },
     mailUpdates: [],
-    moodle: { url: "https://moodle.apradis.eu/", feedUrl: "", events: [], lastSyncAt: null, lastError: "", updatedAt: 0 },
+    moodle: { label: "Moodle", url: "", feedUrl: "", events: [], lastSyncAt: null, lastError: "", updatedAt: 0 },
     lastSeenVersion: typeof PORTAL_VERSION === "string" ? PORTAL_VERSION : "",
     updatedAt: Date.now(), fieldUpdatedAt: {}, cloudTombstones: {},
     cloud: { uid: null, lastSyncAt: null, lastRevision: "" },
@@ -5137,6 +5345,15 @@ function buildSiteSource() {
   });
   var lhello = q("#landingHello"); if (lhello) { lhello.textContent = ""; lhello.classList.add("hidden"); }
   var llogin = q("#landingLoginSub"); if (llogin) llogin.textContent = "Carte et suivi de candidatures";
+  var lmt = q("#landingMoodleTitle"); if (lmt) lmt.textContent = "Accéder à Moodle";
+  var mht = q("#moodleHeroTitle"); if (mht) mht.textContent = "🎓 Moodle";
+  var mct = q("#moodleConnectTitle"); if (mct) mct.textContent = "🔗 Connecter Moodle";
+  var mfl = q("#moodleFeedLabel"); if (mfl) mfl.textContent = "Ton lien privé d'export Moodle";
+  var mhead = q("#moodleSettingsPanel .settings-head-txt b");
+  if (mhead) mhead.textContent = "🎓 Moodle";
+  ["#moodleHeroOpenBtn", "#moodleOpenBtn", "#moodleSettingsOpenBtn"].forEach(function (sel) {
+    var el = q(sel); if (el) { el.setAttribute("href", "#"); el.classList.add("hidden"); el.textContent = "Ouvrir Moodle ↗"; }
+  });
   var lgbox = q("#landingGoogleBtnBox"); if (lgbox) { lgbox.innerHTML = ""; lgbox.classList.add("hidden"); }
   var lgbtn = q("#landingGoogleBtn"); if (lgbtn) lgbtn.classList.remove("hidden");
   var lgmsg = q("#landingGoogleMsg"); if (lgmsg) { lgmsg.classList.add("hidden"); lgmsg.textContent = ""; }
@@ -5177,7 +5394,9 @@ function buildSiteSource() {
    "#linkedContent", "#mailSyncContent", "#mailAutoSuivi", "#mailPopup", "#backupsList", "#changelogList", "#termsBody",
    "#accountName", "#accountEmail", "#accountPhone", "#accountSince", "#lastLoginText", "#excelBody", "#rdvEtabResults", "#rdvError",
    "#privacyDates", "#avatarNote", "#reminders", "#patchList", "#gmapsStatus",
-   "#cloudStatus", "#cloudLastSync", "#firebaseDevStatus",
+   "#cloudStatus", "#cloudLastSync", "#firebaseDevStatus", "#landingMoodleSoon",
+   "#moodleStatus", "#moodleCourses", "#moodleHomework", "#moodleDeadlines",
+   "#moodleStats", "#moodleSettingsStatus", "#moodleSettingsError",
    "#devCreateError", "#devLoginError", "#devChangeError"].forEach(function (sel) {
     var el = q(sel); if (el) el.innerHTML = "";
   });
@@ -5344,7 +5563,8 @@ function cloudPayloadFromAccount(acc) {
     mailConsent: acc.mailConsent || "unknown", gmail: acc.gmail || "", gcal: acc.gcal || "",
     shareUrl: acc.shareUrl || "", landingQr: acc.landingQr !== false, aiVoice: acc.aiVoice !== false, aiVoiceGender: acc.aiVoiceGender === "homme" ? "homme" : "femme", aiVoiceRate: (Number(acc.aiVoiceRate) >= 0.7 && Number(acc.aiVoiceRate) <= 1.4) ? Number(acc.aiVoiceRate) : 1,
     mailAuto: acc.mailAuto || {}, mailUpdates: acc.mailUpdates || [],
-    moodle: { url: (acc.moodle && acc.moodle.url) || "https://moodle.apradis.eu/",
+    moodle: { label: moodleLabelFor(acc),
+      url: (acc.moodle && acc.moodle.url) || "",
       events: (acc.moodle && acc.moodle.events) || [],
       lastSyncAt: (acc.moodle && acc.moodle.lastSyncAt) || null,
       updatedAt: (acc.moodle && acc.moodle.updatedAt) || 0 },
@@ -5738,6 +5958,10 @@ function cloudRefreshUi() {
   renderReport();
   renderCalendar();
   renderReminders();
+  applyMoodleLabel();
+  if (typeof renderLandingMoodleSoon === "function") renderLandingMoodleSoon(me);
+  if (!$("moodleScreen").classList.contains("hidden") &&
+      typeof renderMoodlePage === "function") renderMoodlePage();
   if (typeof currentView !== "undefined" && currentView === "parametres" && !cloudIsTyping()) {
     renderSettings();
   } else {
@@ -5767,7 +5991,7 @@ function cloudApplyPayload(payload) {
   });
   if (!me.picture && localPicture) me.picture = localPicture;
   me.ai = Object.assign({}, payload.ai || {}, { key: localAiKey });
-  me.moodle = Object.assign({ url: "https://moodle.apradis.eu/", events: [], lastSyncAt: null },
+  me.moodle = Object.assign({ label: "Moodle", url: "", events: [], lastSyncAt: null },
     payload.moodle || {}, { feedUrl: localMoodleFeed, lastError: localMoodleError });
   me.calDocs = (payload.calDocs || []).map(function (d) {
     var copy = cloudClone(d);
@@ -7715,7 +7939,7 @@ function rememberPlace(place) {
    comptes et les visiteurs, l'onglet n'existe pas à l'écran.
    La vraie protection des données vient des règles Firestore
    (lecture réservée à ses adresses), pas de ce masquage. */
-var BLOC_NOTES_OWNER_EMAILS = ["createur.sites.support@gmail.com", "createur.sites.support@gmail.com"];
+var BLOC_NOTES_OWNER_EMAILS = ["createur.sites.support@gmail.com"];
 function isBlocNotesOwner(acc) {
   var a = acc || (typeof me !== "undefined" ? me : null);
   if (!a || !a.email || !a.googleSub) return false;
@@ -7774,7 +7998,7 @@ document.querySelectorAll("nav.tabs button").forEach(function (b) {
 var VIEW_LABELS = { carte: "la carte interactive", etablissements: "les Établissements",
   hautsdefrance: "les Hauts-de-France en chiffres", suivi: "Mon suivi des candidatures",
   refus: "les Refus de stage", calendrier: "le Calendrier", blocnotes: "Mon bloc-notes", parametres: "les Paramètres",
-  moodle: "la page Moodle APRADIS" };
+  moodle: "la page Moodle" };
 function sessionAccount() {
   if (!store.session) return null;
   return store.accounts.filter(function (a) { return a.id === store.session; })[0] || null;
@@ -7801,6 +8025,7 @@ function renderLanding() {
     hello.classList.add("hidden");
     $("landingLoginSub").textContent = "Carte et suivi de candidatures";
   }
+  applyMoodleLabel();
   renderLandingMoodleSoon(acc);
   if (typeof renderLandingQr === "function") renderLandingQr();
 }
@@ -7831,7 +8056,7 @@ function renderLandingMoodleSoon(acc) {
   if (!acc) {
     html += "<p class='landing-moodle-empty'>Connecte-toi à ton compte pour voir ici tes devoirs Moodle les plus proches.</p>";
   } else if (!events.length) {
-    html += "<p class='landing-moodle-empty'>Relie ton Moodle APRADIS une fois, et tes devoirs à rendre les plus proches s'afficheront ici.</p>";
+    html += "<p class='landing-moodle-empty'>Relie ton " + esc(moodleLabelFor(acc)) + " une fois, et tes devoirs à rendre les plus proches s'afficheront ici.</p>";
   } else if (!upcoming.length) {
     html += "<p class='landing-moodle-empty'>Rien à rendre bientôt 🎉</p>";
   } else {
@@ -7851,7 +8076,7 @@ function renderLandingMoodleSoon(acc) {
     }).join("") + "</ul>";
     if (upcoming.length > 3) {
       html += "<p class='landing-moodle-more'>+ " + (upcoming.length - 3) +
-        " autre(s) échéance(s) dans Moodle ›</p>";
+        " autre(s) échéance(s) dans " + esc(moodleLabelFor(acc)) + " ›</p>";
     }
   }
   box.innerHTML = html;
@@ -7876,7 +8101,9 @@ function showAuth() {
   setAuthTab(false);
   var note = $("authPendingNote");
   if (pendingView) {
-    note.textContent = "Connecte-toi pour ouvrir " + (VIEW_LABELS[pendingView] || "cette page") + " : tu y arriveras directement après la connexion.";
+    note.textContent = "Connecte-toi pour ouvrir " +
+      (pendingView === "moodle" ? "la page " + moodleLabel() : (VIEW_LABELS[pendingView] || "cette page")) +
+      " : tu y arriveras directement après la connexion.";
     note.classList.remove("hidden");
   } else {
     note.textContent = "";
@@ -9239,11 +9466,14 @@ function ensureAccount(acc) {
   if (!acc.mailAuto.processed || typeof acc.mailAuto.processed !== "object") acc.mailAuto.processed = {};
   if (!Array.isArray(acc.mailUpdates)) acc.mailUpdates = [];
   if (!acc.moodle || typeof acc.moodle !== "object") {
-    acc.moodle = { url: "https://moodle.apradis.eu/", feedUrl: "", events: [],
+    acc.moodle = { label: "Moodle", url: "", feedUrl: "", events: [],
       lastSyncAt: null, lastError: "", updatedAt: 0 };
   }
   if (!Array.isArray(acc.moodle.events)) acc.moodle.events = [];
-  if (!acc.moodle.url) acc.moodle.url = "https://moodle.apradis.eu/";
+  /* Nom neutre par défaut pour tout le monde ; l'adresse déjà
+     enregistrée dans le compte est conservée telle quelle. */
+  acc.moodle.label = cleanMoodleLabel(acc.moodle.label);
+  if (acc.moodle.url === undefined || acc.moodle.url === null) acc.moodle.url = "";
   if (!acc.createdAt) acc.createdAt = Date.now();
   if (!acc.lastLogin) acc.lastLogin = acc.createdAt;
   if (!acc.updatedAt) acc.updatedAt = acc.lastLogin || acc.createdAt;
@@ -10243,7 +10473,7 @@ function calMonthHtml() {
     var dots = "";
     if (ev.rdvs.length || ev.apradis.length || ev.relances.length)
       dots += "<i class='cal-dot dot-carte' title='Carte : rendez-vous, relance ou date APRADIS'></i>";
-    if (ev.moodle.length) dots += "<i class='cal-dot dot-moodle' title='Moodle : devoir ou échéance'></i>";
+    if (ev.moodle.length) dots += "<i class='cal-dot dot-moodle' title='" + esc(moodleLabel()) + " : devoir ou échéance'></i>";
     var labels = ev.rdvs.slice(0, 2).map(function (r) {
       return "<span class='cal-chip chip-rdv'>" + esc(String(r.start).replace(":", "h")) + " " + esc(rdvTitleOf(r)) + "</span>";
     }).join("") + ev.moodle.slice(0, 1).map(function (ev2) {
@@ -10268,7 +10498,7 @@ function calMonthHtml() {
   html += "</div>";
   html += "<p class='cal-legend' aria-label='Légende des couleurs du calendrier'>" +
     "<span class='cal-legend-item'><i class='cal-dot dot-carte'></i> Carte : rendez-vous de stage, relances, dates APRADIS</span>" +
-    "<span class='cal-legend-item'><i class='cal-dot dot-moodle'></i> Moodle : devoirs et échéances</span></p>";
+    "<span class='cal-legend-item'><i class='cal-dot dot-moodle'></i> " + esc(moodleLabel()) + " : devoirs et échéances</span></p>";
   /* Pop-up flottante du jour touché, juste en dessous du jour :
      carte en vert, Moodle en bleu (positionnée après affichage). */
   if (calPopupDate && calPopupDate === calSelectedDate) {
@@ -10297,7 +10527,7 @@ function calMonthHtml() {
         "<ul class='cal-popup-carte'>" + carteItems.join("") + "</ul>";
     }
     if (pop.moodle.length) {
-      html += "<h4><i class='cal-dot dot-moodle'></i> Moodle</h4>" +
+      html += "<h4><i class='cal-dot dot-moodle'></i> " + esc(moodleLabel()) + "</h4>" +
         "<ul class='cal-popup-moodle'>" + pop.moodle.map(function (ev) {
           return "<li><b>🎓 " + esc(ev.title) + "</b><span>" +
             esc(moodleWhenText(ev)) + (ev.course ? " · " + esc(ev.course) : "") +
@@ -13323,7 +13553,9 @@ var CHANGELOG = [
       "💬 Nouveau bouton « Suggestions & avis » sur l'accueil, et dans Paramètres, Aide et partage : tu peux donner ton avis avec des étoiles, faire une suggestion d'amélioration (mise en avant, choisie par défaut) ou signaler un bug, directement depuis le portail. Pseudo et contact sont facultatifs, aucune donnée personnelle n'est obligatoire.",
       "🚩 Sur chaque fiche établissement, un nouveau bouton « Signaler » permet de prévenir en cas d'adresse, de téléphone ou d'e-mail faux, de point mal placé ou de doublon : l'établissement, sa ville et son numéro FINESS sont déjà remplis, il ne reste qu'à choisir le problème et écrire un petit message.",
       "🔒 Tous ces retours sont privés : seul le créateur du site les voit, dans son bloc-notes privé en forme de petites notes. Rien n'est affiché publiquement et les autres utilisateurs ne voient jamais les retours des autres. Quand la réception directe est activée côté serveur et que tu es connecté, ton retour part directement dans ce bloc-notes ; sinon, ton application mail s'ouvre avec le message pré-rempli vers l'adresse support du site, createur.sites.support@gmail.com, et tu n'as qu'à appuyer sur Envoyer. Les règles de confidentialité expliquent tout ça.",
-      "🎓 Un onzième tutoriel, « Donner son avis / Faire une suggestion / Signaler », rejoint la section Tutoriels, avec le petit bouton « Tutoriel » à côté du formulaire et dans les Paramètres. Le numéro de version affiché en bas à droite de l'accueil passe à 2.11, et les QR codes pointent automatiquement vers ?v=2.11."
+      "🎓 Un onzième tutoriel, « Donner son avis / Faire une suggestion / Signaler », rejoint la section Tutoriels, avec le petit bouton « Tutoriel » à côté du formulaire et dans les Paramètres. Le numéro de version affiché en bas à droite de l'accueil passe à 2.11, et les QR codes pointent automatiquement vers ?v=2.11.",
+      "🧭 Boutons mieux alignés partout : accueil, carte, établissements, Mon suivi, Calendrier, Moodle, Paramètres, Donner mon avis, fiches, tutoriels et patch notes, sur téléphone et sur PC. Les boutons voisins ont maintenant la même hauteur et sont centrés sur la même ligne, icônes et textes centrés, y compris le bouton « Tutoriel » à côté de la croix dans Donner mon avis. Rien d'autre ne change.",
+      "🎓 Ton Moodle porte le nom de ton école : par défaut, il s'appelle simplement « Moodle » pour tout le monde. Dans Paramètres → section 🎓 Moodle, mets le nom que tu veux (par exemple « Moodle APRADIS » ou « Moodle IRTS ») et l'adresse de ton Moodle : le nom choisi s'affiche sur l'accueil, la page Moodle, le Calendrier, Mon suivi et les tutoriels, et il est enregistré pour ton compte seulement. Aucun mot de passe Moodle n'est demandé ni stocké."
     ] },
   { date: "2026-12-12", title: "Version 2.10 : fond d'écran automne sur tout le site",
     changes: [
@@ -13690,7 +13922,7 @@ function renderTerms() {
     ["1. Objet", "Mon Stage en carte aide les étudiants en formation dans le secteur social et médico-social à chercher un stage dans les Hauts-de-France. Il réunit une carte interactive des établissements sociaux et médico-sociaux de la région (source : Annuaire de l'action sociale et FINESS) et un suivi de candidature personnel."],
     ["2. Fonctionnement au quotidien", "La carte et la liste montrent les mêmes établissements, filtrables par secteur, département, type et statut. Chaque fiche donne les coordonnées, le trajet depuis ton point de départ et tes actions de suivi : appeler, écrire, mettre un statut, un favori, une priorité, une note ou un rendez-vous. Des tutoriels illustrés, intégrés au site et sans aucune donnée personnelle dans leurs illustrations, expliquent les principales fonctionnalités : ils peuvent être rouverts à tout moment depuis l’accueil ou les Paramètres, et un petit bouton « Tutoriel » à côté de chaque fonctionnalité ouvre directement le tutoriel correspondant."],
     ["3. Comptes, connexion Google et cloud", "Mon Stage en carte est multi-utilisateurs : chacun crée son compte, par la connexion Google ou par un compte e-mail. Les données sont toujours sauvegardées dans le navigateur de l'appareil. Si la synchronisation cloud Google Firebase est activée dans cette version, elles sont aussi synchronisées dans l'espace privé du compte pour être retrouvées sur ses différents appareils, avec une fusion qui garde les informations des deux côtés. Chaque compte ne peut accéder qu'à ses propres données. Sans cloud configuré, tout reste uniquement sur l'appareil, avec export puis import du suivi en secours."],
-    ["4. Suivi de candidature et Moodle APRADIS", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Tu peux aussi importer ton tableau de suivi Excel ou CSV : l'analyse se fait sur l'appareil (ou avec ta propre clé d'IA si tu en as renseigné une), un résumé est montré avant application, et l'import peut être annulé. Ces données sont privées : aucun autre compte ne les voit, rien n'est partagé entre comptes, et la copie cloud éventuelle est réservée au compte par les règles de sécurité Firebase. Si tu relies ton Moodle APRADIS, aucun mot de passe Moodle n'est demandé ni stocké : tu colles ton lien personnel d'export iCal ou tu importes ton fichier .ics, le lien privé reste sur ton appareil, et tes cours, devoirs et échéances sont enregistrés dans ton compte seulement. Si tu actives l'analyse automatique de tes mails de stage, Mon Stage en carte lit en lecture seule, après ton autorisation Google explicite, tes mails récents liés aux stages pour mettre à jour ce suivi (statuts, rendez-vous, relances, refus, notes et contacts), avec pop-up, historique et annulation possible ; il n'envoie jamais de mail et l'accès est révocable à tout moment. Sans cette autorisation, aucun mail n'est lu et l'import manuel d'un mail reste possible."],
+    ["4. Suivi de candidature et ton Moodle", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Tu peux aussi importer ton tableau de suivi Excel ou CSV : l'analyse se fait sur l'appareil (ou avec ta propre clé d'IA si tu en as renseigné une), un résumé est montré avant application, et l'import peut être annulé. Ces données sont privées : aucun autre compte ne les voit, rien n'est partagé entre comptes, et la copie cloud éventuelle est réservée au compte par les règles de sécurité Firebase. Si tu relies ton Moodle, aucun mot de passe Moodle n'est demandé ni stocké : le nom affiché (par défaut « Moodle ») et l'adresse de ton école se modifient dans Paramètres → section 🎓 Moodle et sont enregistrés dans ton compte seulement, tu colles ton lien personnel d'export iCal ou tu importes ton fichier .ics, le lien privé reste sur ton appareil, et tes cours, devoirs et échéances sont enregistrés dans ton compte seulement. Si tu actives l'analyse automatique de tes mails de stage, Mon Stage en carte lit en lecture seule, après ton autorisation Google explicite, tes mails récents liés aux stages pour mettre à jour ce suivi (statuts, rendez-vous, relances, refus, notes et contacts), avec pop-up, historique et annulation possible ; il n'envoie jamais de mail et l'accès est révocable à tout moment. Sans cette autorisation, aucun mail n'est lu et l'import manuel d'un mail reste possible."],
     ["5. Assistant IA et mails générés par IA", "Mon Stage en carte intègre un assistant IA, gratuit par défaut et sans clé, qui peut agir dans le site (recherche, filtres, fiches, statuts et rendez-vous après ta confirmation, brouillons, résumé du suivi, vérification des doublons de points et suppression des fiches personnelles en double après ta confirmation) sur ton appareil, et répondre à des questions générales via l'IA gratuite en ligne sans clé ou via ta propre clé d'IA externe si tu en enregistres une. Mon Stage en carte peut aussi générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé personnelle optionnelle). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie. De même, l'analyse automatique des mails peut se tromper d'établissement ou de statut : vérifie les mises à jour dans Mon suivi, où chacune peut être annulée."],
     ["6. Rappels automatiques", "En mode automatique, Mon Stage en carte affiche des rappels quand une candidature reste sans réponse depuis quatorze jours. Ces rappels sont des aides-mémoire : ils ne contactent jamais un établissement à ta place."],
     ["7. Invitation et QR code", "Tu peux inviter un ami avec un lien ou un QR code qui ouvrent directement Mon Stage en carte, sur sa page de connexion. Le QR code de partage peut aussi s'afficher en miniature sur la page d'accueil du site, et s'agrandir au survol ou au toucher avec l'adresse en dessous ; tu peux activer ou désactiver cet affichage dans Paramètres, Aide et partage, et ton choix est gardé dans ton compte. Tu peux modifier toi-même le lien contenu dans le QR code dans la fenêtre Partager ; il est alors gardé dans ton compte, et tu peux revenir à l'adresse du site à tout moment. L'ami crée son propre compte : tes données et les siennes restent totalement séparées."],
@@ -13761,10 +13993,10 @@ function renderReminders() {
   if (!due.length && !moodleDue.length) { box.innerHTML = ""; box.classList.add("hidden"); return; }
   box.className = "reminders pos-" + (me.reminderPos || "bas-droite");
   box.innerHTML = moodleDue.map(function (ev) {
-    return "<div class='reminder' role='alert'><b>🎓 Devoir Moodle bientôt</b>" +
+    return "<div class='reminder' role='alert'><b>🎓 Devoir " + esc(moodleLabel()) + " bientôt</b>" +
       "<p>« " + esc(ev.title) + " » — " + esc(moodleWhenText(ev)) + " (" + esc(moodleDueLabel(ev)) + ").</p>" +
       "<div class='row-btns'>" +
-      (ev.url ? "<a class='btn main' href='" + esc(ev.url) + "' target='_blank' rel='noopener'>Ouvrir dans Moodle ↗</a>" : "") +
+      (ev.url ? "<a class='btn main' href='" + esc(ev.url) + "' target='_blank' rel='noopener'>Ouvrir dans " + esc(moodleLabel()) + " ↗</a>" : "") +
       "<button type='button' class='btn' data-reminder-moodle-hide='" + esc(ev.id) + "' aria-label='Masquer ce rappel'>✕</button>" +
       "</div></div>";
   }).join("") + due.map(function (r) {
@@ -14187,7 +14419,7 @@ applyDevVisibility();
 
 
 /* ============================================================
-   MOODLE APRADIS — devoirs et échéances dans le portail
+   MOODLE (nom et adresse modifiables par compte) — devoirs
    ------------------------------------------------------------
    Aucun mot de passe Moodle n'est demandé ni stocké, et aucune
    fausse connexion n'est simulée : l'utilisateur colle le lien
@@ -14201,11 +14433,13 @@ applyDevVisibility();
    synchronisés dans le cloud comme le reste du suivi.
    ============================================================ */
 function moodleState() {
-  if (!me) return { url: "https://moodle.apradis.eu/", feedUrl: "", events: [], lastSyncAt: null, lastError: "" };
+  if (!me) return { label: "Moodle", url: "", feedUrl: "", events: [], lastSyncAt: null, lastError: "" };
   if (!me.moodle || typeof me.moodle !== "object") {
-    me.moodle = { url: "https://moodle.apradis.eu/", feedUrl: "", events: [], lastSyncAt: null, lastError: "", updatedAt: 0 };
+    me.moodle = { label: "Moodle", url: "", feedUrl: "", events: [], lastSyncAt: null, lastError: "", updatedAt: 0 };
   }
   if (!Array.isArray(me.moodle.events)) me.moodle.events = [];
+  me.moodle.label = cleanMoodleLabel(me.moodle.label);
+  if (me.moodle.url === undefined || me.moodle.url === null) me.moodle.url = "";
   return me.moodle;
 }
 function moodleBaseUrl() {
@@ -14216,7 +14450,7 @@ function moodleBaseUrl() {
     if (i > 0) return m.feedUrl.slice(0, i) + "/";
     try { return new URL(m.feedUrl).origin + "/"; } catch (e) { return ""; }
   }
-  return "https://moodle.apradis.eu/";
+  return "";
 }
 function moodleEvents() {
   /* Sans doublon, quoi qu'il arrive : même identifiant, ou même
@@ -14271,14 +14505,15 @@ function moodleEventHtml(ev) {
        .moodle-entry) : jamais « …renduVendredi… » collés. */
     "<b>🎓 " + esc(String(ev.title).trim()) + "</b> " +
     "<span class='rdv-meta'>" + esc(moodleWhenText(ev)) + " · <strong>" + esc(moodleDueLabel(ev)) + "</strong></span> " +
-    "<span class='cal-src-tag'>Moodle</span>";
+    "<span class='cal-src-tag'>" + esc(moodleLabel()) + "</span>";
   if (ev.course) html += " <span class='rdv-meta'>📚 " + esc(ev.course) + "</span>";
   if (ev.location) html += " <span class='rdv-meta'>📍 " + esc(ev.location) + "</span>";
   html += "</div>";
-  var direct = ev.url || (moodleBaseUrl() + "calendar/view.php?view=day&time=" +
-    Math.floor(new Date(ev.date + "T12:00:00").getTime() / 1000));
-  html += "<a class='btn' href='" + esc(direct) + "' target='_blank' rel='noopener'>" +
-    (ev.url ? "Ouvrir le devoir ↗" : "Voir dans Moodle ↗") + "</a>";
+  var base = moodleBaseUrl();
+  var direct = ev.url || (base ? base + "calendar/view.php?view=day&time=" +
+    Math.floor(new Date(ev.date + "T12:00:00").getTime() / 1000) : "");
+  if (direct) html += "<a class='btn' href='" + esc(direct) + "' target='_blank' rel='noopener'>" +
+    (ev.url ? "Ouvrir le devoir ↗" : "Voir dans " + esc(moodleLabel()) + " ↗") + "</a>";
   return html + "</div>";
 }
 function moodlePanelHtml(context) {
@@ -14286,16 +14521,16 @@ function moodlePanelHtml(context) {
   var m = moodleState();
   var base = moodleBaseUrl();
   var upcoming = moodleUpcoming(21);
-  var html = "<div class='rdv-panel-head'><h3 class='font-display'>🎓 Moodle APRADIS" +
+  var html = "<div class='rdv-panel-head'><h3 class='font-display'>🎓 " + esc(moodleLabel()) +
     (upcoming.length ? " (" + upcoming.length + " à venir)" : "") + "</h3>" +
     "<div class='row-btns' style='margin-top:0'>" +
-    (base ? "<a class='btn' href='" + esc(base) + "' target='_blank' rel='noopener'>Ouvrir Moodle ↗</a>" : "") +
+    (base ? "<a class='btn' href='" + esc(base) + "' target='_blank' rel='noopener'>Ouvrir " + esc(moodleLabel()) + " ↗</a>" : "") +
     (m.feedUrl ? "<button type='button' class='btn' data-moodle-sync>↻ Synchroniser</button>" : "") +
     "<button type='button' class='btn' data-moodle-config>" +
-    (!m.feedUrl && !m.events.length ? "🔗 Connecter Moodle" : "⚙ Configurer") + "</button>" +
+    (!m.feedUrl && !m.events.length ? "🔗 Connecter " + esc(moodleLabel()) : "⚙ Configurer") + "</button>" +
     "</div></div>";
   if (!m.feedUrl && !m.events.length) {
-    html += "<p>Pas encore relié. Colle ton lien Moodle une fois, et tes devoirs arrivent ici.</p>";
+    html += "<p>Pas encore relié. Colle ton lien " + esc(moodleLabel()) + " une fois, et tes devoirs arrivent ici. Nom et adresse de ton école : Paramètres → section 🎓 Moodle.</p>";
   } else if (!upcoming.length) {
     html += "<p>Rien à rendre dans les 21 prochains jours 🎉</p>";
   } else {
@@ -14330,7 +14565,7 @@ function updateMoodleBadge() {
     btn.appendChild(badge);
   }
   badge.textContent = String(n);
-  badge.title = n + " devoir(s) Moodle à rendre dans les 7 prochains jours";
+  badge.title = n + " devoir(s) " + moodleLabel() + " à rendre dans les 7 prochains jours";
   badge.setAttribute("aria-label", badge.title);
 }
 function bindMoodleButtons(container) {
@@ -14429,7 +14664,7 @@ function moodleApplyIcs(text, sourceLabel) {
   renderReminders();
   updateMoodleBadge();
   if (typeof renderLandingMoodleSoon === "function") renderLandingMoodleSoon(me);
-  toast("Moodle synchronisé 🎓 " + events.length + " événement(s).");
+  toast(moodleLabel() + " synchronisé 🎓 " + events.length + " événement(s).");
   return events;
 }
 var moodleSyncing = false;
@@ -14446,7 +14681,7 @@ function moodleSync(opts) {
   var m = moodleState();
   if (!m.feedUrl) {
     if (!opts.auto) {
-      toast("Colle d'abord ton lien Moodle.");
+      toast("Colle d'abord ton lien " + moodleLabel() + ".");
       openMoodlePage();
     }
     return Promise.resolve(false);
@@ -14460,7 +14695,7 @@ function moodleSync(opts) {
   return fetch(m.feedUrl, { signal: ctrl ? ctrl.signal : undefined })
     .then(function (r) {
       if (timer) clearTimeout(timer);
-      if (!r.ok) throw new Error("Moodle a répondu « erreur " + r.status + " »");
+      if (!r.ok) throw new Error(moodleLabel() + " a répondu « erreur " + r.status + " »");
       return r.text();
     })
     .then(function (text) {
@@ -14475,7 +14710,7 @@ function moodleSync(opts) {
       moodleSyncing = false; moodleSyncBusy(false);
       if (timer) clearTimeout(timer);
       var m2 = moodleState();
-      m2.lastError = "Moodle bloque la lecture directe. Importe le fichier .ics ci-dessous.";
+      m2.lastError = moodleLabel() + " bloque la lecture directe. Importe le fichier .ics ci-dessous.";
       m2.updatedAt = Date.now();
       persist();
       renderMoodleSettings();
@@ -14519,10 +14754,11 @@ function moodleScrollToConnect(focusFeed) {
   if (focusFeed) setTimeout(function () { var f = $("moodleFeedUrl"); if (f) f.focus(); }, 450);
 }
 function moodlePath(path) {
-  var base = moodleBaseUrl() || "https://moodle.apradis.eu/";
-  return base.replace(/\/?$/, "/") + path;
+  var base = moodleBaseUrl();
+  return base ? base.replace(/\/?$/, "/") + path : "";
 }
 function moodleShortcutsHtml() {
+  if (!moodleBaseUrl()) return "";
   return "<div class='row-btns'>" +
     "<a class='btn' href='" + esc(moodlePath("my/courses.php")) + "' target='_blank' rel='noopener'>📚 Mes cours ↗</a>" +
     "<a class='btn' href='" + esc(moodlePath("my/")) + "' target='_blank' rel='noopener'>Tableau de bord ↗</a>" +
@@ -14557,15 +14793,16 @@ function renderMoodlePage() {
   var coursesBox = $("moodleCourses"), deadlinesBox = $("moodleDeadlines");
   var panel = $("moodlePanel"), heroSync = $("moodleHeroSyncBtn");
   var heroOpen = $("moodleHeroOpenBtn");
+  applyMoodleLabel();
   if (!me) {
-    if (heroOpen) heroOpen.href = "https://moodle.apradis.eu/";
+    if (heroOpen) { heroOpen.href = "#"; heroOpen.classList.add("hidden"); }
     if (heroSync) {
       heroSync.classList.remove("hidden");
-      heroSync.textContent = "🔗 Connecter Moodle";
+      heroSync.textContent = "🔗 Connecter " + moodleLabel();
     }
     if (stats) stats.innerHTML = "";
     if (panel) panel.classList.add("hidden");
-    if (hw) hw.innerHTML = "<p>Connecte-toi au portail pour relier ton Moodle.</p>" +
+    if (hw) hw.innerHTML = "<p>Connecte-toi au portail pour relier ton " + esc(moodleLabel()) + " et mettre le nom et l'adresse de ton école dans les Paramètres.</p>" +
       "<div class='row-btns'><button type='button' class='btn btn-primary' id='moodleGuestLogin'>Se connecter</button></div>";
     moodleFolderCounts("—", "—", "—", "À relier");
     if (coursesBox) coursesBox.innerHTML = "<p>Connecte-toi au portail pour voir tes cours ici.</p>" +
@@ -14589,10 +14826,15 @@ function renderMoodlePage() {
   var urgent = upcoming.filter(function (ev) {
     return new Date(ev.date + "T" + (ev.start || "23:59") + ":00").getTime() - Date.now() < 48 * 3600 * 1000;
   });
-  if (heroOpen) heroOpen.href = moodleBaseUrl() || "https://moodle.apradis.eu/";
+  if (heroOpen) {
+    var heroBase = moodleBaseUrl();
+    heroOpen.href = heroBase || "#";
+    heroOpen.classList.toggle("hidden", !heroBase);
+    heroOpen.textContent = "Ouvrir " + moodleLabel() + " ↗";
+  }
   if (heroSync && !moodleSyncing) {
     heroSync.classList.remove("hidden");
-    heroSync.textContent = m.feedUrl ? "↻ Synchroniser" : "🔗 Connecter Moodle";
+    heroSync.textContent = m.feedUrl ? "↻ Synchroniser" : "🔗 Connecter " + moodleLabel();
   }
   var groups = moodleCourseGroups();
   var week = moodleUpcoming(7);
@@ -14606,11 +14848,11 @@ function renderMoodlePage() {
     "<div class='counter'><b>" + upcoming.length + "</b><span>Devoirs dans 30 jours</span><div class='bar' style='background:#0284c7'></div></div>" +
     "<div class='counter'><b style='color:#dc2626'>" + urgent.length + "</b><span>À rendre sous 48 h</span><div class='bar' style='background:#dc2626'></div></div>" +
     "<div class='counter'><b>" + (m.events.length ? "✓" : "—") + "</b><span>" +
-    (m.events.length ? "Moodle relié" : "Moodle pas encore relié") + "</span><div class='bar' style='background:#16a34a'></div></div>";
+    (m.events.length ? esc(moodleLabel()) + " relié" : esc(moodleLabel()) + " pas encore relié") + "</span><div class='bar' style='background:#16a34a'></div></div>";
   if (coursesBox) {
     if (!groups.length) {
       coursesBox.innerHTML = "<p>Pas encore relié.</p>" +
-        "<div class='row-btns'><button type='button' class='btn btn-primary' data-moodle-connect>🔗 Connecter Moodle</button></div>" +
+        "<div class='row-btns'><button type='button' class='btn btn-primary' data-moodle-connect>🔗 Connecter " + esc(moodleLabel()) + "</button></div>" +
         moodleShortcutsHtml();
       coursesBox.querySelectorAll("[data-moodle-connect]").forEach(function (b) {
         b.addEventListener("click", function () { moodleScrollToConnect(true); });
@@ -14630,7 +14872,7 @@ function renderMoodlePage() {
   if (deadlinesBox) {
     if (!m.feedUrl && !m.events.length) {
       deadlinesBox.innerHTML = "<p>Pas encore relié.</p>" +
-        "<div class='row-btns'><button type='button' class='btn btn-primary' data-moodle-connect>🔗 Connecter Moodle</button></div>";
+        "<div class='row-btns'><button type='button' class='btn btn-primary' data-moodle-connect>🔗 Connecter " + esc(moodleLabel()) + "</button></div>";
       deadlinesBox.querySelectorAll("[data-moodle-connect]").forEach(function (b) {
         b.addEventListener("click", function () { moodleScrollToConnect(true); });
       });
@@ -14644,7 +14886,7 @@ function renderMoodlePage() {
   if (hw) {
     if (!m.feedUrl && !m.events.length) {
       hw.innerHTML = "<p>Pas encore relié.</p>" +
-        "<div class='row-btns'><button type='button' class='btn btn-primary' data-moodle-connect>🔗 Connecter Moodle</button></div>";
+        "<div class='row-btns'><button type='button' class='btn btn-primary' data-moodle-connect>🔗 Connecter " + esc(moodleLabel()) + "</button></div>";
       hw.querySelectorAll("[data-moodle-connect]").forEach(function (b) {
         b.addEventListener("click", function () { moodleScrollToConnect(true); });
       });
@@ -14660,10 +14902,23 @@ function renderMoodlePage() {
 }
 function renderMoodleSettings() {
   var status = $("moodleStatus");
+  applyMoodleLabel();
   if (!status || !me) return;
   var m = moodleState();
   var upcoming = moodleUpcoming(21);
-  $("moodleUrl").value = m.url || "https://moodle.apradis.eu/";
+  $("moodleUrl").value = m.url || "";
+  var labelInput = $("moodleLabelInput"), addressInput = $("moodleAddressInput");
+  if (labelInput && document.activeElement !== labelInput) labelInput.value = moodleLabel();
+  if (addressInput && document.activeElement !== addressInput) addressInput.value = m.url || "";
+  var settingsOpen = $("moodleSettingsOpenBtn");
+  if (settingsOpen) {
+    settingsOpen.href = m.url || "#";
+    settingsOpen.classList.toggle("hidden", !m.url);
+    settingsOpen.textContent = "Ouvrir " + moodleLabel() + " ↗";
+  }
+  var settingsStatus = $("moodleSettingsStatus");
+  if (settingsStatus) settingsStatus.textContent = "Actuellement : « " + moodleLabel() + " »" +
+    (m.url ? " · " + m.url : " · aucune adresse renseignée pour le moment.");
   $("moodleFeedUrl").value = "";
   $("moodleFeedUrl").placeholder = m.feedUrl
     ? "Lien enregistré — colle-en un nouveau pour changer"
@@ -14671,11 +14926,12 @@ function renderMoodleSettings() {
   var base = moodleBaseUrl();
   var openBtn = $("moodleOpenBtn");
   if (base) { openBtn.href = base; openBtn.classList.remove("hidden"); }
-  else openBtn.classList.add("hidden");
+  else { openBtn.href = "#"; openBtn.classList.add("hidden"); }
+  openBtn.textContent = "Ouvrir " + moodleLabel() + " ↗";
   $("moodleRemoveBtn").classList.toggle("hidden", !m.feedUrl && !m.events.length && !m.url);
   status.innerHTML =
     (m.events.length
-      ? "<p><strong>Moodle relié ✓</strong> · " + upcoming.length + " échéance(s) à venir</p>"
+      ? "<p><strong>" + esc(moodleLabel()) + " relié ✓</strong> · " + upcoming.length + " échéance(s) à venir</p>"
       : "<p><strong>Pas encore relié.</strong> Colle ton lien ci-dessous.</p>") +
     (m.lastError ? "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(m.lastError) + "</p>" +
       "<div class='row-btns'><label class='btn btn-primary' for='moodleIcsFile' style='cursor:pointer'>⬆ Importer le fichier .ics</label></div>" : "");
@@ -14696,6 +14952,64 @@ function renderMoodleSettings() {
     /* Calendrier du portail, avec les échéances synchronisées :
        on ne renvoie pas vers Moodle. */
     goToPage("calendrier");
+  });
+  var goSettings = $("moodleGoSettingsBtn");
+  if (goSettings) goSettings.addEventListener("click", function () {
+    if (!me) { pendingView = "parametres"; showAuth(); return; }
+    goToPage("parametres");
+    if (typeof openSettingsPanel === "function") openSettingsPanel("moodleSettingsPanel");
+  });
+  var settingsForm = $("moodleSettingsForm");
+  if (settingsForm) settingsForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!me) return;
+    var err = $("moodleSettingsError");
+    function fail(msg) { err.textContent = msg; err.classList.remove("hidden"); }
+    err.classList.add("hidden");
+    var label = cleanMoodleLabel($("moodleLabelInput").value);
+    var address = normalizeMoodleUrl($("moodleAddressInput").value);
+    if (address) {
+      var parsed = null;
+      try { parsed = new URL(address); } catch (e) { parsed = null; }
+      if (!parsed || !/^https?:$/.test(parsed.protocol) || !parsed.hostname ||
+          (parsed.hostname.indexOf(".") === -1 && parsed.hostname !== "localhost")) {
+        fail("Adresse illisible : mets l'adresse complète de ton Moodle, par exemple https://moodle.ton-ecole.fr/");
+        return;
+      }
+      address = parsed.href.replace(/\/?$/, "/");
+    }
+    var m = moodleState();
+    m.label = label;
+    m.url = address;
+    m.updatedAt = Date.now();
+    persist();
+    $("moodleLabelInput").value = label;
+    $("moodleAddressInput").value = address;
+    applyMoodleLabel();
+    renderMoodleSettings();
+    renderLandingMoodleSoon(me);
+    renderSuivi();
+    renderCalendar();
+    renderReminders();
+    if (!$("moodleScreen").classList.contains("hidden")) renderMoodlePage();
+    toast("« " + label + " » enregistré pour ton compte ✓");
+  });
+  var settingsReset = $("moodleSettingsResetBtn");
+  if (settingsReset) settingsReset.addEventListener("click", function () {
+    if (!me) return;
+    var m = moodleState();
+    m.label = "Moodle";
+    m.updatedAt = Date.now();
+    persist();
+    var input = $("moodleLabelInput");
+    if (input) input.value = "Moodle";
+    applyMoodleLabel();
+    renderMoodleSettings();
+    renderLandingMoodleSoon(me);
+    renderSuivi();
+    renderCalendar();
+    if (!$("moodleScreen").classList.contains("hidden")) renderMoodlePage();
+    toast("Nom remis à « Moodle » (adresse conservée).");
   });
   var form = $("moodleForm");
   if (!form) return;
@@ -14723,7 +15037,7 @@ function renderMoodleSettings() {
     renderMoodleSettings();
     renderSuivi();
     if (m.feedUrl) moodleSync();
-    else toast("Colle aussi ton lien Moodle.");
+    else toast("Colle aussi ton lien " + moodleLabel() + ".");
   });
   $("moodleSyncBtn").addEventListener("click", function () { moodleSync(); });
   var heroSync = $("moodleHeroSyncBtn");
@@ -14761,11 +15075,17 @@ function renderMoodleSettings() {
     }
   });
   $("moodleRemoveBtn").addEventListener("click", function () {
-    confirmAction("Retirer Moodle ?", "Ton lien et tes devoirs récupérés seront effacés ici.", "Retirer", function () {
-        me.moodle = { url: "https://moodle.apradis.eu/", feedUrl: "", events: [], lastSyncAt: null, lastError: "", updatedAt: Date.now() };
+    confirmAction("Retirer " + moodleLabel() + " ?",
+      "Ton lien privé et tes devoirs récupérés seront effacés ici. Le nom et l'adresse de ton école, dans les Paramètres, sont conservés.",
+      "Retirer", function () {
+        var cur = moodleState();
+        me.moodle = { label: cleanMoodleLabel(cur.label), url: cur.url || "", feedUrl: "",
+          events: [], lastSyncAt: null, lastError: "", updatedAt: Date.now() };
         persist();
         renderMoodleSettings(); renderSuivi(); renderCalendar(); renderReminders();
-        toast("Moodle retiré.");
+        renderLandingMoodleSoon(me);
+        if (!$("moodleScreen").classList.contains("hidden")) renderMoodlePage();
+        toast(moodleLabel() + " retiré.");
       });
   });
 })();
@@ -14799,6 +15119,7 @@ var SETTINGS_SUBTITLES = {
   privacyPanel: "Tes données restent privées. Tes droits, en clair.",
   depPanel: "Domicile, école… pour les distances et les trajets.",
   calPanel: "Tes dates de stage, reprises dans tes mails.",
+  moodleSettingsPanel: "Nom et adresse de ton école, pour ton compte.",
   modePanel: "Rappels automatiques ou gestion manuelle.",
   aiPanel: "Assistant, mails et avatars. Gratuit sans clé.",
   linkedPanel: "Gmail et calendrier, en un toucher.",
@@ -15315,7 +15636,7 @@ function asstSummary() {
   }
   var moodleSoon = moodleUpcoming(14);
   if (moodleSoon.length) {
-    lines.push("\n🎓 **Échéances Moodle (14 jours)** : " + moodleSoon.slice(0, 3).map(function (ev) {
+    lines.push("\n🎓 **Échéances " + moodleLabel() + " (14 jours)** : " + moodleSoon.slice(0, 3).map(function (ev) {
       return ev.title + " (" + moodleDueLabel(ev) + ")";
     }).join(", ") + ".");
   }
@@ -15820,7 +16141,7 @@ function asstDuplicates() {
   });
 }
 var ASST_FEATURES = [
-  [/moodle|devoir|echeance/, "🎓 **Moodle APRADIS** : page d'accueil → « Accéder à Moodle ». Ouvre ton Moodle (https://moodle.apradis.eu/), connecte-toi là-bas, puis Calendrier → Exporter le calendrier → Obtenir l'URL du calendrier, et colle ce lien privé dans le portail. Tes devoirs et dates limites apparaissent dans Mon suivi, le Calendrier et en rappels. Aucun mot de passe n'est demandé ni stocké ici.", "moodle"],
+  [/moodle|devoir|echeance/, "", "moodle"],
   [/doublon|en double/, "🧹 **Les doublons** : demande-moi « Cherche les doublons » et je regarde tous les points de ta carte, sur ton appareil. Les services différents à la même adresse forment un seul point avec le nombre, chacun garde sa fiche. Si une fiche que tu as ajoutée fait double emploi avec une fiche existante, je te la montre et je la supprime seulement après ta confirmation, en fusionnant ton suivi et tes rendez-vous sur la fiche gardée, avec annulation possible.", "carte"],
   [/carte|point|satellite|plan|3d|batiment|relief/, "🗺 **La carte** : tous les établissements des Hauts-de-France, en Plan ou Satellite, et en vraie 3D avec bâtiments en relief et terrain (bouton 2D/3D sur la carte, chargé seulement au clic pour rester fluide). Points violets = handicap, rouges = protection de l'enfance, gris = autres, noirs = tes lieux de départ. Touche un point pour ouvrir sa fiche.", "carte"],
   [/filtre|secteur|departement|type/, "⚙ **Les filtres** : bouton « Filtres » au-dessus de la carte ou de la liste — secteur, département, type, tes statuts, favoris. Ou demande-moi : « Cherche les IME à Amiens ».", "etablissements"],
@@ -15842,7 +16163,13 @@ function asstHelp(text) {
   for (var i = 0; i < ASST_FEATURES.length; i++) {
     if (ASST_FEATURES[i][0].test(t) && !/que peux|que sais|fonctionnalites|aide moi|a quoi/.test(t)) {
       var f = ASST_FEATURES[i];
-      asstBot(f[1], [{ label: "Y aller", primary: true, fn: function () { asstClose(); if (f[2] === "moodle") openMoodlePage(); else switchView(f[2]); } }]);
+      var txt = f[2] === "moodle"
+        ? "🎓 **" + moodleLabel() + "** : page d'accueil → « Accéder à " + moodleLabel() + " ». " +
+          (moodleBaseUrl() ? "Ouvre ton Moodle (" + moodleBaseUrl() + "), connecte-toi là-bas, puis " :
+            "Mets d'abord le nom et l'adresse de ton école dans Paramètres → section 🎓 Moodle (par défaut, simplement « Moodle »), puis ouvre ton Moodle, connecte-toi là-bas, et ") +
+          "Calendrier → Exporter le calendrier → Obtenir l'URL du calendrier, et colle ce lien privé dans le portail. Tes devoirs et dates limites apparaissent dans Mon suivi, le Calendrier et en rappels. Aucun mot de passe n'est demandé ni stocké ici."
+        : f[1];
+      asstBot(txt, [{ label: "Y aller", primary: true, fn: function () { asstClose(); if (f[2] === "moodle") openMoodlePage(); else switchView(f[2]); } }]);
       return;
     }
   }
@@ -16005,26 +16332,33 @@ function asstHandle(text) {
   if (/moodle|devoir|echeance/.test(t) && !/comment|configurer|relier|connecter|lier/.test(t)) {
     var mUp = moodleUpcoming(21);
     if (!moodleState().events.length) {
-      asstBot("Ton Moodle n'est pas encore relié. Va sur la page Moodle (accueil → « Accéder à Moodle ») : " +
+      var asstMoodleBtns = [{ label: "🎓 Accéder à " + moodleLabel(), primary: true, fn: function () {
+            asstClose(); openMoodlePage();
+          } }];
+      if (moodleBaseUrl()) asstMoodleBtns.push({ label: "Ouvrir " + moodleLabel() + " ↗", fn: function () {
+            window.open(moodleBaseUrl(), "_blank", "noopener");
+          } });
+      else asstMoodleBtns.push({ label: "✏️ Nom et adresse (Paramètres)", fn: function () {
+            asstClose(); switchView("parametres");
+            if (typeof openSettingsPanel === "function") openSettingsPanel("moodleSettingsPanel");
+          } });
+      asstBot("Ton " + moodleLabel() + " n'est pas encore relié. Va sur la page " + moodleLabel() +
+        " (accueil → « Accéder à " + moodleLabel() + " ») : " +
+        (moodleBaseUrl() ? "" : "mets d'abord le nom et l'adresse de ton école dans Paramètres → section 🎓 Moodle, puis ") +
         "ouvre ton Moodle, connecte-toi là-bas, puis Calendrier → Exporter le calendrier → " +
         "Obtenir l'URL du calendrier, et colle ce lien privé. Aucun mot de passe ici.",
-        [{ label: "🎓 Accéder à Moodle", primary: true, fn: function () {
-            asstClose(); openMoodlePage();
-          } },
-         { label: "Ouvrir Moodle ↗", fn: function () {
-            window.open(moodleBaseUrl() || "https://moodle.apradis.eu/", "_blank", "noopener");
-          } }]);
+        asstMoodleBtns);
     } else if (!mUp.length) {
-      asstBot("Aucune échéance Moodle dans les 21 prochains jours 🎉 Pense à resynchroniser après un nouveau devoir.",
-        [{ label: "↻ Synchroniser Moodle", primary: true, fn: function () { moodleSync(); } }]);
+      asstBot("Aucune échéance " + moodleLabel() + " dans les 21 prochains jours 🎉 Pense à resynchroniser après un nouveau devoir.",
+        [{ label: "↻ Synchroniser " + moodleLabel(), primary: true, fn: function () { moodleSync(); } }]);
     } else {
-      asstBot("🎓 **Tes prochaines échéances Moodle** :\n" + mUp.slice(0, 6).map(function (ev) {
+      var asstDueBtns = [{ label: "Voir le Calendrier", primary: true, fn: function () { asstClose(); switchView("calendrier"); } }];
+      if (moodleBaseUrl()) asstDueBtns.push({ label: "Ouvrir " + moodleLabel() + " ↗", fn: function () {
+           window.open(moodleBaseUrl(), "_blank", "noopener");
+         } });
+      asstBot("🎓 **Tes prochaines échéances " + moodleLabel() + "** :\n" + mUp.slice(0, 6).map(function (ev) {
         return "- " + ev.title + " — " + moodleWhenText(ev) + " (" + moodleDueLabel(ev) + ")";
-      }).join("\n"),
-      [{ label: "Voir le Calendrier", primary: true, fn: function () { asstClose(); switchView("calendrier"); } },
-       { label: "Ouvrir Moodle ↗", fn: function () {
-           window.open(moodleBaseUrl() || "https://moodle.apradis.eu/", "_blank", "noopener");
-         } }]);
+      }).join("\n"), asstDueBtns);
     }
     return;
   }
@@ -16350,7 +16684,7 @@ applyHashRoute();
    lecture tentée dans la même collection, exemples étiquetés
    « Exemple » tant que la lecture directe n'est pas activée. */
 (function () {
-  var FEEDBACK_EMAIL = "createur.sites.support@gmail.com"; /* alias Gmail : arrive dans la boîte du créateur du site, triable par objet */
+  var FEEDBACK_EMAIL = "createur.sites.support@gmail.com"; /* adresse support du créateur du site, triable par objet */
   var COOLDOWN_MS = 30000;
   var COOLDOWN_KEY = "portail-me-feedback-last-at";
   var modal = document.getElementById("feedbackModal");
@@ -17143,12 +17477,12 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
 
   /* [titre, couleur, [[titre d’étape, texte, image, étiquette], …]] */
   var TUTORIALS = [
-    ["Moodle : télécharger et importer le fichier .ics", "#0e7a78", [
-      ["Ouvre le vrai Moodle", "Ouvre le vrai Moodle APRADIS et connecte-toi avec tes identifiants APRADIS, uniquement sur Moodle.", "moodle", "Moodle"],
-      ["Va dans le calendrier", "Dans Moodle, va dans Calendrier, puis « Exporter le calendrier ».", "calendar", "Exporter"],
+    ["{{MOODLE}} : télécharger et importer le fichier .ics", "#0e7a78", [
+      ["Ouvre le vrai {{MOODLE}}", "Ouvre {{MOODLE}} à l’adresse de ton école et connecte-toi avec tes identifiants, uniquement là-bas. Le nom affiché et l’adresse se changent dans Paramètres → section 🎓 Moodle : par défaut, simplement « Moodle », ou par exemple « Moodle APRADIS », « Moodle IRTS »…", "moodle", "Moodle"],
+      ["Va dans le calendrier", "Dans {{MOODLE}}, va dans Calendrier, puis « Exporter le calendrier ».", "calendar", "Exporter"],
       ["Choisis la période", "Choisis « Tous les événements » et les 60 prochains jours.", "options", "60 jours"],
-      ["Télécharge le fichier .ics", "Télécharge le fichier .ics, ou copie l’URL du calendrier proposée par Moodle.", "download", ".ics"],
-      ["Importe-le ici", "Reviens ici, dans Accéder à Moodle, puis Connecter, et importe le fichier ou colle le lien. Tes devoirs et échéances arrivent dans le site. Aucun mot de passe Moodle n’est demandé ni gardé.", "import", "Connecter"]
+      ["Télécharge le fichier .ics", "Télécharge le fichier .ics, ou copie l’URL du calendrier proposée par {{MOODLE}}.", "download", ".ics"],
+      ["Importe-le ici", "Reviens ici, dans Accéder à {{MOODLE}}, puis Connecter, et importe le fichier ou colle le lien. Tes devoirs et échéances arrivent dans le site. Aucun mot de passe Moodle n’est demandé ni gardé.", "import", "Connecter"]
     ]],
     ["Tour des fonctionnalités de la carte", "#1d7a5f", [
       ["Cherche", "Cherche un établissement, une ville ou un mot-clé dans la barre de recherche de la carte.", "search", "Rechercher"],
@@ -17351,12 +17685,22 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
   function escHtml(t) {
     return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
+  /* Le nom du Moodle du compte connecté (par défaut « Moodle »)
+     remplace le jeton {{MOODLE}} dans le tutoriel Moodle. */
+  function tutText(t) {
+    var label = (typeof window.moodleLabel === "function") ? window.moodleLabel() : "Moodle";
+    return String(t).split("{{MOODLE}}").join(label);
+  }
+  function refreshMoodleTutCard() {
+    var title = grid.querySelector("[data-tut='0'] .tut-card-title");
+    if (title) title.textContent = tutText(TUTORIALS[0][0]);
+  }
 
   grid.innerHTML = TUTORIALS.map(function (tut, i) {
-    return "<button type='button' class='tut-card' data-tut='" + i + "' style='--tut:" + tut[1] + "' aria-label='Ouvrir le tutoriel " + (i + 1) + " : " + escHtml(tut[0]) + "'>" +
+    return "<button type='button' class='tut-card' data-tut='" + i + "' style='--tut:" + tut[1] + "' aria-label='Ouvrir le tutoriel " + (i + 1) + " : " + escHtml(tutText(tut[0])) + "'>" +
       "<span class='tut-num' aria-hidden='true'>" + (i + 1) + "</span>" +
       "<span class='tut-thumb' aria-hidden='true'>" + art(tut[2][0], tut[1]) + "</span>" +
-      "<span class='tut-card-body'><span class='tut-card-title'>" + escHtml(tut[0]) + "</span>" +
+      "<span class='tut-card-body'><span class='tut-card-title'>" + escHtml(tutText(tut[0])) + "</span>" +
       "<span class='tut-card-meta'>" + tut[2].length + " étapes</span></span>" +
       "<span class='tut-chev' aria-hidden='true'>›</span></button>";
   }).join("");
@@ -17386,12 +17730,12 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     var head = document.getElementById("tutorialDetailHead");
     head.style.setProperty("--tut", tut[1]);
     document.getElementById("tutorialDetailNum").textContent = String(i + 1);
-    document.getElementById("tutorialDetailTitle").textContent = tut[0];
+    document.getElementById("tutorialDetailTitle").textContent = tutText(tut[0]);
     document.getElementById("tutorialSteps").innerHTML = tut[2].map(function (step, j) {
       return "<article class='tut-step' style='--tut:" + tut[1] + "'>" +
         "<div class='tut-step-art' aria-hidden='true'>" + art(step, tut[1]) + "</div>" +
         "<div class='tut-step-txt'><div class='tut-step-kicker'>Étape " + (j + 1) + " sur " + tut[2].length + "</div>" +
-        "<h4>" + escHtml(step[0]) + "</h4><p>" + escHtml(step[1]) + "</p></div></article>";
+        "<h4>" + escHtml(tutText(step[0])) + "</h4><p>" + escHtml(tutText(step[1])) + "</p></div></article>";
     }).join("");
     home.classList.add("hidden");
     detail.classList.remove("hidden");
@@ -17399,6 +17743,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     document.getElementById("tutorialDetailTitle").focus();
   }
   function openTutorials() {
+    refreshMoodleTutCard();
     lastFocus = document.activeElement;
     directReturn = false;
     setBackLabels();
