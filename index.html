@@ -2634,6 +2634,19 @@ body::after{opacity:.4}
 .landing-patch-list{margin:0;padding-left:1.15rem;line-height:1.55;color:var(--dim);font-size:.92rem}
 .landing-patch-list li{margin-bottom:.4rem}
 .landing-patch-end{margin:.8rem 0 .2rem;color:var(--dim);font-size:.82rem;font-weight:700;text-align:center}
+/* Mise à jour de saison (automne, puis hiver, printemps, été) :
+   le titre de saison en très gros dans les patch notes, avec
+   toutes les fonctionnalités ajoutées listées en dessous */
+.landing-patch-entry.is-latest .landing-patch-title{font-size:1.65rem;line-height:1.15;margin:.35rem 0 .3rem}
+.landing-patch-subtitle{margin:0 0 .55rem;color:var(--dim);font-weight:800;font-size:.92rem;line-height:1.4}
+.patch-card h2.is-latest{font-size:2rem;line-height:1.15;margin:.35rem 2.2rem .3rem 0}
+.patch-subtitle{margin:0 0 .4rem;color:var(--dim);font-weight:800;line-height:1.4}
+details.more.is-latest>summary{font-size:1.35rem;line-height:1.25}
+.changelog-subtitle{margin:.2rem 0 .5rem;color:var(--text);font-weight:800}
+/* Date de déploiement juste sous le titre de chaque mise à jour */
+.patch-date{margin:.15rem 0 .35rem;color:var(--accent);font-weight:800}
+.changelog-head{display:flex;flex-direction:column;gap:.1rem}
+.changelog-date{font-size:.88rem;color:var(--dim);font-weight:700}
 .landing-patch-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   .landing-qr,.landing-qr-box,.landing-qr-more,.landing-patch,.landing-patch-chev{transition:none}
@@ -3135,7 +3148,9 @@ footer.site{
 @media (max-width:760px){
   /* Réserve la place des éléments flottants du bas (QR, Patch notes,
      Version) : la rangée reste entièrement visible et tactile. */
-  .landing-help-row{flex-direction:column;margin:1rem 0 calc(8.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .landing-help-row{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;margin:1rem 0 calc(11rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .landing-help-row .landing-tutorials-btn{min-width:0;justify-content:center;padding:.5rem .45rem;font-size:.92rem;line-height:1.2;text-align:center}
+  .landing-help-row .landing-privacy{grid-column:1/-1;text-align:center;font-size:.92rem}
   .tutorials-card{padding:1.1rem .9rem 1rem}
   .tutorials-grid{grid-template-columns:1fr;gap:.7rem}
   .tut-card{flex-direction:row;align-items:center;min-height:98px;padding:.65rem .8rem .65rem .65rem;gap:.8rem}
@@ -3156,6 +3171,255 @@ footer.site{
   .tut-card,.landing-tutorials-btn{transition:none}
   .tut-card:hover,.tut-card:focus-visible{transform:none}
 }
+
+/* ---------- Avis, suggestions et signalements (privés) ----------
+   Les retours partent uniquement à Marius. Dans son Bloc-notes
+   développeur, ils s'affichent en petites notes liquid glass aux
+   couleurs automne (doré, orangé, roux doux), lisibles jour et
+   nuit. Téléphone : une colonne, notes droites. PC : grille de
+   notes très légèrement inclinées, façon notes épinglées. */
+#feedbackModal{z-index:2500}
+.feedback-card{max-width:860px;text-align:left;padding:1.35rem 1.35rem 1.2rem}
+.feedback-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;margin-right:2.6rem}
+.feedback-head h2{margin:.1rem 0 .3rem;text-align:left}
+.feedback-intro{margin:0;color:var(--dim);line-height:1.55;max-width:64ch}
+.feedback-warn{
+  border:1px solid var(--glass-border);border-radius:16px;padding:.75rem .9rem;margin:.8rem 0;
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass);
+}
+.feedback-status{border-radius:16px;padding:.8rem .95rem;margin:.85rem 0;line-height:1.55;font-weight:700}
+.feedback-status:empty{display:none}
+.feedback-status.is-info{background:var(--accent-soft);color:var(--text)}
+.feedback-status.is-ok{background:rgba(21,128,61,.16);color:var(--text)}
+.feedback-status.is-warn{background:var(--warn-soft);color:var(--text)}
+.feedback-status.is-error{background:rgba(220,38,38,.12);color:var(--danger)}
+.feedback-status .btn{margin-top:.65rem}
+.feedback-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.feedback-form-grid .field{margin-bottom:0}
+.feedback-count{color:var(--dim);font-size:.85rem;font-weight:700;text-align:right;margin:.3rem 0 0}
+.feedback-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.7rem 0 1rem}
+.feedback-type{position:relative}
+.feedback-type input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.feedback-type span{
+  display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;
+  padding:.6rem .7rem;border-radius:18px;font-weight:900;line-height:1.25;color:var(--text);
+  border:1px solid var(--glass-border);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass);
+}
+.feedback-type input:checked+span{background:var(--btn);color:#fff;border-color:transparent}
+.feedback-type input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.feedback-stars{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;margin:.25rem 0 .9rem}
+.feedback-star{
+  width:52px;height:52px;border-radius:50%;border:1px solid var(--glass-border);cursor:pointer;
+  font-size:1.55rem;line-height:1;color:var(--dim);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass);
+}
+.feedback-star[aria-pressed="true"]{color:#b45309;background:rgba(245,158,11,.28)}
+:root[data-theme="dark"] .feedback-star[aria-pressed="true"]{color:#fbbf24}
+.feedback-context{
+  border:1px solid var(--glass-border);border-radius:16px;padding:.75rem .9rem;margin:.8rem 0;
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass);line-height:1.5;
+}
+.suggestion-notes{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0 .4rem;
+  align-items:start;
+}
+.suggestion-note{
+  --note-a:rgba(255,214,140,.58);--note-b:rgba(255,183,105,.42);
+  position:relative;min-width:0;padding:1rem 1rem .85rem;border-radius:8px 22px 22px 22px;
+  color:var(--text);border:1px solid rgba(180,83,9,.28);
+  background:linear-gradient(155deg,var(--glass-highlight),transparent 42%),linear-gradient(160deg,var(--note-a),var(--note-b));
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 14px 30px rgba(120,53,15,.16);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  overflow-wrap:break-word;
+}
+.suggestion-note:nth-child(3n+2){--note-a:rgba(255,190,130,.55);--note-b:rgba(244,164,96,.40)}
+.suggestion-note:nth-child(3n){--note-a:rgba(255,226,160,.58);--note-b:rgba(217,164,65,.38)}
+:root[data-theme="dark"] .suggestion-note{
+  --note-a:rgba(146,64,14,.52);--note-b:rgba(124,45,18,.42);border-color:rgba(251,191,36,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px rgba(0,0,0,.34);
+}
+:root[data-theme="dark"] .suggestion-note:nth-child(3n+2){--note-a:rgba(154,52,18,.52);--note-b:rgba(120,53,15,.42)}
+:root[data-theme="dark"] .suggestion-note:nth-child(3n){--note-a:rgba(161,98,7,.48);--note-b:rgba(113,63,18,.42)}
+.suggestion-note::before{
+  content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;border-radius:50%;
+  transform:translateX(-50%);background:radial-gradient(circle at 35% 30%,#fff7ed,#d97706 58%,#92400e);
+  box-shadow:0 4px 9px rgba(120,53,15,.35);border:1px solid rgba(255,255,255,.65);
+}
+.suggestion-note-text{margin:.35rem 0 .8rem;line-height:1.58;white-space:pre-wrap}
+.suggestion-note-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;color:var(--dim);font-size:.86rem;font-weight:800}
+.suggestion-report,.suggestion-dev-btn{
+  min-height:44px;padding:.4rem .75rem;border-radius:999px;font:inherit;font-size:.86rem;font-weight:900;
+  cursor:pointer;color:var(--text);border:1px solid var(--glass-border);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
+}
+.suggestion-dev-row{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.65rem}
+.suggestion-empty{text-align:center;padding:1.35rem 1rem 1rem}
+.suggestion-empty .suggestion-note-text{font-weight:900;font-size:1.05rem}
+#blocNotesBadge{
+  display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 .35rem;
+  border-radius:999px;background:#dc2626;color:#fff;font-size:.8rem;font-weight:900;vertical-align:middle;
+}
+.bloc-notes-toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end;margin:.8rem 0}
+.bloc-notes-toolbar .field{flex:1 1 190px;margin-bottom:0}
+.feedback-note-type{
+  display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;padding:.28rem .7rem;
+  font-size:.82rem;font-weight:900;color:var(--text);border:1px solid var(--glass-border);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
+}
+.feedback-note-stars{color:#b45309;font-size:1.05rem;letter-spacing:.08em;margin:.45rem 0 0}
+:root[data-theme="dark"] .feedback-note-stars{color:#fbbf24}
+.feedback-note-context{color:var(--dim);font-weight:700;line-height:1.45;margin:.45rem 0 0;overflow-wrap:break-word}
+.feedback-note-example{opacity:.92}
+@media (min-width:761px){
+  .suggestion-note:nth-child(3n+1){transform:rotate(-1.1deg)}
+  .suggestion-note:nth-child(3n+2){transform:rotate(.8deg) translateY(6px)}
+  .suggestion-note:nth-child(3n){transform:rotate(-.5deg)}
+}
+@media (max-width:760px){
+  .feedback-card{padding:1.1rem .9rem 1rem}
+  .feedback-head{margin-right:2.4rem;flex-direction:column}
+  .feedback-head .tut-link{align-self:flex-start}
+  .feedback-form-grid{grid-template-columns:1fr}
+  .feedback-types{grid-template-columns:1fr}
+  .feedback-type span{min-height:52px}
+  .suggestion-notes{grid-template-columns:1fr;gap:.9rem}
+  /* Fiche ouverte sur téléphone : le bouton Assistant IA flottant
+     ne doit pas couvrir les actions de la fiche (Signaler…). */
+  body:has(#fiche:not(.hidden)) #aiFab{display:none!important}
+  #fiche{padding-bottom:calc(2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .suggestion-note{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.suggestion-note{transform:none!important}}
+
+/* ============================================================
+   FOND D'ÉCRAN AUTOMNE SUR TOUT LE SITE (12 décembre 2026)
+   Techniquement, on est encore en automne, pas en hiver :
+   le fond hiver (ciel bleu très clair, collines enneigées,
+   sapins, neige) est remplacé par une ambiance automne —
+   lumière chaude douce, collines dorées, arbres aux feuilles
+   orangées / dorées / rousses et quelques feuilles qui
+   tombent. Le décor est fixe derrière toutes les pages
+   (accueil, carte, établissements, mon suivi, calendrier,
+   Moodle, paramètres, confidentialité, tutoriels), en thème
+   jour comme en thème nuit, sur mobile et sur PC. Rien
+   d'autre ne change : encarts liquid glass translucides,
+   slide lune / soleil, fonctionnalités et tutoriels 2.9
+   restent identiques. Fond léger : dégradés et points en
+   CSS seulement, aucune image, et sur téléphone les feuilles
+   ne défilent pas (même règle anti-lag que la neige avant).
+   ============================================================ */
+:root[data-theme="light"]{
+  --bg:#f6e2bf;--text:#33241a;--dim:#6b5138;
+  --glass:rgba(255,251,243,.55);--glass-strong:rgba(255,252,246,.8);
+  --glass-border:rgba(255,255,255,.95);--glass-line:rgba(255,255,255,.85);
+  --entry-glass:rgba(255,250,240,.52);
+  --glass-shadow:0 18px 42px rgba(146,90,40,.18),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(214,164,110,.28);
+}
+:root[data-theme="dark"]{
+  --bg:#241419;--surface:rgba(46,30,28,.58);--surface2:rgba(62,40,34,.5);
+  --text:#fdf3e7;--dim:#e8cdb4;--border:rgba(255,214,170,.36);
+  --accent-soft:rgba(120,62,28,.5);--input:rgba(30,20,18,.8);
+  --glass:rgba(46,30,28,.52);--glass-strong:rgba(40,26,24,.82);
+  --glass-border:rgba(255,214,170,.42);--glass-line:rgba(255,214,170,.34);
+  --glass-highlight:rgba(255,226,190,.28);
+  --glass-shadow:0 22px 50px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,226,190,.3),inset 0 -1px 0 rgba(214,140,80,.2);
+  --shadow:0 24px 58px rgba(0,0,0,.62);
+  --entry-glass:rgba(52,34,30,.48);
+}
+/* Ciel d'automne : couche nuit chaude toujours dessous,
+   couche jour dorée qui s'efface en glissant (slide gardé) */
+body::before,:root[data-theme="dark"] body::before{
+  background:
+    radial-gradient(640px 420px at 88% -8%,rgba(255,190,120,.2),transparent 60%),
+    radial-gradient(900px 560px at 6% -4%,rgba(190,90,50,.26),transparent 62%),
+    radial-gradient(760px 520px at 55% 112%,rgba(150,80,40,.22),transparent 62%),
+    linear-gradient(180deg,#1d1018 0%,#331b22 52%,#47271f 100%);
+}
+.sky-day{
+  background:
+    radial-gradient(760px 480px at 85% -10%,rgba(255,214,150,.65),transparent 62%),
+    radial-gradient(900px 560px at 8% 0%,rgba(255,244,220,.8),transparent 60%),
+    radial-gradient(820px 540px at 50% 112%,rgba(240,170,95,.35),transparent 62%),
+    linear-gradient(180deg,#f9e7c4 0%,#f7dfba 44%,#f4d3a4 74%,#f0c48d 100%);
+}
+/* Feuilles qui tombent, à la place de la neige : petits points
+   orangés, dorés et roux, même défilement lent et léger */
+body::after{
+  opacity:.4;
+  background-image:
+    radial-gradient(3px 2.2px at 20px 30px,rgba(217,123,47,.85) 50%,transparent 51%),
+    radial-gradient(2.4px 1.8px at 90px 80px,rgba(227,169,60,.8) 50%,transparent 51%),
+    radial-gradient(3.4px 2.4px at 150px 45px,rgba(184,84,42,.8) 50%,transparent 51%),
+    radial-gradient(2.2px 1.6px at 60px 140px,rgba(200,140,50,.75) 50%,transparent 51%);
+}
+:root[data-theme="dark"] body::after{opacity:.5}
+.winter-snow{
+  opacity:.55;
+  background-image:
+    radial-gradient(3.6px 2.6px at 30px 40px,rgba(217,123,47,.9) 50%,transparent 51%),
+    radial-gradient(2.6px 2px at 120px 90px,rgba(227,169,60,.85) 50%,transparent 51%),
+    radial-gradient(4px 2.8px at 190px 30px,rgba(184,84,42,.85) 50%,transparent 51%),
+    radial-gradient(2.2px 1.7px at 70px 160px,rgba(200,140,50,.8) 50%,transparent 51%),
+    radial-gradient(3px 2.2px at 230px 130px,rgba(222,150,60,.85) 50%,transparent 51%);
+}
+:root[data-theme="dark"] .winter-snow{opacity:.4}
+/* Soleil d'automne plus chaud le jour, lune gardée la nuit */
+.winter-orb::before{
+  background:radial-gradient(circle at 38% 36%,#fff8e2,#ffd98f 58%,rgba(255,205,120,0) 72%);
+  box-shadow:0 0 70px 34px rgba(255,205,130,.55);
+}
+.winter-orb::after{
+  background:radial-gradient(circle at 38% 36%,#ffffff,#f3e2cc 58%,rgba(243,226,204,0) 72%);
+  box-shadow:0 0 70px 30px rgba(245,220,185,.38);
+}
+/* Collines dorées et arbres d'automne, à la place des
+   collines enneigées et des sapins */
+.hill-back{fill:rgba(214,144,74,.42)}
+.hill-front{fill:rgba(232,170,92,.55)}
+:root[data-theme="dark"] .hill-back{fill:rgba(140,80,48,.34)}
+:root[data-theme="dark"] .hill-front{fill:rgba(170,100,55,.4)}
+.autumn-trunk{fill:rgba(101,62,38,.8)}
+.autumn-canopy-a{fill:rgba(217,123,47,.82)}
+.autumn-canopy-b{fill:rgba(227,169,60,.82)}
+.autumn-canopy-c{fill:rgba(184,84,42,.82)}
+.autumn-canopy-d{fill:rgba(154,140,62,.78)}
+:root[data-theme="dark"] .autumn-trunk{fill:rgba(24,12,10,.9)}
+:root[data-theme="dark"] .autumn-canopy-a{fill:rgba(150,76,36,.85)}
+:root[data-theme="dark"] .autumn-canopy-b{fill:rgba(160,110,44,.85)}
+:root[data-theme="dark"] .autumn-canopy-c{fill:rgba(122,52,30,.85)}
+:root[data-theme="dark"] .autumn-canopy-d{fill:rgba(96,88,42,.8)}
+:root.sky-anim .autumn-trunk,:root.sky-anim .autumn-canopy-a,
+:root.sky-anim .autumn-canopy-b,:root.sky-anim .autumn-canopy-c,
+:root.sky-anim .autumn-canopy-d{transition:fill .6s ease}
+/* Interrupteur jour / nuit : ciel d'automne dans le slide,
+   glissement lune / soleil inchangé */
+.landing-theme-btn{
+  background:
+    linear-gradient(150deg,var(--glass-highlight),transparent 55%),
+    linear-gradient(90deg,rgba(38,20,30,.92) 0%,rgba(120,58,40,.88) 38%,rgba(244,176,105,.9) 68%,rgba(251,231,196,.94) 100%);
+  background-size:100% 100%,230% 100%;
+  background-position:0 0,100% 0;
+}
+:root[data-theme="dark"] .landing-theme-btn{background-position:0 0,0% 0}
+/* Carte : plan légèrement réchauffé le jour, toujours lisible */
+:root[data-theme="light"] .leaflet-tile.plan-tiles{
+  filter:saturate(.88) sepia(.16) brightness(1.04) contrast(.96);
+}
+/* Tutoriel : fond plein opaque chaud, lisibilité gardée */
+.tour-bubble{background:#2a1a16 !important;color:#fdf3e7 !important;border-color:rgba(255,214,170,.45)}
+:root[data-theme="light"] .tour-bubble{background:#fffaf2 !important;color:#33241a !important;border-color:#ecd3ae}
+@media (max-width:720px){
+  /* Téléphone : les feuilles restent visibles mais ne défilent
+     pas, pour garder le slide jour / nuit sans lag */
+  body::after,.winter-snow{animation:none}
+}
+@media (prefers-reduced-motion:reduce){
+  body::after,.winter-snow{animation:none}
+  :root.sky-anim .autumn-trunk,:root.sky-anim .autumn-canopy-a,
+  :root.sky-anim .autumn-canopy-b,:root.sky-anim .autumn-canopy-c,
+  :root.sky-anim .autumn-canopy-d{transition:none}
+}
 </style>
 </head>
 <body>
@@ -3164,10 +3428,12 @@ footer.site{
   <div class="winter-orb"></div>
   <svg class="winter-hills" viewBox="0 0 1440 420" preserveAspectRatio="none" focusable="false">
     <path class="hill-back" d="M0 210 C180 130 330 250 520 190 C700 135 850 235 1030 180 C1210 125 1330 200 1440 165 L1440 420 L0 420 Z"/>
-    <g class="winter-pines">
-      <path d="M118 268 l26-74 26 74 h-16 l20 44 h-60 l20-44 Z"/><path d="M205 292 l20-56 20 56 h-12 l15 34 h-46 l15-34 Z"/>
-      <path d="M1185 275 l25-70 25 70 h-15 l19 42 h-58 l19-42 Z"/><path d="M1278 298 l19-52 19 52 h-11 l14 31 h-44 l14-31 Z"/>
-      <path d="M660 300 l17-48 17 48 h-10 l13 29 h-40 l13-29 Z"/>
+    <g class="autumn-trees">
+      <path class="autumn-trunk" d="M140 322 l3-58 h6 l3 58 Z"/><circle class="autumn-canopy-a" cx="146" cy="232" r="40"/><circle class="autumn-canopy-b" cx="116" cy="254" r="27"/><circle class="autumn-canopy-c" cx="176" cy="254" r="27"/>
+      <path class="autumn-trunk" d="M222 330 l2-44 h5 l2 44 Z"/><circle class="autumn-canopy-b" cx="226" cy="262" r="30"/><circle class="autumn-canopy-d" cx="204" cy="278" r="20"/><circle class="autumn-canopy-a" cx="248" cy="278" r="20"/>
+      <path class="autumn-trunk" d="M1206 324 l3-56 h6 l3 56 Z"/><circle class="autumn-canopy-c" cx="1212" cy="238" r="38"/><circle class="autumn-canopy-a" cx="1184" cy="258" r="26"/><circle class="autumn-canopy-b" cx="1240" cy="258" r="26"/>
+      <path class="autumn-trunk" d="M1294 332 l2-42 h5 l2 42 Z"/><circle class="autumn-canopy-a" cx="1298" cy="268" r="28"/><circle class="autumn-canopy-b" cx="1278" cy="282" r="19"/><circle class="autumn-canopy-d" cx="1318" cy="282" r="19"/>
+      <path class="autumn-trunk" d="M674 334 l2-38 h5 l2 38 Z"/><circle class="autumn-canopy-b" cx="678" cy="274" r="25"/><circle class="autumn-canopy-c" cx="660" cy="286" r="17"/><circle class="autumn-canopy-a" cx="696" cy="286" r="17"/>
     </g>
     <path class="hill-front" d="M0 320 C220 255 420 345 680 300 C940 255 1150 350 1440 295 L1440 420 L0 420 Z"/>
   </svg>
@@ -3180,7 +3446,7 @@ footer.site{
     <article class="privacy-card">
       <p class="privacy-date">Mon Stage en carte — Hauts-de-France</p>
       <h1 class="font-display">Règles de <span>confidentialité</span></h1>
-      <p class="privacy-date">Dernière mise à jour : 11 décembre 2026</p>
+      <p class="privacy-date">Dernière mise à jour : 12 décembre 2026</p>
       <p>Mon Stage en carte aide les étudiants en formation dans le secteur social et médico-social à chercher un stage dans les Hauts-de-France : carte des établissements, fiches détaillées, suivi de candidatures personnel et accès à Moodle APRADIS. Cette page explique simplement quelles données personnelles le site utilise, où elles sont conservées et quels sont tes droits. Elle est accessible à tout le monde, sans connexion.</p>
 
       <h2>1. Les données de ton compte</h2>
@@ -3188,7 +3454,7 @@ footer.site{
       <ul>
         <li>ton profil : nom, adresse e-mail, numéro de téléphone si tu le renseignes, photo ou avatar ;</li>
         <li>ton suivi de candidatures : statuts, favoris, priorités, notes, rendez-vous, relances, refus, historique des modifications, établissements ajoutés ou masqués ;</li>
-        <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (thème jour / nuit, y compris choisi depuis le bouton de l'écran d'accueil et gardé dans ton compte quand tu es connecté, rappels, sauvegardes, voix de l'assistant IA (activée ou coupée, femme ou homme, vitesse d'élocution), lien de partage du QR code si tu le modifies et affichage ou non de ce QR code sur la page d'accueil ; par défaut, ce QR code contient seulement l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.9) pour ouvrir toujours la dernière version sans ancienne page gardée en cache, et sans aucune donnée personnelle) ;</li>
+        <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (thème jour / nuit, y compris choisi depuis le bouton de l'écran d'accueil et gardé dans ton compte quand tu es connecté, rappels, sauvegardes, voix de l'assistant IA (activée ou coupée, femme ou homme, vitesse d'élocution), lien de partage du QR code si tu le modifies et affichage ou non de ce QR code sur la page d'accueil ; par défaut, ce QR code contient seulement l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.11) pour ouvrir toujours la dernière version sans ancienne page gardée en cache, et sans aucune donnée personnelle) ;</li>
         <li>tes cours, devoirs et échéances Moodle récupérés, si tu relies ton Moodle APRADIS ;</li>
         <li>les résultats d'un import Excel ou d'une analyse de mails de stage, si tu utilises ces options.</li>
       </ul>
@@ -3210,14 +3476,19 @@ footer.site{
       <h2>7. Intelligence artificielle</h2>
       <p>L'IA de Mon Stage en carte est <strong>gratuite par défaut, sans clé</strong> : l'assistant intégré et les brouillons de mail fonctionnent sans que tu aies à payer ni à t'inscrire ailleurs, et les actions dans le site (chercher, filtrer, ouvrir une fiche, changer un statut après ta confirmation, ajouter un rendez-vous, résumer ton suivi) sont traitées sur ton appareil, sans que la conversation soit enregistrée. Si tu le souhaites, tu peux brancher <strong>ta propre clé API</strong> (GPT-4o mini, Claude, Mistral, Gemini ou autre modèle) dans les Paramètres : ta clé reste sur ton appareil, et seuls les textes à traiter partent chez le fournisseur que tu as choisi. L'IA peut se tromper : <strong>relis toujours un mail généré par IA avant de l'envoyer</strong>, et vérifie les mises à jour automatiques de ton suivi. L'assistant peut aussi <strong>lire ses réponses à voix haute</strong> : la voix est celle de ton appareil (synthèse vocale du navigateur), le texte lu ne part vers aucun service de voix, et elle ne parle que lorsque tu l'interroges, tu peux choisir une voix de femme ou d'homme et régler sa vitesse d'élocution dans la discussion, et couper ou remettre la voix à tout moment avec le bouton 🔊 ; ces choix sont gardés dans ton compte.</p>
 
-      <h2>8. Aucune donnée vendue ni partagée, pas de publicité</h2>
+      <h2>8. Avis, suggestions et signalements</h2>
+      <p>Tu peux donner ton avis, proposer une suggestion d'amélioration et signaler un bug ou une information fausse sur une fiche, directement depuis Mon Stage en carte. <strong>Ces retours sont envoyés uniquement à Marius Cavallié, l'éditeur du site, et ne sont jamais affichés publiquement</strong> : les autres utilisateurs ne voient jamais les retours des autres. Aucune donnée personnelle n'est obligatoire : le prénom ou pseudo et le contact pour te répondre sont facultatifs.</p>
+      <p>Quand la réception directe est activée côté serveur et que tu es connecté, ton retour part dans une collection privée Firebase (type de retour, note en étoiles, texte, pseudo et contact facultatifs, catégorie, établissement concerné, date et identifiant technique de ton compte), que seul Marius peut lire dans son bloc-notes privé. Sinon, le site ouvre ton application mail avec un message pré-rempli vers l'adresse support du site, marius.cavallie+support@gmail.com (alias de la boîte mail de Marius), et rien n'est envoyé tant que tu n'appuies pas sur « Envoyer » dans ton application mail ; ton adresse e-mail d'expéditeur est alors visible par Marius, comme pour tout e-mail.</p>
+      <p>Ton retour est conservé dans le bloc-notes privé de Marius ou dans sa boîte mail, le temps de le traiter et d'améliorer le site. Il peut l'archiver ou le supprimer, et tu peux demander sa suppression à tout moment en écrivant à marius.cavallie+support@gmail.com.</p>
+
+      <h2>9. Aucune donnée vendue ni partagée, pas de publicité</h2>
       <p>Aucune donnée personnelle n'est vendue, louée, partagée ou utilisée pour de la publicité, et il n'y a pas de suivi publicitaire dans Mon Stage en carte. Certains services externes ne reçoivent que le strict nécessaire à ce que tu leur demandes, au moment où tu l'utilises : le fond de carte, l'adresse que tu tapes pour les suggestions d'adresse, les coordonnées de départ et d'arrivée pour calculer un trajet, ton identité Google si tu te connectes avec Google, tes données de compte vers ton espace privé Firebase, tes mails de stage en lecture seule si tu actives toi-même l'analyse Gmail, ton lien iCal vers Moodle APRADIS si tu relies ton Moodle, et les textes à traiter si tu branches ta propre clé d'IA. Ces services appliquent leurs propres règles de confidentialité. Les tutoriels intégrés au site sont de simples guides d’utilisation : ils ne collectent aucune donnée et leurs illustrations ne contiennent aucune information personnelle.</p>
 
-      <h2>9. Durée de conservation et suppression</h2>
+      <h2>10. Durée de conservation et suppression</h2>
       <p>Tes données sont conservées tant que tu utilises Mon Stage en carte. <strong>Après trois mois sans connexion, la copie locale de ton compte est supprimée automatiquement de l'appareil</strong> ; un avertissement s'affiche dès 75 jours sans connexion, avec la date prévue, et une simple connexion avant l'échéance annule cette suppression et remet le compteur à zéro. La copie synchronisée dans le cloud reste dans ton espace privé jusqu'à ce que tu supprimes ton compte.</p>
       <p>Tu peux supprimer ton compte et toutes ses données à tout moment, sans attendre ce délai, dans les Paramètres (zone sensible, « Supprimer mon compte ») : la copie locale est effacée et, si tu es connecté au cloud, ta copie synchronisée Firebase aussi. Pense à exporter ton suivi avant si tu veux le conserver.</p>
 
-      <h2>10. Tes droits (RGPD)</h2>
+      <h2>11. Tes droits (RGPD)</h2>
       <p>Conformément au Règlement général sur la protection des données (RGPD), tu disposes d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de tes données personnelles. Tu exerces ces droits directement dans Mon Stage en carte, à tout moment :</p>
       <ul>
         <li>voir et corriger ton profil dans les Paramètres ;</li>
@@ -3226,9 +3497,9 @@ footer.site{
       </ul>
       <p>Tu peux aussi introduire une réclamation auprès de la CNIL si tu estimes que tes droits ne sont pas respectés.</p>
 
-      <h2>11. Sécurité, contact et modification de ces règles</h2>
+      <h2>12. Sécurité, contact et modification de ces règles</h2>
       <p>Tes données étant aussi stockées dans ton navigateur, leur sécurité dépend de celle de ton appareil : protège-le par un code de verrouillage et ne partage pas ton compte. Le mot de passe d'un compte créé sur l'appareil n'est jamais conservé en clair.</p>
-      <p>Mon Stage en carte est édité par Marius Cavallié. Pour toute question sur ces règles ou sur tes données, tu peux le contacter via l'adresse e-mail indiquée sur l'écran de consentement Google de Mon Stage en carte ; pour voir, corriger, exporter ou supprimer tes données, les Paramètres suffisent. Ces règles peuvent évoluer avec Mon Stage en carte : la version affichée sur cette page, avec sa date de mise à jour en haut, est celle qui s'applique.</p>
+      <p>Mon Stage en carte est édité par Marius Cavallié. Pour toute question sur ces règles ou sur tes données, tu peux le contacter à marius.cavallie+support@gmail.com ; pour voir, corriger, exporter ou supprimer tes données, les Paramètres suffisent. Ces règles peuvent évoluer avec Mon Stage en carte : la version affichée sur cette page, avec sa date de mise à jour en haut, est celle qui s'applique.</p>
 
       <p class="privacy-back"><a class="btn" id="privacyBackLink" href="#accueil">← Retour à l'accueil</a></p>
     </article>
@@ -3307,9 +3578,9 @@ footer.site{
       </div>
     </div>
 
-    <div class="landing-help-row"><button type="button" class="landing-tutorials-btn" id="landingTutorialsBtn">🎓 Tutoriels</button><p class="landing-privacy"><a href="#confidentialite">Règles de confidentialité de Mon Stage en carte</a></p></div>
+    <div class="landing-help-row"><button type="button" class="landing-tutorials-btn" id="landingTutorialsBtn">🎓 Tutoriels</button><button type="button" class="landing-tutorials-btn" id="landingFeedbackBtn">💡 Suggestions &amp; avis</button><p class="landing-privacy"><a href="#confidentialite">Règles de confidentialité de Mon Stage en carte</a></p></div>
   </div>
-  <p class="landing-version" id="landingVersion">Version 2.9</p>
+  <p class="landing-version" id="landingVersion">Version 2.11</p>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
       <span aria-hidden="true">✨</span> Patch notes
@@ -3520,6 +3791,7 @@ footer.site{
         <button type="button" role="tab" data-view="etablissements" aria-selected="false">Établissements</button>
         <button type="button" role="tab" data-view="suivi" aria-selected="false">Mon suivi</button>
         <button type="button" role="tab" data-view="calendrier" aria-selected="false">📅 Calendrier</button>
+        <button type="button" role="tab" data-view="blocnotes" id="blocNotesTab" class="hidden" aria-selected="false">📝 Mon bloc-notes <span id="blocNotesBadge" class="hidden"></span></button>
       </nav>
       <button type="button" class="settings-btn" id="settingsBtn" title="Paramètres" aria-label="Paramètres">⚙</button>
     </div>
@@ -3676,6 +3948,31 @@ footer.site{
       <div id="calendarContent"></div>
     </section>
 
+    <!-- Vue bloc-notes privé (visible seulement pour le compte de Marius) -->
+    <section id="view-blocnotes" class="hidden">
+      <div class="panel" id="blocNotesPanel">
+        <h2 class="section font-display">📝 Mon bloc-notes</h2>
+        <p>Privé, visible seulement par toi avec ton compte : les avis, suggestions et signalements des utilisateurs s'affichent ici en petites notes. Les autres utilisateurs ne voient jamais ces retours, ni cet onglet. Tant que les règles Firestore du compte développeur ne sont pas publiées, les retours arrivent par mail et ce bloc-notes montre des notes « Exemple » pour le rendu.</p>
+        <div class="bloc-notes-toolbar">
+          <div class="field">
+            <label for="blocNotesFilter">Filtrer les notes</label>
+            <select id="blocNotesFilter">
+              <option value="tous">Tous les retours</option>
+              <option value="suggestion">💡 Suggestions</option>
+              <option value="avis">⭐ Avis</option>
+              <option value="bug">⚑ Bugs</option>
+              <option value="info">⚑ Infos fausses (fiches)</option>
+              <option value="archive">🗄 Archivées</option>
+            </select>
+          </div>
+          <button class="btn" type="button" id="blocNotesRefreshBtn">↻ Lire mes retours</button>
+        </div>
+        <div class="feedback-status" id="blocNotesStatus" role="status" aria-live="polite"></div>
+        <div class="suggestion-notes" id="blocNotes"></div>
+      </div>
+
+    </section>
+
     <!-- Vue paramètres -->
     <section id="view-parametres" class="hidden">
       <div class="settings-top">
@@ -3755,6 +4052,7 @@ footer.site{
       <div class="panel" id="privacyPanel">
         <h3 class="font-display">Confidentialité (RGPD)</h3>
         <p>Tes données sont privées : personne d'autre ne les voit. Elles sont toujours sauvegardées sur cet appareil, dans ce navigateur ; si le cloud Google Firebase est activé, elles sont aussi synchronisées dans ton espace privé pour tes autres appareils. La copie locale est conservée trois mois après ta dernière connexion, puis supprimée de cet appareil ; te reconnecter avant l'échéance annule la suppression locale et remet le compteur à zéro pour trois mois. La copie cloud, elle, est supprimée quand tu supprimes ton compte ci-dessous.</p>
+        <p>Tes avis, suggestions et signalements (bug ou info fausse sur une fiche) sont <strong>privés</strong> : ils partent uniquement à Marius, l'éditeur du site, et ne sont jamais affichés publiquement. Envoi direct dans son bloc-notes privé si la réception est activée côté serveur, sinon par ton application mail pré-remplie.</p>
         <p><a href="#confidentialite">Lire les règles de confidentialité complètes de Mon Stage en carte</a></p>
         <details class="more">
           <summary>En savoir plus</summary>
@@ -3979,8 +4277,11 @@ footer.site{
           <li>Copie cet objet <code>firebaseConfig</code> et <strong>donne-le à Muse</strong> : il le collera dans <code>FIREBASE_CONFIG</code>, tout en haut du fichier, puis republiera le site. Tu peux aussi le coller toi-même à la place des valeurs vides, en gardant exactement les mêmes noms de champs.</li>
           <li>Teste ensuite avec le même compte Google sur ton téléphone et ton PC : les Paramètres doivent afficher « Cloud activé » et l'heure de la dernière synchronisation, et un statut changé sur un appareil doit apparaître sur l'autre.</li>
         </ol>
+        <p><strong>Avis, suggestions et signalements — ton Bloc-notes privé (version 2.11) :</strong> les retours des utilisateurs sont privés, seul toi les vois. Tant que les règles ci-dessous ne sont pas publiées, la réception directe n'est pas active côté serveur : le site le dit honnêtement et ouvre l'application mail de l'utilisateur avec un message pré-rempli vers marius.cavallie+support@gmail.com, pour que chaque retour te parvienne quand même dans ta boîte mail. Ton Bloc-notes ci-dessous affiche alors un état vide honnête, avec des notes « Exemple » pour montrer le rendu.</p>
+        <p><strong>Pour que ton Bloc-notes se remplisse tout seul :</strong> console Firebase → projet « portail-me » → Build → Firestore Database → onglet <strong>Règles</strong> : remplace tout le texte par les règles ci-dessous, puis clique <strong>Publier</strong>. Rien à remplacer dedans : la lecture, l'archivage et la suppression des retours sont réservés à tes deux adresses vérifiées (marius.cavallie.pro@gmail.com et marius.cavallie@gmail.com, connexion Google ; l'alias marius.cavallie+support@gmail.com sert seulement à recevoir les mails de retour). Ensuite, connecté au site avec ton compte Google, l'onglet « 📝 Mon bloc-notes » apparaît dans la navigation, seulement pour toi, et lit la collection privée <code>feedback</code> : tu pourras archiver ou supprimer chaque note directement là. Les utilisateurs peuvent seulement créer un retour : ils ne peuvent ni lire, ni modifier, ni supprimer ceux des autres, et les règles <code>users/{uid}</code> ne sont pas affaiblies.</p>
+        <p><strong>Archiver / supprimer :</strong> sur chaque note de ton Bloc-notes, « Archiver » la range (elle reste dans Firestore avec le statut <code>archive</code>, filtrable), « Supprimer » l'efface définitivement. En secours, tu peux aussi tout faire dans Firestore → <strong>Données</strong> → collection <code>feedback</code>.</p>
         <p><strong>Règles Firestore à publier :</strong></p>
-        <pre class="firebase-rules">rules_version = '2';
+        <pre class="firebase-rules" id="firebaseRulesText">rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{userId} {
@@ -3991,8 +4292,65 @@ service cloud.firestore {
           &amp;&amp; request.auth.uid == userId;
       }
     }
+    match /feedback/{feedbackId} {
+      allow create: if request.auth != null
+        &amp;&amp; request.resource.data.keys().hasOnly(
+          ["type", "rating", "text", "pseudo", "contact",
+           "category", "establishmentName",
+           "establishmentCommune", "establishmentFiness",
+           "targetType", "targetId", "status", "uid",
+           "createdAt"])
+        &amp;&amp; request.resource.data.uid == request.auth.uid
+        &amp;&amp; request.resource.data.status == "nouveau"
+        &amp;&amp; request.resource.data.type in
+          ["suggestion", "avis", "signalement"]
+        &amp;&amp; request.resource.data.rating is int
+        &amp;&amp; request.resource.data.rating &gt;= 0
+        &amp;&amp; request.resource.data.rating &lt;= 5
+        &amp;&amp; request.resource.data.text is string
+        &amp;&amp; request.resource.data.text.size() &lt;= 1000
+        &amp;&amp; (request.resource.data.type == "avis"
+          || request.resource.data.text.size() &gt;= 3)
+        &amp;&amp; request.resource.data.pseudo is string
+        &amp;&amp; request.resource.data.pseudo.size() &lt;= 40
+        &amp;&amp; request.resource.data.contact is string
+        &amp;&amp; request.resource.data.contact.size() &lt;= 80
+        &amp;&amp; request.resource.data.category in
+          ["", "adresse", "telephone", "email", "point",
+           "doublon", "bug", "autre"]
+        &amp;&amp; (request.resource.data.type != "signalement"
+          || request.resource.data.category != "")
+        &amp;&amp; request.resource.data.establishmentName is string
+        &amp;&amp; request.resource.data.establishmentName.size() &lt;= 160
+        &amp;&amp; request.resource.data.establishmentCommune is string
+        &amp;&amp; request.resource.data.establishmentCommune.size() &lt;= 80
+        &amp;&amp; request.resource.data.establishmentFiness is string
+        &amp;&amp; request.resource.data.establishmentFiness.size() &lt;= 20
+        &amp;&amp; request.resource.data.targetType in
+          ["", "etablissement"]
+        &amp;&amp; request.resource.data.targetId is string
+        &amp;&amp; request.resource.data.targetId.size() &lt;= 80
+        &amp;&amp; request.resource.data.createdAt == request.time;
+      allow read, delete: if request.auth != null
+        &amp;&amp; request.auth.token.email_verified == true
+        &amp;&amp; request.auth.token.email in
+          ["marius.cavallie.pro@gmail.com",
+           "marius.cavallie@gmail.com"];
+      allow update: if request.auth != null
+        &amp;&amp; request.auth.token.email_verified == true
+        &amp;&amp; request.auth.token.email in
+          ["marius.cavallie.pro@gmail.com",
+           "marius.cavallie@gmail.com"]
+        &amp;&amp; request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly(["status"])
+        &amp;&amp; request.resource.data.status in
+          ["nouveau", "archive"];
+    }
   }
 }</pre>
+        <div class="row-btns">
+          <button class="btn" type="button" id="copyFirebaseRulesBtn">📋 Copier les règles Firestore</button>
+        </div>
         <p>L'objet <code>firebaseConfig</code> n'est pas un mot de passe : ses identifiants Web sont publics, et la protection vient des règles ci-dessus. Tant qu'il n'est pas collé dans le fichier, le site continue de fonctionner en local sur chaque appareil, sans erreur ; les Paramètres affichent alors « Cloud en attente de configuration ».</p>
       </div>
 
@@ -4018,13 +4376,17 @@ service cloud.firestore {
       </div>
       <div class="panel">
         <h3 class="font-display">Aide et partage</h3>
-        <p>Ouvre les <strong>tutoriels</strong> quand tu veux (Moodle .ics, carte, domicile et points personnalisés, cloud, Excel, mails, rendez-vous, mail IA, QR code, sauvegardes), ou touche le petit bouton « Tutoriel » à côté d’une fonctionnalité pour ouvrir directement le sien. Revois aussi le tutoriel guidé, ou partage Mon Stage en carte à tes amis : par défaut, les deux QR codes (celui en haut des Paramètres, à côté du logo, et celui de l'accueil) contiennent l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.9) qui monte tout seul à chaque mise à jour, affichée juste en dessous du QR code : en scannant, on arrive toujours sur la dernière version, sans ancienne page gardée en cache, et chacun se connecte ensuite à son propre compte. Tu peux aussi modifier toi-même le lien du QR code dans la fenêtre Partager : le QR et l'adresse affichée se mettent à jour aussitôt. Le même QR code, avec la bonne adresse en dessous, peut s'afficher à l'entrée sur la page d'accueil du site : active ou désactive-le ci-dessous, ton choix est gardé dans ton compte.</p>
+        <p>Ouvre les <strong>tutoriels</strong> quand tu veux (Moodle .ics, carte, domicile et points personnalisés, cloud, Excel, mails, rendez-vous, mail IA, QR code, sauvegardes, avis et suggestions), ou touche le petit bouton « Tutoriel » à côté d’une fonctionnalité pour ouvrir directement le sien. Tu peux aussi <strong>donner ton avis, faire une suggestion ou signaler un bug</strong> : ton retour part en privé à Marius seulement, jamais affiché publiquement. Revois aussi le tutoriel guidé, ou partage Mon Stage en carte à tes amis : par défaut, les deux QR codes (celui en haut des Paramètres, à côté du logo, et celui de l'accueil) contiennent l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.11) qui monte tout seul à chaque mise à jour, affichée juste en dessous du QR code : en scannant, on arrive toujours sur la dernière version, sans ancienne page gardée en cache, et chacun se connecte ensuite à son propre compte. Tu peux aussi modifier toi-même le lien du QR code dans la fenêtre Partager : le QR et l'adresse affichée se mettent à jour aussitôt. Le même QR code, avec la bonne adresse en dessous, peut s'afficher à l'entrée sur la page d'accueil du site : active ou désactive-le ci-dessous, ton choix est gardé dans ton compte.</p>
         <div class="row-btns">
           <button class="btn" type="button" id="tutorialsBtnSettings">📚 Tutoriels</button>
           <button class="btn" type="button" id="tutoBtn2">🎓 Revoir le tutoriel guidé</button>
           <button class="btn" type="button" id="shareBtn2">🔗 Partager Mon Stage en carte</button>
+          <button class="btn" type="button" id="feedbackBtnSettings">💡 Donner mon avis / Faire une suggestion</button>
+          <button class="btn" type="button" id="feedbackBugBtnSettings">⚑ Signaler un bug</button>
+          <button type="button" class="tut-link" data-tut-open="10" aria-label="Ouvrir le tutoriel : Donner son avis, faire une suggestion, signaler">🎓 Tutoriel</button>
           <button type="button" class="tut-link" data-tut-open="8" aria-label="Ouvrir le tutoriel : Partager le site avec le QR code">🎓 Tutoriel</button>
         </div>
+        <p>📧 <strong>Contact support :</strong> <a href="mailto:marius.cavallie+support@gmail.com?subject=Site%20Mon%20Stage%20en%20carte%20%E2%80%94%20Support">marius.cavallie+support@gmail.com</a> — pour une question, une suggestion ou un bug, écris à cette adresse ou utilise les boutons ci-dessus : ton retour arrive en privé à Marius.</p>
         <label class="check-line"><input type="checkbox" id="landingQrCheck"> Afficher le QR code de partage sur la page d'accueil</label>
         <div class="field share-edit">
           <label for="settingsShareLinkInput">✏️ Lien des QR codes (à coller à la main)</label>
@@ -4063,7 +4425,7 @@ service cloud.firestore {
   <div class="modal-card">
     <button type="button" class="icon-btn modal-close" id="shareClose" aria-label="Fermer">✕</button>
     <h2 class="font-display" id="shareTitle">Partager <span>Mon Stage en carte</span></h2>
-    <p>Fais scanner ce QR code à tes amis : par défaut, il contient l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.9) qui monte tout seul à chaque mise à jour, et chacun se connectera ensuite à son propre compte. Ton compte et ton suivi ne sont pas partagés. L'adresse exacte contenue dans le QR code est écrite juste en dessous, et tu peux modifier toi-même ce lien : le QR code et l'adresse se mettent à jour aussitôt.</p>
+    <p>Fais scanner ce QR code à tes amis : par défaut, il contient l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.11) qui monte tout seul à chaque mise à jour, et chacun se connectera ensuite à son propre compte. Ton compte et ton suivi ne sont pas partagés. L'adresse exacte contenue dans le QR code est écrite juste en dessous, et tu peux modifier toi-même ce lien : le QR code et l'adresse se mettent à jour aussitôt.</p>
     <div class="qr-box"><canvas id="qrCanvas" width="512" height="512" aria-label="QR code du portail"></canvas></div>
     <p class="share-url" id="shareUrl">https://mariuscavallie-hue.github.io/portail-me/</p>
     <p class="share-warn hidden" id="shareWarn"></p>
@@ -4237,8 +4599,10 @@ service cloud.firestore {
 <div class="modal-back hidden" id="patchModal" role="dialog" aria-modal="true" aria-labelledby="patchTitle">
   <div class="modal-card patch-card">
     <button type="button" class="icon-btn modal-close" id="patchCloseBtn" aria-label="Fermer les nouveautés">✕</button>
-    <p style="font-weight:800;color:var(--accent);margin:.2rem 0">✨ Mise à jour de Mon Stage en carte · <span id="patchDate"></span></p>
+    <p style="font-weight:800;color:var(--accent);margin:.2rem 0">✨ Mise à jour de Mon Stage en carte</p>
     <h2 class="font-display" id="patchTitle" style="margin-right:2.2rem"></h2>
+    <p class="patch-date" id="patchDate"></p>
+    <p class="patch-subtitle hidden" id="patchSubtitle"></p>
     <ul id="patchList"></ul>
     <div class="row-btns" style="justify-content:flex-start">
       <button type="button" class="btn" id="patchOkBtn">J'ai compris</button>
@@ -4253,6 +4617,86 @@ service cloud.firestore {
 <!-- Pop-up discrète des mises à jour depuis les mails de stage -->
 <div class="reminders pos-bas-droite hidden" id="mailPopup" aria-live="polite"></div>
 
+
+<!-- Avis, suggestions et signalements : privés, seul Marius les voit -->
+<div class="modal-back hidden" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+  <div class="modal-card feedback-card">
+    <button type="button" class="icon-btn modal-close" id="feedbackClose" aria-label="Fermer le formulaire d'avis">✕</button>
+    <div class="feedback-head">
+      <div>
+        <h2 class="font-display" id="feedbackTitle" tabindex="-1">Donner mon avis <span>/ Faire une suggestion</span></h2>
+        <p class="feedback-intro">Propose une amélioration, donne ton avis ou signale un bug ou une information fausse. <strong>Seul Marius, l'éditeur du site, voit ton retour</strong> : rien n'est affiché publiquement, et les autres utilisateurs ne voient jamais les retours des autres.</p>
+      </div>
+      <button type="button" class="tut-link" data-tut-open="10" aria-label="Ouvrir le tutoriel : Donner son avis, faire une suggestion, signaler">🎓 Tutoriel</button>
+    </div>
+
+    <form id="feedbackForm" novalidate>
+      <div class="feedback-types" role="radiogroup" aria-label="Type de retour">
+        <label class="feedback-type"><input type="radio" name="feedbackType" value="suggestion" checked><span>💡 Suggestion d'amélioration</span></label>
+        <label class="feedback-type"><input type="radio" name="feedbackType" value="avis"><span>⭐ Donner mon avis</span></label>
+        <label class="feedback-type"><input type="radio" name="feedbackType" value="signalement"><span>⚑ Signaler un problème</span></label>
+      </div>
+
+      <div class="feedback-context hidden" id="feedbackContext"></div>
+
+      <div class="field hidden" id="feedbackCategoryField">
+        <label for="feedbackCategory">Qu'est-ce qui ne va pas ?</label>
+        <select id="feedbackCategory">
+          <option value="">Choisir…</option>
+          <option value="adresse">Adresse fausse</option>
+          <option value="telephone">Téléphone faux</option>
+          <option value="email">E-mail faux</option>
+          <option value="point">Point mal placé sur la carte</option>
+          <option value="doublon">Doublon</option>
+          <option value="bug">Bug / problème technique</option>
+          <option value="autre">Autre</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label id="feedbackStarsLabel">Ta note en étoiles (surtout pour un avis, facultative)</label>
+        <div class="feedback-stars" role="radiogroup" aria-labelledby="feedbackStarsLabel" id="feedbackStars">
+          <button type="button" class="feedback-star" data-rating="1" aria-pressed="false" aria-label="1 étoile">☆</button>
+          <button type="button" class="feedback-star" data-rating="2" aria-pressed="false" aria-label="2 étoiles">☆</button>
+          <button type="button" class="feedback-star" data-rating="3" aria-pressed="false" aria-label="3 étoiles">☆</button>
+          <button type="button" class="feedback-star" data-rating="4" aria-pressed="false" aria-label="4 étoiles">☆</button>
+          <button type="button" class="feedback-star" data-rating="5" aria-pressed="false" aria-label="5 étoiles">☆</button>
+          <button type="button" class="linklike hidden" id="feedbackStarsClear">Effacer la note</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="feedbackText" id="feedbackTextLabel">Ta suggestion d'amélioration</label>
+        <textarea id="feedbackText" rows="5" maxlength="1000" placeholder="Ex. : pouvoir filtrer les établissements qui acceptent les stages gratifiés…"></textarea>
+        <p class="feedback-count"><span id="feedbackCount">0</span> / 1000 caractères</p>
+      </div>
+
+      <div class="feedback-form-grid">
+        <div class="field">
+          <label for="feedbackPseudo">Prénom ou pseudo (facultatif)</label>
+          <input id="feedbackPseudo" type="text" maxlength="40" autocomplete="nickname" placeholder="Anonyme si tu laisses vide">
+        </div>
+        <div class="field">
+          <label for="feedbackContact">Contact pour te répondre (facultatif)</label>
+          <input id="feedbackContact" type="text" maxlength="80" autocomplete="email" inputmode="email" placeholder="E-mail ou téléphone, si tu veux une réponse">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="feedbackMailPreview">Aperçu du mail (modifiable avant envoi)</label>
+        <p class="feedback-count" style="text-align:left;margin:0 0 .4rem">Objet : <strong id="feedbackMailSubject">Site Mon Stage en carte — Suggestion</strong><br>
+        À : marius.cavallie+support@gmail.com</p>
+        <textarea id="feedbackMailPreview" rows="9" maxlength="2500" aria-describedby="feedbackPreviewHint"></textarea>
+        <p class="feedback-count" id="feedbackPreviewHint" style="text-align:left">Le corps du mail se remplit tout seul à partir du formulaire. Tu peux le modifier : tes modifications sont gardées, sauf si tu touches « Régénérer l'aperçu ».</p>
+        <button type="button" class="btn" id="feedbackRegenBtn">↻ Régénérer l'aperçu</button>
+      </div>
+
+      <p class="feedback-warn" id="feedbackChannelNote">Si la réception directe est activée et que tu es connecté, ton retour part directement dans le bloc-notes privé de Marius. Sinon, ton appli mail va s'ouvrir avec le message pré-rempli : tu n'auras qu'à appuyer sur Envoyer.</p>
+      <div class="feedback-status" id="feedbackFormStatus" role="status" aria-live="polite"></div>
+      <button type="submit" class="btn btn-primary" id="feedbackSubmitBtn">Envoyer à Marius</button>
+    </form>
+  </div>
+</div>
 
 <!-- Tutoriels (proposition 1) : cartes numérotées,
      puis toutes les étapes en défilement, image à gauche, texte à droite.
@@ -6508,6 +6952,8 @@ function openFiche(e, pan) {
     "' title='" + (st.fav ? "Retirer des favoris" : "Ajouter aux favoris") + "'>" +
     "<span class='qa-ico' aria-hidden='true'>" + (st.fav ? "★" : "☆") + "</span>" +
     "<span class='qa-txt'>Favori</span></button>";
+  html += "<button type='button' class='btn qa' id='ficheReportBtn' title='Signaler une information fausse sur cette fiche à Marius (privé)'>" +
+    "<span class='qa-ico' aria-hidden='true'>⚑</span><span class='qa-txt'>Signaler</span></button>";
   html += "</div>";
   html += "<div class='toggle-row'>" +
     "<button type='button' class='toggle-btn' id='prioBtn' aria-pressed='" + !!st.priority + "' title='Marquer en priorité'>⚑ Priorité</button>" +
@@ -6630,6 +7076,18 @@ function openFiche(e, pan) {
   ["ficheCallBtn", "fichePhoneLink"].forEach(function (id) {
     var el = $(id);
     if (el) el.addEventListener("click", markContacted);
+  });
+  $("ficheReportBtn").addEventListener("click", function () {
+    if (typeof window.openFeedback === "function") {
+      window.openFeedback({
+        type: "signalement",
+        establishment: {
+          name: e.name || "",
+          commune: e.commune || "",
+          finess: e.custom ? "" : (e.finess || "")
+        }
+      });
+    }
   });
   $("favBtn").addEventListener("click", function () {
     setState(e.finess, { fav: !stateOf(e.finess).fav });
@@ -7175,7 +7633,24 @@ function rememberPlace(place) {
     }
   } catch (e) { /* adresse non modifiable : la page reste affichée */ }
 }
+/* Bloc-notes privé de Marius : onglet visible uniquement quand le
+   compte connecté est le sien (connexion Google, adresse vérifiée
+   par Google et gardée dans le compte). Pour tous les autres
+   comptes et les visiteurs, l'onglet n'existe pas à l'écran.
+   La vraie protection des données vient des règles Firestore
+   (lecture réservée à ses adresses), pas de ce masquage. */
+var BLOC_NOTES_OWNER_EMAILS = ["marius.cavallie.pro@gmail.com", "marius.cavallie@gmail.com"];
+function isBlocNotesOwner(acc) {
+  var a = acc || (typeof me !== "undefined" ? me : null);
+  if (!a || !a.email || !a.googleSub) return false;
+  return BLOC_NOTES_OWNER_EMAILS.indexOf(String(a.email).trim().toLowerCase()) !== -1;
+}
+function updateBlocNotesTab() {
+  var tab = $("blocNotesTab");
+  if (tab) tab.classList.toggle("hidden", !isBlocNotesOwner());
+}
 function switchView(view) {
+  if (view === "blocnotes" && !isBlocNotesOwner()) view = "carte";
   currentView = view;
   if (VIEWS.indexOf(view) !== -1) rememberPlace(view);
   document.querySelectorAll("nav.tabs button").forEach(function (b) {
@@ -7205,6 +7680,8 @@ function switchView(view) {
     if (typeof moodleAutoSync === "function") setTimeout(moodleAutoSync, 300);
   }
   if (view === "parametres") renderSettings();
+  if (view === "blocnotes" && typeof window.onBlocNotesOpen === "function") window.onBlocNotesOpen();
+  updateBlocNotesTab();
   if (typeof updateTabIndicator === "function") {
     requestAnimationFrame(updateTabIndicator);
     setTimeout(updateTabIndicator, 80);
@@ -7220,7 +7697,7 @@ document.querySelectorAll("nav.tabs button").forEach(function (b) {
    si un compte est déjà connecté sur cet appareil, on y va direct. */
 var VIEW_LABELS = { carte: "la carte interactive", etablissements: "les Établissements",
   hautsdefrance: "les Hauts-de-France en chiffres", suivi: "Mon suivi des candidatures",
-  refus: "les Refus de stage", calendrier: "le Calendrier", parametres: "les Paramètres",
+  refus: "les Refus de stage", calendrier: "le Calendrier", blocnotes: "Mon bloc-notes", parametres: "les Paramètres",
   moodle: "la page Moodle APRADIS" };
 function sessionAccount() {
   if (!store.session) return null;
@@ -7387,6 +7864,7 @@ function openMoodlePage() {
 }
 $("moodleBackHome").addEventListener("click", function () {
   pendingView = null;
+  updateBlocNotesTab();
   showLanding();
 });
 $("moodleBackPortal").addEventListener("click", function () {
@@ -7779,6 +8257,7 @@ function renderHeader() {
   /* Barre du haut simplifiée : pas de profil étalé en haut,
      nom, téléphone, mail et avatar restent dans les Paramètres. */
   updateRefusTabCount();
+  updateBlocNotesTab();
 }
 function enterApp() {
   ensureAccount(me);
@@ -8083,7 +8562,7 @@ function siteVersionLabel() {
    ni #connexion. C'est aussi l'adresse affichée juste en dessous
    de chaque QR code. */
 function shareDefaultUrl() {
-  /* Adresse du site + numéro de version automatique (?v=2.9…) :
+  /* Adresse du site + numéro de version automatique (?v=2.11…) :
      à chaque nouvelle version, le numéro monte tout seul (il vient
      du journal des mises à jour), donc les deux QR codes sont
      régénérés avec la nouvelle adresse et la personne qui scanne
@@ -8650,8 +9129,8 @@ document.addEventListener("keydown", function (ev) {
    l'autorisation Google de l'utilisateur (lecture seule) quand
    il l'active ; la synchronisation Google Agenda est remplacée
    par l'équivalent local : import, saisie manuelle, export. */
-var PORTAL_VERSION = "2026-12-11-devoir-moodle-mobile-espace-et-texte-en-lignes";
-var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "parametres"];
+var PORTAL_VERSION = "2026-12-12-mise-a-jour-automne-2-11";
+var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "blocnotes", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
 function ensureAccount(acc) {
@@ -12756,6 +13235,26 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  /* Mise à jour de saison : le titre de CETTE mise à jour en gros,
+     en haut des patch notes, avec toutes les fonctionnalités
+     ajoutées listées en dessous. À la prochaine mise à jour, sa
+     propre entrée prendra la tête (en gros) et celle-ci restera
+     en dessous dans l'historique, avec ses fonctionnalités. */
+  { date: "2026-12-12", title: "🍂 Mise à jour d'automne",
+    subtitle: "Version 2.11 — fond automne, avis, suggestions et signalements privés",
+    changes: [
+      "🍂 Fond automne sur tout le site : techniquement, on est encore en automne, pas en hiver. Le fond hiver (ciel bleu très clair, collines enneigées, sapins et neige) est remplacé par une ambiance automne, feuilles orangées et dorées, arbres d'automne et lumière chaude douce, avec quelques feuilles qui tombent à la place de la neige. Il est sur tout le site, sans exception : accueil, carte, établissements, mon suivi, calendrier, Moodle, paramètres, confidentialité et tutoriels, en thème jour comme en thème nuit, sur téléphone et sur PC. Les encarts liquid glass translucides et le slide lune / soleil restent identiques, et le fond reste léger, sans animation lourde, pour garder le site fluide sur téléphone.",
+      "💬 Nouveau bouton « Suggestions & avis » sur l'accueil, et dans Paramètres, Aide et partage : tu peux donner ton avis avec des étoiles, faire une suggestion d'amélioration (mise en avant, choisie par défaut) ou signaler un bug, directement depuis le portail. Pseudo et contact sont facultatifs, aucune donnée personnelle n'est obligatoire.",
+      "🚩 Sur chaque fiche établissement, un nouveau bouton « Signaler » permet de prévenir en cas d'adresse, de téléphone ou d'e-mail faux, de point mal placé ou de doublon : l'établissement, sa ville et son numéro FINESS sont déjà remplis, il ne reste qu'à choisir le problème et écrire un petit message.",
+      "🔒 Tous ces retours sont privés : seul Marius, l'éditeur du site, les voit, dans son bloc-notes privé en forme de petites notes. Rien n'est affiché publiquement et les autres utilisateurs ne voient jamais les retours des autres. Quand la réception directe est activée côté serveur et que tu es connecté, ton retour part directement dans ce bloc-notes ; sinon, ton application mail s'ouvre avec le message pré-rempli vers l'adresse support du site, marius.cavallie+support@gmail.com, et tu n'as qu'à appuyer sur Envoyer. Les règles de confidentialité expliquent tout ça.",
+      "🎓 Un onzième tutoriel, « Donner son avis / Faire une suggestion / Signaler », rejoint la section Tutoriels, avec le petit bouton « Tutoriel » à côté du formulaire et dans les Paramètres. Le numéro de version affiché en bas à droite de l'accueil passe à 2.11, et les QR codes pointent automatiquement vers ?v=2.11."
+    ] },
+  { date: "2026-12-12", title: "Version 2.10 : fond d'écran automne sur tout le site",
+    changes: [
+      "Fond d'écran automne : techniquement, on est encore en automne, pas en hiver. Le fond hiver (ciel bleu très clair, collines enneigées, sapins et neige) est remplacé par une ambiance automne, feuilles orangées et dorées, arbres d'automne et lumière chaude douce, avec quelques feuilles qui tombent à la place de la neige.",
+      "Le fond automne est sur tout le site, sans exception : accueil, carte, établissements, mon suivi, calendrier, Moodle, paramètres, confidentialité et tutoriels, en thème jour comme en thème nuit, sur téléphone et sur PC. Aucune page ne garde l'ancien fond hiver.",
+      "Rien d'autre ne change : les encarts liquid glass translucides, le slide lune / soleil, les tutoriels (petits boutons « Tutoriel » à côté des fonctionnalités et gros tutoriel central « Tutoriels ») et toutes les fonctionnalités restent identiques. Le fond reste léger, sans animation lourde, pour garder le site fluide sur téléphone. Aucune nouvelle donnée n'est collectée. Le numéro de version affiché en bas à droite de l'accueil passe à 2.10, et les QR codes pointent automatiquement vers ?v=2.10."
+    ] },
   { date: "2026-12-11", title: "Version 2.9 : tutoriels, aussi à côté de chaque fonctionnalité",
     changes: [
       "Nouvelle section Tutoriels, facile à trouver depuis l’accueil (bouton « Tutoriels ») et depuis Paramètres, Aide et partage, rouvrable à tout moment. Les tutoriels sont présentés en cartes numérotées ; sur téléphone, une seule colonne avec de grandes zones faciles à toucher.",
@@ -13072,8 +13571,14 @@ function renderChangelog() {
   var box = $("changelogList");
   if (!box) return;
   box.innerHTML = CHANGELOG.map(function (entry, i) {
-    return "<details class='more'><summary>" + esc(entry.title) + " · " + esc(fmtDateFr(new Date(entry.date + "T12:00:00").getTime())) + "</summary>" +
-      "<div class='more-body'><ul style='padding-left:1.2rem;line-height:1.6'>" +
+    /* Chaque entrée a son propre titre ; seule la plus récente
+       (en haut) s'affiche en gros et ouverte. Les anciennes
+       restent en dessous dans l'historique, titre normal. */
+    var latest = i === 0;
+    return "<details class='more" + (latest ? " is-latest" : "") + "'" + (latest ? " open" : "") + "><summary><span class='changelog-head'><span>" + esc(entry.title) + "</span><span class='changelog-date'>" + esc(fmtDateFr(new Date(entry.date + "T12:00:00").getTime())) + "</span></span></summary>" +
+      "<div class='more-body'>" +
+      (entry.subtitle ? "<p class='changelog-subtitle'>" + esc(entry.subtitle) + "</p>" : "") +
+      "<ul style='padding-left:1.2rem;line-height:1.6'>" +
       entry.changes.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul></div></details>";
   }).join("") +
   "<p>Ce journal fait partie du portail : il se met à jour automatiquement à chaque nouvelle version, sans aucune manipulation à faire ici.</p>";
@@ -13086,6 +13591,12 @@ function maybeShowPatchNote() {
   if (!me.tutorialDone) { me.lastSeenVersion = PORTAL_VERSION; persist(); return; }
   var entry = CHANGELOG[0];
   $("patchTitle").textContent = entry.title;
+  $("patchTitle").classList.add("is-latest");
+  var patchSubtitle = $("patchSubtitle");
+  if (patchSubtitle) {
+    patchSubtitle.textContent = entry.subtitle || "";
+    patchSubtitle.classList.toggle("hidden", !entry.subtitle);
+  }
   $("patchDate").textContent = fmtDateFr(new Date(entry.date + "T12:00:00").getTime());
   $("patchList").innerHTML = entry.changes.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
   $("patchModal").classList.remove("hidden");
@@ -13107,11 +13618,11 @@ function renderTerms() {
     ["5. Assistant IA et mails générés par IA", "Mon Stage en carte intègre un assistant IA, gratuit par défaut et sans clé, qui peut agir dans le site (recherche, filtres, fiches, statuts et rendez-vous après ta confirmation, brouillons, résumé du suivi, vérification des doublons de points et suppression des fiches personnelles en double après ta confirmation) sur ton appareil, et répondre à des questions générales via l'IA gratuite en ligne sans clé ou via ta propre clé d'IA externe si tu en enregistres une. Mon Stage en carte peut aussi générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé personnelle optionnelle). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie. De même, l'analyse automatique des mails peut se tromper d'établissement ou de statut : vérifie les mises à jour dans Mon suivi, où chacune peut être annulée."],
     ["6. Rappels automatiques", "En mode automatique, Mon Stage en carte affiche des rappels quand une candidature reste sans réponse depuis quatorze jours. Ces rappels sont des aides-mémoire : ils ne contactent jamais un établissement à ta place."],
     ["7. Invitation et QR code", "Tu peux inviter un ami avec un lien ou un QR code qui ouvrent directement Mon Stage en carte, sur sa page de connexion. Le QR code de partage peut aussi s'afficher en miniature sur la page d'accueil du site, et s'agrandir au survol ou au toucher avec l'adresse en dessous ; tu peux activer ou désactiver cet affichage dans Paramètres, Aide et partage, et ton choix est gardé dans ton compte. Tu peux modifier toi-même le lien contenu dans le QR code dans la fenêtre Partager ; il est alors gardé dans ton compte, et tu peux revenir à l'adresse du site à tout moment. L'ami crée son propre compte : tes données et les siennes restent totalement séparées."],
-    ["8. Exactitude et responsabilités", "Les informations d'établissements viennent de l'Annuaire de l'action sociale et de FINESS : données à titre indicatif, elles peuvent contenir des erreurs ou des retards de mise à jour. Vérifie les coordonnées auprès de l'établissement. Mon Stage en carte ne garantit pas l'obtention d'un stage ; chaque utilisateur reste responsable de ses candidatures."],
-    ["9. Données personnelles et RGPD", "Les données de chaque compte (profil, suivi, favoris, notes, rendez-vous, réglages) servent uniquement au fonctionnement de Mon Stage en carte : sauvegarde sur l'appareil et, si le cloud Firebase est activé, synchronisation dans l'espace privé du compte. La clé API d'IA personnelle ne part jamais dans le cloud. Tu as un droit d'accès, de rectification et de suppression de tes données personnelles, à tout moment, depuis les Paramètres."],
+    ["8. Exactitude et responsabilités", "Les informations d'établissements viennent de l'Annuaire de l'action sociale et de FINESS : données à titre indicatif, elles peuvent contenir des erreurs ou des retards de mise à jour. Vérifie les coordonnées auprès de l'établissement. Si tu repères une information fausse, le bouton « Signaler » de chaque fiche permet de la signaler en privé à l'éditeur du site. Mon Stage en carte ne garantit pas l'obtention d'un stage ; chaque utilisateur reste responsable de ses candidatures."],
+    ["9. Données personnelles et RGPD", "Les données de chaque compte (profil, suivi, favoris, notes, rendez-vous, réglages) servent uniquement au fonctionnement de Mon Stage en carte : sauvegarde sur l'appareil et, si le cloud Firebase est activé, synchronisation dans l'espace privé du compte. La clé API d'IA personnelle ne part jamais dans le cloud. Les avis, suggestions et signalements envoyés depuis le site sont privés : ils partent uniquement à Marius Cavallié, l'éditeur du site, qui les conserve dans son bloc-notes privé ou sa boîte mail, et ne sont jamais affichés publiquement. Tu as un droit d'accès, de rectification et de suppression de tes données personnelles, à tout moment, depuis les Paramètres, et tu peux demander la suppression d'un retour envoyé en écrivant à marius.cavallie+support@gmail.com."],
     ["10. Sauvegardes et synchronisation", "Mon Stage en carte sauvegarde automatiquement les données de chaque compte sur l'appareil (au plus une fois par jour), à la demande, et avant chaque restauration ou fusion cloud importante. Ces sauvegardes locales sont privées et propres au compte. La synchronisation cloud, quand elle est activée, envoie les modifications vers l'espace privé du compte et fusionne proprement les données des différents appareils pour ne rien perdre."],
     ["11. Suppression locale après trois mois", "Sans connexion pendant trois mois, la copie locale des données du compte est supprimée automatiquement de l'appareil. Un avertissement s'affiche dans Mon Stage en carte dès 75 jours sans connexion, avec la date prévue. Une simple connexion avant la date limite annule la suppression locale et la repousse de trois mois. Si le cloud est activé, la copie synchronisée reste disponible à la reconnexion et n'est supprimée que lors de la suppression du compte."],
-    ["12. Utilisation responsable", "Mon Stage en carte s'utilise de façon personnelle et respectueuse : pas d'envois massifs ou répétés aux établissements, pas de messages abusifs, pas d'utilisation pour un autre but que la recherche de stage, et pas de copie massive des données de Mon Stage en carte."],
+    ["12. Utilisation responsable", "Mon Stage en carte s'utilise de façon personnelle et respectueuse : pas d'envois massifs ou répétés aux établissements, pas de messages abusifs, y compris dans les avis, suggestions et signalements, pas d'utilisation pour un autre but que la recherche de stage, et pas de copie massive des données de Mon Stage en carte."],
     ["13. Modification ou suppression du compte", "Tu peux modifier ton profil à tout moment dans les Paramètres. La copie locale est supprimée automatiquement après trois mois sans connexion (voir le point 11) ; tu peux aussi supprimer ton compte à tout moment, sans attendre ce délai, dans la zone sensible des Paramètres, ce qui efface la copie locale et, si tu es connecté au cloud, la copie synchronisée."],
     ["14. Contact pour tes droits RGPD", "Les Paramètres de Mon Stage en carte permettent déjà de voir, corriger, exporter et supprimer tes données, sur ton appareil comme dans ton espace cloud privé."],
     ["15. Modification des conditions", "Ces conditions peuvent évoluer. La version affichée dans Mon Stage en carte est celle qui s'applique."]
@@ -15244,7 +15755,8 @@ var ASST_FEATURES = [
   [/parametre|reglage|theme|nuit|jour|avatar|profil/, "⚙ **Les Paramètres** (engrenage en haut) : compte en gros, cloud, profil et avatar, confidentialité, lieux de départ, calendrier APRADIS, thème jour/nuit, rappels, intelligence artificielle, sauvegardes et patch notes. Sections repliables : touche un titre pour l'ouvrir.", "parametres"],
   [/cloud|synchronis|telephone et.*pc|plusieurs appareils/, "☁️ **Le cloud Google** : quand Firebase est configuré, ton suivi te suit sur ton téléphone et ton PC avec le même compte. L'état et le bouton « Synchroniser maintenant » sont dans Paramètres → Synchronisation cloud Google.", "parametres"],
   [/partag|qr|ami|invit/, "🔗 **Partager** : dans Paramètres → Aide et partage → Partager. Par défaut, les deux QR codes (accueil et Paramètres, celui des Paramètres en haut de l'écran, à côté du logo Paramètres, petit comme celui de l'accueil et qui s'agrandit au survol ou au toucher, avec une croix sur mobile pour le replier) pointent vers l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.8) qui monte tout seul à chaque mise à jour pour éviter l'ancienne version gardée en cache, affichée exactement sous chaque QR code, à copier. Tu peux modifier toi-même ce lien dans le champ « Lien du QR code (modifiable) » : le QR et l'adresse se mettent à jour aussitôt, ton lien est gardé dans ton compte, et « Remettre l'adresse du site » revient à l'adresse par défaut. Le même QR code s'affiche aussi à l'entrée, sur la page d'accueil, avec l'adresse en dessous : tu peux l'activer ou le désactiver dans Paramètres → Aide et partage, choix gardé dans ton compte. Chacun se connecte à son propre compte, ton suivi n'est pas partagé.", "parametres"],
-  [/tutoriel|guide|apprendre/, "🎓 **Les tutoriels** : bouton « Tutoriels » sur l’accueil, ou Paramètres → Aide et partage. Dix tutoriels en cartes numérotées (Moodle .ics, carte, domicile et points personnalisés, cloud, Excel, mails, rendez-vous et relances, mail IA, QR code, sauvegardes) : chaque étape en image à gauche, texte à droite, en faisant défiler. Un petit bouton « Tutoriel » à côté de chaque fonctionnalité ouvre directement le tutoriel correspondant, sans chercher dans la liste. Le tutoriel guidé en bulles reste aussi dans Paramètres → Aide et partage.", "parametres"],
+  [/avis|suggestion|signaler|bug|info.*fausse|amelioration/, "💡 **Avis, suggestions et signalements** : bouton « Suggestions & avis » sur l'accueil, ou Paramètres → Aide et partage. La suggestion d'amélioration est choisie par défaut, tu peux aussi donner ton avis en étoiles ou signaler un bug. Sur chaque fiche établissement, le bouton « Signaler » prévient d'une adresse, d'un téléphone ou d'un e-mail faux, d'un point mal placé ou d'un doublon, avec l'établissement déjà rempli. Tout est privé : seul Marius voit les retours, dans son bloc-notes, rien n'est affiché publiquement.", "parametres"],
+  [/tutoriel|guide|apprendre/, "🎓 **Les tutoriels** : bouton « Tutoriels » sur l’accueil, ou Paramètres → Aide et partage. Onze tutoriels en cartes numérotées (Moodle .ics, carte, domicile et points personnalisés, cloud, Excel, mails, rendez-vous et relances, mail IA, QR code, sauvegardes, avis et suggestions) : chaque étape en image à gauche, texte à droite, en faisant défiler. Un petit bouton « Tutoriel » à côté de chaque fonctionnalité ouvre directement le tutoriel correspondant, sans chercher dans la liste. Le tutoriel guidé en bulles reste aussi dans Paramètres → Aide et partage.", "parametres"],
   [/relance|rappel/, "🔔 **Les relances** : après 14 jours sans réponse à une candidature « Envoyé » ou « Contacté », une bulle te rappelle de relancer (position réglable dans les Paramètres). Demande-moi « Quelles relances je dois faire ? ».", "suivi"],
   [/lieu de depart|distance|trajet|domicile/, "⌂ **Les lieux de départ** : Paramètres → Mes lieux de départ (domicile, école…). Point noir sur la carte, distances et trajets calculés depuis le lieu actif.", "parametres"],
   [/sauvegarde|export|rgpd|confidentialite|supprimer mon compte/, "🔒 **Données et sauvegardes** : Paramètres → Sauvegardes (copies locales, export) et Confidentialité (RGPD). Tu peux voir, corriger, exporter ou supprimer tes données à tout moment.", "parametres"]
@@ -15750,6 +16262,673 @@ applyHashRoute();
 </script>
 
 <script>
+/* Avis, suggestions et signalements — privés, seul Marius les voit.
+   Canal direct : collection Firestore privée « feedback » (création
+   par utilisateur authentifié, lecture réservée aux adresses
+   vérifiées de Marius, règles exactes dans le compte développeur). Tant que ces règles
+   ne sont pas publiées, ou si l'utilisateur n'est pas connecté,
+   repli honnête : application mail pré-remplie vers l'adresse de
+   contact publique de Marius, jamais de faux « envoyé ».
+   Bloc-notes privé de Marius (onglet visible seulement pour son
+   compte Google) : notes post-it liquid glass automne,
+   lecture tentée dans la même collection, exemples étiquetés
+   « Exemple » tant que la lecture directe n'est pas activée. */
+(function () {
+  var FEEDBACK_EMAIL = "marius.cavallie+support@gmail.com"; /* alias Gmail : arrive dans la boîte de Marius, triable par objet */
+  var COOLDOWN_MS = 30000;
+  var COOLDOWN_KEY = "portail-me-feedback-last-at";
+  var modal = document.getElementById("feedbackModal");
+  if (!modal) return;
+  var form = document.getElementById("feedbackForm");
+  var textEl = document.getElementById("feedbackText");
+  var textLabel = document.getElementById("feedbackTextLabel");
+  var countEl = document.getElementById("feedbackCount");
+  var pseudoEl = document.getElementById("feedbackPseudo");
+  var contactEl = document.getElementById("feedbackContact");
+  var categoryField = document.getElementById("feedbackCategoryField");
+  var categoryEl = document.getElementById("feedbackCategory");
+  var contextEl = document.getElementById("feedbackContext");
+  var statusEl = document.getElementById("feedbackFormStatus");
+  var submitBtn = document.getElementById("feedbackSubmitBtn");
+  var rating = 0;
+  var context = null; /* {name, commune, finess} si signalement fiche */
+  var sourcePage = "Accueil";
+  var previewDirty = false;
+  var previewEl = $("feedbackMailPreview");
+  var subjectEl = $("feedbackMailSubject");
+  var previewHintEl = $("feedbackPreviewHint");
+  var lastFocus = null;
+  var sending = false;
+  var cooldownTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function clean(v, max) { return String(v || "").trim().slice(0, max); }
+  function currentType() {
+    var checked = form.querySelector("input[name='feedbackType']:checked");
+    return checked ? checked.value : "suggestion";
+  }
+  function setType(type) {
+    form.querySelectorAll("input[name='feedbackType']").forEach(function (r) {
+      r.checked = r.value === type;
+    });
+    syncType();
+  }
+  function syncType() {
+    var type = currentType();
+    categoryField.classList.toggle("hidden", type !== "signalement");
+    if (type === "suggestion") {
+      textLabel.textContent = "Ta suggestion d'amélioration";
+      textEl.placeholder = "Ex. : pouvoir filtrer les établissements qui acceptent les stages gratifiés…";
+    } else if (type === "avis") {
+      textLabel.textContent = "Ton avis";
+      textEl.placeholder = "Qu'est-ce que tu penses de Mon Stage en carte ?";
+    } else {
+      textLabel.textContent = "Décris le problème";
+      textEl.placeholder = context
+        ? "Ex. : le numéro de téléphone n'est plus le bon, le point est dans la mauvaise rue…"
+        : "Ex. : la carte ne se charge plus sur mon téléphone quand…";
+    }
+    renderContext();
+    refreshPreview(false);
+  }
+  function renderContext() {
+    if (context && currentType() === "signalement") {
+      contextEl.textContent = "";
+      var strong = document.createElement("strong");
+      strong.textContent = "⚑ Établissement signalé : " + context.name;
+      contextEl.appendChild(strong);
+      var details = [];
+      if (context.commune) details.push(context.commune);
+      if (context.finess) details.push("FINESS " + context.finess);
+      if (details.length) contextEl.appendChild(document.createTextNode(" — " + details.join(" · ")));
+      contextEl.appendChild(document.createElement("br"));
+      contextEl.appendChild(document.createTextNode("Ces informations seront jointes à ton signalement privé."));
+      contextEl.classList.remove("hidden");
+    } else {
+      contextEl.classList.add("hidden");
+      contextEl.textContent = "";
+    }
+  }
+  function setRating(value) {
+    rating = value;
+    document.querySelectorAll(".feedback-star").forEach(function (b) {
+      var on = Number(b.getAttribute("data-rating")) <= rating;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "★" : "☆";
+    });
+    $("feedbackStarsClear").classList.toggle("hidden", rating === 0);
+    refreshPreview(false);
+  }
+  function setStatus(kind, message, mailto) {
+    statusEl.className = "feedback-status" + (kind ? " is-" + kind : "");
+    statusEl.textContent = message || "";
+    if (mailto) {
+      statusEl.appendChild(document.createElement("br"));
+      var a = document.createElement("a");
+      a.className = "btn";
+      a.href = mailto;
+      a.textContent = "✉ Ouvrir mon appli mail";
+      statusEl.appendChild(a);
+    }
+  }
+  function categoryLabel(value) {
+    var labels = {
+      adresse: "Adresse fausse", telephone: "Téléphone faux",
+      email: "E-mail faux", point: "Point mal placé sur la carte",
+      doublon: "Doublon", bug: "Bug / problème technique", autre: "Autre"
+    };
+    return labels[value] || value || "";
+  }
+  function typeLabel(type) {
+    return type === "avis" ? "Avis" : type === "signalement" ? "Signalement" : "Suggestion d'amélioration";
+  }
+  function buildPayload() {
+    var type = currentType();
+    var est = (type === "signalement" && context) ? context : null;
+    return {
+      type: type,
+      rating: rating,
+      text: clean(textEl.value, 1000),
+      pseudo: clean(pseudoEl.value, 40),
+      contact: clean(contactEl.value, 80),
+      category: type === "signalement" ? categoryEl.value : "",
+      establishmentName: est ? clean(est.name, 160) : "",
+      establishmentCommune: est ? clean(est.commune, 80) : "",
+      establishmentFiness: est ? clean(est.finess, 20) : "",
+      targetType: est ? "etablissement" : "",
+      targetId: est ? clean(est.finess || est.name, 80) : ""
+    };
+  }
+  function mailSubjectFor(payload) {
+    if (payload.type === "avis") return "Site Mon Stage en carte — Avis";
+    if (payload.type === "signalement" && payload.category === "bug") {
+      return "Site Mon Stage en carte — Bug signalé";
+    }
+    if (payload.type === "signalement") {
+      return "Site Mon Stage en carte — Info à corriger" +
+        (payload.establishmentName ? " : " + payload.establishmentName : "");
+    }
+    return "Site Mon Stage en carte — Suggestion";
+  }
+  function mailBodyFor(payload) {
+    var typeText = payload.type === "avis" ? "Avis"
+      : payload.type === "signalement"
+        ? (payload.category === "bug" ? "Bug signalé" : "Info fausse")
+        : "Suggestion d'amélioration";
+    var version = (typeof siteVersionLabel === "function") ? siteVersionLabel() : "2.11";
+    var dateText = new Date().toLocaleDateString("fr-FR",
+      { day: "numeric", month: "long", year: "numeric" });
+    var lines = [
+      "Bonjour Marius,",
+      "",
+      "Type : " + typeText,
+      payload.category && payload.category !== "bug"
+        ? "Catégorie : " + categoryLabel(payload.category) : "",
+      payload.rating ? "Note : " + "★".repeat(payload.rating) +
+        "☆".repeat(5 - payload.rating) + " (" + payload.rating + " / 5)" : "",
+      payload.establishmentName ? "Établissement concerné : " + payload.establishmentName +
+        (payload.establishmentCommune ? ", " + payload.establishmentCommune : "") +
+        (payload.establishmentFiness ? " (FINESS " + payload.establishmentFiness + ")" : "") : "",
+      "",
+      "Message :",
+      payload.text || "(avis en étoiles, sans commentaire)",
+      "",
+      "Pseudo : " + (payload.pseudo || "Anonyme"),
+      payload.contact ? "Contact pour répondre : " + payload.contact : "",
+      "Envoyé depuis : " + sourcePage + " — Mon Stage en carte, version " + version + ", le " + dateText + ".",
+      "Retour privé : seul Marius le voit, rien n'est affiché publiquement."
+    ];
+    return lines.filter(function (l, i, arr) {
+      return l !== "" || (arr[i - 1] !== "" && arr[i + 1] !== "");
+    }).join("\n");
+  }
+  function refreshPreview(force) {
+    var payload = buildPayload();
+    if (subjectEl) subjectEl.textContent = mailSubjectFor(payload);
+    if (!previewEl) return;
+    if (force || !previewDirty) {
+      previewEl.value = mailBodyFor(payload);
+      previewDirty = false;
+      if (previewHintEl) {
+        previewHintEl.textContent = "Le corps du mail se remplit tout seul à partir du formulaire. " +
+          "Tu peux le modifier : tes modifications sont gardées, sauf si tu touches « Régénérer l'aperçu ».";
+      }
+    } else if (previewHintEl) {
+      previewHintEl.textContent = "Tu as modifié l'aperçu à la main : il est gardé tel quel. " +
+        "Touche « Régénérer l'aperçu » si tu veux le re-remplir depuis le formulaire.";
+    }
+  }
+  function mailtoFor(payload, bodyOverride) {
+    return "mailto:" + FEEDBACK_EMAIL +
+      "?subject=" + encodeURIComponent(mailSubjectFor(payload)) +
+      "&body=" + encodeURIComponent(bodyOverride || mailBodyFor(payload));
+  }
+  window.feedbackMailto = mailtoFor; /* vérification du lien généré, sans envoi */
+
+  function withTimeout(promise, ms, label) {
+    return Promise.race([
+      promise,
+      new Promise(function (_, reject) {
+        setTimeout(function () { reject(new Error(label || "timeout")); }, ms);
+      })
+    ]);
+  }
+  async function firebaseUser() {
+    if (typeof cloudConfigured !== "function" || !cloudConfigured()) {
+      throw new Error("cloud-not-configured");
+    }
+    if (!navigator.onLine) throw new Error("offline");
+    await withTimeout(cloudLoadSdk(), 8000, "sdk-timeout");
+    var fb = cloudInitFirebase();
+    var user = fb.auth.currentUser || await cloudWaitForAuthUser(fb.auth);
+    if (!user) throw new Error("not-connected");
+    if (typeof me !== "undefined" && me && me.email && user.email &&
+        String(user.email).trim().toLowerCase() !== String(me.email).trim().toLowerCase()) {
+      throw new Error("account-mismatch");
+    }
+    return { fb: fb, user: user };
+  }
+  async function sendDirect(payload) {
+    var auth = await firebaseUser();
+    var doc = {
+      type: payload.type,
+      rating: payload.rating,
+      text: payload.text,
+      pseudo: payload.pseudo,
+      contact: payload.contact,
+      category: payload.category,
+      establishmentName: payload.establishmentName,
+      establishmentCommune: payload.establishmentCommune,
+      establishmentFiness: payload.establishmentFiness,
+      targetType: payload.targetType,
+      targetId: payload.targetId,
+      status: "nouveau",
+      uid: auth.user.uid,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    await withTimeout(auth.fb.db.collection("feedback").add(doc), 10000, "write-timeout");
+  }
+  function cooldownRemaining() {
+    try {
+      var last = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
+      return Math.max(0, COOLDOWN_MS - (Date.now() - last));
+    } catch (e) { return 0; }
+  }
+  function startCooldown() {
+    try { localStorage.setItem(COOLDOWN_KEY, String(Date.now())); } catch (e) {}
+    refreshCooldown();
+  }
+  function refreshCooldown() {
+    clearInterval(cooldownTimer);
+    function tick() {
+      var left = cooldownRemaining();
+      if (sending) return;
+      if (left > 0) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Patiente " + Math.ceil(left / 1000) + " s avant un nouvel envoi";
+      } else {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Envoyer à Marius";
+        clearInterval(cooldownTimer);
+      }
+    }
+    tick();
+    if (cooldownRemaining() > 0) cooldownTimer = setInterval(tick, 500);
+  }
+
+  function openFeedback(opts) {
+    opts = opts || {};
+    lastFocus = document.activeElement;
+    context = opts.establishment || null;
+    sourcePage = opts.source || (context ? "Fiche établissement" : "Accueil");
+    previewDirty = false;
+    setStatus("", "");
+    textEl.value = "";
+    countEl.textContent = "0";
+    setRating(0);
+    categoryEl.value = opts.category || "";
+    setType(opts.type || "suggestion");
+    refreshPreview(true);
+    modal.classList.remove("hidden");
+    refreshCooldown();
+    $("feedbackTitle").focus();
+  }
+  function closeFeedback() {
+    modal.classList.add("hidden");
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  window.openFeedback = openFeedback;
+
+  ["landingFeedbackBtn", "feedbackBtnSettings"].forEach(function (id) {
+    var b = $(id);
+    if (b) b.addEventListener("click", function () { openFeedback({ type: "suggestion", source: b.id === "landingFeedbackBtn" ? "Accueil" : "Paramètres > Aide et partage" }); });
+  });
+  var bugBtn = $("feedbackBugBtnSettings");
+  if (bugBtn) bugBtn.addEventListener("click", function () {
+    openFeedback({ type: "signalement", category: "bug", source: "Paramètres > Aide et partage" });
+  });
+  $("feedbackClose").addEventListener("click", closeFeedback);
+  modal.addEventListener("click", function (ev) { if (ev.target === modal) closeFeedback(); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !modal.classList.contains("hidden")) closeFeedback();
+  });
+  form.querySelectorAll("input[name='feedbackType']").forEach(function (r) {
+    r.addEventListener("change", syncType);
+  });
+  document.querySelectorAll(".feedback-star").forEach(function (b) {
+    b.addEventListener("click", function () { setRating(Number(b.getAttribute("data-rating"))); });
+  });
+  $("feedbackStarsClear").addEventListener("click", function () { setRating(0); });
+  textEl.addEventListener("input", function () {
+    countEl.textContent = String(textEl.value.length);
+    refreshPreview(false);
+  });
+  [pseudoEl, contactEl].forEach(function (el) {
+    el.addEventListener("input", function () { refreshPreview(false); });
+  });
+  categoryEl.addEventListener("change", function () { refreshPreview(false); });
+  if (previewEl) {
+    previewEl.addEventListener("input", function () {
+      previewDirty = true;
+      refreshPreview(false);
+    });
+  }
+  var regenBtn = $("feedbackRegenBtn");
+  if (regenBtn) regenBtn.addEventListener("click", function () { refreshPreview(true); });
+
+  form.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    if (sending) return;
+    var payload = buildPayload();
+    if (payload.type === "signalement" && !payload.category) {
+      setStatus("error", "Choisis d'abord ce qui ne va pas (adresse, téléphone, bug…), puis réessaie.");
+      categoryEl.focus();
+      return;
+    }
+    if (payload.text.length < 3 && !(payload.type === "avis" && payload.rating > 0)) {
+      setStatus("error", payload.type === "avis"
+        ? "Mets une note en étoiles ou écris un petit commentaire, puis réessaie."
+        : "Écris ton message en quelques mots, puis réessaie.");
+      textEl.focus();
+      return;
+    }
+    if (payload.contact.indexOf("@") !== -1 &&
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.contact)) {
+      setStatus("error", "Le contact ressemble à un e-mail incomplet : corrige-le ou laisse le champ vide.");
+      contactEl.focus();
+      return;
+    }
+    if (cooldownRemaining() > 0) {
+      setStatus("warn", "Ton retour précédent vient de partir : patiente quelques secondes avant d'en envoyer un autre.");
+      refreshCooldown();
+      return;
+    }
+    var mailBody = previewEl ? previewEl.value.trim().slice(0, 2500) : "";
+    if (!mailBody) {
+      setStatus("error", "L'aperçu du mail est vide : touche « Régénérer l'aperçu » ou écris ton message.");
+      if (previewEl) previewEl.focus();
+      return;
+    }
+    sending = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Envoi en cours…";
+    setStatus("info", "Envoi de ton retour privé à Marius…");
+    try {
+      await sendDirect(payload);
+      setStatus("ok", "Merci ! Ton message a bien été envoyé à Marius, en privé. Personne d'autre ne le verra.");
+      if (typeof toast === "function") toast("Merci ! Retour envoyé à Marius ✓");
+      textEl.value = "";
+      countEl.textContent = "0";
+      setRating(0);
+      startCooldown();
+    } catch (err) {
+      var mailto = mailtoFor(payload, mailBody);
+      setStatus("warn",
+        "La réception directe n'est pas encore activée côté serveur (ou tu n'es pas connecté) : " +
+        "ton appli mail va s'ouvrir avec le message pré-rempli pour Marius : vérifie-le et appuie sur Envoyer. " +
+        "Rien n'est envoyé tant que tu ne le fais pas. Si ton appli mail ne s'ouvre pas, touche le bouton ci-dessous.",
+        mailto);
+      startCooldown();
+      try { window.location.href = mailto; } catch (e) { /* lien ci-dessus en secours */ }
+    } finally {
+      sending = false;
+      refreshCooldown();
+    }
+  });
+
+  var copyRulesBtn = $("copyFirebaseRulesBtn");
+  if (copyRulesBtn) {
+    copyRulesBtn.addEventListener("click", function () {
+      var pre = $("firebaseRulesText");
+      var txt = pre ? pre.textContent : "";
+      function done() { if (typeof toast === "function") toast("Règles Firestore copiées 📋"); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(function () {});
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        ta.remove();
+      }
+    });
+  }
+
+  /* ---------- Bloc-notes privé de Marius (mode développeur) ---------- */
+  var notesBox = $("blocNotes");
+  var notesStatus = $("blocNotesStatus");
+  var notesFilter = $("blocNotesFilter");
+  var notesRefresh = $("blocNotesRefreshBtn");
+  var realNotes = null; /* null = lecture directe pas encore réussie */
+  var EXAMPLE_NOTES = [
+    { id: "exemple-1", example: true, type: "suggestion", rating: 0, category: "",
+      text: "Pouvoir filtrer les établissements qui acceptent les stages gratifiés, ça aiderait beaucoup.",
+      pseudo: "Léa", contact: "", establishmentName: "", establishmentCommune: "",
+      establishmentFiness: "", status: "nouveau", createdAt: null },
+    { id: "exemple-2", example: true, type: "avis", rating: 5, category: "",
+      text: "La carte est super claire, j'ai trouvé mes établissements en une soirée. Merci !",
+      pseudo: "", contact: "", establishmentName: "", establishmentCommune: "",
+      establishmentFiness: "", status: "nouveau", createdAt: null },
+    { id: "exemple-3", example: true, type: "signalement", rating: 0, category: "telephone",
+      text: "Le numéro affiché ne répond plus, le nouveau est sur leur site.",
+      pseudo: "Mathis", contact: "", establishmentName: "IME Exemple",
+      establishmentCommune: "Amiens", establishmentFiness: "800000000",
+      status: "nouveau", createdAt: null }
+  ];
+
+  function noteKind(note) {
+    if (note.type === "suggestion") return "suggestion";
+    if (note.type === "avis") return "avis";
+    return note.category === "bug" ? "bug" : "info";
+  }
+  function noteTypeLabel(note) {
+    var kind = noteKind(note);
+    if (kind === "suggestion") return "💡 Suggestion";
+    if (kind === "avis") return "⭐ Avis";
+    if (kind === "bug") return "⚑ Bug";
+    return "⚑ Info fausse";
+  }
+  function noteDate(note) {
+    var v = note.createdAt;
+    var d = null;
+    if (v && typeof v.toDate === "function") d = v.toDate();
+    else if (v && typeof v.seconds === "number") d = new Date(v.seconds * 1000);
+    else if (v) d = new Date(v);
+    if (!d || isNaN(d.getTime())) return note.example ? "Exemple" : "";
+    return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  }
+  function setNotesStatus(kind, message) {
+    if (!notesStatus) return;
+    notesStatus.className = "feedback-status" + (kind ? " is-" + kind : "");
+    notesStatus.textContent = message || "";
+  }
+  function updateBlocNotesBadge() {
+    var badge = $("blocNotesBadge");
+    if (!badge) return;
+    var n = realNotes ? realNotes.filter(function (note) {
+      return note.status !== "archive";
+    }).length : 0;
+    badge.textContent = n ? String(n) : "";
+    badge.classList.toggle("hidden", !n);
+    badge.setAttribute("aria-label", n ? n + " nouveau" + (n > 1 ? "x" : "") + " retour" + (n > 1 ? "s" : "") : "");
+  }
+  function renderBlocNotes() {
+    updateBlocNotesBadge();
+    if (!notesBox) return;
+    var filter = notesFilter ? notesFilter.value : "tous";
+    var source = realNotes !== null ? realNotes : EXAMPLE_NOTES;
+    var notes = source.filter(function (note) {
+      if (filter === "archive") return note.status === "archive";
+      if (note.status === "archive") return false;
+      return filter === "tous" || noteKind(note) === filter;
+    });
+    notesBox.textContent = "";
+    if (!notes.length) {
+      var empty = document.createElement("article");
+      empty.className = "suggestion-note suggestion-empty";
+      var p = document.createElement("p");
+      p.className = "suggestion-note-text";
+      p.textContent = realNotes !== null
+        ? "Aucun retour ici pour le moment."
+        : "Aucun retour reçu ici pour le moment.";
+      empty.appendChild(p);
+      var sub = document.createElement("p");
+      sub.className = "suggestion-note-meta";
+      sub.textContent = realNotes !== null
+        ? "Les prochains retours des utilisateurs apparaîtront en notes ici."
+        : "Réception par mail en attendant l'activation des règles Firestore.";
+      empty.appendChild(sub);
+      notesBox.appendChild(empty);
+      return;
+    }
+    notes.forEach(function (note) {
+      var card = document.createElement("article");
+      card.className = "suggestion-note" + (note.example ? " feedback-note-example" : "");
+
+      var badge = document.createElement("span");
+      badge.className = "feedback-note-type";
+      badge.textContent = noteTypeLabel(note) + (note.example ? " · Exemple" : "") +
+        (note.status === "archive" ? " · Archivée" : "");
+      card.appendChild(badge);
+
+      if (note.rating > 0) {
+        var stars = document.createElement("p");
+        stars.className = "feedback-note-stars";
+        stars.textContent = "★★★★★".slice(0, note.rating) + "☆☆☆☆☆".slice(0, 5 - note.rating);
+        stars.setAttribute("aria-label", note.rating + " étoiles sur 5");
+        card.appendChild(stars);
+      }
+
+      var text = document.createElement("p");
+      text.className = "suggestion-note-text";
+      text.textContent = note.text || "(avis en étoiles, sans commentaire)";
+      card.appendChild(text);
+
+      if (note.establishmentName) {
+        var ctx = document.createElement("p");
+        ctx.className = "feedback-note-context";
+        ctx.textContent = "📍 " + note.establishmentName +
+          (note.establishmentCommune ? " — " + note.establishmentCommune : "") +
+          (note.establishmentFiness ? " · FINESS " + note.establishmentFiness : "") +
+          (note.category ? " · " + categoryLabel(note.category) : "");
+        card.appendChild(ctx);
+      } else if (note.category) {
+        var cat = document.createElement("p");
+        cat.className = "feedback-note-context";
+        cat.textContent = categoryLabel(note.category);
+        card.appendChild(cat);
+      }
+      if (note.contact) {
+        var contact = document.createElement("p");
+        contact.className = "feedback-note-context";
+        contact.textContent = "✉ Répondre à : " + note.contact;
+        card.appendChild(contact);
+      }
+
+      var meta = document.createElement("div");
+      meta.className = "suggestion-note-meta";
+      var who = document.createElement("span");
+      who.textContent = (note.pseudo || "Anonyme") + (noteDate(note) ? " · " + noteDate(note) : "");
+      meta.appendChild(who);
+      card.appendChild(meta);
+
+      var row = document.createElement("div");
+      row.className = "suggestion-dev-row";
+      var archiveBtn = document.createElement("button");
+      archiveBtn.type = "button";
+      archiveBtn.className = "suggestion-dev-btn";
+      archiveBtn.textContent = note.status === "archive" ? "↩ Désarchiver" : "🗄 Archiver";
+      archiveBtn.disabled = !!note.example;
+      if (note.example) archiveBtn.title = "Note d'exemple : rien à archiver";
+      archiveBtn.addEventListener("click", function () { moderateNote(note, "archive", archiveBtn); });
+      row.appendChild(archiveBtn);
+
+      var deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "suggestion-dev-btn";
+      deleteBtn.textContent = "🗑 Supprimer";
+      deleteBtn.disabled = !!note.example;
+      if (note.example) deleteBtn.title = "Note d'exemple : rien à supprimer";
+      deleteBtn.addEventListener("click", function () { moderateNote(note, "delete", deleteBtn); });
+      row.appendChild(deleteBtn);
+      card.appendChild(row);
+
+      notesBox.appendChild(card);
+    });
+  }
+  async function moderateNote(note, action, btn) {
+    if (note.example) return;
+    if (action === "delete" && btn.getAttribute("data-armed") !== "1") {
+      btn.setAttribute("data-armed", "1");
+      btn.textContent = "Confirmer la suppression ?";
+      setTimeout(function () {
+        btn.removeAttribute("data-armed");
+        btn.textContent = "🗑 Supprimer";
+      }, 4000);
+      return;
+    }
+    btn.disabled = true;
+    try {
+      var auth = await firebaseUser();
+      var ref = auth.fb.db.collection("feedback").doc(note.id);
+      if (action === "delete") {
+        await withTimeout(ref.delete(), 10000, "delete-timeout");
+        realNotes = (realNotes || []).filter(function (n) { return n.id !== note.id; });
+        setNotesStatus("ok", "Note supprimée définitivement.");
+      } else {
+        var next = note.status === "archive" ? "nouveau" : "archive";
+        await withTimeout(ref.update({ status: next }), 10000, "update-timeout");
+        note.status = next;
+        setNotesStatus("ok", next === "archive" ? "Note archivée." : "Note désarchivée.");
+      }
+      renderBlocNotes();
+    } catch (err) {
+      btn.disabled = false;
+      setNotesStatus("warn",
+        "Action refusée côté serveur : vérifie que les règles Firestore sont publiées " +
+        "et que tu es connecté avec ton compte Google. En secours, fais-le dans la console Firebase, " +
+        "Firestore → Données → feedback → document " + note.id + ".");
+    }
+  }
+  var blocNotesLoadedOnce = false;
+  async function loadBlocNotes() {
+    if (typeof isBlocNotesOwner === "function" && !isBlocNotesOwner()) return;
+    blocNotesLoadedOnce = true;
+    if (notesRefresh) {
+      notesRefresh.disabled = true;
+      notesRefresh.textContent = "Lecture en cours…";
+    }
+    setNotesStatus("info", "Lecture de tes retours privés…");
+    try {
+      var auth = await firebaseUser();
+      var snap = await withTimeout(
+        auth.fb.db.collection("feedback").orderBy("createdAt", "desc").limit(100).get(),
+        12000, "read-timeout");
+      realNotes = snap.docs.map(function (doc) {
+        var d = doc.data() || {};
+        d.id = doc.id;
+        return d;
+      });
+      renderBlocNotes();
+      setNotesStatus("ok", realNotes.length
+        ? realNotes.length + " retour" + (realNotes.length > 1 ? "s" : "") +
+          " dans ton bloc-notes privé. Personne d'autre ne les voit."
+        : "Bloc-notes connecté : aucun retour pour le moment. Les prochains apparaîtront ici en notes.");
+    } catch (err) {
+      realNotes = null;
+      renderBlocNotes();
+      setNotesStatus("warn",
+        "Aucun retour reçu ici pour le moment : la lecture directe n'est pas encore activée " +
+        "(règles Firestore à publier depuis le compte développeur) ou tu n'es pas connecté avec ton compte Google. " +
+        "En attendant, les retours des utilisateurs arrivent par mail à " + FEEDBACK_EMAIL +
+        ". Les notes ci-dessous sont des exemples, pas de vrais retours.");
+    } finally {
+      if (notesRefresh) {
+        notesRefresh.disabled = false;
+        notesRefresh.textContent = "↻ Lire mes retours";
+      }
+    }
+  }
+  if (notesFilter) notesFilter.addEventListener("change", renderBlocNotes);
+  if (notesRefresh) notesRefresh.addEventListener("click", loadBlocNotes);
+  window.onBlocNotesOpen = function () {
+    if (!blocNotesLoadedOnce) loadBlocNotes();
+  };
+  renderBlocNotes();
+  setNotesStatus("info",
+    "Notes d'exemple pour montrer le rendu. Touche « Lire mes retours » : si les règles Firestore " +
+    "sont publiées et que tu es connecté avec ton compte Google, tes vrais retours " +
+    "remplaceront ces exemples. Sinon, ils arrivent par mail en attendant.");
+  /* Compte de Marius déjà connecté à l'arrivée : lecture discrète
+     pour afficher le badge des nouveaux retours sur l'onglet. */
+  if (typeof isBlocNotesOwner === "function" && isBlocNotesOwner()) {
+    setTimeout(loadBlocNotes, 1200);
+  }
+})();
+</script>
+
+<script>
 /* Slide lune / soleil et ciel qui bouge : les transitions du ciel
    ne s'activent qu'après le chargement, pour que l'arrivée sur la
    page (et le thème du compte) ne s'anime pas toute seule. */
@@ -15781,12 +16960,16 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
   var entries = (typeof CHANGELOG !== "undefined" && CHANGELOG) || [];
   if (history && entries.length) {
     history.textContent = "";
-    entries.forEach(function (entry) {
+    entries.forEach(function (entry, idx) {
       var section = document.createElement("section");
-      section.className = "landing-patch-entry";
+      /* Chaque entrée a son propre titre ; seule la plus récente
+         (en haut) s'affiche en gros. Les anciennes restent en
+         dessous dans l'historique, titre normal. */
+      section.className = "landing-patch-entry" + (idx === 0 ? " is-latest" : "");
       var d = document.createElement("p");
       d.className = "landing-patch-date";
-      d.textContent = "Mise à jour du " + (typeof fmtDateFr === "function"
+      /* Date de déploiement, juste sous le titre de la mise à jour */
+      d.textContent = (typeof fmtDateFr === "function"
         ? fmtDateFr(new Date(entry.date + "T12:00:00").getTime()) : entry.date);
       var title = document.createElement("h2");
       title.className = "landing-patch-title font-display";
@@ -15798,8 +16981,14 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
         li.textContent = c;
         ul.appendChild(li);
       });
-      section.appendChild(d);
       section.appendChild(title);
+      section.appendChild(d);
+      if (entry.subtitle) {
+        var sub = document.createElement("p");
+        sub.className = "landing-patch-subtitle";
+        sub.textContent = entry.subtitle;
+        section.appendChild(sub);
+      }
       section.appendChild(ul);
       history.appendChild(section);
     });
@@ -15935,6 +17124,13 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Automatique et manuelle", "Le site sauvegarde ton compte tout seul, et tu peux aussi faire une sauvegarde à la main dans les Paramètres.", "backup", "Sauvegarder"],
       ["Restaurer", "En cas de souci, restaure une sauvegarde en un clic.", "restore", "Restaurer"],
       ["Exporter en secours", "Tu peux aussi exporter tes données pour les garder en secours.", "export", "Exporter"]
+    ]],
+    ["Donner son avis / Faire une suggestion / Signaler", "#b45309", [
+      ["Ouvre le formulaire", "Sur l’accueil, touche « Suggestions & avis », ou va dans Paramètres, Aide et partage.", "notes", "Suggestions"],
+      ["Suggestion d’abord", "La suggestion d’amélioration est choisie par défaut : écris ton idée, pseudo facultatif, puis envoie.", "postnote", "Mon idée"],
+      ["Avis en étoiles", "Pour donner ton avis, choisis « Donner mon avis », mets tes étoiles et un petit commentaire si tu veux.", "stars", "Mon avis"],
+      ["Signaler une fiche ou un bug", "Sur la fiche d’un établissement, touche « Signaler » : adresse, téléphone, e-mail, point mal placé ou doublon, l’établissement est déjà rempli. Pour un bug du site, c’est dans Paramètres, Aide et partage.", "flag", "Signaler"],
+      ["Privé, pour Marius seulement", "Seul Marius voit ton retour, dans son bloc-notes privé : rien n’est affiché publiquement. Si l’envoi direct n’est pas actif, ton appli mail s’ouvre avec le message prêt, tu n’as qu’à appuyer sur Envoyer.", "privacy", "Privé"]
     ]]
   ];
 
@@ -16045,6 +17241,20 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
         "<rect x='58' y='44' width='46' height='34' rx='8' fill='#fbbf24'/><path d='M58 52l10-10h18l8 10Z' fill='#f59e0b'/>";
       case "export": return "<rect x='48' y='34' width='64' height='56' rx='10' fill='#fff' stroke='#c7d8e6'/>" + bars(62, 52, 36) +
         "<path d='M80 66V24m0 0L66 38m14-14l14 14' stroke='" + col + "' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/>";
+      case "notes": return "<rect x='24' y='30' width='52' height='52' rx='8' fill='#fde68a' transform='rotate(-5 50 56)'/>" + bars(34, 46, 32) +
+        "<rect x='62' y='22' width='52' height='52' rx='8' fill='#fed7aa' transform='rotate(4 88 48)'/>" + bars(72, 38, 32) +
+        "<rect x='96' y='42' width='46' height='46' rx='8' fill='#fcd34d' transform='rotate(-3 119 65)'/>" + bars(105, 56, 28) +
+        "<circle cx='50' cy='28' r='7' fill='" + col + "'/><circle cx='88' cy='20' r='7' fill='" + col + "'/><circle cx='119' cy='40' r='7' fill='" + col + "'/>";
+      case "postnote": return "<rect x='42' y='18' width='76' height='68' rx='10' fill='#fde68a' transform='rotate(-2 80 52)'/>" + bars(56, 38, 48) + bars(56, 58, 40) +
+        "<circle cx='80' cy='16' r='8' fill='" + col + "'/><path d='M104 78l14 14m0 0l-5-1 1 5' stroke='" + col + "' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/>";
+      case "stars": return [38, 62, 86, 110, 134].map(function (x, i) {
+          var fill = i < 4 ? "#f59e0b" : "#e2e8f0";
+          return "<path d='M" + x + " 30l4.6 10.4 11.4 1.2-8.5 7.7 2.4 11.2L" + x + " 55l-9.9 5.5 2.4-11.2-8.5-7.7 11.4-1.2Z' fill='" + fill + "' stroke='" + col + "' stroke-width='2'/>";
+        }).join("") + bars(48, 74, 64);
+      case "flag": return pin(52, 46, 15, "#94a3b8") +
+        "<path d='M96 92V26' stroke='" + INK + "' stroke-width='6' stroke-linecap='round'/>" +
+        "<path d='M96 28c14-8 24 4 40-3v24c-16 7-26-5-40 3Z' fill='" + col + "'/>" +
+        "<rect x='82' y='90' width='52' height='8' rx='4' fill='#c7d8e6'/>";
       default: return pin(80, 44, 18, col) + bars(52, 76, 56);
     }
   }
