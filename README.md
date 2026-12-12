@@ -1,6 +1,8 @@
 # Mon Stage en carte
 
-Mon Stage en carte aide les étudiants en formation dans le secteur social et médico-social à trouver leur stage partout en France, région par région.
+Trouve ton stage dans le secteur social et médico-social. Carte interactive des établissements de France, région par région.
+
+Mon Stage en carte aide les étudiants en formation dans le secteur social et médico-social à trouver leur stage partout en France, région par région. Les régions sont ajoutées progressivement ; la couverture affichée dans le site fait foi.
 
 👉 Accéder au site : https://mariuscavallie-hue.github.io/portail-me/
 
@@ -27,21 +29,11 @@ Mon Stage en carte aide les étudiants en formation dans le secteur social et m�
 
 ## Aperçu
 
-### Accueil
-
-![Écran d'accueil de Mon Stage en carte](accueil-1.png)
-
-### Carte interactive
-
-![Carte interactive des établissements](carte-1.png)
-
-### Moodle
-
-![Moodle APRADIS : cours, devoirs et échéances rangés en dossiers](moodle-1.svg)
+Captures de la version 2.30 en préparation.
 
 ## Confidentialité
 
-Le site est public, tandis que ton compte reste privé. Aucun nom ni prénom du créateur n'est publié : il est désigné comme « le créateur du site ». Tes données restent privées : compte et suivi sont sauvegardés sur ton appareil et synchronisés dans ton espace cloud privé. Vérifie toujours les coordonnées d'un établissement sur sa fiche Annuaire avant de candidater.
+Le site est public, tandis que ton compte reste privé. Aucun nom ni prénom du créateur n'est publié : pour toute question, utilise l'adresse de contact ci-dessous. Tes données restent privées : compte et suivi sont sauvegardés sur ton appareil et synchronisés dans ton espace cloud privé. Vérifie toujours les coordonnées d'un établissement sur sa fiche Annuaire avant de candidater.
 
 ## Contact
 
