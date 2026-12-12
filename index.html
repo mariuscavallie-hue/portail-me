@@ -7736,6 +7736,149 @@ main h2.section{padding-right:0!important;max-width:100%;overflow-wrap:anywhere}
   #asstPanel{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
+/* ===== Version 2.28 : points de la carte retrouvés, barre
+   « Demander à Lia », pastille version décollée du coin,
+   Tutoriel dans les raccourcis, onglet Notifications =====
+   La vraie cause des points invisibles : la règle générale
+   « img,canvas,svg,video{max-width:100%} » écrasait le canvas
+   des points Leaflet à 0 px de large (100 % d'un panneau sans
+   largeur propre). Les points étaient bien dessinés — 3 565
+   groupes, compteur et liste pleins — mais affichés dans un
+   canvas de largeur zéro. L'épingle noire des lieux de départ,
+   en élément HTML, n'était pas touchée : c'est elle seule qu'on
+   voyait. Les éléments internes des cartes (Leaflet 2D et
+   MapLibre 3D) sont donc exemptés de cette règle, pour de bon. */
+#map img,#map canvas,#map svg,#map3d canvas{max-width:none!important}
+/* Pastille version : décollée de l'extrême bas-droite, elle
+   respire à l'intérieur de l'écran, téléphone comme PC. */
+.site-version{right:1.5rem;bottom:calc(1.15rem + var(--safe-bottom))}
+@media (max-width:720px){
+  .site-version{right:1.15rem}
+  body:has(#app:not(.hidden)) .site-version{
+    bottom:calc(5.9rem + var(--safe-bottom));right:1.15rem;
+  }
+}
+/* Barre « Demander à Lia » : fini le gros bouton rond. Une
+   pilule messagerie discrète en bas à droite, comme le badge
+   Patch notes : on y écrit directement, Entrée ouvre la
+   discussion sobre avec la question envoyée, le micro ouvre
+   la discussion et écoute, l'étincelle ouvre la discussion. */
+#aiFab{
+  right:1.15rem;bottom:calc(3.35rem + var(--safe-bottom));z-index:1250;
+  display:flex;align-items:center;gap:.45rem;
+  width:min(348px,calc(100vw - 2.3rem));height:56px;min-height:56px;
+  padding:.38rem .42rem .38rem .42rem;border-radius:999px;
+  color:#23272f;background:rgba(250,250,251,.97);
+  border:1px solid rgba(35,39,47,.16);
+  box-shadow:0 16px 38px rgba(35,39,47,.26);
+}
+:root[data-theme="dark"] #aiFab{
+  color:#f2f3f5;background:rgba(31,33,39,.97);
+  border-color:rgba(255,255,255,.18);box-shadow:0 16px 38px rgba(0,0,0,.5);
+}
+#aiFab .ai-fab-open{
+  width:40px;height:40px;min-height:40px;flex:none;padding:0;border:none;cursor:pointer;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:#2f333b;color:#fff;
+}
+:root[data-theme="dark"] #aiFab .ai-fab-open{background:#e9ebef;color:#22252c}
+#aiFab .ai-fab-open svg{width:20px;height:20px;display:block}
+#aiFab .ai-fab-input{
+  flex:1 1 auto;min-width:0;height:44px;padding:0 .15rem;
+  border:none!important;background:transparent!important;box-shadow:none!important;
+  color:inherit;font:inherit;font-size:1rem;font-weight:600;outline:none;
+}
+#aiFab .ai-fab-input::placeholder{color:#6a707c;opacity:1;font-weight:600}
+:root[data-theme="dark"] #aiFab .ai-fab-input::placeholder{color:#a7adb8}
+#aiFab:focus-within{border-color:rgba(35,39,47,.38);box-shadow:0 16px 38px rgba(35,39,47,.26),0 0 0 3px rgba(35,39,47,.12)}
+:root[data-theme="dark"] #aiFab:focus-within{border-color:rgba(255,255,255,.4);box-shadow:0 16px 38px rgba(0,0,0,.5),0 0 0 3px rgba(255,255,255,.14)}
+#aiFab .ai-fab-mic{
+  width:42px;height:42px;min-height:42px;flex:none;padding:0;border:none;cursor:pointer;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:#eff0f3;color:#23272f;
+}
+:root[data-theme="dark"] #aiFab .ai-fab-mic{background:rgba(255,255,255,.09);color:#f2f3f5}
+#aiFab .ai-fab-mic svg{width:22px;height:22px;display:block}
+#aiFab .ai-fab-mic svg rect{fill:currentColor;stroke:currentColor}
+#aiFab .ai-fab-mic svg path{stroke:currentColor}
+#aiFab .ai-fab-open:hover,#aiFab .ai-fab-mic:hover{filter:brightness(1.06)}
+#aiFab .ai-fab-mic.is-listening{background:rgba(194,65,58,.16);color:#b3372f}
+#aiFab .ai-fab-mic.is-starting{background:rgba(194,65,58,.10);color:#b3372f}
+/* Discussion ouverte, fenêtre ou fiche ouverte : la barre
+   s'efface, rien en double sous le panneau. */
+body:has(#asstPanel:not(.hidden)) #aiFab,
+body:has(.modal-back:not(.hidden)) #aiFab,
+body:has(#fiche:not(.hidden)) #aiFab{display:none!important}
+#aiFab .ai-fab-open:focus-visible,#aiFab .ai-fab-mic:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:720px){
+  #aiFab{
+    right:.85rem;bottom:calc(8.15rem + var(--safe-bottom));
+    width:min(330px,calc(100vw - 1.7rem));height:54px;min-height:54px;
+    padding:.34rem .38rem;border-radius:999px;justify-content:flex-start;
+  }
+}
+/* Onglet Notifications : petit bouton bulle d'eau dans le
+   bandeau du haut, badge des non-lues, panneau d'historique. */
+.notif-btn{
+  position:relative;flex:none;width:48px;height:48px;min-height:48px;padding:0;cursor:pointer;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.15rem;
+  color:var(--text);background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
+  border:1px solid var(--glass-line);
+  box-shadow:0 8px 22px rgba(70,45,25,.16),inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+}
+.notif-btn:hover,.notif-btn:focus-visible{outline:2px solid var(--glass-line)}
+.notif-badge{
+  position:absolute;top:-4px;right:-4px;min-width:21px;height:21px;padding:0 .32rem;
+  border-radius:999px;display:flex;align-items:center;justify-content:center;
+  background:#c2413a;color:#fff;font-size:.72rem;font-weight:800;line-height:1;
+  border:2px solid rgba(255,252,246,.95);
+}
+.notif-panel{
+  position:fixed;z-index:2400;top:calc(5.2rem + env(safe-area-inset-top,0px));left:1rem;
+  width:min(384px,calc(100vw - 1.6rem));max-height:min(70dvh,560px);
+  display:flex;flex-direction:column;overflow:hidden;border-radius:24px;
+  color:var(--text);background:linear-gradient(150deg,var(--glass-highlight),transparent 46%),var(--glass-strong);
+  border:1px solid var(--glass-line);
+  box-shadow:0 24px 56px rgba(70,45,25,.28),inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter:blur(20px) saturate(155%);backdrop-filter:blur(20px) saturate(155%);
+}
+.notif-head{
+  display:flex;align-items:center;gap:.6rem;padding:.8rem .95rem .65rem;
+  border-bottom:1px solid var(--glass-line);
+}
+.notif-head b{font-size:1.02rem}
+.notif-head .spacer{flex:1}
+.notif-mark-all{
+  min-height:40px;padding:.4rem .8rem;border-radius:999px;cursor:pointer;
+  background:var(--glass);border:1px solid var(--glass-line);color:var(--text);
+  font:inherit;font-size:.85rem;font-weight:700;
+}
+.notif-mark-all:disabled{opacity:.45;cursor:default}
+.notif-close{
+  width:40px;height:40px;min-height:40px;flex:none;padding:0;border:none;cursor:pointer;
+  border-radius:50%;background:transparent;color:var(--text);font-size:.95rem;
+}
+.notif-list{overflow-y:auto;overscroll-behavior:contain;padding:.55rem;display:grid;gap:.45rem}
+.notif-item{
+  display:flex;gap:.65rem;align-items:flex-start;text-align:left;width:100%;
+  padding:.65rem .75rem;border-radius:16px;border:1px solid transparent;
+  background:var(--glass);color:var(--text);font:inherit;cursor:pointer;
+}
+button.notif-item:hover,button.notif-item:focus-visible{border-color:var(--glass-line)}
+.notif-item.is-unread{background:var(--glass-strong);border-color:var(--glass-line)}
+.notif-ico{font-size:1.05rem;line-height:1.35;flex:none}
+.notif-body{flex:1;min-width:0}
+.notif-body b{display:block;font-size:.93rem;line-height:1.3}
+.notif-body span{display:block;font-size:.88rem;line-height:1.4;color:var(--dim);overflow-wrap:anywhere}
+.notif-when{flex:none;font-size:.74rem;font-weight:700;color:var(--dim);padding-top:.15rem;white-space:nowrap}
+.notif-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#c2413a;margin-top:.45rem}
+.notif-empty{padding:1rem .9rem 1.15rem;color:var(--dim);font-size:.93rem;line-height:1.5;text-align:center}
+@media (max-width:720px){
+  .notif-panel{left:.7rem;top:calc(5.4rem + env(safe-area-inset-top,0px))}
+  .notif-btn{width:46px;height:46px;min-height:46px}
+}
+
 </style>
 </head>
 <body>
@@ -7744,7 +7887,7 @@ main h2.section{padding-right:0!important;max-width:100%;overflow-wrap:anywhere}
      porte déjà le numéro) : numéro automatique
      (siteVersionLabel, depuis le journal des mises à jour),
      mis à jour tout seul à chaque version. -->
-<p class="site-version" id="siteVersion">V.2.27</p>
+<p class="site-version" id="siteVersion">V.2.28</p>
 <div class="sky-day" aria-hidden="true"></div>
 <div class="winter-scene winter-scene-global" aria-hidden="true">
   <div class="winter-orb"></div>
@@ -7797,7 +7940,7 @@ main h2.section{padding-right:0!important;max-width:100%;overflow-wrap:anywhere}
       <p>Mon Stage en carte conserve uniquement ce que tu saisis ou génères dans ton compte :</p>
       <ul>
         <li>ton profil : nom, adresse e-mail, numéro de téléphone si tu le renseignes, photo ou avatar ;</li>
-        <li>ton suivi de candidatures : statuts, favoris, priorités, notes, rendez-vous, relances, refus, historique des modifications, établissements ajoutés ou masqués ;</li>
+        <li>ton suivi de candidatures : statuts, favoris, priorités, notes, rendez-vous, relances, refus, historique des modifications, notifications du site (changements de statut, nouvelles réponses, rappels de relance, mises à jour), établissements ajoutés ou masqués ;</li>
         <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (ta région choisie dans les Paramètres, thème jour / nuit, y compris choisi depuis le bouton de l'écran d'accueil et gardé dans ton compte quand tu es connecté, rappels, sauvegardes, voix de l'assistant IA (activée ou coupée, voix française choisie parmi celles de ton navigateur, vitesse et hauteur d'élocution), lien de partage du QR code si tu le modifies et affichage ou non de ce QR code sur la page d'accueil (il s'affiche aussi en miniature dans le bandeau du haut, à côté de l'engrenage Paramètres) ; par défaut, ce QR code contient seulement l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.11) pour ouvrir toujours la dernière version sans ancienne page gardée en cache, et sans aucune donnée personnelle) ;</li>
         <li>le nom et l'adresse de ton Moodle que tu renseignes dans les Paramètres (par exemple « Moodle APRADIS » ou « Moodle IRTS »), et tes devoirs et échéances Moodle récupérés, si tu relies ton Moodle ;</li>
         <li>le nom affiché et l'adresse de ton planning de cours (par défaut « Planning », par exemple « NetParéo APRADIS » si tu le renommes) et tes cours importés depuis le PDF de ton planning (analysé sur ton appareil), ou en secours par lien iCal ou fichier .ics, si tu importes ton planning ; le fichier PDF lui-même reste sur ton appareil et n'est jamais envoyé dans le cloud ;</li>
@@ -7956,7 +8099,7 @@ main h2.section{padding-right:0!important;max-width:100%;overflow-wrap:anywhere}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.27</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.28</span></span>
       <span class="landing-patch-badge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -8172,6 +8315,7 @@ main h2.section{padding-right:0!important;max-width:100%;overflow-wrap:anywhere}
         <button type="button" role="tab" data-view="calendrier" aria-selected="false">📅 Calendrier</button>
         <button type="button" role="tab" data-view="blocnotes" id="blocNotesTab" class="hidden" aria-selected="false">📝 Mon bloc-notes <span id="blocNotesBadge" class="hidden"></span></button>
       </nav>
+      <button type="button" class="notif-btn" id="notifBtn" aria-expanded="false" aria-controls="notifPanel" aria-label="Notifications" title="Notifications">🔔<span class="notif-badge hidden" id="notifBadge"></span></button>
       <div class="topbar-qr-slot">
         <div class="topbar-qr mini-qr" id="topbarQr" tabindex="0" role="button" aria-expanded="false" aria-label="QR code de partage de Mon Stage en carte : passe la souris ou touche pour l'agrandir">
           <button type="button" class="mini-qr-close" id="topbarQrClose" aria-label="Replier le QR code" title="Replier le QR code">
@@ -8188,6 +8332,15 @@ main h2.section{padding-right:0!important;max-width:100%;overflow-wrap:anywhere}
       <button type="button" class="settings-btn" id="settingsBtn" title="Paramètres" aria-label="Paramètres">⚙</button>
     </div>
   </header>
+  <section class="notif-panel hidden" id="notifPanel" role="dialog" aria-label="Notifications">
+    <div class="notif-head">
+      <b>🔔 Notifications</b>
+      <span class="spacer"></span>
+      <button type="button" class="notif-mark-all" id="notifMarkAll">Tout marquer comme lu</button>
+      <button type="button" class="notif-close" id="notifClose" aria-label="Fermer les notifications">✕</button>
+    </div>
+    <div class="notif-list" id="notifList"></div>
+  </section>
 
   <main>
     <p class="mode-banner" id="modeBanner">🔒 Ton compte et ton suivi sont sauvegardés sur cet appareil, et synchronisés dans ton espace cloud privé quand le cloud Google est configuré : connecte-toi avec le même compte sur ton téléphone et ton PC pour retrouver tes informations partout.</p>
@@ -9304,12 +9457,13 @@ service cloud.firestore {
   </div>
 </div>
 
-<!-- Assistant IA intégré : bouton flottant + discussion liquid glass -->
-<button type="button" id="aiFab" class="hidden" aria-expanded="false" aria-controls="asstPanel" aria-label="Ouvrir Lia, l'assistant IA">
-  <span class="ai-fab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18 9.2l-4.3 1.6L12 15.4l-1.7-4.6L6 9.2l4.3-1.6L12 3Z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg></span>
-  <span class="ai-fab-txt"><strong>Lia</strong><small>Assistant IA</small></span>
-  <span class="ai-dot" aria-hidden="true"></span>
-</button>
+<!-- Assistant IA intégré : barre « Demander à Lia » en bas à
+     droite (on y écrit directement, micro à droite) + discussion sobre -->
+<form id="aiFab" class="hidden" aria-label="Demander à Lia, l'assistant IA">
+  <button type="button" class="ai-fab-open" id="aiFabOpen" aria-expanded="false" aria-controls="asstPanel" aria-label="Ouvrir Lia, l'assistant IA" title="Ouvrir Lia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.7 4.6L18 9.2l-4.3 1.6L12 15.4l-1.7-4.6L6 9.2l4.3-1.6L12 3Z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg></button>
+  <input type="text" class="ai-fab-input" id="aiFabInput" placeholder="Demander à Lia" aria-label="Demander à Lia, l'assistant IA" autocomplete="off" enterkeyhint="send">
+  <button type="button" class="ai-fab-mic" id="aiFabMic" aria-label="Parler à Lia au lieu d'écrire" title="Parler à Lia"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/></svg></button>
+</form>
 <section id="asstPanel" class="hidden" role="dialog" aria-label="Lia, assistant IA de Mon Stage en carte" data-state="idle">
   <div class="ai-head">
     <button type="button" class="ai-shortcuts-btn" id="aiShortcutsBtn" aria-expanded="false" aria-controls="aiShortcuts" aria-label="Ouvrir les raccourcis de Lia" title="Raccourcis"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
@@ -9329,6 +9483,7 @@ service cloud.firestore {
     <div class="ai-shortcuts-actions">
       <button type="button" class="ai-shortcut-row" id="aiVoiceBtn" aria-pressed="true" title="Couper la voix de l'assistant" aria-label="Couper la voix de l'assistant">🔊 Voix activée</button>
       <button type="button" class="ai-shortcut-row" id="aiClearBtn" title="Nouvelle conversation" aria-label="Nouvelle conversation">↺ Nouvelle conversation</button>
+      <button type="button" class="ai-shortcut-row" data-tut-open="16" aria-label="Ouvrir le tutoriel : Parler avec Lia, l'assistant IA">🎓 Tutoriel</button>
     </div>
   <details class="ai-voice-details">
     <summary>Réglages de la voix</summary>
@@ -9363,7 +9518,6 @@ service cloud.firestore {
         <p>Ta phrase est gardée <strong>uniquement dans ce navigateur, sur cet appareil, pour ce compte</strong> : jamais envoyée, jamais synchronisée dans le cloud, jamais partagée. Tu peux l'écouter, la réenregistrer ou la supprimer quand tu veux.</p>
       </details>
     </div>
-    <button type="button" class="tut-link" data-tut-open="16" aria-label="Ouvrir le tutoriel : Parler avec Lia, l'assistant IA">🎓 Tutoriel</button>
     </div>
   </details>
   </div>
@@ -9960,7 +10114,7 @@ function newAccount(name, email, pass) {
     id: uid(), name: name, email: email, salt: salt, passHash: hashPass(pass, salt),
     phone: "", formation: "", theme: "light", region: DEFAULT_REGION,
     departures: [], activeDeparture: null, states: {}, createdAt: Date.now(),
-    tutorialDone: false, googleSub: null, picture: "", customs: [], hidden: {}, history: [],
+    tutorialDone: false, googleSub: null, picture: "", customs: [], hidden: {}, history: [], notifications: [],
     calendar: [], calDocs: [], backups: [], appointments: [], modeDefault: "automatique", reminderPos: "bas-droite",
     remindersOn: true, mailConsent: "unknown", gmail: "", gcal: "", shareUrl: "", landingQr: true, aiVoice: true, aiVoiceGender: "femme", aiVoiceName: "", aiVoiceRate: 1, aiVoicePitch: 1, aiMicEnabled: true, lastLogin: Date.now(),
     mailAuto: { enabled: false, authorizedAt: null, lastCheckAt: null, lastError: "", lastSummary: "", processed: {} },
@@ -10217,7 +10371,7 @@ function persist() { if (me) saveStore(); }
    ============================================================ */
 var CLOUD_SDK_VERSION = "10.12.2";
 var CLOUD_COLLECTIONS = ["departures", "customs", "calendar", "appointments",
-  "history", "mailUpdates", "calDocs"];
+  "history", "notifications", "mailUpdates", "calDocs"];
 var CLOUD_SCALARS = ["name", "email", "phone", "formation", "theme", "picture",
   "googleSub", "activeDeparture", "modeDefault", "reminderPos", "remindersOn",
   "mailConsent", "gmail", "gcal", "shareUrl", "landingQr", "region", "mailAuto", "ai", "moodle", "netpareo", "tutorialDone", "lastSeenVersion",
@@ -10280,7 +10434,7 @@ function cloudPayloadFromAccount(acc) {
     tutorialDone: !!acc.tutorialDone, lastSeenVersion: acc.lastSeenVersion || "",
     departures: acc.departures || [], activeDeparture: acc.activeDeparture || null,
     states: acc.states || {}, customs: acc.customs || [], hidden: acc.hidden || {},
-    history: acc.history || [], calendar: acc.calendar || [],
+    history: acc.history || [], notifications: acc.notifications || [], calendar: acc.calendar || [],
     calDocs: (acc.calDocs || []).map(function (d) {
       return { id: d.id, name: d.name, size: d.size || 0,
         addedAt: d.addedAt || null, updatedAt: d.updatedAt || d.addedAt || null };
@@ -10730,7 +10884,7 @@ function cloudApplyPayload(payload) {
   (me.calDocs || []).forEach(function (d) { localDocs[d.id] = d; });
   ["name", "email", "phone", "formation", "theme", "picture", "googleSub",
    "createdAt", "lastLogin", "tutorialDone", "lastSeenVersion", "departures",
-   "activeDeparture", "states", "customs", "hidden", "history", "calendar",
+   "activeDeparture", "states", "customs", "hidden", "history", "notifications", "calendar",
    "appointments", "modeDefault", "reminderPos", "remindersOn", "mailConsent",
    "gmail", "gcal", "shareUrl", "landingQr", "region", "mailAuto", "mailUpdates", "moodle", "netpareo", "updatedAt", "fieldUpdatedAt",
    "cloudTombstones"].forEach(function (field) {
@@ -13557,6 +13711,7 @@ function renderHeader() {
      nom, téléphone, mail et avatar restent dans les Paramètres. */
   updateRefusTabCount();
   updateBlocNotesTab();
+  if (typeof updateNotifBadge === "function") updateNotifBadge();
 }
 function enterApp() {
   ensureAccount(me);
@@ -14494,6 +14649,7 @@ function ensureAccount(acc) {
   if (!Array.isArray(acc.customs)) acc.customs = [];
   if (!acc.hidden) acc.hidden = {};
   if (!Array.isArray(acc.history)) acc.history = [];
+  if (!Array.isArray(acc.notifications)) acc.notifications = [];
   if (!Array.isArray(acc.calendar)) acc.calendar = [];
   if (!Array.isArray(acc.appointments)) acc.appointments = [];
   if (!Array.isArray(acc.calDocs)) acc.calDocs = [];
@@ -14617,6 +14773,129 @@ function modeOf(e) {
   var st = stateOf(e.finess);
   return st.mode || (me ? me.modeDefault : "automatique");
 }
+
+/* ---- Notifications : historique discret des événements réels
+   du site, propre à chaque compte. Rien d'inventé : seuls les
+   changements de statut, les nouvelles réponses repérées dans
+   les mails, les rappels de relance et les mises à jour du site
+   y entrent, au moment où ils arrivent. Badge des non-lues sur
+   la cloche du bandeau, « Tout marquer comme lu » dans le
+   panneau, clic sur une notification d'établissement = sa fiche. */
+var NOTIF_ICONS = { statut: "🔄", reponse: "📧", relance: "🔔", maj: "✨" };
+function notify(kind, title, text, opts) {
+  if (!me) return;
+  opts = opts || {};
+  if (!Array.isArray(me.notifications)) me.notifications = [];
+  if (opts.key) {
+    var since = Date.now() - (opts.dedupeDays || 7) * 24 * 3600 * 1000;
+    var already = me.notifications.some(function (n) {
+      return n.key === opts.key && n.at >= since;
+    });
+    if (already) return;
+  }
+  me.notifications.unshift({
+    id: uid(), kind: kind, title: title, text: text || "",
+    finess: opts.finess || null, key: opts.key || null,
+    at: Date.now(), read: false
+  });
+  if (me.notifications.length > 200) me.notifications = me.notifications.slice(0, 200);
+  persist();
+  updateNotifBadge();
+  if (notifPanelOpen()) renderNotifications();
+}
+function notifUnreadCount() {
+  if (!me || !Array.isArray(me.notifications)) return 0;
+  return me.notifications.filter(function (n) { return !n.read; }).length;
+}
+function updateNotifBadge() {
+  var badge = $("notifBadge"), btn = $("notifBtn");
+  if (!badge || !btn) return;
+  var n = notifUnreadCount();
+  badge.textContent = n > 99 ? "99+" : String(n);
+  badge.classList.toggle("hidden", !n);
+  btn.setAttribute("aria-label", n
+    ? "Notifications, " + n + " non lue" + (n > 1 ? "s" : "")
+    : "Notifications");
+}
+function notifPanelOpen() {
+  var panel = $("notifPanel");
+  return !!panel && !panel.classList.contains("hidden");
+}
+function notifWhenText(at) {
+  var d = new Date(at), now = new Date();
+  var sameDay = d.toDateString() === now.toDateString();
+  var yesterday = new Date(now.getTime() - 24 * 3600 * 1000);
+  var hour = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  if (sameDay) return "Aujourd'hui " + hour;
+  if (d.toDateString() === yesterday.toDateString()) return "Hier " + hour;
+  return d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + " " + hour;
+}
+function renderNotifications() {
+  var list = $("notifList");
+  if (!list) return;
+  var items = (me && Array.isArray(me.notifications)) ? me.notifications : [];
+  var markAll = $("notifMarkAll");
+  if (markAll) markAll.disabled = !notifUnreadCount();
+  if (!items.length) {
+    list.innerHTML = "<p class='notif-empty'>Aucune notification pour le moment.<br>" +
+      "Les changements de statut, les nouvelles réponses, les rappels de relance " +
+      "et les mises à jour du site apparaîtront ici.</p>";
+    return;
+  }
+  list.innerHTML = items.map(function (n) {
+    var inner = "<span class='notif-ico' aria-hidden='true'>" + (NOTIF_ICONS[n.kind] || "🔔") + "</span>" +
+      "<span class='notif-body'><b>" + esc(n.title) + "</b>" +
+      (n.text ? "<span>" + esc(n.text) + "</span>" : "") + "</span>" +
+      "<span class='notif-when'>" + esc(notifWhenText(n.at)) + "</span>" +
+      (n.read ? "" : "<span class='notif-dot' aria-label='Non lue'></span>");
+    return n.finess
+      ? "<button type='button' class='notif-item" + (n.read ? "" : " is-unread") +
+        "' data-notif-finess='" + esc(n.finess) + "' data-notif-id='" + esc(n.id) + "'>" + inner + "</button>"
+      : "<div class='notif-item" + (n.read ? "" : " is-unread") + "'>" + inner + "</div>";
+  }).join("");
+  list.querySelectorAll("[data-notif-finess]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var id = b.getAttribute("data-notif-id");
+      var n = (me.notifications || []).filter(function (x) { return x.id === id; })[0];
+      if (n && !n.read) { n.read = true; persist(); updateNotifBadge(); }
+      setNotifPanel(false);
+      var e = byId(b.getAttribute("data-notif-finess"));
+      if (e) openFiche(e, true);
+    });
+  });
+}
+function setNotifPanel(open) {
+  var panel = $("notifPanel"), btn = $("notifBtn");
+  if (!panel || !btn) return;
+  panel.classList.toggle("hidden", !open);
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) renderNotifications();
+}
+(function wireNotifications() {
+  var btn = $("notifBtn");
+  if (!btn) return;
+  btn.addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    setNotifPanel(!notifPanelOpen());
+  });
+  $("notifClose").addEventListener("click", function () { setNotifPanel(false); });
+  $("notifMarkAll").addEventListener("click", function () {
+    if (!me || !Array.isArray(me.notifications)) return;
+    me.notifications.forEach(function (n) { n.read = true; });
+    persist();
+    updateNotifBadge();
+    renderNotifications();
+  });
+  document.addEventListener("click", function (ev) {
+    if (!notifPanelOpen()) return;
+    if (ev.target.closest && ev.target.closest("#notifPanel, #notifBtn")) return;
+    setNotifPanel(false);
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && notifPanelOpen()) setNotifPanel(false);
+  });
+})();
+
 function recordHistory(e, oldStatus, newStatus, source, reason) {
   if (!me) return;
   me.history.unshift({
@@ -14625,6 +14904,20 @@ function recordHistory(e, oldStatus, newStatus, source, reason) {
     at: Date.now(), source: source || "manuel", reason: reason || ""
   });
   if (me.history.length > 300) me.history = me.history.slice(0, 300);
+  /* Notification du changement de statut (les réponses repérées
+     dans les mails passent par la pop-up des mails, une seule
+     notification par lot, pas une par établissement). */
+  if (source !== "gmail" && source !== "mail") {
+    if (newStatus && oldStatus !== newStatus) {
+      notify("statut", "Statut mis à jour",
+        e.name + " : " + (oldStatus && STATUS_META[oldStatus] ? STATUS_META[oldStatus].label + " → " : "") +
+        (STATUS_META[newStatus] ? STATUS_META[newStatus].label : newStatus) + ".",
+        { finess: e.finess });
+    } else if (reason === "Relance envoyée") {
+      notify("relance", "Relance envoyée", e.name + " : relance notée comme envoyée.",
+        { finess: e.finess });
+    }
+  }
 }
 
 /* ---- « Autres * » : sous-catégories, comme sur le portail Muse ---- */
@@ -16855,6 +17148,9 @@ var mailPopupTimer = null;
 function showMailUpdatePopup(batch) {
   var box = $("mailPopup");
   if (!box || !batch || !batch.changes.length) return;
+  notify("reponse", "Nouvelle réponse dans tes mails",
+    batch.changes.slice(0, 4).join(" · ") +
+    (batch.changes.length > 4 ? " · … et " + (batch.changes.length - 4) + " autre(s) mise(s) à jour." : ""));
   box.className = "reminders pos-" + (me.reminderPos || "bas-droite");
   box.innerHTML = "<div class='reminder' role='alert'><b>📧 Suivi mis à jour depuis tes mails</b>" +
     "<p>" + batch.changes.slice(0, 4).map(esc).join("<br>") +
@@ -18715,7 +19011,7 @@ function renderBackups() {
           createBackup("avant-restauration");
           var data = JSON.parse(JSON.stringify(b.data));
           ["name", "phone", "formation", "theme", "departures", "activeDeparture", "states",
-           "customs", "hidden", "history", "calendar", "calDocs", "appointments", "ai", "modeDefault",
+           "customs", "hidden", "history", "notifications", "calendar", "calDocs", "appointments", "ai", "modeDefault",
            "reminderPos", "remindersOn", "mailConsent", "gmail", "gcal", "shareUrl", "landingQr", "region", "mailAuto", "mailUpdates", "moodle", "netpareo", "picture"].forEach(function (k) {
             if (data[k] !== undefined) me[k] = data[k];
           });
@@ -18731,6 +19027,16 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-12", title: "🗺️ Version 2.28 : les points de la carte reviennent pour de vrai, barre « Demander à Lia », Notifications",
+    subtitle: "Version 2.28 — la vraie cause des points invisibles est réparée, Lia devient une barre où tu écris, et un onglet Notifications garde l'historique",
+    changes: [
+      "🗺️ Les points des établissements réapparaissent sur la carte, et cette fois on sait pourquoi ils avaient disparu : une règle d'affichage générale écrasait la toile où les points sont dessinés à zéro pixel de large. Les points étaient bien là — compteur et liste pleins — mais invisibles, seule l'épingle noire des lieux de départ restait. La carte est exemptée de cette règle, en 2D comme en 3D, et les points reviennent dès l'arrivée sur l'onglet Carte, après un aller-retour Établissements et au zoom.",
+      "💬 Fini le gros bouton rond Lia : en bas à droite, une barre pilule discrète « Demander à Lia », mode messagerie. Écris dedans et touche Entrée : la discussion sobre s'ouvre avec ta question déjà envoyée. Le micro à droite de la barre ouvre la discussion et écoute ; l'étincelle à gauche ouvre simplement la discussion.",
+      "🎓 Dans les raccourcis de Lia (les deux barres en haut à gauche), « Tutoriel » est maintenant une vraie entrée de la liste, avec la voix et la nouvelle conversation — il n'est plus caché au fond des réglages de la voix.",
+      "🔔 Nouvel onglet Notifications, discret, en bulle d'eau dans le bandeau du haut : l'historique des événements réels du site pour ton compte — changements de statut, nouvelles réponses repérées dans tes mails, rappels de relance et mises à jour du site. Badge du nombre de non-lues, bouton « Tout marquer comme lu », et un toucher sur une notification d'établissement ouvre sa fiche. Rien d'inventé : si rien ne s'est passé, la liste le dit honnêtement.",
+      "🎙 Le micro de Lia est réparé : l'autorisation du micro est demandée proprement avant l'écoute, téléphone comme PC, le micro de la barre « Demander à Lia » démarre dans le toucher même et passe en rouge quand Lia écoute. Si le service vocal de Chrome ne répond pas, Lia réessaie maintenant deux fois toute seule, et si l'écoute coupe aussitôt sans rien entendre, elle se relance une fois en silence. En cas de refus ou de blocage, le message dit exactement quoi autoriser, et la réinitialisation du micro reste uniquement dans Paramètres → Confidentialité → Micro de Lia.",
+      "✨ La pastille de version en bas à droite est décollée de l'extrême coin : elle respire à l'intérieur de l'écran, sur téléphone comme sur PC. Le badge de l'accueil affiche « Patch notes 2.28 », les autres pages « V.2.28 », et les QR codes pointent automatiquement vers ?v=2.28. Aucune nouvelle donnée collectée : tes notifications restent dans ton compte, synchronisées dans ton espace cloud privé quand il est configuré, comme le reste de ton suivi."
+    ] },
   { date: "2026-12-12", title: "💬 Version 2.27 : discussion Lia sobre, raccourcis par les deux barres",
     subtitle: "Version 2.27 — Lia devient une discussion de taille moyenne, sobre comme la capture montrée, avec les raccourcis en haut à gauche",
     changes: [
@@ -19255,6 +19561,9 @@ function maybeShowPatchNote() {
      pages, la pop-up Patch notes ne doit pas apparaître. */
   if ($("landingScreen").classList.contains("hidden")) return;
   if (!me || me.lastSeenVersion === PORTAL_VERSION) return;
+  notify("maj", "Mise à jour du site",
+    CHANGELOG[0].title.replace(/^[^A-Za-zÀ-ÿ]+/, "") + " — le détail est dans les Patch notes de l'accueil.",
+    { key: "maj-" + PORTAL_VERSION, dedupeDays: 3650 });
   if (!me.tutorialDone) { me.lastSeenVersion = PORTAL_VERSION; persist(); return; }
   var entry = CHANGELOG[0];
   $("patchTitle").textContent = entry.title;
@@ -19282,8 +19591,8 @@ function renderTerms() {
     ["2. Fonctionnement au quotidien", "La carte et la liste montrent les mêmes établissements, filtrables par secteur, département, type et statut. Chaque fiche donne les coordonnées, le trajet depuis ton point de départ et tes actions de suivi : appeler, écrire, mettre un statut, un favori, une priorité, une note ou un rendez-vous. Des tutoriels illustrés, intégrés au site et sans aucune donnée personnelle dans leurs illustrations, expliquent les principales fonctionnalités : ils peuvent être rouverts à tout moment depuis l’accueil ou les Paramètres, et un petit bouton « Tutoriel » à côté de chaque fonctionnalité ouvre directement le tutoriel correspondant."],
     ["3. Comptes, connexion Google et cloud", "Mon Stage en carte est multi-utilisateurs : chacun crée son compte, par la connexion Google ou par un compte e-mail. Les données sont toujours sauvegardées dans le navigateur de l'appareil. Si la synchronisation cloud Google Firebase est activée dans cette version, elles sont aussi synchronisées dans l'espace privé du compte pour être retrouvées sur ses différents appareils, avec une fusion qui garde les informations des deux côtés. Chaque compte ne peut accéder qu'à ses propres données. Sans cloud configuré, tout reste uniquement sur l'appareil, avec export puis import du suivi en secours."],
     ["4. Suivi de candidature, ton Moodle et ton planning de cours", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Tu peux aussi importer ton tableau de suivi Excel ou CSV : l'analyse se fait sur l'appareil (ou avec ta propre clé d'IA si tu en as renseigné une), un résumé est montré avant application, et l'import peut être annulé. Ces données sont privées : aucun autre compte ne les voit, rien n'est partagé entre comptes, et la copie cloud éventuelle est réservée au compte par les règles de sécurité Firebase. Si tu relies ton Moodle, aucun mot de passe Moodle n'est demandé ni stocké : le nom affiché (par défaut « Moodle ») et l'adresse de ton école se modifient dans Paramètres → section 🎓 Moodle et sont enregistrés dans ton compte seulement, tu colles ton lien personnel d'export iCal ou tu importes ton fichier .ics, le lien privé reste sur ton appareil, et tes devoirs et échéances sont enregistrés dans ton compte seulement. Si tu importes ton planning de cours (NetParéo ou autre outil), aucun mot de passe n'est demandé ni stocké non plus : le nom affiché, « Planning » par défaut, et l'adresse se modifient dans Paramètres → Calendrier / Planning (par exemple « NetParéo APRADIS ») et sont enregistrés dans ton compte seulement, tu colles ton lien iCal privé ou tu importes ton fichier .ics, le lien privé reste sur ton appareil, et tes cours sont enregistrés dans ton compte seulement, en violet dans le Calendrier. Sans planning importé, aucun cours inventé ne s'affiche. Si tu actives l'analyse automatique de tes mails de stage, Mon Stage en carte lit en lecture seule, après ton autorisation Google explicite, tes mails récents liés aux stages pour mettre à jour ce suivi (statuts, rendez-vous, relances, refus, notes et contacts), avec pop-up, historique et annulation possible ; il n'envoie jamais de mail et l'accès est révocable à tout moment. Sans cette autorisation, aucun mail n'est lu et l'import manuel d'un mail reste possible."],
-    ["5. Assistant IA et mails générés par IA", "Mon Stage en carte intègre un assistant IA, gratuit par défaut et sans clé, qui peut agir dans le site (recherche, filtres, fiches, statuts et rendez-vous après ta confirmation, brouillons, résumé du suivi, vérification des doublons de points et suppression des fiches personnelles en double après ta confirmation) sur ton appareil, et répondre à des questions générales via l'IA gratuite en ligne sans clé ou via ta propre clé d'IA externe si tu en enregistres une. Tu peux parler à l'assistant à l'oral avec le seul petit bouton micro rond en bas à droite de la zone d'écriture : le micro ne s'active qu'après ton toucher et ton autorisation dans le navigateur, la reconnaissance vocale est celle de ton navigateur (qui peut, selon le navigateur, traiter ta voix avec son propre service), pour la discussion Mon Stage en carte n'enregistre aucun audio, et seul le texte reconnu est traité comme une question écrite ; si le service vocal du navigateur ne répond pas, le site réessaie une seule fois puis te propose l'écrit sans perdre ta question, et si la reconnaissance vocale n'est pas disponible sur ton appareil, l'assistant te le dit et reste utilisable à l'écrit. Tu peux couper complètement le micro dans le site, pour ton compte sur cet appareil, dans Paramètres → Confidentialité → Micro de Lia ; un site ne peut pas retirer lui-même l'autorisation du navigateur, le pas-à-pas pour Chrome y est affiché. L'option « Ma voix » des réglages de voix permet d'enregistrer une courte phrase test gardée uniquement dans ce navigateur, sur cet appareil, pour ton compte, jamais envoyée ni synchronisée, supprimable à tout moment et supprimée avec ton compte : ce n'est pas un clonage de voix, l'assistant parle avec les voix françaises de ton navigateur. Mon Stage en carte peut aussi générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé personnelle optionnelle). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie. De même, l'analyse automatique des mails peut se tromper d'établissement ou de statut : vérifie les mises à jour dans Mon suivi, où chacune peut être annulée."],
-    ["6. Rappels automatiques", "En mode automatique, Mon Stage en carte affiche des rappels quand une candidature reste sans réponse depuis quatorze jours. Ces rappels sont des aides-mémoire : ils ne contactent jamais un établissement à ta place."],
+    ["5. Assistant IA et mails générés par IA", "Mon Stage en carte intègre un assistant IA, gratuit par défaut et sans clé, qui peut agir dans le site (recherche, filtres, fiches, statuts et rendez-vous après ta confirmation, brouillons, résumé du suivi, vérification des doublons de points et suppression des fiches personnelles en double après ta confirmation) sur ton appareil, et répondre à des questions générales via l'IA gratuite en ligne sans clé ou via ta propre clé d'IA externe si tu en enregistres une. Tu peux parler à l'assistant à l'oral avec le seul petit bouton micro rond en bas à droite de la zone d'écriture : le micro ne s'active qu'après ton toucher et ton autorisation dans le navigateur, la reconnaissance vocale est celle de ton navigateur (qui peut, selon le navigateur, traiter ta voix avec son propre service), pour la discussion Mon Stage en carte n'enregistre aucun audio, et seul le texte reconnu est traité comme une question écrite ; si le service vocal du navigateur ne répond pas, le site réessaie deux fois puis te propose l'écrit sans perdre ta question, et si la reconnaissance vocale n'est pas disponible sur ton appareil, l'assistant te le dit et reste utilisable à l'écrit. Tu peux couper complètement le micro dans le site, pour ton compte sur cet appareil, dans Paramètres → Confidentialité → Micro de Lia ; un site ne peut pas retirer lui-même l'autorisation du navigateur, le pas-à-pas pour Chrome y est affiché. L'option « Ma voix » des réglages de voix permet d'enregistrer une courte phrase test gardée uniquement dans ce navigateur, sur cet appareil, pour ton compte, jamais envoyée ni synchronisée, supprimable à tout moment et supprimée avec ton compte : ce n'est pas un clonage de voix, l'assistant parle avec les voix françaises de ton navigateur. Mon Stage en carte peut aussi générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé personnelle optionnelle). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie. De même, l'analyse automatique des mails peut se tromper d'établissement ou de statut : vérifie les mises à jour dans Mon suivi, où chacune peut être annulée."],
+    ["6. Rappels automatiques et notifications", "En mode automatique, Mon Stage en carte affiche des rappels quand une candidature reste sans réponse depuis quatorze jours. Ces rappels sont des aides-mémoire : ils ne contactent jamais un établissement à ta place. L'onglet Notifications, dans le bandeau du haut, garde pour ton compte l'historique des événements réels du site : changements de statut, nouvelles réponses repérées dans tes mails, rappels de relance et mises à jour du site. Ces notifications restent privées, dans ton compte, et tu peux les marquer comme lues à tout moment."],
     ["7. Invitation et QR code", "Tu peux inviter un ami avec un lien ou un QR code qui ouvrent directement Mon Stage en carte, sur sa page de connexion. Le QR code de partage s'affiche en miniature dans le bandeau du haut, à côté de l'engrenage Paramètres, et peut aussi s'afficher en miniature sur la page d'accueil du site ; il s'agrandit au survol ou au toucher avec l'adresse en dessous. Tu peux activer ou désactiver l'affichage sur l'accueil dans Paramètres, Aide et partage, et ton choix est gardé dans ton compte. Tu peux modifier toi-même le lien contenu dans le QR code dans Paramètres, Aide et partage, ou dans la fenêtre Partager ; il est alors gardé dans ton compte, et tu peux revenir à l'adresse du site à tout moment. L'ami crée son propre compte : tes données et les siennes restent totalement séparées."],
     ["8. Exactitude et responsabilités", "Les informations d'établissements viennent de l'Annuaire de l'action sociale et de FINESS : données à titre indicatif, elles peuvent contenir des erreurs ou des retards de mise à jour. Vérifie les coordonnées auprès de l'établissement. Si tu repères une information fausse, le bouton « Signaler » de chaque fiche permet de la signaler en privé à l'éditeur du site. Mon Stage en carte ne garantit pas l'obtention d'un stage ; chaque utilisateur reste responsable de ses candidatures."],
     ["9. Données personnelles et RGPD", "Les données de chaque compte (profil, suivi, favoris, notes, rendez-vous, réglages) servent uniquement au fonctionnement de Mon Stage en carte : sauvegarde sur l'appareil et, si le cloud Firebase est activé, synchronisation dans l'espace privé du compte. La clé API d'IA personnelle ne part jamais dans le cloud. Les avis, suggestions et signalements envoyés depuis le site sont privés : ils partent uniquement au créateur du site, qui les conserve dans son bloc-notes privé ou sa boîte mail, et ne sont jamais affichés publiquement. Tu as un droit d'accès, de rectification et de suppression de tes données personnelles, à tout moment, depuis les Paramètres, et tu peux demander la suppression d'un retour envoyé en écrivant à createur.sites.support@gmail.com."],
@@ -19351,6 +19660,12 @@ function renderReminders() {
   }).slice(0, 2);
   if (!due.length && !moodleDue.length) { box.innerHTML = ""; box.classList.add("hidden"); return; }
   box.className = "reminders pos-" + (me.reminderPos || "bas-droite");
+  due.forEach(function (r) {
+    notify("relance", "Relance à prévoir",
+      "« " + r.etab.name + " » n'a pas répondu depuis " + r.days +
+      " jours (envoyée le " + fmtDateFr(r.since) + ").",
+      { finess: r.etab.finess, key: "relance-" + r.etab.finess, dedupeDays: 7 });
+  });
   box.innerHTML = moodleDue.map(function (ev) {
     return "<div class='reminder' role='alert'><b>🎓 Devoir " + esc(moodleLabel()) + " bientôt</b>" +
       "<p>« " + esc(ev.title) + " » — " + esc(moodleWhenText(ev)) + " (" + esc(moodleDueLabel(ev)) + ").</p>" +
@@ -22409,15 +22724,17 @@ if (asstVoiceSupported() && window.speechSynthesis.addEventListener) {
    Micro de Lia (choix du compte sur cet appareil, non
    synchronisé) : tant qu'il est coupé, aucune écoute ne démarre
    et aucune autorisation n'est demandée. Erreur réseau du
-   service vocal : un seul nouvel essai automatique, jamais de
-   boucle, et la question déjà reconnue reste dans la zone
+   service vocal : deux nouveaux essais automatiques maximum,
+   jamais de boucle, et la question déjà reconnue reste dans la zone
    d'écriture pour pouvoir l'envoyer à l'écrit. */
 var asstRec = null, asstListening = false, asstRecFinal = "",
     asstRecSendOnEnd = true, asstRecHadError = false, asstRecErrorMsg = "",
     asstRecErrorCode = "", asstMicPreservedText = "",
     asstMicNetworkRetries = 0, asstMicRetryTimer = null,
     asstMicState = "idle", /* idle | starting | listening | retrying | stopping */
-    asstMicTimer = null, asstMicStatusSticky = false;
+    asstMicTimer = null, asstMicStatusSticky = false,
+    asstMicStartToken = 0, asstMicInstantRetried = false,
+    asstRecStartedAt = 0, asstRecUserStopped = false;
 function asstMicCtor() {
   if (typeof window === "undefined") return null;
   return window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -22546,6 +22863,13 @@ function asstMicSyncBtn(statusTxt, kind) {
     round.setAttribute("aria-label", roundLabel);
     round.title = roundLabel;
   }
+  var barMic = $("aiFabMic");
+  if (barMic) {
+    barMic.classList.toggle("is-listening", asstMicState === "listening");
+    barMic.classList.toggle("is-starting",
+      asstMicState === "starting" || asstMicState === "retrying");
+    barMic.setAttribute("aria-pressed", active ? "true" : "false");
+  }
   if (statusTxt) {
     asstMicStatusSticky = kind === "error";
     asstMicSetStatus(statusTxt, kind);
@@ -22592,9 +22916,23 @@ function asstMicFinish(rec) {
   var wasSendOnEnd = asstRecSendOnEnd;
   var keptText = finalText || asstMicPreservedText ||
     ($("aiInput") ? $("aiInput").value.trim() : "");
+  var instantEnd = !hadError && !finalText && wasSendOnEnd && !asstRecUserStopped &&
+    asstRecStartedAt && (Date.now() - asstRecStartedAt < 900) &&
+    !asstMicInstantRetried && asst.open && asstMicEnabled() && !asst.busy;
   asstMicState = "idle"; asstRec = null; asstRecFinal = "";
   asstRecHadError = false; asstRecErrorMsg = ""; asstRecErrorCode = "";
-  asstRecSendOnEnd = true;
+  asstRecSendOnEnd = true; asstRecUserStopped = false; asstRecStartedAt = 0;
+  if (instantEnd) {
+    /* Chrome coupe parfois l'écoute aussitôt, sans erreur ni
+       texte : on relance une fois en silence au lieu d'afficher
+       « je n'ai rien entendu » alors que tu n'as pas pu parler. */
+    asstMicInstantRetried = true;
+    asstMicSyncBtn("Je relance l'écoute… parle dès que le micro rond passe en rouge.", "listening");
+    setTimeout(function () {
+      if (asstMicState === "idle" && asst.open) asstMicStart(true);
+    }, 350);
+    return;
+  }
   if (send) {
     asstMicPreservedText = "";
     asstMicSyncBtn("J'ai compris, je te réponds…");
@@ -22640,6 +22978,7 @@ function asstMicStop(sendFinal) {
     asstMicState = "idle"; asstRec = null; asstMicSyncBtn(); return;
   }
   asstRecSendOnEnd = !!sendFinal;
+  asstRecUserStopped = true;
   var rec = asstRec;
   asstMicState = "stopping";
   asstMicSyncBtn(sendFinal ? "Je termine d'écouter…" : "Écoute arrêtée.");
@@ -22670,6 +23009,11 @@ function asstMicStart(isNetworkRetry) {
     asstMicSyncBtn("Lia réfléchit… un instant.", "error");
     return;
   }
+  if (typeof window !== "undefined" && window.isSecureContext === false) {
+    asstMicSyncBtn("Le micro a besoin d'une page sécurisée (https) : sur cette adresse, ton navigateur le bloque. Ouvre le site en https, ou écris ta question.", "error");
+    toast("🎙 Micro bloqué hors https : écris ta question à Lia.");
+    return;
+  }
   var Ctor = asstMicCtor();
   if (!Ctor) {
     var msg = "La reconnaissance vocale n'est pas disponible sur ce navigateur ou cet appareil. Essaie avec Chrome, ou écris ta question : Lia te répond à l'écrit.";
@@ -22682,7 +23026,58 @@ function asstMicStart(isNetworkRetry) {
        nouvel essai automatique, et on garde ce qui est déjà écrit
        au cas où le service vocal ne répondrait pas. */
     asstMicNetworkRetries = 0;
+    asstMicInstantRetried = false;
     asstMicPreservedText = $("aiInput") ? $("aiInput").value.trim() : "";
+  }
+  /* Autorisation d'abord, reconnaissance ensuite : demander le
+     micro au navigateur avant de lancer l'écoute fait apparaître
+     la demande d'autorisation de façon fiable (téléphone comme
+     PC) et distingue un refus d'autorisation d'un souci du
+     service vocal. Le flux est coupé aussitôt : rien n'est
+     enregistré, Lia écoute ensuite via la reconnaissance. */
+  if (!isNetworkRetry && navigator.mediaDevices &&
+      navigator.mediaDevices.getUserMedia) {
+    asstMicState = "starting";
+    asstMicSyncBtn("Je demande l'autorisation du micro… autorise-le si ton navigateur te le demande, puis parle dès que le micro rond passe en rouge.");
+    var token = ++asstMicStartToken;
+    /* Chien de garde : si la demande d'autorisation reste sans
+       réponse (invite bloquée en silence), on lance quand même
+       l'écoute au lieu de rester figé sur « je demande… ». */
+    setTimeout(function () {
+      if (token !== asstMicStartToken || asstMicState !== "starting" || asstRec) return;
+      asstMicStartToken++;
+      asstMicState = "idle";
+      asstMicStartRecognition(isNetworkRetry);
+    }, 15000);
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      stream.getTracks().forEach(function (t) { t.stop(); });
+      if (token !== asstMicStartToken || asstMicState !== "starting") return;
+      asstMicState = "idle";
+      asstMicStartRecognition(isNetworkRetry);
+    }, function (err) {
+      if (token !== asstMicStartToken || asstMicState !== "starting") return;
+      asstMicState = "idle";
+      var name = err && err.name ? String(err.name) : "";
+      var msg = (name === "NotAllowedError" || name === "SecurityError")
+        ? "Micro refusé ou bloqué dans ton navigateur : autorise le micro pour ce site (cadenas ou réglages du site → Microphone → Autoriser), puis retouche le micro rond. Ou écris ta question ci-dessous."
+        : (name === "NotFoundError" || name === "OverconstrainedError")
+        ? "Aucun micro utilisable n'a été trouvé sur cet appareil. Écris ta question à Lia."
+        : (name === "NotReadableError" || name === "AbortError")
+        ? "Ton micro est déjà utilisé par une autre application ou un autre onglet : ferme-la, puis retouche le micro rond. Ou écris ta question."
+        : "L'autorisation du micro n'a pas abouti (" + (name || "erreur inconnue") + "). Retouche le micro rond, ou écris ta question.";
+      asstMicSyncBtn(msg, "error");
+      toast("🎙 " + msg.split(/[.:]/)[0] + " : voir le message dans la fenêtre de Lia.");
+    });
+    return;
+  }
+  asstMicStartRecognition(isNetworkRetry);
+}
+function asstMicStartRecognition(isNetworkRetry) {
+  var Ctor = asstMicCtor();
+  if (!Ctor) {
+    asstMicState = "idle";
+    asstMicSyncBtn("La reconnaissance vocale n'est pas disponible sur ce navigateur ou cet appareil. Essaie avec Chrome, ou écris ta question : Lia te répond à l'écrit.", "error");
+    return;
   }
   asstSpeakStop();
   if (typeof ownVoiceStopPlayback === "function") ownVoiceStopPlayback();
@@ -22701,6 +23096,8 @@ function asstMicStart(isNetworkRetry) {
     return;
   }
   asstRec = rec;
+  asstRecStartedAt = Date.now();
+  asstRecUserStopped = false;
   rec.lang = "fr-FR";
   rec.interimResults = true;
   rec.continuous = false;
@@ -22757,7 +23154,7 @@ function asstMicStart(isNetworkRetry) {
        refus d'autorisation. On réessaie UNE fois automatiquement
        (souvent un souci passager), jamais en boucle. Toucher le
        micro rond pendant l'attente annule ce nouvel essai. */
-    if (code === "network" && asstMicNetworkRetries < 1 &&
+    if (code === "network" && asstMicNetworkRetries < 2 &&
         asstRecSendOnEnd && asstMicState !== "stopping" &&
         asst.open && asstMicEnabled() && !asst.busy) {
       asstMicNetworkRetries++;
@@ -22773,7 +23170,7 @@ function asstMicStart(isNetworkRetry) {
         ? "Ta connexion semble coupée, et Chrome a besoin d'Internet pour reconnaître ta voix. Je réessaie une fois tout seul dans un instant… reconnecte-toi si tu peux. Ta question reste gardée dans la zone d'écriture."
         : "Le service vocal de Chrome n'a pas répondu : c'est souvent un petit souci de réseau passager, pas ton autorisation du micro. Je réessaie une fois tout seul… garde cette fenêtre ouverte, puis reparle quand le micro rond repasse en rouge.";
       asstMicSyncBtn(retryMsg, "listening");
-      toast("🎙 Service vocal injoignable : nouvel essai automatique, une seule fois…");
+      toast("🎙 Service vocal injoignable : nouvel essai automatique…");
       try { rec.abort(); } catch (e) {}
       asstMicClearRetryTimer();
       asstMicRetryTimer = setTimeout(function () {
@@ -22785,7 +23182,7 @@ function asstMicStart(isNetworkRetry) {
           return;
         }
         asstMicStart(true);
-      }, 1600);
+      }, asstMicNetworkRetries > 1 ? 3000 : 1600);
       return;
     }
 
@@ -22805,7 +23202,7 @@ function asstMicStart(isNetworkRetry) {
     else if (code === "audio-capture")
       msg = "Aucun micro utilisable n'a été trouvé sur cet appareil. Écris ta question à Lia.";
     else if (code === "network")
-      msg = "Le service vocal de Chrome n'a toujours pas répondu après un nouvel essai automatique. Ce n'est pas ton autorisation du micro : Chrome a besoin d'Internet pour reconnaître ta voix. Vérifie ton Wi-Fi ou tes données mobiles, puis retouche le micro rond. " +
+      msg = "Le service vocal de Chrome n'a toujours pas répondu après deux nouveaux essais automatiques. Ce n'est pas ton autorisation du micro : Chrome a besoin d'Internet pour reconnaître ta voix. Vérifie ton Wi-Fi ou tes données mobiles, puis retouche le micro rond. " +
         (keptFinal
           ? "En attendant, ta question est gardée dans la zone d'écriture : modifie-la ou envoie-la à l'écrit, tu ne perds rien."
           : "En attendant, écris ta question ci-dessous : Lia te répond à l'écrit.");
@@ -22837,6 +23234,11 @@ function asstMicStart(isNetworkRetry) {
 function asstMicToggle() {
   if (asstMicState === "listening") asstMicStop(true);
   else if (asstMicState === "retrying") asstMicStop(true);
+  else if (asstMicState === "starting" && !asstRec) {
+    asstMicStartToken++;
+    asstMicState = "idle";
+    asstMicSyncBtn("Demande d'autorisation du micro annulée. Touche le micro rond quand tu veux, ou écris ta question.", "error");
+  }
   else if (asstMicState === "starting")
     asstMicSyncBtn("Micro… autorise-le si on te le demande.");
   else if (asstMicState === "stopping")
@@ -23187,7 +23589,7 @@ function asstOpen() {
   asst.open = true;
   $("asstPanel").classList.remove("hidden");
   asstViewportSync();
-  $("aiFab").setAttribute("aria-expanded", "true");
+  var fabOpenBtn = $("aiFabOpen"); if (fabOpenBtn) fabOpenBtn.setAttribute("aria-expanded", "true");
   $("aiModeLine").textContent = asstModeLabel();
   asstVoiceSyncBtn();
   if (typeof ownVoiceSyncUi === "function") ownVoiceSyncUi();
@@ -23224,7 +23626,7 @@ function asstClose() {
   asst.open = false;
   $("asstPanel").classList.add("hidden");
   asstViewportSync();
-  $("aiFab").setAttribute("aria-expanded", "false");
+  var fabOpenBtn2 = $("aiFabOpen"); if (fabOpenBtn2) fabOpenBtn2.setAttribute("aria-expanded", "false");
 }
 function asstScroll() {
   var box = $("aiMessages");
@@ -24385,8 +24787,29 @@ function asstSend(text) {
   asstRenderChips();
 }
 (function wireAssistant() {
-  $("aiFab").addEventListener("click", function () {
+  /* Barre « Demander à Lia » : écrire puis Entrée ouvre la
+     discussion avec la question envoyée ; le micro ouvre la
+     discussion et écoute ; l'étincelle ouvre la discussion. */
+  var aiFabBar = $("aiFab");
+  if (aiFabBar) aiFabBar.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var input = $("aiFabInput");
+    var text = input ? input.value.trim() : "";
+    if (input) input.value = "";
+    asstOpen();
+    if (text) asstSend(text);
+  });
+  var aiFabOpenBtn = $("aiFabOpen");
+  if (aiFabOpenBtn) aiFabOpenBtn.addEventListener("click", function () {
     if (asst.open) asstClose(); else asstOpen();
+  });
+  var aiFabMicBtn = $("aiFabMic");
+  if (aiFabMicBtn) aiFabMicBtn.addEventListener("click", function () {
+    /* Démarrage dans le toucher même, sans délai : certains
+       navigateurs exigent le geste de l'utilisateur pour
+       autoriser le micro et lancer l'écoute. */
+    asstOpen();
+    asstMicToggle();
   });
   $("aiCloseBtn").addEventListener("click", asstClose);
   var shortcutsBtn = $("aiShortcutsBtn");
@@ -24398,7 +24821,7 @@ function asstSend(text) {
     if (ev.target.closest("#aiShortcuts, #aiShortcutsBtn")) return;
     asstShortcutsSet(false);
   });
-  document.querySelectorAll("#aiShortcuts .tut-link").forEach(function (b) {
+  document.querySelectorAll("#aiShortcuts .tut-link, #aiShortcuts [data-tut-open]").forEach(function (b) {
     b.addEventListener("click", function () { asstShortcutsSet(false); });
   });
   /* Un seul micro : le petit bouton rond en bas à droite de
@@ -25532,14 +25955,14 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Léger sur téléphone", "Les animations restent légères pour ne pas ralentir ton téléphone, et les encarts translucides gardent tout lisible, jour et nuit.", "devices", "Fluide"]
     ]],
     ["Parler avec Lia, l’assistant IA", "#0e7a78", [
-      ["Ouvre Lia", "Touche le bouton « Lia · Assistant IA » en bas à droite. Lia s’ouvre en discussion sobre, ni trop grosse ni trop petite : panneau de taille moyenne sur PC, environ les quatre cinquièmes de l’écran sur téléphone, sans cacher la navigation. En haut à gauche, le bouton à deux barres ouvre les raccourcis ; à côté, le nom de Lia et sa pastille d’état (« Prête », « Je t’écoute », « Je réfléchis », « Je te réponds » ou « Micro coupé »), et la croix à droite pour fermer. La barre pilule « Demander à Lia » s’affiche directement en bas, visible et prête à écrire ou à parler, toujours au-dessus du clavier sur téléphone, avec le micro rond tout à droite. Le bouton Lia se masque tout seul quand une fenêtre ou une fiche est ouverte, pour ne rien cacher.", "ai", "Lia"],
-      ["Les deux barres, en haut à gauche", "Le bouton à deux barres, tout en haut à gauche de Lia, ouvre ses raccourcis : couper ou remettre la voix, démarrer une nouvelle conversation, ouvrir ce tutoriel, et les réglages de la voix. Touche ailleurs dans la discussion, ou retouche les deux barres, pour refermer les raccourcis et revenir à la conversation.", "settings", "Raccourcis"],
+      ["Ouvre Lia", "En bas à droite, écris directement dans la barre « Demander à Lia » et touche Entrée : la discussion s'ouvre avec ta question envoyée. Le micro à droite de la barre ouvre la discussion et écoute, l'étincelle à gauche ouvre simplement la discussion. Lia s’ouvre en discussion sobre, ni trop grosse ni trop petite : panneau de taille moyenne sur PC, environ les quatre cinquièmes de l’écran sur téléphone, sans cacher la navigation. En haut à gauche, le bouton à deux barres ouvre les raccourcis ; à côté, le nom de Lia et sa pastille d’état (« Prête », « Je t’écoute », « Je réfléchis », « Je te réponds » ou « Micro coupé »), et la croix à droite pour fermer. La barre pilule « Demander à Lia » s’affiche directement en bas, visible et prête à écrire ou à parler, toujours au-dessus du clavier sur téléphone, avec le micro rond tout à droite. Le bouton Lia se masque tout seul quand une fenêtre ou une fiche est ouverte, pour ne rien cacher.", "ai", "Lia"],
+      ["Les deux barres, en haut à gauche", "Le bouton à deux barres, tout en haut à gauche de Lia, ouvre ses raccourcis : couper ou remettre la voix, démarrer une nouvelle conversation, ouvrir ce tutoriel (entrée « Tutoriel » de la liste), et les réglages de la voix. Touche ailleurs dans la discussion, ou retouche les deux barres, pour refermer les raccourcis et revenir à la conversation.", "settings", "Raccourcis"],
       ["Touche le micro rond", "Il n’y a qu’un seul micro : le micro rond tout à droite de la barre « Demander à Lia ». Touche-le pour parler au lieu d’écrire ; autorise le micro si ton navigateur te le demande. Quand il se teinte en rouge et pulse, Lia écoute vraiment. Le micro ne s’active jamais tout seul, et l’écriture n’est jamais cachée par le bouton.", "ai", "Micro"],
       ["Parle, puis arrête", "Quand le micro est rouge, parle en français : ce que Lia entend s’écrit en direct dans la zone d’écriture. Retouche le micro rond ou laisse un petit silence : Lia comprend, l’orbe tourne pendant qu’elle réfléchit, puis elle te répond à l’écrit, et à voix haute si la voix est activée, avec les ondes turquoise.", "reread", "À l’oral"],
       ["Voix, vitesse et hauteur", "Dans les raccourcis (les deux barres en haut à gauche), le bouton « Voix activée / Voix coupée » coupe ou remet la voix à tout moment. Juste en dessous, « Réglages de la voix » te laisse choisir parmi les voix françaises de ton navigateur (femme ou homme, en pilules, classées de la plus naturelle à la plus simple), toucher « ▶ Écouter » pour un aperçu, et régler la vitesse et la hauteur (grave à douce) avec les curseurs : c’est gardé dans ton compte, et la voix la plus naturelle est choisie par défaut. Les voix disponibles dépendent de ton navigateur et de ton appareil : s’il n’y en a qu’une, Lia te le dit. Lia ne parle jamais toute seule à l’ouverture, seulement quand tu l’interroges.", "settings", "Réglages"],
       ["Ma voix, en local", "Dans les raccourcis, sous « Réglages de la voix », l’option « Ma voix » te permet d’enregistrer une courte phrase test sur ton appareil, de l’écouter, de la réenregistrer ou de la supprimer. Elle reste uniquement dans ce navigateur, pour ton compte : jamais envoyée, jamais synchronisée, jamais partagée. Ce n’est pas un clonage : Lia ne peut pas dire ses réponses avec ta voix, la phrase sert de repère pour régler sa voix, sa hauteur et sa vitesse.", "privacy", "Ma voix"],
       ["Réinitialiser le micro", "Le bouton « Réinitialiser / révoquer l’accès au micro » est uniquement dans Paramètres → Confidentialité → Micro de Lia, pas dans la fenêtre de Lia. Il coupe complètement le micro dans le site, pour ton compte sur cet appareil. Un site ne peut pas retirer lui-même l’autorisation de ton navigateur : retire-la aussi dans Chrome (cadenas ou réglages du site → Microphone → Bloquer ou Réinitialiser), puis touche « Réactiver le micro » et le micro rond : le navigateur redemandera alors l’autorisation.", "privacy", "Réinitialiser"],
-      ["Si le micro ne marche pas", "Si le micro est refusé, bloqué ou non disponible, Lia te le dit clairement dès que tu touches le micro rond, sans faire semblant. Si tu as autorisé le micro mais que le service vocal de ton navigateur ne répond pas, ce n’est pas ton autorisation : Lia réessaie automatiquement une seule fois, et si ça persiste, elle garde ta question dans la zone d’écriture et te propose d’écrire. Pour la discussion, le site n’enregistre aucun audio : seul le texte reconnu est traité, comme une question tapée.", "privacy", "Sans micro"]
+      ["Si le micro ne marche pas", "Si le micro est refusé, bloqué ou non disponible, Lia te le dit clairement dès que tu touches le micro rond, sans faire semblant. Si tu as autorisé le micro mais que le service vocal de ton navigateur ne répond pas, ce n’est pas ton autorisation : Lia réessaie automatiquement deux fois, et si ça persiste, elle garde ta question dans la zone d’écriture et te propose d’écrire. Pour la discussion, le site n’enregistre aucun audio : seul le texte reconnu est traité, comme une question tapée.", "privacy", "Sans micro"]
     ]],
     ["Paramètres dépliés et mode développeur", "#334155", [
       ["Les importants, déjà ouverts", "Dans les Paramètres, les réglages les plus importants sont dépliés dès l’ouverture : ton compte, Ma région, Mon compte, Mes lieux de départ, Calendrier / Planning, Moodle et Affichage. Touche un titre pour replier ou déplier une section ; les autres sections restent repliées au départ.", "settings", "Dépliés"],
