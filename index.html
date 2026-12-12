@@ -7442,6 +7442,61 @@ main h2.section{padding-right:5.25rem}
   .autumn-leaf{animation:none!important}
 }
 
+
+/* ===== Version 2.26 : carte réparée, textes recentrés,
+   micro dans les Paramètres, barre Lia directe ===== */
+.map-right-controls{
+  position:absolute;top:.75rem;right:.75rem;z-index:900;
+  display:flex;flex-direction:column;align-items:flex-end;gap:.55rem;
+  max-width:calc(100% - 1.5rem);pointer-events:none;
+}
+.map-right-controls>*{pointer-events:auto}
+.map-right-controls .map-view-toggle,
+.map-right-controls .map-dim-toggle{
+  position:static!important;top:auto!important;right:auto!important;
+  width:172px;max-width:100%;flex:none;
+}
+.map-right-controls .map-fs-btn{
+  position:static!important;right:auto!important;bottom:auto!important;
+  width:44px!important;height:44px!important;flex:none;
+  display:flex;align-items:center;justify-content:center;
+}
+.leaflet-control-zoom{margin:0 .75rem 3.15rem 0!important}
+@media (max-width:720px){
+  .map-right-controls{top:.6rem;right:.6rem;gap:.5rem}
+  .map-right-controls .map-view-toggle,
+  .map-right-controls .map-dim-toggle{width:160px}
+  .leaflet-control-zoom{margin-right:.6rem!important}
+}
+main h2.section{padding-right:0!important;max-width:100%;overflow-wrap:anywhere}
+.btn,.tut-link,.chip,.landing-tutorials-btn,.landing-patch-btn{text-align:center}
+.row-btns>.btn,.row-btns>label.btn,.row-btns>.tut-link{justify-content:center;text-align:center}
+@media (max-width:720px){
+  .map-list>summary{padding-right:1rem!important}
+  #app .panel .row-btns>.btn,#app .subpanel .row-btns>.btn,
+  #app details.more>summary{padding-right:.85rem!important}
+  #app .tut-head{padding-right:0!important}
+  .cal-legend{padding-right:0!important}
+  main h2.section{padding-right:0!important}
+}
+.panel h3,.panel h4,.subpanel h4,.card h3,.list-row .grow,.dep-row .grow{
+  min-width:0;max-width:100%;overflow-wrap:anywhere;
+}
+#asstPanel{display:flex;flex-direction:column;overflow:hidden}
+#asstPanel .ai-head{flex:0 0 auto}
+#asstPanel .ai-voice-details{flex:0 1 auto;min-height:0}
+#asstPanel #aiMessages{flex:1 1 auto;min-height:0;overflow-y:auto}
+#asstPanel #aiChips{flex:0 1 auto;min-height:0;max-height:96px;overflow-y:auto}
+#asstPanel #aiVoiceBar{flex:0 1 auto;min-height:0;max-height:64px;overflow:hidden}
+#asstPanel #asstForm{
+  flex:0 0 auto;position:relative;z-index:5;
+  visibility:visible!important;opacity:1!important;
+}
+#asstPanel .ai-foot{flex:0 1 auto;min-height:0;max-height:22%;overflow-y:auto}
+@media (min-width:721px){
+  #asstPanel .ai-foot{flex:0 1 auto;max-height:22%;overflow-y:auto}
+}
+
 </style>
 </head>
 <body>
@@ -7450,7 +7505,7 @@ main h2.section{padding-right:5.25rem}
      porte déjà le numéro) : numéro automatique
      (siteVersionLabel, depuis le journal des mises à jour),
      mis à jour tout seul à chaque version. -->
-<p class="site-version" id="siteVersion">V.2.25</p>
+<p class="site-version" id="siteVersion">V.2.26</p>
 <div class="sky-day" aria-hidden="true"></div>
 <div class="winter-scene winter-scene-global" aria-hidden="true">
   <div class="winter-orb"></div>
@@ -7528,7 +7583,7 @@ main h2.section{padding-right:5.25rem}
       <h2>7. Intelligence artificielle</h2>
       <p>L'IA de Mon Stage en carte est <strong>gratuite par défaut, sans clé</strong> : l'assistant intégré et les brouillons de mail fonctionnent sans que tu aies à payer ni à t'inscrire ailleurs, et les actions dans le site (chercher, filtrer, ouvrir une fiche, changer un statut après ta confirmation, ajouter un rendez-vous, résumer ton suivi) sont traitées sur ton appareil, sans que la conversation soit enregistrée. Si tu le souhaites, tu peux brancher <strong>ta propre clé API</strong> (GPT-4o mini, Claude, Mistral, Gemini ou autre modèle) dans les Paramètres : ta clé reste sur ton appareil, et seuls les textes à traiter partent chez le fournisseur que tu as choisi. L'IA peut se tromper : <strong>relis toujours un mail généré par IA avant de l'envoyer</strong>, et vérifie les mises à jour automatiques de ton suivi. L'assistant peut aussi <strong>lire ses réponses à voix haute</strong> : les voix proposées sont celles de ton navigateur sur ton appareil (synthèse vocale du navigateur, femmes et hommes, de la plus naturelle à la plus simple ; selon la voix choisie, ton navigateur peut faire traiter le texte lu par son propre service de voix, avec ses propres règles, et le site ne promet pas une voix que ton appareil n'a pas), elle ne parle que lorsque tu l'interroges, tu peux choisir ta voix, écouter un aperçu et régler sa vitesse et sa hauteur dans la discussion, et couper ou remettre la voix à tout moment avec le bouton 🔊 ; ces choix sont gardés dans ton compte.</p>
       <p>Tu peux aussi <strong>parler à Lia à l'oral</strong> avec le seul petit bouton micro rond en bas à droite de la zone d'écriture : le micro ne s'active que lorsque tu touches ce bouton et que tu l'autorises dans ton navigateur, et tu peux arrêter l'écoute à tout moment avec le même bouton. La reconnaissance de ta voix est faite par ton navigateur (selon le navigateur et l'appareil, son service de reconnaissance vocale peut traiter ta voix hors de l'appareil, avec ses propres règles) : pour la discussion, <strong>Mon Stage en carte n'enregistre, ne conserve et n'envoie aucun fichier audio</strong>. Seul le texte reconnu est traité comme une question tapée au clavier (actions dans le site sur ton appareil, question générale envoyée à l'IA gratuite sans clé ou à ton modèle si tu as branché ta propre clé), et la conversation n'est pas enregistrée. Si le service vocal de ton navigateur ne répond pas, le site réessaie automatiquement une seule fois, sans conserver d'audio, puis te propose l'écrit sans perdre ta question. Si ton navigateur ou ton appareil ne propose pas la reconnaissance vocale, le site te le dit clairement et tu continues simplement à l'écrit. Lia ne parle jamais toute seule à l'ouverture : elle répond à voix haute seulement quand tu l'interroges et que la voix est activée, et le bouton 🔊 la coupe à tout moment.</p>
-      <p>Tu peux couper complètement le micro dans le site, pour ton compte sur cet appareil, depuis <strong>Lia → Réglages de la voix</strong>, le bas de la fenêtre Lia, ou <strong>Paramètres → Confidentialité → Micro de Lia</strong> : Lia ne demandera plus l'autorisation et n'écoutera plus tant que tu ne le réactives pas. Ce choix reste sur cet appareil et n'est pas synchronisé dans le cloud. Un site ne peut pas retirer lui-même l'autorisation déjà donnée dans ton navigateur : le bouton de réinitialisation coupe le micro dans le site, puis le pas-à-pas pour retirer l'autorisation dans Chrome, sur téléphone et sur PC, est affiché dans les Paramètres ; après ce retrait et une réactivation dans le site, le navigateur redemande l'autorisation au prochain toucher du micro.</p>
+      <p>Tu peux couper complètement le micro dans le site, pour ton compte sur cet appareil, depuis <strong>Paramètres → Confidentialité → Micro de Lia</strong> uniquement : Lia ne demandera plus l'autorisation et n'écoutera plus tant que tu ne le réactives pas. Ce choix reste sur cet appareil et n'est pas synchronisé dans le cloud. Un site ne peut pas retirer lui-même l'autorisation déjà donnée dans ton navigateur : le bouton de réinitialisation coupe le micro dans le site, puis le pas-à-pas pour retirer l'autorisation dans Chrome, sur téléphone et sur PC, est affiché dans les Paramètres ; après ce retrait et une réactivation dans le site, le navigateur redemande l'autorisation au prochain toucher du micro.</p>
       <p>Dans les réglages de voix de Lia, l'option <strong>« Ma voix »</strong> te permet, si tu le choisis, d'enregistrer une courte phrase test avec le micro de ton appareil. Cette phrase est gardée <strong>uniquement dans un stockage local séparé de ce navigateur, sur cet appareil, pour ton compte</strong> : elle n'est jamais envoyée, jamais synchronisée dans le cloud et jamais partagée. Tu peux l'écouter, la réenregistrer ou la supprimer à tout moment dans les réglages de voix, et elle est supprimée quand tu supprimes ton compte. Ce n'est pas un clonage de voix : Lia ne dit pas ses réponses avec ta voix, elle parle avec les voix françaises de ton navigateur, que tu peux régler en hauteur et en vitesse.</p>
 
       <h2>8. Avis, suggestions et signalements</h2>
@@ -7662,7 +7717,7 @@ main h2.section{padding-right:5.25rem}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.25</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.26</span></span>
       <span class="landing-patch-badge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -7955,15 +8010,17 @@ main h2.section{padding-right:5.25rem}
         <div id="map" aria-label="Carte des établissements"></div>
         <div id="map3d" class="hidden" aria-label="Carte 3D des établissements, bâtiments en relief"></div>
         <p class="map3d-note glass hidden" id="map3dNote"></p>
-        <div class="map-dim-toggle glass" role="group" aria-label="Carte normale ou carte 3D">
-          <button type="button" id="map2dBtn" aria-pressed="true">2D</button>
-          <button type="button" id="map3dBtn" aria-pressed="false">3D</button>
+        <div class="map-right-controls">
+          <div class="map-view-toggle" role="group" aria-label="Fond de carte gratuit">
+            <button type="button" id="mapPlanBtn" aria-pressed="true">Plan</button>
+            <button type="button" id="mapSatBtn" aria-pressed="false">Satellite</button>
+          </div>
+          <div class="map-dim-toggle glass" role="group" aria-label="Carte normale ou carte 3D">
+            <button type="button" id="map2dBtn" aria-pressed="true">2D</button>
+            <button type="button" id="map3dBtn" aria-pressed="false">3D</button>
+          </div>
+          <button type="button" class="map-fs-btn" id="mapFsBtn" aria-pressed="false" aria-label="Mettre la carte en plein écran" title="Plein écran">⛶</button>
         </div>
-        <div class="map-view-toggle" role="group" aria-label="Fond de carte gratuit">
-          <button type="button" id="mapPlanBtn" aria-pressed="true">Plan</button>
-          <button type="button" id="mapSatBtn" aria-pressed="false">Satellite</button>
-        </div>
-        <button type="button" class="map-fs-btn" id="mapFsBtn" aria-pressed="false" aria-label="Mettre la carte en plein écran" title="Plein écran">⛶</button>
         <details class="legend">
           <summary>Légende</summary>
           <div class="legend-body">
@@ -8167,7 +8224,7 @@ main h2.section{padding-right:5.25rem}
           <p>Tu peux couper complètement le micro <strong>dans Mon Stage en carte</strong> pour ce compte, sur cet appareil : Lia ne demandera plus l'autorisation et n'écoutera plus, tant que tu ne le réactives pas ici. Ce choix reste sur cet appareil et n'est pas synchronisé dans le cloud.</p>
           <p><strong>À savoir, en toute honnêteté :</strong> un site ne peut pas retirer lui-même l'autorisation déjà donnée dans ton navigateur. Le bouton ci-dessous coupe le micro dans le site ; pour retirer aussi l'autorisation de Chrome, suis le pas-à-pas juste en dessous.</p>
           <div class="row-btns">
-            <button class="btn btn-danger" type="button" id="micRevokeBtn">Révoquer l'accès au micro</button>
+            <button class="btn btn-danger" type="button" id="micRevokeBtn">Réinitialiser / révoquer l'accès au micro</button>
             <button class="btn hidden" type="button" id="micReactivateBtn">Réactiver le micro dans le site</button>
           </div>
           <div class="mic-access-steps">
@@ -9063,10 +9120,6 @@ service cloud.firestore {
         <p>Ta phrase est gardée <strong>uniquement dans ce navigateur, sur cet appareil, pour ce compte</strong> : jamais envoyée, jamais synchronisée dans le cloud, jamais partagée. Tu peux l'écouter, la réenregistrer ou la supprimer quand tu veux.</p>
       </details>
     </div>
-    <div class="mic-reset-row">
-      <button type="button" class="mic-reset-btn" data-mic-reset>Réinitialiser / révoquer l'accès au micro</button>
-      <p class="mic-reset-note">Coupe le micro dans le site. Pour que le navigateur redemande l'autorisation, retire-la aussi dans ses réglages du site, puis réactive ici.</p>
-    </div>
     <button type="button" class="tut-link" data-tut-open="16" aria-label="Ouvrir le tutoriel : Parler avec Lia, l'assistant IA">🎓 Tutoriel</button>
     </div>
   </details>
@@ -9089,9 +9142,8 @@ service cloud.firestore {
     <p>Micro seulement au toucher du 🎙 · L'IA peut se tromper : relis avant d'envoyer.</p>
     <details class="ai-more">
       <summary>En savoir plus</summary>
-      <p>Le micro ne s'active que quand tu touches le petit bouton rond dans la zone d'écriture. Tu peux le couper ou le réactiver ici, dans les réglages de la voix, ou dans Paramètres → Confidentialité → Micro de Lia.</p>
+      <p>Le micro ne s'active que quand tu touches le petit bouton rond dans la zone d'écriture. Pour réinitialiser ou révoquer son accès, c'est dans Paramètres → Confidentialité → Micro de Lia.</p>
     </details>
-    <button type="button" class="mic-reset-btn" data-mic-reset>Réinitialiser / révoquer l'accès au micro</button>
   </div>
 </section>
 
@@ -18417,6 +18469,15 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-12", title: "🗺️ Version 2.26 : carte réparée, textes recentrés, micro dans les Paramètres",
+    subtitle: "Version 2.26 — le bouton plein écran ne recouvre plus le + / −, les textes ne sont plus décalés sur le côté, et la barre de Lia s'affiche directement",
+    changes: [
+      "🗺️ Carte réparée : le bouton pour agrandir la carte (⛶ plein écran) n'est plus superposé au + / −. Il est maintenant dans la même colonne de droite que Plan / Satellite et 2D / 3D, bien aligné en dessous, avec un vrai écart — et le + / − reste seul en bas à droite, facile à toucher, sur téléphone comme sur PC, en 2D comme en 3D et en plein écran.",
+      "↔️ Les textes trop sur le côté sont recentrés : les titres, les boutons et les lignes qui avaient une grosse réserve à droite (qui décalait leur texte vers la gauche) retrouvent des marges symétriques. Le texte des boutons est centré, les titres prennent toute la largeur utile, et rien n'est caché pour autant : la place en bas de page reste réservée pour le bouton Lia et la pastille de version.",
+      "🎙 « Réinitialiser / révoquer l'accès au micro » est maintenant uniquement dans Paramètres → Confidentialité → Micro de Lia, avec le pas-à-pas Chrome téléphone et PC pour que le navigateur redemande l'autorisation. Le bouton a été retiré du panneau Lia et de ses réglages de voix : Lia reste pour discuter, les Paramètres pour les autorisations.",
+      "⌨️ À l'ouverture de Lia, la barre « Demander à Lia » s'affiche directement, visible et prête à écrire ou à parler : les réglages de la voix sont repliés à l'ouverture, les messages défilent jusqu'en bas, la barre n'est ni coupée ni cachée (sur PC, le curseur est déjà dedans ; sur téléphone, elle reste au-dessus du clavier).",
+      "✨ Le badge discret de l'accueil affiche « Patch notes 2.26 », les autres pages « V.2.26 » en bas à droite, et les QR codes pointent automatiquement vers ?v=2.26. Aucune nouvelle donnée n'est collectée : le choix de couper ou réactiver le micro reste sur cet appareil, pour ton compte, sans synchronisation cloud."
+    ] },
   { date: "2026-12-12", title: "🧭 Version 2.25 : tour complet, rien ne recouvre rien",
     subtitle: "Version 2.25 — accueil, carte, établissements, suivi, calendrier, Moodle, Planning, paramètres et Lia revus page par page, fond automne et feuilles conservés",
     changes: [
@@ -22131,7 +22192,7 @@ function asstMicResetAccess() {
   } catch (e) { revokePromise = null; }
   asstMicSetEnabled(false);
   var done = function () {
-    asstMicSetStatus("Accès micro réinitialisé dans le site. Pour que le navigateur redemande l'autorisation, retire-la aussi dans ses réglages du site (cadenas → Microphone → Bloquer ou Réinitialiser), puis touche « Réactiver le micro » ici et le micro rond.", "error");
+    asstMicSetStatus("Accès micro réinitialisé dans le site. Pour que le navigateur redemande l'autorisation, retire-la aussi dans ses réglages du site (cadenas → Microphone → Bloquer ou Réinitialiser), puis réactive le micro dans Paramètres → Confidentialité → Micro de Lia et touche le micro rond.", "error");
   };
   if (revokePromise && revokePromise.then) revokePromise.then(done, done);
   else done();
@@ -22855,9 +22916,15 @@ function asstOpen() {
           : "Écris-moi ta question."));
   }
   asstRenderChips();
-  if (window.matchMedia && window.matchMedia("(pointer:fine)").matches)
-    setTimeout(function () { $("aiInput").focus(); }, 60);
+  /* Barre « Demander à Lia » directement visible à l'ouverture :
+     réglages de la voix repliés, messages défilés en bas, saisie
+     prête (focus sur PC, sans ouvrir le clavier sur téléphone). */
+  var voiceDetails = document.querySelector("#asstPanel .ai-voice-details");
+  if (voiceDetails) voiceDetails.open = false;
   asstScroll();
+  if (window.requestAnimationFrame) requestAnimationFrame(asstScroll);
+  if (window.matchMedia && window.matchMedia("(pointer:fine)").matches)
+    setTimeout(function () { $("aiInput").focus(); asstScroll(); }, 60);
 }
 function asstClose() {
   asstMicStop(false);
@@ -25151,7 +25218,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Ton suivi est gardé", "Changer de région n’efface jamais ton suivi, tes favoris ni tes établissements ajoutés à la main.", "backup", "Suivi gardé"]
     ]],
     ["Patch notes : les nouveautés", "#b45309", [
-      ["Le badge sur l’accueil", "Sur l’accueil, le petit badge « Patch notes » porte le numéro de la version en cours, mis à jour tout seul à chaque mise à jour. Sur les autres pages, la petite pastille en bas à droite affiche juste « V. » et le numéro, par exemple « V.2.25 ».", "notes", "Patch notes"],
+      ["Le badge sur l’accueil", "Sur l’accueil, le petit badge « Patch notes » porte le numéro de la version en cours, mis à jour tout seul à chaque mise à jour. Sur les autres pages, la petite pastille en bas à droite affiche juste « V. » et le numéro, par exemple « V.2.26 ».", "notes", "Patch notes"],
       ["Déplie l’historique", "Touche le badge : l’historique complet se déplie, de la dernière mise à jour jusqu’à la création du site. Fais défiler pour tout relire.", "summary", "Historique"],
       ["Aussi dans les Paramètres", "Le même journal reste dans Paramètres, Mises à jour, en lecture seule.", "settings", "Mises à jour"]
     ]],
@@ -25161,12 +25228,12 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Léger sur téléphone", "Les animations restent légères pour ne pas ralentir ton téléphone, et les encarts translucides gardent tout lisible, jour et nuit.", "devices", "Fluide"]
     ]],
     ["Parler avec Lia, l’assistant IA", "#0e7a78", [
-      ["Ouvre Lia", "Touche la pilule givrée « Lia · Assistant IA » en bas à droite, claire le jour et sombre la nuit. Sur téléphone comme sur PC, Lia s’ouvre en carte givrée contenue, sans cacher les onglets de navigation. Dans les deux cas, tu retrouves son logo et son nom en haut à gauche, et la barre pilule « Demander à Lia » en bas, toujours visible au-dessus du clavier sur téléphone, avec le micro bleu-violet tout à droite, bien contenu dans la barre. Le bouton se masque tout seul quand une fenêtre ou une fiche est ouverte, pour ne rien cacher. En haut de sa fenêtre, l’orbe qui respire et la pastille d’état te disent où elle en est : « Prête », « Je t’écoute », « Je réfléchis », « Je te réponds » ou « Micro coupé ».", "ai", "Lia"],
+      ["Ouvre Lia", "Touche la pilule givrée « Lia · Assistant IA » en bas à droite, claire le jour et sombre la nuit. Sur téléphone comme sur PC, Lia s’ouvre en carte givrée contenue, sans cacher les onglets de navigation. Dans les deux cas, tu retrouves son logo et son nom en haut à gauche, et la barre pilule « Demander à Lia » s’affiche directement en bas, visible et prête à écrire ou à parler, toujours au-dessus du clavier sur téléphone, avec le micro bleu-violet tout à droite, bien contenu dans la barre. Les réglages de la voix sont repliés à l’ouverture pour laisser la barre bien en vue. Le bouton se masque tout seul quand une fenêtre ou une fiche est ouverte, pour ne rien cacher. En haut de sa fenêtre, l’orbe qui respire et la pastille d’état te disent où elle en est : « Prête », « Je t’écoute », « Je réfléchis », « Je te réponds » ou « Micro coupé ».", "ai", "Lia"],
       ["Touche le micro rond", "Il n’y a qu’un seul micro : le micro bleu-violet tout à droite de la barre « Demander à Lia ». Touche-le pour parler au lieu d’écrire ; autorise le micro si ton navigateur te le demande. Quand il se teinte en rouge et pulse, Lia écoute vraiment. Le micro ne s’active jamais tout seul, et l’écriture n’est jamais cachée par le bouton.", "ai", "Micro"],
       ["Parle, puis arrête", "Quand le micro est rouge, parle en français : ce que Lia entend s’écrit en direct dans la zone d’écriture. Retouche le micro rond ou laisse un petit silence : Lia comprend, l’orbe tourne pendant qu’elle réfléchit, puis elle te répond à l’écrit, et à voix haute si la voix est activée, avec les ondes turquoise.", "reread", "À l’oral"],
       ["Voix, vitesse et hauteur", "Le bouton 🔊 coupe ou remet la voix à tout moment. Dans « Réglages de la voix », dans le même style givré que la barre, choisis parmi les voix françaises de ton navigateur (femme ou homme, en pilules, classées de la plus naturelle à la plus simple), touche « ▶ Écouter » pour un aperçu, et règle la vitesse et la hauteur (grave à douce) avec les curseurs en dégradé : c’est gardé dans ton compte, et la voix la plus naturelle est choisie par défaut. Les voix disponibles dépendent de ton navigateur et de ton appareil : s’il n’y en a qu’une, Lia te le dit. Lia ne parle jamais toute seule à l’ouverture, seulement quand tu l’interroges.", "settings", "Réglages"],
       ["Ma voix, en local", "Dans « Réglages de la voix », l’option « Ma voix » te permet d’enregistrer une courte phrase test sur ton appareil, de l’écouter, de la réenregistrer ou de la supprimer. Elle reste uniquement dans ce navigateur, pour ton compte : jamais envoyée, jamais synchronisée, jamais partagée. Ce n’est pas un clonage : Lia ne peut pas dire ses réponses avec ta voix, la phrase sert de repère pour régler sa voix, sa hauteur et sa vitesse.", "privacy", "Ma voix"],
-      ["Réinitialiser le micro", "Le bouton « Réinitialiser / révoquer l’accès au micro » est dans Lia, dans « Réglages de la voix » et en bas de sa fenêtre, et aussi dans Paramètres → Confidentialité → Micro de Lia. Il coupe complètement le micro dans le site, pour ton compte sur cet appareil. Un site ne peut pas retirer lui-même l’autorisation de ton navigateur : retire-la aussi dans Chrome (cadenas ou réglages du site → Microphone → Bloquer ou Réinitialiser), puis touche « Réactiver le micro » et le micro rond : le navigateur redemandera alors l’autorisation.", "privacy", "Réinitialiser"],
+      ["Réinitialiser le micro", "Le bouton « Réinitialiser / révoquer l’accès au micro » est uniquement dans Paramètres → Confidentialité → Micro de Lia, pas dans la fenêtre de Lia. Il coupe complètement le micro dans le site, pour ton compte sur cet appareil. Un site ne peut pas retirer lui-même l’autorisation de ton navigateur : retire-la aussi dans Chrome (cadenas ou réglages du site → Microphone → Bloquer ou Réinitialiser), puis touche « Réactiver le micro » et le micro rond : le navigateur redemandera alors l’autorisation.", "privacy", "Réinitialiser"],
       ["Si le micro ne marche pas", "Si le micro est refusé, bloqué ou non disponible, Lia te le dit clairement dès que tu touches le micro rond, sans faire semblant. Si tu as autorisé le micro mais que le service vocal de ton navigateur ne répond pas, ce n’est pas ton autorisation : Lia réessaie automatiquement une seule fois, et si ça persiste, elle garde ta question dans la zone d’écriture et te propose d’écrire. Pour la discussion, le site n’enregistre aucun audio : seul le texte reconnu est traité, comme une question tapée.", "privacy", "Sans micro"]
     ]],
     ["Paramètres dépliés et mode développeur", "#334155", [
