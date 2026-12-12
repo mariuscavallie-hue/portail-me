@@ -7959,6 +7959,46 @@ input::placeholder,textarea::placeholder{opacity:1;color:var(--dim)}
 .session-lock-card .field{text-align:left;margin-bottom:.8rem}
 .session-lock-card .row-btns{justify-content:center;flex-wrap:wrap}
 .session-lock-error{color:var(--danger);font-weight:700;min-height:1.4em}
+
+/* ===== Version 2.31 : alerte clé Google, peaufinage =====
+   Guide de restriction de la clé web Firebase/Google en mode
+   développeur (la restriction elle-même se fait dans la console
+   Google, pas dans ce fichier), message carte hors-ligne centré
+   en carte lisible, focus clavier visible partout. */
+.security-alert{
+  border:1.5px solid var(--warn);border-radius:20px;
+  padding:1rem 1.1rem;margin:1rem 0;line-height:1.6;
+  background:var(--warn-soft);color:var(--text);
+}
+.security-alert h4{margin:.1rem 0 .5rem;font-size:1.05rem}
+.security-alert ol{margin:.4rem 0;padding-left:1.35rem}
+.security-alert li{margin-bottom:.45rem}
+.security-alert code{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:.08rem .4rem;overflow-wrap:anywhere;
+}
+.map-fallback{
+  max-width:min(34rem,calc(100% - 2rem))!important;
+  margin:5.5rem auto 2rem!important;padding:1.2rem 1.3rem!important;
+  text-align:center;border-radius:24px;
+  background:var(--glass-strong,rgba(255,255,255,.82));
+  border:1px solid var(--glass-border,var(--border));
+  box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  backdrop-filter:blur(14px) saturate(150%);
+}
+@media (max-width:720px){
+  .map-fallback{margin-top:9.5rem!important;padding:1rem 1.05rem!important}
+  .security-alert{padding:.9rem .95rem}
+  /* Badge version flottant : le libellé de la liste passe dessous
+     sans être masqué, il se replie avant le badge. */
+  .map-list>summary{padding-right:5.9rem!important}
+  body:has(#app:not(.hidden)) .site-version{pointer-events:none}
+}
+button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent);outline-offset:2px;
+}
 </style>
 </head>
 <body>
@@ -7967,7 +8007,7 @@ input::placeholder,textarea::placeholder{opacity:1;color:var(--dim)}
      porte déjà le numéro) : numéro automatique
      (siteVersionLabel, depuis le journal des mises à jour),
      mis à jour tout seul à chaque version. -->
-<p class="site-version" id="siteVersion">V.2.30</p>
+<p class="site-version" id="siteVersion">V.2.31</p>
 <div class="sky-day" aria-hidden="true"></div>
 <div class="winter-scene winter-scene-global" aria-hidden="true">
   <div class="winter-orb"></div>
@@ -8202,7 +8242,7 @@ input::placeholder,textarea::placeholder{opacity:1;color:var(--dim)}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.28</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.31</span></span>
       <span class="landing-patch-badge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -9078,6 +9118,18 @@ input::placeholder,textarea::placeholder{opacity:1;color:var(--dim)}
         <h3 class="font-display">☁️ Cloud Google gratuit (Firebase)</h3>
         <div id="firebaseDevStatus" role="status" aria-live="polite"></div>
         <p>Ce cloud sert à retrouver chaque compte sur tous ses appareils : suivi, statuts, rendez-vous, relances, refus, favoris, notes, lieux de départ, réglages et thème. Le plan gratuit Firebase (Spark) suffit pour le portail : <strong>aucune carte bancaire, aucun compte de facturation</strong>. Si Google demande un paiement à une étape, arrête-toi : ce n'est pas la bonne étape.</p>
+        <div class="security-alert" role="note" aria-label="Alerte sécurité : restreindre la clé Google">
+          <h4>⚠️ Alerte Google « clé API à restreindre » — à faire une fois, dans la console</h4>
+          <p>La clé web Firebase dans <code>FIREBASE_CONFIG</code> est un identifiant public (ce n'est pas un mot de passe, et la carte gratuite n'utilise aucune clé Google Maps : <code>GOOGLE_MAPS_API_KEY</code> reste un exemple vide). La protection vient des règles Firestore ci-dessous <strong>et</strong> de la restriction de cette clé aux seules adresses du site. Cette restriction ne peut pas se faire depuis ce fichier : elle se règle dans Google Cloud, ainsi :</p>
+          <ol>
+            <li>Ouvre <a href="https://console.cloud.google.com" target="_blank" rel="noopener">console.cloud.google.com</a>, choisis le projet <strong>portail-me</strong>, puis <strong>API et services → Identifiants</strong>.</li>
+            <li>Clique la clé du site (libellé du type « Browser key (auto created by Firebase) »). Ne la supprime pas et ne la régénère pas sans mettre à jour <code>FIREBASE_CONFIG</code>, sinon la connexion et le cloud tombent.</li>
+            <li><strong>Restrictions d'application → Sites web</strong>, ajoute exactement ces deux référents, un par ligne :<br><code>mariuscavallie-hue.github.io/*</code><br><code>cheerful-rabanadas-ac85dc.netlify.app/*</code><br>(<code>localhost/*</code> seulement le temps d'un test local, puis retire-le.)</li>
+            <li><strong>Restrictions d'API → Restreindre la clé</strong> : ne garde que les API réellement utilisées par le site (connexion Google / Firebase Authentication, Firestore, Gmail en lecture seule si l'analyse des mails est activée). En cas de doute, enregistre d'abord la restriction « Sites web », teste connexion, cloud et mails, puis resserre les API avec aide plutôt que de tout couper d'un coup.</li>
+            <li>Clique <strong>Enregistrer</strong>, attends quelques minutes (propagation Google), puis reteste sur le site publié : connexion Google, synchronisation cloud, envoi d'un avis. L'alerte Google disparaît ensuite d'elle-même.</li>
+          </ol>
+          <p>Tant que ce n'est pas fait, le site continue de fonctionner : ce n'est pas une fuite de données de compte (chaque compte reste protégé par les règles Firestore), mais une clé non restreinte peut être réutilisée ailleurs et consommer le quota gratuit du projet.</p>
+        </div>
         <ol style="line-height:1.65;padding-left:1.35rem">
           <li>Va sur <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a> avec ton compte Google. Clique <strong>Ajouter un projet</strong> : choisis ton projet Google existant « portail-me » si Firebase le propose, sinon crée un projet gratuit du même nom. Google Analytics est facultatif : tu peux le désactiver.</li>
           <li>Dans le menu de gauche, ouvre <strong>Build → Authentication</strong>, clique <strong>Commencer</strong>, puis dans <strong>Sign-in method</strong> active <strong>Google</strong> et <strong>E-mail/Mot de passe</strong>.</li>
@@ -19505,6 +19557,14 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-13", title: "🛡️ Version 2.31 : clé Google à restreindre, peaufinage",
+    subtitle: "Version 2.31 — correctif sécurité : guide de restriction de la clé web Google/Firebase en mode développeur, et peaufinage visuel (carte hors-ligne, focus clavier)",
+    changes: [
+      "⚠️ Alerte Google « clé API à restreindre » traitée côté site : en mode développeur, section Cloud Google gratuit (Firebase), un encadré explique pas à pas comment restreindre la clé web aux seules adresses publiées du site (GitHub Pages et Netlify) puis aux API utilisées, dans Google Cloud Console → API et services → Identifiants. La restriction elle-même se fait dans la console Google, pas dans le fichier ; la clé Firebase est un identifiant public, la carte gratuite n'utilise aucune clé Google Maps, et chaque compte reste protégé par les règles Firestore.",
+      "🗺️ Peaufinage : quand le fond de carte ne peut pas se charger (réseau), le message s'affiche maintenant en carte centrée et lisible, au lieu d'un texte collé à gauche dans le vide, sur PC comme sur téléphone ; la liste des établissements reste disponible dans l'onglet Établissements.",
+      "⌨️ Peaufinage accessibilité : le focus clavier est visible partout (boutons, liens, champs, listes et résumés dépliables), jour comme nuit.",
+      "🗺️ L'ouverture directe sur l'onglet Carte est conservée, points visibles et barre « Demander à Lia ». Le badge de l'accueil affiche « Patch notes 2.31 », les autres pages « V.2.31 », et les QR codes pointent automatiquement vers ?v=2.31."
+    ] },
   { date: "2026-12-13", title: "🔒 Version 2.30 : audit de sécurité, session verrouillable",
     subtitle: "Version 2.30 — corrections de l'audit de sécurité : authentification vérifiée par Firebase, réglages sensibles en mode développeur, export vierge, et lisibilité renforcée",
     changes: [
