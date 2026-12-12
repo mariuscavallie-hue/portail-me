@@ -3820,6 +3820,54 @@ nav.tabs button{
 .netpareo-pdf-file .grow{flex:1 1 220px;min-width:0}
 .netpareo-pdf-file b{overflow-wrap:anywhere}
 .netpareo-pdf-zone{margin-top:.6rem}
+/* Cours : l'essentiel en gros, d'abord la matière et la salle.
+   La date et les horaires passent en dessous, plus discrets. */
+.netpareo-entry{align-items:stretch}
+.netpareo-entry .grow{min-width:0}
+.cours-focus{display:flex;flex-wrap:wrap;gap:.55rem .85rem;align-items:stretch}
+.cours-matiere-box{flex:1 1 210px;min-width:0;align-self:center}
+.cours-label{display:block;font-size:.72rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);line-height:1.2}
+.cours-matiere{display:block;font-size:clamp(1.32rem,4.6vw,1.68rem);font-weight:900;line-height:1.14;color:var(--text);overflow-wrap:anywhere}
+.cours-detail{display:block;margin-top:.22rem;font-weight:700;color:var(--dim);line-height:1.35;overflow-wrap:anywhere}
+.cours-salle{flex:1 1 132px;max-width:280px;display:flex;flex-direction:column;justify-content:center;gap:.12rem;padding:.55rem .85rem;border-radius:15px;color:#ffffff;background:linear-gradient(140deg,rgba(255,255,255,.28),transparent 48%),linear-gradient(135deg,#7c3aed,#5b21b6);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(124,58,237,.32)}
+.cours-salle .cours-label{color:rgba(255,255,255,.86)}
+.cours-salle-value{display:block;font-size:clamp(1.28rem,4.4vw,1.62rem);font-weight:900;line-height:1.12;color:#ffffff;overflow-wrap:anywhere}
+.cours-salle-value.is-long{font-size:1.08rem;line-height:1.3}
+.cours-salle.is-absente{background:transparent;border:2px dashed rgba(124,58,237,.6);box-shadow:none;color:var(--dim)}
+.cours-salle.is-absente .cours-label{color:var(--dim)}
+.cours-salle.is-absente .cours-salle-value{font-size:1rem;color:var(--dim)}
+.cours-quand{display:block;margin-top:.5rem;color:var(--dim);font-weight:700;line-height:1.45}
+.cours-quand strong{color:var(--text);font-size:1.02rem}
+.cours-next{font-size:1.12rem;font-weight:900;color:var(--text)}
+.cal-popup-netpareo .cours-matiere{font-size:1.22rem}
+.cal-popup-netpareo .cours-salle{flex:none;max-width:100%;margin-top:.4rem;padding:.42rem .7rem}
+.cal-popup-netpareo .cours-salle-value{font-size:1.2rem}
+.cal-popup-netpareo .cours-salle.is-absente .cours-salle-value{font-size:.95rem}
+.cal-popup-netpareo li .cours-quand{margin-top:.42rem;font-size:.88rem}
+@media (max-width:720px){
+  .cours-matiere-box{flex-basis:100%}
+  .cours-salle{flex:1 1 100%;max-width:none}
+}
+/* Accueil : encart Planning comme « Mon Stage en carte » et Moodle,
+   même liquid glass, nom personnalisable, prochain cours en dessous
+   avec matière et salle en gros. Un seul cours : accueil simple. */
+.landing-entry-planning{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.85rem;cursor:pointer}
+.landing-entry-planning:active{transform:none}
+.landing-entry-planning .landing-entry-icon{color:#6d28d9}
+:root[data-theme="dark"] .landing-entry-planning .landing-entry-icon{color:#c4b5fd}
+.landing-planning-soon{display:grid;gap:.5rem}
+.landing-planning-soon-title{margin:0;font-size:.86rem;font-weight:900;color:var(--text)}
+.landing-planning-empty,.landing-planning-more{margin:0;font-size:.88rem;font-weight:700;line-height:1.45;color:var(--dim)}
+.landing-planning-next{padding:.65rem .75rem;border-radius:18px;background:var(--glass-strong);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-highlight)}
+.landing-planning-next .cours-matiere{font-size:1.28rem}
+.landing-planning-next .cours-salle-value{font-size:1.28rem}
+.landing-planning-next .cours-salle.is-absente .cours-salle-value{font-size:.95rem}
+.landing-planning-next .cours-quand{margin-top:.45rem;font-size:.88rem}
+@media (max-width:720px){
+  .landing-entry-planning{gap:.7rem}
+  .landing-planning-next .cours-matiere-box{flex-basis:auto}
+  .landing-planning-next .cours-salle{flex:1 1 120px}
+}
 label.btn.is-busy{opacity:.65;pointer-events:none}
 #netpareoSettingsBox .row-btns{align-items:stretch}
 #netpareoSettingsBox .row-btns>.btn,
@@ -4127,6 +4175,188 @@ body:has(.modal-back:not(.hidden)) #aiFab{display:none!important}
     bottom:calc(148px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   }
 }
+
+/* ===== Fluidité PC (et téléphone) : même design, moins de travail
+   pour le navigateur. Le fond automne, les feuilles et le liquid
+   glass restent identiques à l'œil ; on enlève seulement ce qui
+   forçait des repeints plein écran à chaque image :
+   1. Les petits points du fond ne défilent plus en
+      background-position (repeint plein écran permanent) : ils
+      restent visibles, statiques, et seules les vraies feuilles
+      bougent, en transform/opacity uniquement.
+   2. Feuilles : 10 sur PC au lieu de 16, 6 sur téléphone au lieu
+      de 8, sans will-change (16 couches forcées) ni filter en
+      mode nuit ; pause complète quand l'onglet est caché
+      (.perf-paused, posée en JS sur visibilitychange).
+   3. Liquid glass : flou allégé sur les grandes surfaces
+      (blur 24-28px + saturate 165-185% + brightness, repeints
+      à chaque feuille qui passe derrière et à chaque scroll)
+      ramené à blur 12px saturate 145%, et blur 10px sur les
+      petits contrôles. Même translucidité, même reflet.
+   4. Carte : plus de filter sur chaque tuile Leaflet (repeint
+      des tuiles au déplacement/zoom), cadre de carte en flou
+      léger, points en canvas ou en pics seulement dans la zone
+      visible (voir renderMarkers).
+   5. QR : plus de backdrop-filter pendant l'agrandissement au
+      survol (le fond est déjà presque opaque), transition plus
+      courte ; le survol ne repeint plus le fond derrière.
+   6. Longues listes : content-visibility sur les lignes, le
+      navigateur ne dessine que ce qui est à l'écran. */
+body::after,.winter-snow{animation:none}
+.autumn-leaves{contain:strict}
+.autumn-leaf{will-change:auto}
+:root[data-theme="dark"] .autumn-leaf{filter:none}
+.autumn-leaf:nth-child(n+11){display:none}
+@media (max-width:720px){
+  .autumn-leaf:nth-child(n+7){display:none}
+}
+:root.perf-paused .autumn-leaf{animation-play-state:paused}
+header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
+.privacy-card,.modal-card,#fiche,.filters-panel,.legend,.toast,.reminder,
+.landing-entry,.landing-entry-portal,.landing-entry-moodle,.landing-entry-planning,
+.card,.list-row,.cal-entry,.cal-day,.counter,.dep-row,.empty,.mode-banner,
+.moodle-hero,.moodle-folder,details.moodle-course,.auth-hero,.home-hero,
+.google-setup,.settings-panel,details.more,.mail-box,.landing-calendar-tab,
+.mobile-bottom-nav,footer.site,#asstPanel,.tour-bubble,.region-banner{
+  -webkit-backdrop-filter:blur(12px) saturate(145%);
+  backdrop-filter:blur(12px) saturate(145%);
+}
+.btn,.chip,.toggle-btn,.icon-btn,.settings-btn,.home-btn,.filters-toggle,
+.tut-link,.landing-tutorials-btn,.landing-patch-btn,.cal-day-popup,
+.map-view-toggle,.map-dim-toggle,.map3d-note,.mini-qr-close{
+  -webkit-backdrop-filter:blur(10px) saturate(140%);
+  backdrop-filter:blur(10px) saturate(140%);
+}
+.map-shell{
+  -webkit-backdrop-filter:blur(10px) saturate(140%);
+  backdrop-filter:blur(10px) saturate(140%);
+}
+:root[data-theme="light"] .leaflet-tile.plan-tiles{filter:none}
+.mini-qr,.landing-qr{
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  transition:none;
+}
+.mini-qr-box,.landing-qr-box{transition:none}
+.mini-qr-more,.landing-qr-more{transition:none}
+/* Bug survol QR (PC) : l'ancien agrandissement animait la largeur
+   avec un dépassement (cubic-bezier 1.4) et le texte en
+   max-height 190px, trop court pour le texte + l'adresse :
+   l'adresse en bas apparaissait coupée une seconde, puis
+   disparaissait quand la largeur se stabilisait et que le texte
+   se réenroulait. Maintenant l'agrandissement est stable, en
+   une fois, sans dépassement ni saut : seule une petite fondu
+   en transform/opacity joue, et la place réservée au texte
+   (340px) suffit toujours pour l'adresse entière. Même règle
+   pour le QR d'accueil et le QR du bandeau du haut. */
+.mini-qr:hover .mini-qr-more,.mini-qr:focus-visible .mini-qr-more,
+.mini-qr.is-open .mini-qr-more,
+.landing-qr:hover .landing-qr-more,.landing-qr:focus-visible .landing-qr-more,
+.landing-qr.is-open .landing-qr-more,
+.topbar-qr.mini-qr:hover .mini-qr-more,
+.topbar-qr.mini-qr:focus-visible .mini-qr-more,
+.topbar-qr.mini-qr.is-open .mini-qr-more{max-height:340px;opacity:1}
+@keyframes qrStableIn{
+  from{opacity:.55;transform:scale(.97)}
+  to{opacity:1;transform:scale(1)}
+}
+.mini-qr:hover,.mini-qr:focus-visible,.mini-qr.is-open{
+  animation:qrStableIn .16s ease-out;
+}
+.landing-qr{transform-origin:bottom left}
+.topbar-qr.mini-qr{transform-origin:top right}
+.mini-qr.is-closed,.mini-qr.is-closed:hover,
+.mini-qr.is-closed:focus-visible{animation:none}
+@media (hover:none){
+  .mini-qr:hover{animation:none}
+  .mini-qr.is-open,.mini-qr.is-open:hover{animation:qrStableIn .16s ease-out}
+  /* Tactile : le survol simulé ne déplie rien, seul le toucher. */
+  .mini-qr:hover .mini-qr-more,.landing-qr:hover .landing-qr-more,
+  .topbar-qr.mini-qr:hover .mini-qr-more{max-height:0;opacity:0}
+  .mini-qr.is-open .mini-qr-more,.mini-qr.is-open:hover .mini-qr-more,
+  .landing-qr.is-open .landing-qr-more,
+  .topbar-qr.mini-qr.is-open .mini-qr-more,
+  .topbar-qr.mini-qr.is-open:hover .mini-qr-more{max-height:340px;opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .mini-qr:hover,.mini-qr:focus-visible,.mini-qr.is-open{animation:none}
+}
+.list-row,.cal-entry,.dep-row{
+  content-visibility:auto;contain-intrinsic-size:auto 84px;
+}
+@media (prefers-reduced-transparency:reduce){
+  header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.landing-entry,
+  .privacy-card,.modal-card,#fiche,.map-shell,.mobile-bottom-nav{
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+    background:var(--glass-strong);
+  }
+}
+
+/* ===== Mode nuit : contours doux, aucun blanc dur =====
+   Le bouton « Se connecter avec Google » restait une pilule
+   blanche avec un contour clair autour du logo G, en plein
+   fond automne nuit. En nuit : pilule sombre cohérente
+   (même rendu que le vrai bouton Google en thème
+   filled_black, voir initGoogle), bordure chaude discrète,
+   aucun halo, logo net. Le jour, la pilule blanche propre
+   ne change pas. Accueil et écran de connexion, PC et
+   téléphone. Les autres contours durs en nuit (survol des
+   encarts d'accueil et de l'onglet Planning en blanc .98,
+   pastilles blanches Moodle) passent en bordure chaude
+   translucide, cohérente avec le fond automne nuit. */
+:root[data-theme="dark"] .g-btn{
+  background:#131314!important;color:#e3e3e3!important;
+  border:1px solid rgba(255,214,170,.38)!important;
+  box-shadow:none!important;
+}
+:root[data-theme="dark"] .g-btn:focus-visible{
+  outline:3px solid rgba(255,214,170,.75);outline-offset:3px;
+}
+.g-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+:root[data-theme="dark"] .landing-entry:hover,
+:root[data-theme="dark"] .landing-entry-portal:hover,
+:root[data-theme="dark"] .landing-calendar-tab:hover{
+  border-color:rgba(255,214,170,.62);
+}
+:root[data-theme="dark"] .landing-moodle-date,
+:root[data-theme="dark"] .landing-moodle-due{
+  background:rgba(255,226,190,.14);color:#ffd9a8;
+}
+:root[data-theme="dark"] .landing-moodle-due.urgent{
+  background:#dc2626;color:#ffffff;
+}
+:root[data-theme="dark"] .landing-entry .landing-count-dot{
+  box-shadow:0 0 0 1.5px rgba(255,214,170,.45);
+}
+:root[data-theme="dark"] nav.tabs button[aria-selected="true"] .tab-badge{
+  background:rgba(255,226,190,.92);color:#4a2c14;
+}
+/* Revue nuit de tout le site : infobulles et contrôles de la
+   carte (blancs par défaut chez Leaflet), cadre du QR de
+   partage et fond du lecteur PDF adoucis. Le blanc du QR
+   lui-même reste, c'est ce qui le rend scannable, mais avec
+   une bordure chaude et des coins doux, pas un carré dur. */
+:root[data-theme="dark"] .leaflet-tooltip{
+  background:rgba(40,26,24,.94);color:#fdf3e7;
+  border:1px solid rgba(255,214,170,.4);border-radius:12px;
+  box-shadow:0 10px 26px rgba(0,0,0,.5);
+}
+:root[data-theme="dark"] .leaflet-tooltip-top:before{border-top-color:rgba(40,26,24,.94)}
+:root[data-theme="dark"] .leaflet-tooltip-bottom:before{border-bottom-color:rgba(40,26,24,.94)}
+:root[data-theme="dark"] .leaflet-tooltip-left:before{border-left-color:rgba(40,26,24,.94)}
+:root[data-theme="dark"] .leaflet-tooltip-right:before{border-right-color:rgba(40,26,24,.94)}
+:root[data-theme="dark"] .leaflet-bar a{
+  background:rgba(40,26,24,.92)!important;color:#fdf3e7!important;
+  border-bottom-color:rgba(255,214,170,.3)!important;
+}
+:root[data-theme="dark"] .leaflet-control-attribution{
+  background:rgba(40,26,24,.82)!important;color:#e8cdb4!important;
+}
+:root[data-theme="dark"] .leaflet-control-attribution a{color:#ffd9a8!important}
+:root[data-theme="dark"] .qr-box{
+  border:1px solid rgba(255,214,170,.4);
+  box-shadow:0 12px 32px rgba(0,0,0,.55);
+}
+:root[data-theme="dark"] .pdf-frame{background:#2a1a16}
 </style>
 </head>
 <body>
@@ -4291,6 +4521,17 @@ body:has(.modal-back:not(.hidden)) #aiFab{display:none!important}
             <p class="landing-region-note" id="landingRegionNote"></p>
           </div>
         </div>
+        <div class="landing-entry landing-entry-planning" id="landingPlanningEntry">
+          <button type="button" class="landing-entry-main" id="landingPlanningBtn">
+            <span class="landing-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+            <span class="landing-entry-text">
+              <strong id="landingPlanningTitle">Accéder au Planning</strong>
+              <small>Tes cours, matière et salle en gros</small>
+            </span>
+            <span class="landing-entry-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="landing-entry-extra landing-planning-soon" id="landingPlanningSoon" aria-live="polite"></div>
+        </div>
         <div class="landing-entry landing-entry-moodle" id="landingMoodleEntry">
           <button type="button" class="landing-entry-main" id="landingMoodleBtn">
             <span class="landing-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 18V5.5"/><path d="M8 7h8"/></svg></span>
@@ -4320,7 +4561,7 @@ body:has(.modal-back:not(.hidden)) #aiFab{display:none!important}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.12</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.13</span></span>
       <span class="landing-patch-badge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -6169,6 +6410,11 @@ function planningLabel() {
 }
 function applyPlanningLabel() {
   var label = planningLabel();
+  var landingTitle = $("landingPlanningTitle");
+  if (landingTitle) {
+    landingTitle.textContent = label === "Planning"
+      ? "Accéder au Planning" : "Accéder à " + label;
+  }
   var tabLabel = $("landingCalendarLabel");
   if (tabLabel) tabLabel.textContent = label;
   var tab = $("landingCalendarTab");
@@ -6334,6 +6580,8 @@ function buildSiteSource() {
   var lhello = q("#landingHello"); if (lhello) { lhello.textContent = ""; lhello.classList.add("hidden"); }
   var llogin = q("#landingLoginSub"); if (llogin) llogin.textContent = "Carte et suivi de candidatures";
   var lmt = q("#landingMoodleTitle"); if (lmt) lmt.textContent = "Accéder à Moodle";
+  var lpt = q("#landingPlanningTitle"); if (lpt) lpt.textContent = "Accéder au Planning";
+  var lcl = q("#landingCalendarLabel"); if (lcl) lcl.textContent = "Planning";
   var mht = q("#moodleHeroTitle"); if (mht) mht.textContent = "🎓 Moodle";
   var mct = q("#moodleConnectTitle"); if (mct) mct.textContent = "🔗 Connecter Moodle";
   var mfl = q("#moodleFeedLabel"); if (mfl) mfl.textContent = "Ton lien privé d'export Moodle";
@@ -6382,7 +6630,7 @@ function buildSiteSource() {
    "#linkedContent", "#mailSyncContent", "#mailAutoSuivi", "#mailPopup", "#backupsList", "#changelogList", "#termsBody",
    "#accountName", "#accountEmail", "#accountPhone", "#accountSince", "#lastLoginText", "#excelBody", "#rdvEtabResults", "#rdvError",
    "#privacyDates", "#avatarNote", "#reminders", "#patchList", "#gmapsStatus",
-   "#cloudStatus", "#cloudLastSync", "#firebaseDevStatus", "#landingMoodleSoon",
+   "#cloudStatus", "#cloudLastSync", "#firebaseDevStatus", "#landingMoodleSoon", "#landingPlanningSoon",
    "#moodleStatus", "#moodleCourses", "#moodleHomework", "#moodleDeadlines",
    "#moodleStats", "#moodleSettingsStatus", "#moodleSettingsError",
    "#devCreateError", "#devLoginError", "#devChangeError"].forEach(function (sel) {
@@ -7785,9 +8033,12 @@ function initLeafletMap() {
     if (typeof L === "undefined") $("map").innerHTML = "<p style='padding:2rem;color:var(--text);font-weight:700'>La carte n'a pas pu se charger (réseau). La liste des établissements reste disponible dans l'onglet Établissements.</p>";
     return;
   }
-  map = L.map("map", { zoomControl: false }).setView(currentRegion().center, currentRegion().zoom);
+  /* Fluidité carte : rendu canvas pour les points, pas de fondu
+     de tuiles à repeindre, zoom animé gardé. */
+  map = L.map("map", { zoomControl: false, preferCanvas: true,
+    fadeAnimation: false }).setView(currentRegion().center, currentRegion().zoom);
   L.control.zoom({ position: "bottomright" }).addTo(map);
-  canvasRenderer = L.canvas({ padding: 0.4, tolerance: 10 });
+  canvasRenderer = L.canvas({ padding: 0.25, tolerance: 10 });
   makeBaseLayers();
   setMapView(mapView);
   markerLayer = L.layerGroup().addTo(map);
@@ -7797,10 +8048,18 @@ function initLeafletMap() {
     var g = glyphMode();
     if (g !== lastGlyphMode) { lastGlyphMode = g; renderMarkers(); }
   });
+  /* Pics 3D seulement dans la zone visible : après un déplacement,
+     on ne redessine que les pics de la nouvelle zone. */
+  map.on("moveend", function () {
+    if (glyphMode()) renderMarkers();
+  });
   lastGlyphMode = glyphMode();
 }
 function glyphMode() {
-  return !!map && (map.getZoom() >= 12 || filtered.length <= 350);
+  /* Pics 3D (éléments DOM) seulement de près ou sur peu de
+     points ; de loin, les points canvas suffisent et la carte
+     reste fluide au déplacement et au zoom. */
+  return !!map && (map.getZoom() >= 13 || filtered.length <= 180);
 }
 function spikeSvg(color, fill) {
   /* Pic 3D : tête ronde ombrée à la couleur du secteur, centre à la
@@ -7816,13 +8075,17 @@ function spikeSvg(color, fill) {
           : "<circle cx='18' cy='17' r='3.4' fill='rgba(255,255,255,.92)'/>") +
     "</svg>";
 }
+var poiIconCache = {};
 function poiIcon(sector, isSel, count, fill) {
   /* Pic à la couleur du secteur, pointe bien à sa place sur
      l'adresse ; zone tactile invisible de 44 px, facile au doigt
      sur téléphone. Aucun nom écrit sur la carte : le nom apparaît
-     au clic, dans la fiche. */
+     au clic, dans la fiche. Icônes mises en cache par couleur :
+     redessiner la carte ne reconstruit pas les mêmes SVG. */
+  var key = sector + "|" + (isSel ? 1 : 0) + "|" + count + "|" + (fill || "");
+  if (poiIconCache[key]) return poiIconCache[key];
   var m = SECTORS[sector];
-  return L.divIcon({
+  var icon = L.divIcon({
     className: "poi-icon",
     html: "<div class='poi-wrap" + (isSel ? " sel" : "") + "'><div class='poi-spike'>" +
       spikeSvg(m.color, fill) + "</div>" +
@@ -7830,21 +8093,39 @@ function poiIcon(sector, isSel, count, fill) {
     iconSize: isSel ? [48, 52] : [44, 44],
     iconAnchor: isSel ? [24, 48] : [22, 40]
   });
+  poiIconCache[key] = icon;
+  return icon;
 }
+var renderMarkersQueued = false;
 function renderMarkers() {
+  /* Plusieurs demandes dans la même image = un seul redessin. */
+  if (renderMarkersQueued) return;
+  renderMarkersQueued = true;
+  requestAnimationFrame(function () {
+    renderMarkersQueued = false;
+    renderMarkersNow();
+  });
+}
+function renderMarkersNow() {
   if (typeof mapDimension !== "undefined" && mapDimension === "3d") map3dRefresh();
   if (mapMode === "google") { renderGoogleMarkers(); return; }
   if (!map || !markerLayer) return;
   markerLayer.clearLayers();
   markerByFiness = {};
   var glyphs = glyphMode();
+  /* Pics 3D : seulement dans la zone visible (plus une marge),
+     redessinés à la fin de chaque déplacement. Le point
+     sélectionné reste toujours dessiné, bien accroché à son
+     adresse. De loin, tout passe en points canvas. */
+  var bounds = glyphs && map.getBounds ? map.getBounds().pad(0.3) : null;
   groupFiltered().forEach(function (group) {
     var e = group[0];
     var st = stateOf(e.finess);
     var tracked = group.some(function (x) { return stateOf(x.finess).status !== "a_contacter"; });
     var isSel = !!(selected && group.some(function (x) { return x.finess === selected.finess; }));
+    if (bounds && !isSel && !bounds.contains([e.lat, e.lng])) return;
     var mk;
-    if (glyphs || isSel || group.length > 1) {
+    if (glyphs || isSel) {
       mk = L.marker([e.lat, e.lng], { icon: poiIcon(e.sector, isSel, group.length, tracked ? STATUS_META[st.status].color : null) });
     } else {
       mk = L.circleMarker([e.lat, e.lng], {
@@ -9086,6 +9367,7 @@ function renderLanding() {
   applyMoodleLabel();
   if (typeof applyPlanningLabel === "function") applyPlanningLabel();
   if (typeof renderLandingCalendarTab === "function") renderLandingCalendarTab(acc);
+  renderLandingPlanningSoon(acc);
   renderLandingMoodleSoon(acc);
   if (typeof renderLandingQr === "function") renderLandingQr();
 }
@@ -9095,6 +9377,71 @@ function renderLanding() {
    Sans compte ou sans Moodle relié, une phrase courte explique
    quoi faire. Les données viennent du compte (me ou session),
    jamais d'un autre utilisateur. */
+/* Encart Planning de l'accueil, comme l'encart Moodle : le prochain
+   cours du compte connecté sur cet appareil, matière et salle en
+   gros, et rien d'autre pour garder l'accueil simple. Sans compte
+   ou sans planning importé, une phrase courte explique quoi faire.
+   Les données viennent du compte (me ou session), jamais d'un
+   autre utilisateur, et aucune salle n'est inventée. */
+function renderLandingPlanningSoon(acc) {
+  var box = $("landingPlanningSoon");
+  if (!box) return;
+  var label = planningLabelFor(acc);
+  var events = (acc && acc.netpareo && Array.isArray(acc.netpareo.events))
+    ? acc.netpareo.events : [];
+  var seen = {}, now = Date.now();
+  var upcoming = events.filter(function (ev) {
+    if (!ev || !ev.date || !ev.title) return false;
+    var key = String(ev.title).trim().toLowerCase() + "|" + ev.date + "|" +
+      (ev.start || "") + "|" + (ev.end || "") + "|" +
+      String(ev.course || "").trim().toLowerCase() + "|" +
+      String(ev.location || "").trim().toLowerCase();
+    if ((ev.id && seen["id:" + ev.id]) || seen[key]) return false;
+    if (ev.id) seen["id:" + ev.id] = true;
+    seen[key] = true;
+    var endTs = new Date((ev.endDate || ev.date) + "T" +
+      (ev.end || ev.start || "23:59") + ":00").getTime();
+    return endTs >= now - 3600 * 1000;
+  }).sort(function (a, b) {
+    return String(a.date + " " + (a.start || "")) <
+      String(b.date + " " + (b.start || "")) ? -1 : 1;
+  });
+  var html = "<p class='landing-planning-soon-title'>🟣 Ton prochain cours</p>";
+  if (!acc) {
+    html += "<p class='landing-planning-empty'>Connecte-toi à ton compte pour voir ici ton prochain cours, matière et salle en gros.</p>";
+  } else if (!events.length) {
+    html += "<p class='landing-planning-empty'>Ajoute le PDF de ton planning une fois dans " +
+      esc(label) + ", et ton prochain cours s'affichera ici, matière et salle en gros.</p>";
+  } else if (!upcoming.length) {
+    html += "<p class='landing-planning-empty'>Aucun cours à venir dans ton planning importé.</p>";
+  } else {
+    var ev = upcoming[0];
+    var ms = netpareoMatiereSalle(ev);
+    var horaires = ev.start
+      ? String(ev.start).replace(":", " h ") +
+        (ev.end ? " – " + String(ev.end).replace(":", " h ") : "")
+      : "Toute la journée";
+    var jour = new Date(ev.date + "T12:00:00").toLocaleDateString("fr-FR",
+      { weekday: "long", day: "numeric", month: "long" });
+    jour = jour.charAt(0).toUpperCase() + jour.slice(1);
+    var sous7j = upcoming.filter(function (e2) {
+      return new Date(e2.date + "T" + (e2.start || "00:00") + ":00").getTime() <=
+        now + 7 * 24 * 3600 * 1000;
+    }).length;
+    html += "<div class='landing-planning-next'><div class='cours-focus'>" +
+      "<span class='cours-matiere-box'><span class='cours-label'>Matière</span>" +
+      "<span class='cours-matiere'>" + esc(ms.matiere) + "</span>" +
+      (ms.detail ? "<span class='cours-detail'>" + esc(ms.detail) + "</span>" : "") +
+      "</span>" + netpareoSalleHtml(ms) + "</div>" +
+      "<span class='cours-quand'><strong>🕘 " + esc(horaires) + "</strong> · " +
+      esc(jour) + "</span></div>";
+    if (sous7j > 1) {
+      html += "<p class='landing-planning-more'>" + sous7j +
+        " cours dans les 7 prochains jours dans " + esc(label) + " ›</p>";
+    }
+  }
+  box.innerHTML = html;
+}
 function renderLandingMoodleSoon(acc) {
   var box = $("landingMoodleSoon");
   if (!box) return;
@@ -9204,6 +9551,11 @@ $("landingPortalEntry").addEventListener("click", function (ev) {
   if (ev.target.closest("#landingLoginBtn, .landing-google, #landingGoogleMsg")) return;
   goToPage("carte");
 });
+$("landingPlanningBtn").addEventListener("click", function () { openPlanning(); });
+$("landingPlanningEntry").addEventListener("click", function (ev) {
+  if (ev.target.closest("#landingPlanningBtn")) return;
+  openPlanning();
+});
 $("landingMoodleBtn").addEventListener("click", function () { openMoodlePage(); });
 $("landingMoodleEntry").addEventListener("click", function (ev) {
   if (ev.target.closest("#landingMoodleBtn")) return;
@@ -9264,6 +9616,14 @@ function applyTheme(theme) {
   }
   if (planLayer && !$("app").classList.contains("hidden")) planLayer.setUrl(planTileUrl(theme));
   if (mapMode === "google" && gmap) gmap.setOptions({ styles: googleMapStyles() });
+  /* Bouton Google : redessiné dans le thème du site quand il est
+     déjà affiché (pilule blanche le jour, sombre la nuit). */
+  var gTheme = theme === "dark" ? "filled_black" : "outline";
+  if (typeof googleBtnThemeRendered !== "undefined" &&
+      googleBtnThemeRendered && googleBtnThemeRendered !== gTheme &&
+      typeof initGoogle === "function") {
+    setTimeout(initGoogle, 650);
+  }
 }
 function toggleTheme() {
   /* Depuis l'accueil comme depuis les Paramètres : si un compte est
@@ -9853,6 +10213,7 @@ function handleGoogleCredential(response) {
   toast(isNew ? "Compte créé avec Google, bienvenue " + me.name + " 🎉" : "Bon retour, " + me.name + " 👋");
   enterApp();
 }
+var googleBtnThemeRendered = "";
 function initGoogle() {
   if (!googleConfigured()) return;
   if (!(window.google && google.accounts && google.accounts.id)) return;
@@ -9861,10 +10222,17 @@ function initGoogle() {
     callback: handleGoogleCredential,
     auto_select: false
   });
+  /* Pilule Google cohérente jour et nuit : blanche le jour
+     (outline), sombre la nuit (filled_black) — plus de contour
+     ni de halo blanc autour du logo G sur le fond automne nuit.
+     applyTheme rappelle initGoogle quand le thème change. */
+  var btnTheme = document.documentElement.getAttribute("data-theme") === "dark"
+    ? "filled_black" : "outline";
+  googleBtnThemeRendered = btnTheme;
   var box = $("googleBtnBox");
   box.innerHTML = "";
   google.accounts.id.renderButton(box, {
-    type: "standard", theme: "outline", size: "medium",
+    type: "standard", theme: btnTheme, size: "medium",
     text: "signin_with", shape: "pill", logo_alignment: "left",
     width: 300, locale: "fr"
   });
@@ -9874,7 +10242,7 @@ function initGoogle() {
   var lbox = $("landingGoogleBtnBox");
   lbox.innerHTML = "";
   google.accounts.id.renderButton(lbox, {
-    type: "standard", theme: "outline", size: "medium",
+    type: "standard", theme: btnTheme, size: "medium",
     text: "signin_with", shape: "pill", logo_alignment: "left",
     width: 300, locale: "fr"
   });
@@ -10058,6 +10426,14 @@ function renderLandingQr() {
 document.addEventListener("visibilitychange", function () {
   if (!document.hidden) renderLandingQr();
 });
+/* Fluidité : quand l'onglet est caché, les feuilles animées se
+   mettent en pause pour de bon (classe .perf-paused) ; elles
+   reprennent exactement où elles étaient au retour. */
+function syncPerfPaused() {
+  document.documentElement.classList.toggle("perf-paused", !!document.hidden);
+}
+document.addEventListener("visibilitychange", syncPerfPaused);
+syncPerfPaused();
 function syncLandingQrChecks() {
   var on = me ? me.landingQr !== false : landingQrEnabled();
   ["landingQrCheck", "landingQrCheckModal"].forEach(function (id) {
@@ -11611,8 +11987,10 @@ function calMonthHtml() {
       dots += "<i class='cal-dot dot-carte' title='Carte : rendez-vous, relance ou date APRADIS'></i>";
     if (ev.moodle.length) dots += "<i class='cal-dot dot-moodle' title='" + esc(moodleLabel()) + " : devoir ou échéance'></i>";
     var labels = ev.netpareo.slice(0, 1).map(function (ev2) {
+      var ms2 = netpareoMatiereSalle(ev2);
       return "<span class='cal-chip chip-netpareo'>🟣 " +
-        (ev2.start ? esc(String(ev2.start).replace(":", "h")) + " " : "") + esc(ev2.title) + "</span>";
+        (ev2.start ? esc(String(ev2.start).replace(":", "h")) + " " : "") +
+        (ms2.salle ? esc(ms2.salle) + " · " : "") + esc(ms2.matiere) + "</span>";
     }).join("") + ev.rdvs.slice(0, ev.netpareo.length ? 1 : 2).map(function (r) {
       return "<span class='cal-chip chip-rdv'>" + esc(String(r.start).replace(":", "h")) + " " + esc(rdvTitleOf(r)) + "</span>";
     }).join("") + ev.moodle.slice(0, 1).map(function (ev2) {
@@ -11669,9 +12047,12 @@ function calMonthHtml() {
     if (pop.netpareo.length) {
       html += "<h4><i class='cal-dot dot-netpareo'></i> " + esc(planningLabel()) + "</h4>" +
         "<ul class='cal-popup-netpareo'>" + pop.netpareo.map(function (ev) {
-          return "<li><b>🟣 " + esc(ev.title) + "</b><span>" +
-            esc(netpareoWhenText(ev)) + (ev.location ? " · 📍 " + esc(ev.location) : "") +
-            (ev.course ? " · " + esc(ev.course) : "") + "</span></li>";
+          var ms = netpareoMatiereSalle(ev);
+          return "<li><span class='cours-label'>Matière</span>" +
+            "<span class='cours-matiere'>" + esc(ms.matiere) + "</span>" +
+            (ms.detail ? "<span class='cours-detail'>" + esc(ms.detail) + "</span>" : "") +
+            netpareoSalleHtml(ms) +
+            "<span class='cours-quand'>🕘 " + esc(netpareoWhenText(ev)) + "</span></li>";
         }).join("") + "</ul>";
     }
     if (carteItems.length) {
@@ -14727,6 +15108,17 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-12", title: "🟣 Version 2.13 : matière et salle en gros, Planning sur l'accueil",
+    subtitle: "Version 2.13 — sur tes cours, l'essentiel d'abord : la matière et la salle",
+    changes: [
+      "🟣 Sur chaque cours de ton planning, les deux informations les plus importantes s'affichent maintenant en gros : la matière en très gros, et la salle juste à côté dans un encart violet bien visible. La date et les horaires passent en dessous, plus discrets. C'est partout où tes cours apparaissent : l'onglet Planning, le détail du jour dans le Calendrier, la petite pop-up du jour touché, et même les cases du mois, où la salle passe avant la matière pour rester lisible.",
+      "🏠 Nouvel encart Planning sur l'écran d'accueil, exactement comme « Mon Stage en carte » et Moodle, dans le même liquid glass : il porte le nom de ton planning (« Planning » par défaut pour tout le monde, par exemple « NetParéo APRADIS » si tu l'as renommé dans Paramètres → Calendrier / Planning) et un toucher ouvre l'onglet Planning. En dessous, ton prochain cours s'affiche directement, matière et salle en gros, avec le nombre de cours des 7 prochains jours. Un seul cours, rien de plus : l'accueil reste simple, surtout sur téléphone, et l'onglet vertical Planning sur le côté reste là aussi.",
+      "🧭 Si la salle était restée collée à l'intitulé d'un cours déjà importé (« Psychologie — Salle B12 », « Psychologie (B12) »), elle ressort maintenant toute seule dans l'encart violet, sans avoir à réimporter ton planning. Pour les prochains imports, la lecture du PDF et des fichiers .ics reconnaît aussi ces formes, et la salle écrite dans la description d'un cours iCal. Si aucune salle n'est écrite dans ton planning, le site affiche honnêtement « Non indiquée dans le planning » : aucune salle inventée.",
+            "⚡ Fluidité corrigée sur PC, sans changer le design : les feuilles qui tombent sont moins nombreuses (10 sur PC, 6 sur téléphone), en transform/opacity uniquement, et se mettent en pause quand l'onglet est caché ; les petits points du fond ne défilent plus en repeignant tout l'écran ; le liquid glass garde la même translucidité avec un flou allégé sur les grandes surfaces, donc le scroll et les survols ne rament plus ; la carte est fluide au déplacement et au zoom, points bien accrochés à leur adresse (pics 3D seulement dans la zone visible, points légers de loin) ; le slide jour / nuit reste doux, sur PC et sur téléphone.",
+      "🔳 Bug du QR code d'accueil corrigé : au survol sur PC, un petit lien apparaissait en bas une seconde puis disparaissait, parce que l'agrandissement dépassait sa taille et coupait l'adresse affichée en dessous. L'agrandissement est maintenant stable, sans dépassement, sans clignotement et sans saut, pour le QR d'accueil comme pour celui du bandeau du haut ; sur téléphone, le toucher et la petite croix marchent comme avant.",
+      "🌙 Mode nuit revu sur tout le site : le bouton « Se connecter avec Google » ne montre plus de contour ni de carrés blancs autour du logo G — pilule sombre cohérente la nuit, pilule blanche propre le jour, sur l'accueil et l'écran de connexion. Les autres contours durs en nuit sont adoucis aussi : survol des encarts d'accueil et de l'onglet Planning, pastilles Moodle, infobulles et boutons de la carte, cadre du QR de partage, fond du lecteur PDF. Le fond automne nuit et le liquid glass ne changent pas, sur PC et sur téléphone.",
+      "✨ Le badge discret de l'accueil affiche « Patch notes 2.13 », avec le numéro de version automatique, et les QR codes pointent automatiquement vers ?v=2.13. Aucune nouvelle donnée n'est collectée : ce sont les mêmes cours, affichés plus clairement, pour ton compte seulement."
+    ] },
   { date: "2026-12-12", title: "📄 Version 2.12 : ton planning NetParéo en PDF",
     subtitle: "Version 2.12 — analyse du planning PDF, cours en violet dans l'onglet Planning",
     changes: [
@@ -15947,6 +16339,11 @@ function moodleParseIcs(text, opts) {
     desc = desc.replace(/<[^>]*>/g, " ").replace(/&nbsp;/gi, " ")
       .replace(/&amp;/gi, "&").replace(/[ \t]+/g, " ").trim();
     var location = clean(field(block, "LOCATION"));
+    if (!location) {
+      /* Salle écrite dans la description plutôt que dans LOCATION. */
+      var lm = desc.match(/\b(?:salle|amphi(?:théâtre|theatre)?|bâtiment|batiment)\s*[:\-]\s*([^\n<,;]{1,40})/i);
+      if (lm) location = lm[0].replace(/\s+/g, " ").trim();
+    }
     var uidv = clean(field(block, "UID")) || (title + "|" + start.date + "|" + start.start);
     var exKeys = {};
     fieldAll(block, "EXDATE").forEach(function (v) {
@@ -16090,18 +16487,95 @@ function netpareoWhenText(ev) {
   return label + " · " + String(ev.start).replace(":", " h ") +
     (ev.end ? " – " + String(ev.end).replace(":", " h ") : "");
 }
+/* Matière et salle d'un cours, les deux informations les plus
+   importantes : elles s'affichent en gros. La matière vient du
+   champ cours quand il existe, sinon de l'intitulé. Si la salle
+   est restée collée à l'intitulé d'un cours déjà importé
+   (« Psychologie — Salle B12 », « Psychologie (B12) »), on la
+   ressort ici, sans avoir à réimporter le planning. Aucune salle
+   inventée : si elle n'est écrite nulle part, on le dit. */
+function netpareoSalleAffichee(brute) {
+  var s = String(brute || "").replace(/\s+/g, " ").trim();
+  s = s.replace(/^(?:salle|lieu)\s*[:\-]?\s*(?:n°\s*)?/i, "").trim();
+  return s || String(brute || "").trim();
+}
+function netpareoMatiereSalle(ev) {
+  var title = String((ev && ev.title) || "").trim();
+  var course = String((ev && ev.course) || "").trim();
+  var salle = String((ev && ev.location) || "").trim();
+  var memeTexte = course && title &&
+    course.toLowerCase() === title.toLowerCase();
+  var matiere = course && !memeTexte ? course : title;
+  var detail = course && !memeTexte ? title : "";
+  function ressortirSalle(texte) {
+    var m = String(texte).match(/\b(?:salle|amphi(?:théâtre|theatre)?|bâtiment|batiment)\s*[:\-]?\s*(?:n°\s*)?([A-Za-zÀ-ÿ0-9][A-Za-zÀ-ÿ0-9 .'\-]{0,24})/i);
+    if (!m) {
+      m = String(texte).match(/[\(\[]\s*(?:salle\s*)?([A-Za-z]\d{2,3}[A-Za-z]?|\d{2,3})\s*[\)\]]\s*$/);
+      if (m) return { texte: netpareoPdfCleanTitle(String(texte).replace(m[0], " ")),
+        salle: "Salle " + m[1] };
+      m = String(texte).match(/[-–—]\s*(?:salle\s*)?([A-Z]\d{2,3})\s*$/);
+      if (m) return { texte: netpareoPdfCleanTitle(String(texte).replace(m[0], " ")),
+        salle: "Salle " + m[1] };
+      return null;
+    }
+    var propre = netpareoPdfCleanTitle(String(texte).replace(m[0], " "));
+    if (propre.length < 3) return null;
+    /* Salle courte : « Salle B12 » plutôt que tout ce qui suit. */
+    var mots = String(m[1] || "").trim().split(/\s+/).filter(Boolean);
+    var garde = mots.slice(0, /\d/.test(mots[0] || "") ? 1 : 2);
+    if (garde.length === 1 && /^\d+$/.test(mots[1] || "")) garde.push(mots[1]);
+    var motCle = (m[0].match(/^(?:salle|amphi(?:théâtre|theatre)?|bâtiment|batiment)/i) || ["Salle"])[0];
+    return { texte: propre, salle: motCle + " " + garde.join(" ") };
+  }
+  var trouvee = ressortirSalle(matiere);
+  if (trouvee && (!salle ||
+      netpareoPdfNorm(trouvee.salle) === netpareoPdfNorm(salle) ||
+      netpareoPdfNorm(netpareoSalleAffichee(trouvee.salle)) ===
+        netpareoPdfNorm(netpareoSalleAffichee(salle)))) {
+    matiere = trouvee.texte;
+    if (!salle) salle = trouvee.salle;
+  }
+  if (!salle && detail) {
+    var trouveeDetail = ressortirSalle(detail);
+    if (trouveeDetail) { detail = trouveeDetail.texte; salle = trouveeDetail.salle; }
+  }
+  if (detail && matiere &&
+      detail.toLowerCase() === matiere.toLowerCase()) detail = "";
+  return { matiere: matiere || title, detail: detail,
+    salle: salle ? netpareoSalleAffichee(salle) : "" };
+}
+function netpareoSalleHtml(ms) {
+  if (!ms.salle) {
+    return "<span class='cours-salle is-absente'>" +
+      "<span class='cours-label'>Salle</span>" +
+      "<span class='cours-salle-value'>Non indiquée dans le planning</span></span>";
+  }
+  return "<span class='cours-salle'><span class='cours-label'>Salle</span>" +
+    "<span class='cours-salle-value" + (ms.salle.length > 18 ? " is-long" : "") +
+    "'>" + esc(ms.salle) + "</span></span>";
+}
 function netpareoEventHtml(ev) {
   var d = new Date(ev.date + "T12:00:00");
-  var html = "<div class='cal-entry netpareo-entry cal-src-netpareo'>" +
+  var ms = netpareoMatiereSalle(ev);
+  var horaires = ev.start
+    ? String(ev.start).replace(":", " h ") +
+      (ev.end ? " – " + String(ev.end).replace(":", " h ") : "")
+    : "Toute la journée";
+  var jour = d.toLocaleDateString("fr-FR",
+    { weekday: "long", day: "numeric", month: "long" });
+  jour = jour.charAt(0).toUpperCase() + jour.slice(1);
+  return "<div class='cal-entry netpareo-entry cal-src-netpareo'>" +
     "<div class='date-badge'>" +
     esc(d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })) +
     "<br>" + d.getFullYear() + "</div><div class='grow'>" +
-    "<b>🟣 " + esc(String(ev.title).trim()) + "</b> " +
-    "<span class='rdv-meta'>" + esc(netpareoWhenText(ev)) + "</span> " +
-    "<span class='cal-src-tag'>" + esc(planningLabel()) + "</span>";
-  if (ev.course) html += " <span class='rdv-meta'>📚 " + esc(ev.course) + "</span>";
-  if (ev.location) html += " <span class='rdv-meta'>📍 " + esc(ev.location) + "</span>";
-  return html + "</div></div>";
+    "<div class='cours-focus'><span class='cours-matiere-box'>" +
+    "<span class='cours-label'>Matière</span>" +
+    "<span class='cours-matiere'>" + esc(ms.matiere) + "</span>" +
+    (ms.detail ? "<span class='cours-detail'>" + esc(ms.detail) + "</span>" : "") +
+    "</span>" + netpareoSalleHtml(ms) + "</div>" +
+    "<span class='cours-quand'><strong>🕘 " + esc(horaires) + "</strong> · " +
+    esc(jour) + " <span class='cal-src-tag'>" + esc(planningLabel()) +
+    "</span></span></div></div>";
 }
 function netpareoPanelHtml(context) {
   var n = netpareoState();
@@ -16288,9 +16762,22 @@ function netpareoPdfIsGeneric(t) {
   return false;
 }
 function netpareoPdfExtractRoom(title) {
-  var m = String(title).match(/\b(?:salle|amphi(?:théâtre|theatre)?|bâtiment|batiment|lieu)\s*[:\-]?\s*([A-Za-zÀ-ÿ0-9][A-Za-zÀ-ÿ0-9 .'\-]{0,28})/i);
-  if (!m) return { title: title, location: "" };
-  var room = m[0].replace(/\s+/g, " ").trim();
+  var m = String(title).match(/\b(?:salle|amphi(?:théâtre|theatre)?|bâtiment|batiment|lieu)\s*[:\-]?\s*(?:n°\s*)?([A-Za-zÀ-ÿ0-9][A-Za-zÀ-ÿ0-9 .'\-]{0,28})/i);
+  if (!m) {
+    /* Salle en code à la fin : « Psychologie (B12) », « Psychologie — B12 ». */
+    m = String(title).match(/[\(\[]\s*(?:salle\s*)?([A-Za-z]\d{2,3}[A-Za-z]?|\d{2,3})\s*[\)\]]\s*$/) ||
+        String(title).match(/[-–—]\s*(?:salle\s*)?([A-Z]\d{2,3})\s*$/);
+    if (!m) return { title: title, location: "" };
+    var propre = netpareoPdfCleanTitle(String(title).replace(m[0], " "));
+    if (propre.length < 3) return { title: title, location: "" };
+    return { title: propre, location: "Salle " + m[1] };
+  }
+  /* Salle courte : « Salle B12 », « Amphi Descartes », sans la suite. */
+  var mots = String(m[1] || "").trim().split(/\s+/).filter(Boolean);
+  var garde = mots.slice(0, /\d/.test(mots[0] || "") ? 1 : 2);
+  if (garde.length === 1 && /^\d+$/.test(mots[1] || "")) garde.push(mots[1]);
+  var motCle = (m[0].match(/^(?:salle|amphi(?:théâtre|theatre)?|bâtiment|batiment|lieu)/i) || ["Salle"])[0];
+  var room = motCle + " " + garde.join(" ");
   var cleaned = netpareoPdfCleanTitle(String(title).replace(m[0], " "));
   return { title: cleaned.length >= 3 ? cleaned : title, location: room };
 }
@@ -16727,8 +17214,13 @@ function renderNetpareoSettings() {
     status.innerHTML = "<p><strong>" + esc(label) + " relié ✓</strong> · " +
       n.events.length + " cours importé" + (n.events.length > 1 ? "s" : "") +
       " · " + upcoming.length + " à venir sous 21 jours" +
-      (next ? "<br>Prochain cours : <strong>" + esc(next.title) + "</strong> · " +
-        esc(netpareoWhenText(next)) + (next.location ? " · 📍 " + esc(next.location) : "") : "") +
+      (next ? "<br>Prochain cours : <span class='cours-next'>" +
+        esc(netpareoMatiereSalle(next).matiere) + "</span>" +
+        (netpareoMatiereSalle(next).salle
+          ? " · <span class='cours-next'>Salle " +
+            esc(netpareoMatiereSalle(next).salle) + "</span>"
+          : " · salle non indiquée") +
+        " · " + esc(netpareoWhenText(next)) : "") +
       (n.lastSyncAt ? "<br>" + (n.source === "pdf" ? "Importé depuis ton PDF le " : "Dernière synchronisation : ") + esc(fmtDateTimeFr(n.lastSyncAt)) + "." : "") +
       "</p>" +
       (n.lastError ? "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(n.lastError) + "</p>" : "");
@@ -18451,7 +18943,7 @@ function asstHelp(text) {
     if (ASST_FEATURES[i][0].test(t) && !/que peux|que sais|fonctionnalites|aide moi|a quoi/.test(t)) {
       var f = ASST_FEATURES[i];
       var txt = f[2] === "planning"
-        ? "🟣 **" + planningLabel() + "** : l'onglet vertical sur le côté de l'accueil ouvre uniquement ton planning de cours, en violet, sans les devoirs Moodle. Pour importer tes cours NetParéo, touche « 📄 Ajouter un PDF » dans l'onglet Planning (ou dans Paramètres → Calendrier / Planning) et choisis le PDF de ton planning : le site l'analyse sur ton appareil et en extrait tes cours (dates, horaires, intitulés, salles). En secours, lien iCal privé ou fichier .ics là aussi, avec le petit tutoriel d'export. Aucun mot de passe NetParéo n'est demandé ni stocké, le PDF et ton lien restent sur ton appareil, et le nom affiché (« Planning » par défaut, par exemple « NetParéo APRADIS ») se modifie là aussi, pour ton compte seulement."
+        ? "🟣 **" + planningLabel() + "** : l'encart Planning sur l'accueil (comme « Mon Stage en carte » et Moodle, avec ton prochain cours, matière et salle en gros) et l'onglet vertical sur le côté ouvrent uniquement ton planning de cours, en violet, sans les devoirs Moodle. Sur chaque cours, la matière et la salle s'affichent en gros, les horaires en dessous. Pour importer tes cours NetParéo, touche « 📄 Ajouter un PDF » dans l'onglet Planning (ou dans Paramètres → Calendrier / Planning) et choisis le PDF de ton planning : le site l'analyse sur ton appareil et en extrait tes cours (dates, horaires, intitulés, salles). En secours, lien iCal privé ou fichier .ics là aussi, avec le petit tutoriel d'export. Aucun mot de passe NetParéo n'est demandé ni stocké, le PDF et ton lien restent sur ton appareil, et le nom affiché (« Planning » par défaut, par exemple « NetParéo APRADIS ») se modifie là aussi, pour ton compte seulement."
         : f[2] === "moodle"
         ? "🎓 **" + moodleLabel() + "** : page d'accueil → « Accéder à " + moodleLabel() + " ». " +
           (moodleBaseUrl() ? "Ouvre ton Moodle (" + moodleBaseUrl() + "), connecte-toi là-bas, puis " :
