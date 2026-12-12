@@ -5790,6 +5790,195 @@ body:has(#landingScreen:not(.hidden)) .site-version{display:none}
 @media (max-width:720px){
   #asstPanel .ai-voice-details{max-height:36%}
 }
+
+/* ===== Version 2.21 : Planning, matière et salle uniformes =====
+   Le carré de la matière paraissait trop étroit (texte collé au
+   bord du verre, largeur qui dépendait du titre) et celui de la
+   salle trop large/gros (violet plein qui prenait toute la place
+   sur téléphone). Les deux encarts ont maintenant le même
+   gabarit : même hauteur, même respiration intérieure, mêmes
+   coins arrondis, proportions fixes quelle que soit la longueur
+   des textes — la matière un peu plus large que la salle, à peu
+   près uniforme. Matière et salle restent les infos les plus
+   importantes, en gros ; la salle reste en blanc gras sur violet.
+   Vaut pour l'onglet Planning, le Calendrier et l'encart
+   Planning de l'accueil, jour et nuit, PC et téléphone. */
+.cours-focus{
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  gap:.6rem;align-items:stretch;
+}
+.cours-matiere-box,.cours-salle{
+  min-width:0;align-self:stretch;
+  padding:.65rem .85rem;border-radius:15px;
+}
+.cours-matiere-box{
+  display:flex;flex-direction:column;justify-content:center;gap:.12rem;
+}
+.cours-salle{max-width:none;width:auto}
+.cours-matiere{font-size:clamp(1.34rem,4.4vw,1.66rem)}
+.cours-salle:not(.is-absente) .cours-salle-value{
+  font-size:clamp(1.34rem,4.4vw,1.66rem);
+}
+.cours-salle:not(.is-absente) .cours-salle-value.is-long{font-size:1.16rem}
+/* Pop-up du jour : la salle ne prend plus toute la largeur. */
+.cal-popup-netpareo .cours-salle{max-width:min(100%,250px);padding:.55rem .8rem}
+@media (max-width:720px){
+  /* Liste Planning/Calendrier : les deux carrés l'un sous
+     l'autre, exactement la même largeur et la même respiration,
+     la salle n'écrase plus la matière. */
+  .cours-focus{grid-template-columns:minmax(0,1fr);gap:.5rem}
+  .cours-matiere-box,.cours-salle{padding:.6rem .8rem}
+  .cours-matiere{font-size:1.38rem}
+  .cours-salle:not(.is-absente) .cours-salle-value{font-size:1.38rem}
+  .cours-salle:not(.is-absente) .cours-salle-value.is-long{font-size:1.12rem}
+  /* Encart Planning de l'accueil (pas de badge de date, la place
+     suffit) : côte à côte, matière un peu plus large. */
+  .landing-planning-next .cours-focus{
+    grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.5rem;
+  }
+  .landing-planning-next .cours-matiere{font-size:1.24rem}
+  .landing-planning-next .cours-salle:not(.is-absente) .cours-salle-value{font-size:1.24rem}
+  .landing-planning-next .cours-salle:not(.is-absente) .cours-salle-value.is-long{font-size:1.08rem}
+}
+
+/* ===== Version 2.21 (suite) : logo Paramètres sur l'accueil =====
+   Engrenage liquid glass en haut à gauche de l'écran d'accueil,
+   en face du slide jour / nuit (en haut à droite) et centré
+   verticalement avec lui : bien visible dès l'arrivée, sans
+   chevaucher le QR code (bas à gauche), le badge Patch notes
+   (bas à droite), le bouton Google (dans l'encart central) ni
+   le nom du site, sur PC comme sur téléphone, jour et nuit.
+   Un clic / toucher ouvre directement les Paramètres (après
+   connexion si besoin, on y arrive directement). */
+.landing-settings-btn{
+  position:fixed;left:.9rem;z-index:8;width:54px;height:54px;padding:0;border-radius:50%;
+  top:calc(.9rem - 4px + env(safe-area-inset-top,0px));
+  display:flex;align-items:center;justify-content:center;color:var(--text);cursor:pointer;
+  background:
+    radial-gradient(120% 90% at 22% 8%,rgba(255,255,255,.5),transparent 52%),
+    linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
+  border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  transition:transform .18s ease;
+}
+.landing-settings-btn svg{width:29px;height:29px;flex:none;transition:transform .35s ease}
+@media (hover:hover){
+  .landing-settings-btn:hover{transform:translateY(-2px)}
+  .landing-settings-btn:hover svg{transform:rotate(40deg)}
+}
+.landing-settings-btn:active{transform:scale(.95)}
+.landing-settings-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:560px){
+  .landing-settings-btn{
+    width:50px;height:50px;left:.7rem;
+    top:calc(.7rem - 3px + env(safe-area-inset-top,0px));
+  }
+  .landing-settings-btn svg{width:27px;height:27px}
+}
+@media (prefers-reduced-motion:reduce){
+  .landing-settings-btn,.landing-settings-btn svg{transition:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .landing-settings-btn{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-strong)}
+}
+/* ===== Version 2.21 (suite) : Paramètres dépliés, mode
+   développeur on/off, fini le blanc sur blanc en bas =====
+   Les réglages les plus importants sont dépliés dès l'ouverture
+   des Paramètres (voir SETTINGS_OPEN_DEFAULT) ; le reste reste
+   repliable. Tout en bas, le mode développeur a un interrupteur
+   clair activer / désactiver, et toute l'écriture du bas des
+   Paramètres et des outils développeur est forcée en contraste
+   net, jour et nuit : fini l'option blanc sur blanc illisible. */
+#view-parametres>#devModePanel{grid-column:1 / -1}
+.dev-switch-row{
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+  padding:1rem 1.05rem;border-radius:20px;margin:.8rem 0;
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass-strong);
+  border:1.5px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-highlight);
+}
+.dev-switch-txt{flex:1 1 220px;min-width:0}
+.dev-switch-txt b{display:block;font-size:1.08rem;line-height:1.3}
+.dev-switch-txt span{display:block;margin-top:.25rem;line-height:1.5;font-weight:650}
+.dev-switch{
+  flex:none;position:relative;width:76px;height:44px;padding:0;border-radius:999px;cursor:pointer;
+  border:2px solid rgba(90,54,20,.55);background:rgba(255,252,246,.92);
+  box-shadow:inset 0 2px 8px rgba(90,54,20,.22),0 8px 20px rgba(70,45,25,.16);
+  transition:background .22s ease,border-color .22s ease;
+}
+.dev-switch::after{
+  content:"";position:absolute;top:3px;left:3px;width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(150deg,#ffffff,#e8dcc8);border:1.5px solid rgba(90,54,20,.5);
+  box-shadow:0 3px 9px rgba(70,45,25,.3);transition:transform .22s cubic-bezier(.34,1.4,.64,1);
+}
+.dev-switch[aria-checked="true"]{background:rgba(11,95,82,.92);border-color:rgba(255,255,255,.65)}
+.dev-switch[aria-checked="true"]::after{transform:translateX(32px);background:linear-gradient(150deg,#ffffff,#d7f2e8)}
+.dev-switch:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.dev-switch-state{flex:none;font-weight:900;font-size:1rem;min-width:4.6rem;text-align:center}
+:root[data-theme="dark"] .dev-switch{background:rgba(30,20,18,.92);border-color:rgba(255,226,190,.55)}
+:root[data-theme="dark"] .dev-switch[aria-checked="true"]{background:rgba(13,122,108,.95)}
+@media (prefers-reduced-motion:reduce){.dev-switch,.dev-switch::after{transition:none}}
+/* Bas des Paramètres + outils développeur : écriture nette,
+   voile lisible, jour et nuit (blanc sur blanc corrigé). */
+:root[data-theme="light"] #view-parametres .panel,
+:root[data-theme="light"] #view-parametres .panel p,
+:root[data-theme="light"] #view-parametres .panel li,
+:root[data-theme="light"] #view-parametres .settings-head-txt span,
+:root[data-theme="light"] .dev-card,
+:root[data-theme="light"] .dev-card p,
+:root[data-theme="light"] .dev-card li{color:#33200f}
+:root[data-theme="light"] #view-parametres .panel p,
+:root[data-theme="light"] #view-parametres .panel li,
+:root[data-theme="light"] .dev-card p,
+:root[data-theme="light"] .dev-card li{font-weight:620}
+:root[data-theme="dark"] #view-parametres .panel,
+:root[data-theme="dark"] #view-parametres .panel p,
+:root[data-theme="dark"] #view-parametres .panel li,
+:root[data-theme="dark"] #view-parametres .settings-head-txt span,
+:root[data-theme="dark"] .dev-card,
+:root[data-theme="dark"] .dev-card p,
+:root[data-theme="dark"] .dev-card li{color:#fdf3e7}
+#devPanel,#codePanel,#publishPanel,#firebasePanel,#gmapsPanel,#devModePanel{
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 44%),var(--glass-strong)!important;
+}
+#view-parametres details.more>summary{color:var(--accent);font-weight:900;opacity:1}
+:root[data-theme="light"] #view-parametres details.more>summary{color:#0b5f52}
+:root[data-theme="dark"] #view-parametres details.more>summary{color:#7fd8c9}
+#view-parametres .panel a{font-weight:800;text-decoration:underline;text-underline-offset:2px}
+:root[data-theme="light"] #view-parametres .panel a{color:#0b4f8a}
+:root[data-theme="dark"] #view-parametres .panel a{color:#9fd0ff}
+#codePanel label{color:inherit;font-weight:900}
+#codePanel select.code-files{
+  background:rgba(255,252,246,.96)!important;color:#1d1005!important;
+  border:1.5px solid rgba(90,54,20,.55)!important;font-weight:800;
+}
+#codePanel select.code-files option{color:#1d1005;background:#fffdf8}
+:root[data-theme="dark"] #codePanel select.code-files{
+  background:rgba(30,20,18,.96)!important;color:#fdf3e7!important;
+  border-color:rgba(255,226,190,.5)!important;
+}
+:root[data-theme="dark"] #codePanel select.code-files option{color:#fdf3e7;background:#1e1412}
+#codePanel .code-view,#firebasePanel .firebase-rules{
+  background:linear-gradient(150deg,rgba(255,255,255,.12),transparent 48%),rgba(24,16,14,.94)!important;
+  color:#fdf3e7!important;border:1.5px solid rgba(120,80,40,.55)!important;opacity:1;
+}
+:root[data-theme="dark"] #codePanel .code-view,
+:root[data-theme="dark"] #firebasePanel .firebase-rules{border-color:rgba(255,226,190,.45)!important}
+#firebaseDevStatus,#gmapsStatus{font-weight:800;line-height:1.55}
+.dev-entry-btn{
+  opacity:1!important;font-size:.95rem;font-weight:850;padding:.7rem 1.1rem;min-height:2.9rem;
+  border-radius:999px;text-decoration:underline;text-underline-offset:3px;
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass-strong)!important;
+  border:1.5px solid var(--glass-line)!important;
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 8px 20px rgba(70,45,25,.14);
+}
+:root[data-theme="light"] .dev-entry-btn{color:#33200f!important}
+:root[data-theme="dark"] .dev-entry-btn{color:#fdf3e7!important}
+.dev-pill{background:var(--glass-strong)!important;color:var(--text)!important}
+:root[data-theme="light"] .dev-pill{color:#241407!important}
+:root[data-theme="dark"] .dev-pill{color:#fdf3e7!important}
+.dev-warn{color:#3a2405}
+:root[data-theme="dark"] .dev-warn{color:#ffe9bd}
+
 </style>
 </head>
 <body>
@@ -5798,7 +5987,7 @@ body:has(#landingScreen:not(.hidden)) .site-version{display:none}
      porte déjà le numéro) : numéro automatique
      (siteVersionLabel, depuis le journal des mises à jour),
      mis à jour tout seul à chaque version. -->
-<p class="site-version" id="siteVersion">V.2.20</p>
+<p class="site-version" id="siteVersion">V.2.21</p>
 <div class="sky-day" aria-hidden="true"></div>
 <div class="winter-scene winter-scene-global" aria-hidden="true">
   <div class="winter-orb"></div>
@@ -5911,6 +6100,9 @@ body:has(#landingScreen:not(.hidden)) .site-version{display:none}
 
 <!-- ===================== PAGE D'ACCUEIL SÉPARÉE (avant la carte et la connexion) ===================== -->
 <div id="landingScreen">
+  <button type="button" class="landing-settings-btn" id="landingSettingsBtn" aria-label="Paramètres" title="Paramètres">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><g stroke-width="3"><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g><circle cx="12" cy="12" r="5.6" stroke-width="2.2"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg>
+  </button>
   <button type="button" class="landing-theme-btn" id="landingThemeBtn" aria-pressed="false" aria-label="Passer en mode nuit" title="Passer en mode nuit">
     <span class="theme-knob" aria-hidden="true">
       <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z"/></svg>
@@ -6007,7 +6199,7 @@ body:has(#landingScreen:not(.hidden)) .site-version{display:none}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.20</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.21</span></span>
       <span class="landing-patch-badge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -6427,7 +6619,7 @@ body:has(#landingScreen:not(.hidden)) .site-version{display:none}
           <span class="settings-logo" aria-hidden="true">⚙</span>
           <div>
             <h2 class="section font-display">Paramètres</h2>
-            <p class="settings-intro">Touche une section pour l'ouvrir. Tout est rangé, rien n'est supprimé.</p>
+            <p class="settings-intro">Les réglages les plus importants sont déjà dépliés. Touche un titre pour replier ou déplier une section. Tout est rangé, rien n'est supprimé.</p>
           </div>
         </div>
       </div>
@@ -6541,7 +6733,7 @@ body:has(#landingScreen:not(.hidden)) .site-version{display:none}
         <details class="more">
           <summary>En savoir plus</summary>
           <div class="more-body">
-            <p>Connexion par compte Google ou par compte e-mail : dans les deux cas, le suivi, les favoris, les notes, les rendez-vous et les réglages sont sauvegardés dans le navigateur de cet appareil et, si le cloud Firebase est activé, synchronisés dans ton espace privé, réservé à ton compte par les règles de sécurité Firestore. Aucune donnée n'est vendue, partagée ou utilisée pour de la publicité. Les services externes ne reçoivent que ce que tu leur demandes : l'adresse tapée pour les suggestions (Base Adresse Nationale), les coordonnées pour le trajet réel, les tuiles du fond de carte, ton identité Google si tu te connectes avec Google, tes mails de stage en lecture seule si tu actives toi-même l'analyse automatique Gmail (rien n'est lu sans ton autorisation, accès révocable), et le texte à générer — ou le texte des mails analysés — si tu branches ta propre clé IA (gratuite par défaut, sans clé). Si tu relies ton Moodle ou ton planning de cours (NetParéo ou autre outil, « Planning » par défaut et renommable par compte, par exemple « NetParéo APRADIS »), aucun mot de passe n'est demandé ni stocké : pour ton planning, tu ajoutes le PDF exporté depuis NetParéo, analysé sur ton appareil pour en extraire tes cours (le fichier PDF reste sur cet appareil, jamais envoyé dans le cloud), ou en secours tu colles ton lien personnel iCal ou tu importes ton fichier .ics, le lien privé reste sur cet appareil, et tes devoirs, échéances et cours reconnus sont enregistrés dans ton compte seulement. Un import Excel est analysé sur cet appareil, avec un résumé à confirmer avant application. Le micro de Lia ne s'active qu'au toucher du petit micro rond ; ton choix de le couper dans le site reste sur cet appareil, sans synchronisation cloud, et la phrase test « Ma voix », si tu en enregistres une, reste uniquement dans ce navigateur, sur cet appareil, pour ton compte : jamais envoyée, jamais synchronisée, supprimable dans les réglages de voix et supprimée avec ton compte, sans aucun clonage de voix.</p>
+            <p>Connexion par compte Google ou par compte e-mail : dans les deux cas, le suivi, les favoris, les notes, les rendez-vous et les réglages sont sauvegardés dans le navigateur de cet appareil et, si le cloud Firebase est activé, synchronisés dans ton espace privé, réservé à ton compte par les règles de sécurité Firestore. Aucune donnée n'est vendue, partagée ou utilisée pour de la publicité. Les services externes ne reçoivent que ce que tu leur demandes : l'adresse tapée pour les suggestions (Base Adresse Nationale), les coordonnées pour le trajet réel, les tuiles du fond de carte, ton identité Google si tu te connectes avec Google, tes mails de stage en lecture seule si tu actives toi-même l'analyse automatique Gmail (rien n'est lu sans ton autorisation, accès révocable), et le texte à générer — ou le texte des mails analysés — si tu branches ta propre clé IA (gratuite par défaut, sans clé). Si tu relies ton Moodle ou ton planning de cours (NetParéo ou autre outil, « Planning » par défaut et renommable par compte, par exemple « NetParéo APRADIS »), aucun mot de passe n'est demandé ni stocké : pour ton planning, tu ajoutes le PDF exporté depuis NetParéo, analysé sur ton appareil pour en extraire tes cours (le fichier PDF reste sur cet appareil, jamais envoyé dans le cloud), ou en secours tu colles ton lien personnel iCal ou tu importes ton fichier .ics, le lien privé reste sur cet appareil, et tes devoirs, échéances et cours reconnus sont enregistrés dans ton compte seulement. Un import Excel est analysé sur cet appareil, avec un résumé à confirmer avant application. Le micro de Lia ne s'active qu'au toucher du petit micro rond ; ton choix de le couper dans le site reste sur cet appareil, sans synchronisation cloud, et la phrase test « Ma voix », si tu en enregistres une, reste uniquement dans ce navigateur, sur cet appareil, pour ton compte : jamais envoyée, jamais synchronisée, supprimable dans les réglages de voix et supprimée avec ton compte, sans aucun clonage de voix. Le mode développeur, tout en bas des Paramètres, a un interrupteur activer / désactiver dont le choix est enregistré sur cet appareil seulement, jamais synchronisé dans le cloud ; ton code spécial développeur reste propre à cet appareil, enregistré haché, jamais en clair, et les outils développeur restent cachés tant que le code n'a pas été ressaisi après un rechargement.</p>
             <p>Droit d'accès, de rectification et de suppression : à tout moment, depuis ce compte — modifie ton profil ci-dessus, exporte tes données dans « Sauvegardes », ou supprime ton compte dans la zone sensible en bas des Paramètres.</p>
             <p>Suppression locale après trois mois sans connexion : l'avertissement s'affiche dans Mon Stage en carte dès 75 jours sans connexion, avec la date de suppression prévue, pour te laisser le temps d'exporter tes données ou de te reconnecter. Si le cloud est activé, ta copie synchronisée reste disponible à la reconnexion et n'est supprimée que si tu supprimes ton compte.</p>
             <p id="privacyDates"></p>
@@ -6808,7 +7000,12 @@ body:has(#landingScreen:not(.hidden)) .site-version{display:none}
 
       <div class="panel dev-only" id="devPanel">
         <h3 class="font-display">🛠 Mode développeur actif</h3>
-        <p>Tu es connecté au compte développeur de cet appareil : les outils de publication et de copie du site ci-dessous (code de l'application, publier ce site, carte gratuite et clé Google Maps optionnelle) ne sont visibles que par toi. Verrouille le mode développeur quand tu as fini, surtout sur un appareil partagé.</p>
+        <p>Tu es connecté au compte développeur de cet appareil : les outils de publication et de copie du site ci-dessous (code de l'application, publier ce site, carte gratuite et clé Google Maps optionnelle) ne sont visibles que par toi. Coupe l'interrupteur quand tu as fini, surtout sur un appareil partagé : les outils se cachent et ton code spécial sera redemandé pour les rouvrir.</p>
+        <div class="dev-switch-row">
+          <div class="dev-switch-txt"><b>Mode développeur</b><span data-dev-switch-status>Activé : les outils développeur sont visibles pour toi seul.</span></div>
+          <span class="dev-switch-state" data-dev-switch-state>Activé</span>
+          <button type="button" class="dev-switch" data-dev-switch role="switch" aria-checked="true" aria-label="Activer ou désactiver le mode développeur"></button>
+        </div>
         <div class="row-btns">
           <button class="btn" type="button" id="devOpenFromSettings">Ouvrir le compte développeur</button>
           <button class="btn btn-danger" type="button" id="devLockFromSettings">🔒 Verrouiller le mode développeur</button>
@@ -6985,8 +7182,18 @@ service cloud.firestore {
         <p id="deleteModeText"></p>
       </div>
 
-      <div class="dev-entry">
-        <button type="button" class="dev-entry-btn js-dev-open">Compte développeur</button>
+      <div class="panel" id="devModePanel">
+        <div class="tut-head"><h3 class="font-display">🛠 Mode développeur</h3><button type="button" class="tut-link" data-tut-open="17" aria-label="Ouvrir le tutoriel : Paramètres dépliés et mode développeur">🎓 Tutoriel</button></div>
+        <p>Les outils réservés (code de l'application, publier ce site, cloud Google, carte gratuite) sont cachés tant que le mode développeur est désactivé. Active l'interrupteur pour les ouvrir : ton code spécial, propre à cet appareil, reste demandé, et ton choix activé / désactivé est enregistré sur cet appareil seulement, jamais synchronisé. Après un rechargement, les outils restent cachés tant que le code n'a pas été ressaisi.</p>
+        <div class="dev-switch-row">
+          <div class="dev-switch-txt"><b>Activer le mode développeur</b><span data-dev-switch-status>Désactivé : les outils développeur sont cachés.</span></div>
+          <span class="dev-switch-state" data-dev-switch-state>Désactivé</span>
+          <button type="button" class="dev-switch" data-dev-switch role="switch" aria-checked="false" aria-label="Activer ou désactiver le mode développeur"></button>
+        </div>
+        <div class="row-btns">
+          <button type="button" class="btn js-dev-open" id="devModeOpenBtn">Compte développeur</button>
+          <button type="button" class="btn hidden" id="devModeUnlockBtn">🔐 Entrer mon code spécial</button>
+        </div>
       </div>
     </section>
   </main>
@@ -11116,6 +11323,11 @@ $("authBackHome").addEventListener("click", function () {
   showLanding();
 });
 $("settingsBtn").addEventListener("click", function () { closeFicheSilent(); switchView("parametres"); });
+/* Engrenage Paramètres de l'écran d'accueil : ouvre directement
+   les Paramètres. Compte déjà connecté sur l'appareil : on y va
+   tout de suite ; sinon connexion d'abord, puis arrivée directe
+   dans les Paramètres (pendingView, comme les autres entrées). */
+$("landingSettingsBtn").addEventListener("click", function () { goToPage("parametres"); });
 /* Bouton Accueil : retour à la vraie page d'accueil séparée du
    site, celle qui s'affiche à l'ouverture avant la carte. */
 $("homeBtn").addEventListener("click", function () {
@@ -16699,6 +16911,17 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-12", title: "🟣 Version 2.21 : Planning uniforme, Paramètres dépliés et mode développeur",
+    subtitle: "Version 2.21 — matière et salle uniformes, engrenage Paramètres sur l'accueil, réglages importants dépliés d'emblée et interrupteur du mode développeur",
+    changes: [
+      "🟣 Dans le Planning, le carré de la matière et le carré de la salle sont maintenant à peu près uniformes : même hauteur, même respiration à l'intérieur, mêmes coins arrondis, et des proportions fixes quelle que soit la longueur des textes. La matière est un peu plus large qu'avant — fini le titre collé au bord du verre — et la salle est réduite : fini le gros bloc violet qui prenait toute la largeur sur téléphone. Sur PC, les deux carrés sont côte à côte, la matière un peu plus large que la salle ; sur téléphone, dans la liste des cours, ils sont l'un sous l'autre à exactement la même largeur, et dans l'encart Planning de l'accueil ils restent côte à côte, bien équilibrés.",
+      "👀 La matière et la salle restent les informations les plus importantes, affichées en gros, et la salle reste en blanc gras bien lisible sur le violet, le jour comme la nuit, sur téléphone comme sur PC. Ça vaut partout où tes cours apparaissent : l'onglet Planning, le Calendrier, l'encart Planning de l'accueil et la petite pop-up du jour, où la salle ne prend plus toute la largeur non plus.",
+      "⚙️ Le logo Paramètres arrive sur l'écran d'accueil : un engrenage liquid glass bien visible en haut à gauche, en face du slide jour / nuit, sans chevaucher le QR code, le badge Patch notes ni le bouton Google, sur téléphone comme sur PC, le jour comme la nuit. Un clic ou un toucher ouvre directement les Paramètres — compte, région, Moodle, Planning, thème, sauvegardes… Si tu n'es pas encore connecté, tu te connectes d'abord et tu arrives directement dedans, sans repasser par la carte.",
+      "⚙️ Dans les Paramètres, les trucs les plus importants sont maintenant dépliés de base dès l'ouverture : ton compte, Ma région, Mon compte, Mes lieux de départ, Calendrier / Planning, Moodle et Affichage sont ouverts d'emblée, sans avoir à chercher. Les autres sections (cloud, confidentialité, rappels, intelligence artificielle, sauvegardes, patch notes, aide et partage, zone sensible…) restent repliées au départ et se déplient ou se replient en touchant leur titre, comme avant. Rien n'est supprimé, c'est juste ouvert là où ça compte le plus, sur téléphone comme sur PC.",
+      "🛠 Le mode développeur se développe avec un vrai interrupteur on / off, bien visible tout en bas des Paramètres dans sa propre section « Mode développeur » (et aussi dans le panneau « Mode développeur actif » quand les outils sont ouverts). Interrupteur désactivé : les outils développeur (code de l'application, publier ce site, cloud Google, carte gratuite) sont cachés. Interrupteur activé : ton code spécial, propre à cet appareil, reste demandé — création la première fois, connexion ensuite — et les outils ne s'ouvrent qu'après le bon code. Ton choix activé / désactivé est enregistré sur cet appareil seulement, jamais synchronisé ; après un rechargement, l'interrupteur garde ton choix mais les outils restent cachés tant que le code n'a pas été ressaisi, avec un bouton « Entrer mon code spécial » pour les rouvrir. Couper l'interrupteur verrouille tout de suite.",
+      "👀 Écriture blanc sur blanc corrigée tout en bas du mode développeur : l'option tout en bas des Paramètres et toute l'écriture du bas (sections développeur, « Optionnel seulement : remplacer le fond gratuit… », liste des fichiers du code, code source, règles Firestore, statuts et liens) sont maintenant en contraste net sur un voile lisible, le jour comme la nuit, sur téléphone comme sur PC. Fini le texte illisible sur fond clair.",
+      "✨ Le badge discret de l'accueil affiche « Patch notes 2.21 », avec le numéro de version automatique, les autres pages affichent « V.2.21 » en bas à droite, et les QR codes pointent automatiquement vers ?v=2.21. Aucune nouvelle donnée n'est collectée : le choix de l'interrupteur développeur reste sur cet appareil, comme ton code spécial enregistré haché, jamais en clair. Mêmes cours, même import PDF sans doublon, même Lia, même bouton Google blanc sans carrés."
+    ] },
   { date: "2026-12-12", title: "💧 Version 2.20 : contraste jour, Lia modernisée, voix en bulles",
     subtitle: "Version 2.20 — le jour, le logo et Lia ressortent enfin ; la nuit, qui passait déjà, ne change pas",
     changes: [
@@ -17485,12 +17708,49 @@ function retentionWarning() {
    haché (SHA-256 salé quand le navigateur le permet), jamais
    en clair, et demandé à chaque connexion. La session
    développeur vit uniquement en mémoire : recharger la page
-   ou verrouiller redemande le code. Elle seule rend visibles
+   ou désactiver l'interrupteur redemande le code (le choix
+   activé / désactivé de l'interrupteur est, lui, enregistré
+   sur cet appareil seulement). Elle seule rend visibles
    les éléments .dev-only (téléchargement du fichier HTML,
    code de l'application, publication, configuration Google
    et Google Maps). */
 var DEV_KEY = "portail-me-compte-developpeur-v1";
+/* Interrupteur du mode développeur : le choix activé / désactivé
+   est enregistré sur cet appareil seulement (jamais synchronisé).
+   Il ne remplace pas le code spécial : après un rechargement,
+   les outils restent cachés tant que le code n'a pas été
+   ressaisi, même si l'interrupteur est resté sur « activé ». */
+var DEV_MODE_KEY = "portail-me-mode-developpeur-v1";
 var devOn = false;
+function devModePref() {
+  try { return localStorage.getItem(DEV_MODE_KEY) === "on"; }
+  catch (e) { return false; }
+}
+function saveDevModePref(on) {
+  try { localStorage.setItem(DEV_MODE_KEY, on ? "on" : "off"); }
+  catch (e) { /* stockage bloqué : l'état reste en mémoire */ }
+  renderDevModeSwitch();
+}
+function renderDevModeSwitch() {
+  var pref = devOn || devModePref();
+  var state = devOn ? "Activé" : (pref ? "Activé · code demandé" : "Désactivé");
+  var status = devOn
+    ? "Activé : les outils développeur sont visibles pour toi seul."
+    : (pref
+      ? "Activé sur cet appareil, mais verrouillé : entre ton code spécial pour rouvrir les outils."
+      : "Désactivé : les outils développeur sont cachés.");
+  document.querySelectorAll("[data-dev-switch]").forEach(function (sw) {
+    sw.setAttribute("aria-checked", pref ? "true" : "false");
+  });
+  document.querySelectorAll("[data-dev-switch-state]").forEach(function (el) {
+    el.textContent = state;
+  });
+  document.querySelectorAll("[data-dev-switch-status]").forEach(function (el) {
+    el.textContent = status;
+  });
+  var unlock = $("devModeUnlockBtn");
+  if (unlock) unlock.classList.toggle("hidden", !(pref && !devOn));
+}
 function loadDevAccount() {
   try {
     var r = JSON.parse(localStorage.getItem(DEV_KEY) || "null");
@@ -17527,9 +17787,11 @@ function applyDevVisibility() {
   if (setup) setup.classList.toggle("hidden", !(devOn && !googleConfigured()));
   if (typeof updateMapNote === "function") updateMapNote();
   if (devOn && typeof renderCodeSection === "function") renderCodeSection();
+  renderDevModeSwitch();
 }
 function setDevOn(on) {
   devOn = !!on;
+  saveDevModePref(devOn);
   if (!devOn) {
     var cv = $("codeView"); if (cv) cv.value = "";
     var cf = $("codeFiles"); if (cf) cf.innerHTML = "";
@@ -17562,7 +17824,7 @@ function lockDev() {
   if (!devOn) { closeDevModal(); return; }
   setDevOn(false);
   closeDevModal();
-  toast("Mode développeur verrouillé 🔒 Ton code spécial sera redemandé à la prochaine connexion.");
+  toast("Mode développeur désactivé 🔒 Les outils sont cachés ; ton code spécial sera redemandé pour les rouvrir.");
 }
 document.querySelectorAll(".js-dev-open").forEach(function (b) {
   b.addEventListener("click", openDevModal);
@@ -17575,6 +17837,25 @@ $("devModal").addEventListener("click", function (ev) {
 document.addEventListener("keydown", function (ev) {
   if (ev.key === "Escape" && !$("devModal").classList.contains("hidden")) closeDevModal();
 });
+/* Interrupteur on / off (Paramètres, tout en bas, et panneau
+   « Mode développeur actif ») : activer ouvre la fenêtre du
+   code spécial (création la première fois, connexion ensuite)
+   et n'enregistre « activé » qu'après le bon code ; désactiver
+   verrouille tout de suite et cache les outils. */
+document.querySelectorAll("[data-dev-switch]").forEach(function (sw) {
+  sw.addEventListener("click", function () {
+    if (devOn || devModePref()) {
+      setDevOn(false);
+      closeDevModal();
+      toast("Mode développeur désactivé 🔒 Les outils développeur sont cachés.");
+    } else {
+      openDevModal();
+    }
+    renderDevModeSwitch();
+  });
+});
+var devUnlockBtn = $("devModeUnlockBtn");
+if (devUnlockBtn) devUnlockBtn.addEventListener("click", openDevModal);
 $("devLockBtn").addEventListener("click", lockDev);
 $("devPillLock").addEventListener("click", lockDev);
 $("devLockFromSettings").addEventListener("click", lockDev);
@@ -19828,8 +20109,20 @@ var SETTINGS_SUBTITLES = {
   codePanel: "Le code du site, en lecture seule.",
   publishPanel: "Télécharger le site en un seul fichier.",
   firebasePanel: "Mode d'emploi du cloud gratuit.",
-  gmapsPanel: "Plan et Satellite gratuits, sans clé."
+  gmapsPanel: "Plan et Satellite gratuits, sans clé.",
+  devModePanel: "Interrupteur on / off, code spécial sur cet appareil."
 };
+/* Les réglages les plus importants, dépliés dès l'ouverture des
+   Paramètres ; les autres sections restent repliables. */
+var SETTINGS_OPEN_DEFAULT = {
+  regionPanel: true, depPanel: true, calPanel: true,
+  moodleSettingsPanel: true, devPanel: true
+};
+function settingsOpenByDefault(panel, title) {
+  if (panel.id && SETTINGS_OPEN_DEFAULT[panel.id]) return true;
+  var t = norm(title);
+  return t.indexOf("mon compte") !== -1 || t.indexOf("affichage") !== -1;
+}
 function settingsSubtitle(panel, title) {
   if (panel.id && SETTINGS_SUBTITLES[panel.id]) return SETTINGS_SUBTITLES[panel.id];
   var t = norm(title);
@@ -19862,16 +20155,21 @@ function openSettingsPanel(id) {
     p.parentNode.insertBefore(det, p);
     det.querySelector(".more-body").appendChild(p);
   });
-  /* Chaque section devient repliable, fermée au départ. */
+  /* Chaque section devient repliable ; les plus importantes
+     (compte, région, lieux de départ, Calendrier / Planning,
+     Moodle, affichage, mode développeur actif) sont dépliées
+     dès l'ouverture, le reste est replié au départ. */
   view.querySelectorAll(":scope > .panel").forEach(function (panel) {
-    if (panel.id === "accountPanel") return;
+    if (panel.id === "accountPanel" || panel.id === "devModePanel") return;
     var tutHead = panel.querySelector(":scope > .tut-head");
     var h3 = tutHead ? tutHead.querySelector("h3")
                      : panel.querySelector(":scope > h3");
     if (!h3) return;
     var title = h3.textContent.trim();
+    var openDefault = settingsOpenByDefault(panel, title);
+    if (openDefault) panel.classList.add("settings-open");
     var body = document.createElement("div");
-    body.className = "settings-body hidden";
+    body.className = "settings-body" + (openDefault ? "" : " hidden");
     var node = (tutHead || h3).nextSibling;
     while (node) {
       var next = node.nextSibling;
@@ -19881,7 +20179,7 @@ function openSettingsPanel(id) {
     var head = document.createElement("button");
     head.type = "button";
     head.className = "settings-head";
-    head.setAttribute("aria-expanded", "false");
+    head.setAttribute("aria-expanded", openDefault ? "true" : "false");
     head.innerHTML = "<span class='settings-head-txt'><b></b><span></span></span>" +
       "<span class='settings-chevron' aria-hidden='true'>▾</span>";
     head.querySelector("b").textContent = title;
@@ -21726,7 +22024,7 @@ var ASST_FEATURES = [
   [/calendrier|apradis|pdf|date de stage/, "📅 **Le Calendrier complet** : grille du mois, tes cours de planning en violet, tes devoirs Moodle en bleu, tes rendez-vous, relances et dates de stage APRADIS en vert (à la main ou par import PDF), export/import .ics. Touche un jour pour la petite pop-up du jour. L'encart Planning de l'accueil, lui, ouvre uniquement ton planning de cours, sans les devoirs Moodle.", "calendrier"],
   [/excel|tableau|csv|import/, "📥 **Import Excel / CSV** : dans Mon suivi et les Paramètres. Ton tableau est analysé, un résumé s'affiche avant, rien n'est appliqué sans ta confirmation, et tu peux annuler. Si un établissement est déjà sur la carte, sa fiche existante est mise à jour : aucun doublon n'est créé.", "suivi"],
   [/mail.*automatique|gmail|analyser.*mail/, "📧 **Analyse des mails de stage** : option dans Mon suivi et les Paramètres, seulement après ton autorisation Google (lecture seule). Les statuts et rendez-vous se mettent à jour tout seuls sur la fiche déjà sur la carte, sans doublon, avec historique et annulation possible.", "suivi"],
-  [/parametre|reglage|theme|nuit|jour|avatar|profil/, "⚙ **Les Paramètres** (engrenage en haut) : compte en gros, Ma région, cloud, profil et avatar, confidentialité, lieux de départ, Calendrier / Planning (cours NetParéo depuis le PDF de ton planning, analysé sur ton appareil, iCal/.ics en secours, nom modifiable), Moodle (nom modifiable), thème jour/nuit, rappels, intelligence artificielle, sauvegardes et patch notes. Sections repliables : touche un titre pour l'ouvrir.", "parametres"],
+  [/parametre|reglage|theme|nuit|jour|avatar|profil/, "⚙ **Les Paramètres** (engrenage en haut) : compte en gros, Ma région, cloud, profil et avatar, confidentialité, lieux de départ, Calendrier / Planning (cours NetParéo depuis le PDF de ton planning, analysé sur ton appareil, iCal/.ics en secours, nom modifiable), Moodle (nom modifiable), thème jour/nuit, rappels, intelligence artificielle, sauvegardes et patch notes. Les sections les plus importantes (compte, région, lieux de départ, Calendrier / Planning, Moodle, affichage) sont dépliées dès l'ouverture ; les autres se déplient en touchant leur titre. Tout en bas, le mode développeur a un interrupteur on / off enregistré sur l'appareil, code spécial toujours demandé.", "parametres"],
   [/cloud|synchronis|telephone et.*pc|plusieurs appareils/, "☁️ **Le cloud Google** : quand Firebase est configuré, ton suivi te suit sur ton téléphone et ton PC avec le même compte. L'état et le bouton « Synchroniser maintenant » sont dans Paramètres → Synchronisation cloud Google.", "parametres"],
   [/partag|qr|ami|invit/, "🔗 **Partager** : dans Paramètres → Aide et partage → Partager. Par défaut, les deux QR codes (accueil et bandeau du haut, celui du bandeau juste à côté de l'engrenage Paramètres, petit comme celui de l'accueil et qui s'agrandit au survol ou au toucher, avec une croix sur mobile pour le replier) pointent vers l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.8) qui monte tout seul à chaque mise à jour pour éviter l'ancienne version gardée en cache, affichée exactement sous chaque QR code, à copier. Tu peux modifier toi-même ce lien dans le champ « Lien du QR code (modifiable) » : le QR et l'adresse se mettent à jour aussitôt, ton lien est gardé dans ton compte, et « Remettre l'adresse du site » revient à l'adresse par défaut. Le même QR code s'affiche aussi à l'entrée, sur la page d'accueil, avec l'adresse en dessous : tu peux l'activer ou le désactiver dans Paramètres → Aide et partage, choix gardé dans ton compte. Chacun se connecte à son propre compte, ton suivi n'est pas partagé.", "parametres"],
   [/avis|suggestion|signaler|bug|info.*fausse|amelioration/, "💡 **Avis, suggestions et signalements** : bouton « Suggestions & avis » sur l'accueil, ou Paramètres → Aide et partage. La suggestion d'amélioration est choisie par défaut, tu peux aussi donner ton avis en étoiles ou signaler un bug. Sur chaque fiche établissement, le bouton « Signaler » prévient d'une adresse, d'un téléphone ou d'un e-mail faux, d'un point mal placé ou d'un doublon, avec l'établissement déjà rempli. Tout est privé : seul le créateur du site voit les retours, dans son bloc-notes, rien n'est affiché publiquement.", "parametres"],
@@ -23001,7 +23299,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
 
 /* Version du site, en bas à droite des pages sans badge Patch
    notes (masquée sur l'accueil, où « Patch notes » porte déjà
-   le numéro) : format court genre « V.2.20 » (V, point, numéro), calculé
+   le numéro) : format court genre « V.2.21 » (V, point, numéro), calculé
    automatiquement depuis le journal des mises à jour
    (siteVersionLabel), donc toujours à jour sans rien à
    changer à la main. */
@@ -23211,6 +23509,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     ]],
     ["L’accueil : tes encarts Planning et Moodle", "#0369a1", [
       ["Trois entrées", "Sur l’accueil, trois encarts bien visibles : Mon Stage en carte, ton Moodle et ton Planning, chacun avec tes prochains cours ou échéances.", "notes", "Accueil"],
+      ["L’engrenage Paramètres", "En haut à gauche de l’accueil, l’engrenage en verre ouvre directement tes Paramètres : compte, région, Moodle, Planning, thème, sauvegardes… Si tu n’es pas encore connecté, connecte-toi d’abord : tu arriveras directement dans les Paramètres.", "settings", "Paramètres"],
       ["Renomme-les", "Le nom de ton Moodle et de ton Planning se change dans les Paramètres, pour ton compte seulement : par exemple « Moodle APRADIS » ou « NetParéo APRADIS », ou simplement « Moodle » et « Planning ».", "settings", "Mon compte"],
       ["Tes prochains cours", "L’encart Planning montre tes prochains cours avec la matière et la salle en gros. Sans planning importé, aucun cours inventé ne s’affiche.", "clock", "Prochains cours"]
     ]],
@@ -23221,7 +23520,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Ton suivi est gardé", "Changer de région n’efface jamais ton suivi, tes favoris ni tes établissements ajoutés à la main.", "backup", "Suivi gardé"]
     ]],
     ["Patch notes : les nouveautés", "#b45309", [
-      ["Le badge sur l’accueil", "Sur l’accueil, le petit badge « Patch notes » porte le numéro de la version en cours, mis à jour tout seul à chaque mise à jour. Sur les autres pages, la petite pastille en bas à droite affiche juste « V. » et le numéro, par exemple « V.2.20 ».", "notes", "Patch notes"],
+      ["Le badge sur l’accueil", "Sur l’accueil, le petit badge « Patch notes » porte le numéro de la version en cours, mis à jour tout seul à chaque mise à jour. Sur les autres pages, la petite pastille en bas à droite affiche juste « V. » et le numéro, par exemple « V.2.21 ».", "notes", "Patch notes"],
       ["Déplie l’historique", "Touche le badge : l’historique complet se déplie, de la dernière mise à jour jusqu’à la création du site. Fais défiler pour tout relire.", "summary", "Historique"],
       ["Aussi dans les Paramètres", "Le même journal reste dans Paramètres, Mises à jour, en lecture seule.", "settings", "Mises à jour"]
     ]],
@@ -23238,6 +23537,12 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Ma voix, en local", "Dans « Réglages de la voix », l’option « Ma voix » te permet d’enregistrer une courte phrase test sur ton appareil, de l’écouter, de la réenregistrer ou de la supprimer. Elle reste uniquement dans ce navigateur, pour ton compte : jamais envoyée, jamais synchronisée, jamais partagée. Ce n’est pas un clonage : Lia ne peut pas dire ses réponses avec ta voix, la phrase sert de repère pour régler sa voix, sa hauteur et sa vitesse.", "privacy", "Ma voix"],
       ["Couper le micro", "Dans Paramètres → Confidentialité → Micro de Lia, le bouton « Révoquer l’accès au micro » coupe complètement le micro dans le site, pour ton compte sur cet appareil : Lia ne demandera plus l’autorisation et n’écoutera plus tant que tu ne le réactives pas. Un site ne peut pas retirer lui-même l’autorisation de ton navigateur : le pas-à-pas pour Chrome téléphone et PC est juste en dessous (cadenas ou réglages du site → Microphone → Bloquer), avec le bouton pour réactiver dans le site.", "privacy", "Révoquer"],
       ["Si le micro ne marche pas", "Si le micro est refusé, bloqué ou non disponible, Lia te le dit clairement dès que tu touches le micro rond, sans faire semblant. Si tu as autorisé le micro mais que le service vocal de ton navigateur ne répond pas, ce n’est pas ton autorisation : Lia réessaie automatiquement une seule fois, et si ça persiste, elle garde ta question dans la zone d’écriture et te propose d’écrire. Pour la discussion, le site n’enregistre aucun audio : seul le texte reconnu est traité, comme une question tapée.", "privacy", "Sans micro"]
+    ]],
+    ["Paramètres dépliés et mode développeur", "#334155", [
+      ["Les importants, déjà ouverts", "Dans les Paramètres, les réglages les plus importants sont dépliés dès l’ouverture : ton compte, Ma région, Mon compte, Mes lieux de départ, Calendrier / Planning, Moodle et Affichage. Touche un titre pour replier ou déplier une section ; les autres sections restent repliées au départ.", "settings", "Dépliés"],
+      ["L’interrupteur développeur", "Tout en bas des Paramètres, la section « Mode développeur » a un interrupteur on / off bien visible. Désactivé, les outils développeur sont cachés ; activé, ils s’ouvrent après ton code spécial.", "settings", "On / off"],
+      ["Ton code reste demandé", "La première fois, tu crées ton code spécial sur cet appareil ; ensuite, il est demandé à chaque activation. Ton choix activé / désactivé est enregistré sur cet appareil seulement, jamais synchronisé, et après un rechargement les outils restent cachés tant que le code n’a pas été ressaisi.", "privacy", "Code spécial"],
+      ["Couper pour cacher", "Coupe l’interrupteur quand tu as fini, surtout sur un appareil partagé : les outils se cachent tout de suite et le code sera redemandé pour les rouvrir.", "privacy", "Verrouiller"]
     ]]
   ];
 
