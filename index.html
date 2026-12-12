@@ -3735,65 +3735,17 @@ nav.tabs button{
 }
 
 /* ============================================================
-   ONGLET VERTICAL PLANNING SUR L'ACCUEIL + COURS NETPAREO
-   L'onglet collé au bord gauche de l'accueil ouvre uniquement
+   COURS NETPAREO (PLANNING)
+   L'encart principal Planning de l'accueil ouvre uniquement
    le planning de cours (NetParéo ou autre outil, nom modifiable
    par compte, « Planning » par défaut) : les devoirs Moodle
    restent dans Moodle et dans le Calendrier complet, ils ne
-   sont pas mélangés à cet onglet. Même liquid glass automne,
-   feuilles en second plan derrière l'encart.
+   sont pas mélangés au planning. Même liquid glass automne,
+   feuilles en second plan derrière les encarts.
    Couleurs du calendrier : violet = planning de cours,
    bleu = Moodle, vert = carte / stage.
    ============================================================ */
-.landing-calendar-tab{
-  position:fixed;left:0;top:50%;z-index:8;transform:translateY(-50%);
-  width:54px;min-height:196px;padding:.85rem .3rem;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;
-  border-radius:0 24px 24px 0;cursor:pointer;color:var(--text);font:inherit;
-  background:linear-gradient(155deg,var(--glass-highlight),transparent 44%),
-    linear-gradient(335deg,transparent 68%,rgba(255,255,255,.24)),var(--entry-glass,var(--glass-strong));
-  border:1px solid var(--glass-border);border-left:none;box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(22px) saturate(168%) brightness(1.04);
-  backdrop-filter:blur(22px) saturate(168%) brightness(1.04);
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
-  transition:transform .22s ease,border-color .22s ease;
-}
-.landing-calendar-tab:hover{transform:translateY(-50%) translateX(3px);border-color:rgba(255,255,255,.98)}
-.landing-calendar-tab:active{transform:translateY(-50%) scale(.98)}
-.landing-calendar-tab:focus-visible{outline:3px solid #7c3aed;outline-offset:3px}
-.landing-calendar-icon{font-size:1.35rem;line-height:1}
-.landing-calendar-label{
-  writing-mode:vertical-rl;transform:rotate(180deg);
-  font-weight:900;font-size:.98rem;letter-spacing:.045em;line-height:1.15;
-  max-height:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.landing-calendar-dots{display:grid;gap:5px;justify-items:center}
-.landing-calendar-dots i{width:9px;height:9px;border-radius:50%;background:#7c3aed;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
-.landing-calendar-badge{
-  position:absolute;top:.45rem;right:.4rem;min-width:23px;height:23px;padding:0 6px;
-  display:inline-flex;align-items:center;justify-content:center;border-radius:999px;
-  background:#7c3aed;color:#ffffff;font-size:.78rem;font-weight:900;line-height:1;
-  box-shadow:0 6px 16px rgba(124,58,237,.42);
-}
-.landing-calendar-badge.hidden{display:none}
-@media (max-width:1180px){
-  /* La place de l'onglet est réservée : il ne recouvre ni les
-     encarts, ni le bouton Google, ni les boutons du bas. */
-  .landing-wrap{padding-left:4.55rem}
-}
-@media (max-width:720px){
-  .landing-calendar-tab{width:46px;min-height:172px;border-radius:0 21px 21px 0;gap:.55rem}
-  .landing-calendar-label{font-size:.9rem;max-height:132px}
-  .landing-wrap{padding-left:3.85rem}
-}
-@media (max-width:420px){
-  .landing-calendar-tab{width:44px;min-height:164px}
-  .landing-wrap{padding-left:3.65rem}
-}
-@media (prefers-reduced-motion:reduce){.landing-calendar-tab{transition:none}}
-@media (prefers-reduced-transparency:reduce){
-  .landing-calendar-tab{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-strong)}
-}
+/* Onglet vertical Planning supprimé en 2.15 : accès par l'encart principal de l'accueil, accueil recentré sans marge à gauche. */
 /* Planning de cours : violet, distinct du bleu Moodle et du vert carte. */
 .dot-netpareo{background:#7c3aed}
 .chip-netpareo{background:rgba(124,58,237,.22);color:var(--text)}
@@ -3940,13 +3892,11 @@ label.btn.is-busy{opacity:.65;pointer-events:none}
     bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   }
   /* Accueil : le titre passe sous le slide jour/nuit, sans
-     chevauchement ; onglet vertical assez large pour le doigt. */
+     chevauchement. */
   .landing-simple{padding-top:3.15rem}
   .landing-bonjour{margin-top:.65rem}
   .landing-entries{margin-top:.95rem;gap:.7rem}
   .landing-entry{padding:.95rem 1rem}
-  .landing-calendar-tab{width:48px}
-  .landing-wrap{padding-left:4rem}
   /* Boutons tactiles alignés, cartes lisibles. */
   .btn{min-height:50px}
   .row-btns{gap:.6rem;align-items:stretch}
@@ -3966,8 +3916,6 @@ label.btn.is-busy{opacity:.65;pointer-events:none}
   .cal-day{min-height:62px}
 }
 @media (max-width:420px){
-  .landing-calendar-tab{width:48px}
-  .landing-wrap{padding-left:3.95rem}
   .mobile-bottom-nav button{font-size:.64rem}
   .cal-month{font-size:1rem}
   .cal-today{padding:.45rem .5rem;font-size:.84rem}
@@ -4014,8 +3962,6 @@ label.btn.is-busy{opacity:.65;pointer-events:none}
   .landing-entry small{font-size:.85rem;line-height:1.4}
   .landing-entry .le-count{font-size:.78rem;padding:.28rem .55rem}
   .landing-moodle-btn,.landing-tutorials-btn,.landing-feedback-btn{min-height:46px;font-size:.93rem}
-  .landing-calendar-tab{width:46px;border-radius:0 18px 18px 0}
-  .landing-calendar-tab .lct-label{font-size:.82rem}
   /* Bandeau et navigation du bas, compacts mais tactiles */
   .topbar-in{padding:.45rem .6rem;gap:.45rem}
   .topbar-home,.topbar-qr-slot,.topbar-gear{height:50px;min-height:50px}
@@ -4143,8 +4089,7 @@ label.btn.is-busy{opacity:.65;pointer-events:none}
   .moodle-cal-head b{font-size:.98rem}
 }
 @media (max-width:420px){
-  .landing-wrap{padding-left:3.65rem;padding-right:.55rem}
-  .landing-calendar-tab{width:44px}
+  .landing-wrap{padding-left:.55rem;padding-right:.55rem}
   .topbar-home{padding:.42rem .62rem;font-size:.9rem}
   .cal-month{font-size:.96rem}
   .cal-today{font-size:.8rem;padding:.4rem .42rem}
@@ -4216,7 +4161,7 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
 .landing-entry,.landing-entry-portal,.landing-entry-moodle,.landing-entry-planning,
 .card,.list-row,.cal-entry,.cal-day,.counter,.dep-row,.empty,.mode-banner,
 .moodle-hero,.moodle-folder,details.moodle-course,.auth-hero,.home-hero,
-.google-setup,.settings-panel,details.more,.mail-box,.landing-calendar-tab,
+.google-setup,.settings-panel,details.more,.mail-box,
 .mobile-bottom-nav,footer.site,#asstPanel,.tour-bubble,.region-banner{
   -webkit-backdrop-filter:blur(12px) saturate(145%);
   backdrop-filter:blur(12px) saturate(145%);
@@ -4339,8 +4284,7 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
    automatiquement par le navigateur. Les survols d'encarts et
    pastilles Moodle gardent la bordure chaude de la 2.13. */
 :root[data-theme="dark"] .landing-entry:hover,
-:root[data-theme="dark"] .landing-entry-portal:hover,
-:root[data-theme="dark"] .landing-calendar-tab:hover{
+:root[data-theme="dark"] .landing-entry-portal:hover{
   border-color:rgba(255,214,170,.62);
 }
 :root[data-theme="dark"] .landing-moodle-date,
@@ -4395,6 +4339,55 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
   -webkit-box-shadow:0 0 0 60px #2a1a16 inset;box-shadow:0 0 0 60px #2a1a16 inset;
   transition:background-color 9999s ease-out;
 }
+
+/* ===== Version 2.15 : salle en BLANC sur le violet, bien lisible =====
+   Le numéro/nom de salle était peu lisible (texte sombre sur le
+   fond violet, notamment dans la pop-up du jour où la règle
+   générique « .cal-day-popup li span » écrasait le blanc).
+   Correctif prioritaire, partout où la salle apparaît (onglet
+   Planning, Calendrier, encart Planning de l'accueil, pop-up du
+   jour), jour et nuit, PC et téléphone : violet plus foncé,
+   libellé SALLE et numéro en blanc pur forcé, en gras et en gros.
+   Même revue pour les autres encarts colorés du planning :
+   badge de date, étiquette de source, pastille d'état et cases
+   du mois en blanc sur leur couleur ; matière et horaires de la
+   pop-up du jour restaurés en gros et contrastés. */
+.cours-salle:not(.is-absente){
+  color:#ffffff!important;
+  background:linear-gradient(140deg,rgba(255,255,255,.14),transparent 46%),linear-gradient(135deg,#6d28d9,#4c1d95)!important;
+}
+.cours-salle:not(.is-absente) .cours-label{
+  color:#ffffff!important;font-size:.78rem;letter-spacing:.09em;
+  text-shadow:0 1px 2px rgba(46,16,101,.55);
+}
+.cours-salle:not(.is-absente) .cours-salle-value{
+  color:#ffffff!important;font-weight:900;
+  font-size:clamp(1.42rem,4.8vw,1.78rem);line-height:1.12;
+  text-shadow:0 1px 3px rgba(46,16,101,.6);
+}
+.cours-salle:not(.is-absente) .cours-salle-value.is-long{font-size:1.2rem;line-height:1.28}
+.cal-popup-netpareo .cours-salle:not(.is-absente) .cours-salle-value{font-size:1.32rem}
+.cal-popup-netpareo .cours-salle:not(.is-absente) .cours-salle-value.is-long{font-size:1.12rem}
+.landing-planning-next .cours-salle:not(.is-absente) .cours-salle-value{font-size:1.4rem}
+.landing-planning-next .cours-salle:not(.is-absente) .cours-salle-value.is-long{font-size:1.14rem}
+/* Pop-up du jour : la matière et les horaires ne doivent pas être
+   écrasés par la règle générique des spans de la pop-up. */
+.cal-day-popup li span.cours-matiere{color:var(--text);font-size:1.22rem;font-weight:900;line-height:1.16}
+.cal-day-popup li span.cours-label{font-size:.74rem}
+.cal-day-popup li span.cours-quand{color:var(--dim);font-size:.9rem;font-weight:700}
+.cal-day-popup li span.cours-quand strong{color:var(--text)}
+/* Autres encarts colorés : texte blanc forcé sur la couleur. */
+.cal-entry.cal-src-netpareo .date-badge{background:linear-gradient(135deg,#6d28d9,#4c1d95)!important;color:#ffffff!important}
+.cal-entry.cal-src-moodle .date-badge{background:#0369a1!important;color:#ffffff!important}
+.cal-entry.cal-src-carte .date-badge{background:#166534!important;color:#ffffff!important}
+.cal-src-netpareo .cal-src-tag{background:#6d28d9!important;color:#ffffff!important}
+.cal-src-moodle .cal-src-tag{background:#0369a1!important;color:#ffffff!important}
+.cal-src-carte .cal-src-tag{background:#166534!important;color:#ffffff!important}
+.netpareo-pill:not(.is-empty){background:#6d28d9;color:#ffffff!important}
+/* Cases du mois : pastilles pleines, texte blanc en gras. */
+.chip-netpareo{background:#6d28d9;color:#ffffff!important;font-weight:800}
+.chip-moodle{background:#0369a1;color:#ffffff!important;font-weight:800}
+.chip-rdv,.chip-stage,.chip-relance{background:#166534;color:#ffffff!important;font-weight:800}
 </style>
 </head>
 <body>
@@ -4464,7 +4457,7 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
       <p>Ton compte est toujours sauvegardé <strong>sur ton appareil</strong>, dans ton navigateur, en secours et pour fonctionner sans réseau. Si tu te connectes, tes données sont aussi synchronisées dans le cloud gratuit Google Firebase, dans un espace privé réservé à ton compte : tu retrouves ainsi ton suivi, tes rendez-vous, tes échéances Moodle, tes cours de planning et tes réglages sur ton téléphone et ton PC. <strong>Chaque compte ne voit que ses propres données</strong> : aucun autre utilisateur ne voit ton compte ni ton suivi. Ta clé API d'IA personnelle, tes liens iCal privés (Moodle et planning de cours) et le fichier PDF de ton planning restent sur ton appareil et ne partent jamais dans le cloud.</p>
       <h2>4. Ton Moodle et ton planning de cours (noms modifiables)</h2>
       <p>Mon Stage en carte ne demande et ne stocke <strong>jamais ton mot de passe Moodle</strong> : tes identifiants de ton école se saisissent uniquement sur le vrai Moodle. Le nom affiché (par défaut, simplement « Moodle ») et l'adresse de ton Moodle se modifient dans Paramètres → section 🎓 Moodle : ils sont enregistrés dans ton compte seulement, synchronisés dans ton espace cloud privé comme tes autres réglages, et s'appliquent à l'accueil, à la page Moodle, au Calendrier et aux tutoriels. Pour retrouver tes échéances ici, tu colles ton <strong>lien personnel d'export iCal</strong> de ton calendrier Moodle, ou tu importes le <strong>fichier .ics</strong> téléchargé depuis Moodle. Ton lien privé reste sur ton appareil ; les cours, devoirs et échéances récupérés sont enregistrés <strong>dans ton compte seulement</strong>, synchronisés dans ton espace cloud privé comme le reste de ton suivi, et jamais partagés avec les autres comptes. Tu peux retirer Moodle à tout moment depuis la page Moodle.</p>
-      <p>De la même façon, Mon Stage en carte ne demande et ne stocke <strong>jamais ton mot de passe NetParéo</strong> (ni celui d'un autre outil de planning) : tes identifiants se saisissent uniquement sur le vrai NetParéo. Le nom affiché et l'adresse de ton planning (par défaut, simplement « Planning ») se modifient dans Paramètres → Calendrier / Planning, par exemple « NetParéo APRADIS » : ils sont enregistrés dans ton compte seulement et s'applique à l'onglet vertical de l'accueil, au Calendrier et aux Paramètres. Pour retrouver tes cours ici, le plus simple est d'ajouter le <strong>PDF de ton planning NetParéo</strong> (bouton « 📄 Ajouter un PDF » dans l'onglet Planning et dans Paramètres → Calendrier / Planning) : il est analysé <strong>sur ton appareil</strong> pour en extraire tes cours (dates, horaires, intitulés, salles si elles sont écrites), sans aucun envoi du fichier. En secours, tu peux aussi coller ton <strong>lien personnel iCal</strong> NetParéo ou importer le <strong>fichier .ics</strong> de ton planning. Le PDF et ton lien privé restent sur ton appareil ; seuls tes cours reconnus (matière, salle quand elle est écrite dans le PDF, dates et horaires) sont enregistrés <strong>dans ton compte seulement</strong>, synchronisés dans ton espace cloud privé comme le reste de ton suivi, et jamais partagés avec les autres comptes. Réimporter un PDF remplace l'ancien planning en entier, sans doublon, et aucun événement n'est créé le jour de l'importation : seuls les vrais cours du PDF, à leurs vraies dates, s'affichent. Sans planning importé, aucun cours inventé ne s'affiche. Tu peux retirer ton planning à tout moment dans Paramètres → Calendrier / Planning.</p>
+      <p>De la même façon, Mon Stage en carte ne demande et ne stocke <strong>jamais ton mot de passe NetParéo</strong> (ni celui d'un autre outil de planning) : tes identifiants se saisissent uniquement sur le vrai NetParéo. Le nom affiché et l'adresse de ton planning (par défaut, simplement « Planning ») se modifient dans Paramètres → Calendrier / Planning, par exemple « NetParéo APRADIS » : ils sont enregistrés dans ton compte seulement et s'appliquent à l'encart Planning de l'accueil, au Calendrier et aux Paramètres. Pour retrouver tes cours ici, le plus simple est d'ajouter le <strong>PDF de ton planning NetParéo</strong> (bouton « 📄 Ajouter un PDF » dans l'onglet Planning et dans Paramètres → Calendrier / Planning) : il est analysé <strong>sur ton appareil</strong> pour en extraire tes cours (dates, horaires, intitulés, salles si elles sont écrites), sans aucun envoi du fichier. En secours, tu peux aussi coller ton <strong>lien personnel iCal</strong> NetParéo ou importer le <strong>fichier .ics</strong> de ton planning. Le PDF et ton lien privé restent sur ton appareil ; seuls tes cours reconnus (matière, salle quand elle est écrite dans le PDF, dates et horaires) sont enregistrés <strong>dans ton compte seulement</strong>, synchronisés dans ton espace cloud privé comme le reste de ton suivi, et jamais partagés avec les autres comptes. Réimporter un PDF remplace l'ancien planning en entier, sans doublon, et aucun événement n'est créé le jour de l'importation : seuls les vrais cours du PDF, à leurs vraies dates, s'affichent. Sans planning importé, aucun cours inventé ne s'affiche. Tu peux retirer ton planning à tout moment dans Paramètres → Calendrier / Planning.</p>
 
       <h2>5. Analyse des mails de stage (optionnelle)</h2>
       <p>Par défaut, Mon Stage en carte ne lit aucun de tes mails. L'analyse automatique ne démarre que si tu l'actives toi-même et que tu autorises, dans la fenêtre Google, un accès à Gmail <strong>en lecture seule</strong> : tes mails récents liés aux stages sont alors analysés pour mettre à jour ton suivi (statuts, rendez-vous, relances, refus, notes et contacts). Mon Stage en carte <strong>n'envoie, ne supprime et ne modifie jamais aucun mail</strong>. Le jeton d'accès Google reste en mémoire le temps de la session et n'est jamais enregistré ; seuls les résultats de l'analyse sont conservés dans ton compte. Tu peux désactiver l'option et révoquer l'accès à tout moment, dans les Paramètres ou dans les autorisations de ton compte Google.</p>
@@ -4512,12 +4505,6 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
       <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.8 8.8 0 1 0 10.8 10.8Z"/></svg>
       <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg>
     </span>
-  </button>
-  <button type="button" class="landing-calendar-tab" id="landingCalendarTab" aria-label="Ouvrir ton planning de cours">
-    <span class="landing-calendar-badge hidden" id="landingCalendarBadge" aria-hidden="true"></span>
-    <span class="landing-calendar-icon" aria-hidden="true">📅</span>
-    <span class="landing-calendar-label" id="landingCalendarLabel">Planning</span>
-    <span class="landing-calendar-dots" aria-hidden="true"><i></i><i></i><i></i></span>
   </button>
   <div class="landing-wrap">
     <div class="landing-simple">
@@ -4599,7 +4586,7 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.14</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.15</span></span>
       <span class="landing-patch-badge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -6453,14 +6440,6 @@ function applyPlanningLabel() {
     landingTitle.textContent = label === "Planning"
       ? "Accéder au Planning" : "Accéder à " + label;
   }
-  var tabLabel = $("landingCalendarLabel");
-  if (tabLabel) tabLabel.textContent = label;
-  var tab = $("landingCalendarTab");
-  if (tab) {
-    tab.setAttribute("aria-label", "Ouvrir ton planning de cours : " + label +
-      " (cours en violet, sans les devoirs Moodle)");
-    tab.title = label + " — ton planning de cours";
-  }
   var title = $("netpareoSettingsTitle");
   if (title) title.textContent = "🟣 " + label + " — mes cours";
   var feedLabel = $("netpareoFeedLabel");
@@ -6619,7 +6598,6 @@ function buildSiteSource() {
   var llogin = q("#landingLoginSub"); if (llogin) llogin.textContent = "Carte et suivi de candidatures";
   var lmt = q("#landingMoodleTitle"); if (lmt) lmt.textContent = "Accéder à Moodle";
   var lpt = q("#landingPlanningTitle"); if (lpt) lpt.textContent = "Accéder au Planning";
-  var lcl = q("#landingCalendarLabel"); if (lcl) lcl.textContent = "Planning";
   var mht = q("#moodleHeroTitle"); if (mht) mht.textContent = "🎓 Moodle";
   var mct = q("#moodleConnectTitle"); if (mct) mct.textContent = "🔗 Connecter Moodle";
   var mfl = q("#moodleFeedLabel"); if (mfl) mfl.textContent = "Ton lien privé d'export Moodle";
@@ -7685,7 +7663,7 @@ var filtered = ETABS.slice();
 var listShown = 80;
 var selected = null; /* établissement ouvert en fiche */
 var currentView = "carte";
-var calendarMode = "all"; /* "all" = Calendrier complet ; "netpareo" = planning de cours seul (onglet vertical de l'accueil) */
+var calendarMode = "all"; /* "all" = Calendrier complet ; "netpareo" = planning de cours seul (encart Planning de l'accueil) */
 var pendingView = null; /* page choisie sur l'accueil séparé, ouverte après connexion */
 
 function updateFiltersBadge() {
@@ -9581,7 +9559,6 @@ document.querySelectorAll(".landing-card[data-go]").forEach(function (card) {
   card.addEventListener("click", function () { goToPage(card.getAttribute("data-go")); });
 });
 $("landingLoginBtn").addEventListener("click", function () { goToPage("carte"); });
-$("landingCalendarTab").addEventListener("click", function () { openPlanning(); });
 /* Tout l'encart « Mon Stage en carte » est cliquable pour entrer,
    sauf le bouton Google (et son message), cliquable séparément
    sans déclencher l'entrée. */
@@ -11997,7 +11974,7 @@ function downloadIcs(events) {
   toast("Calendrier exporté en .ics ⬇");
 }
 function calEventsOn(dateStr) {
-  /* Mode planning seul (onglet vertical de l'accueil) : uniquement
+  /* Mode planning seul (encart Planning de l'accueil) : uniquement
      les cours du planning, jamais les devoirs Moodle ni la carte. */
   var planningOnly = calendarMode === "netpareo";
   var netpareo = (typeof netpareoEvents === "function" ? netpareoEvents() : [])
@@ -15170,6 +15147,14 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-12", title: "🟣 Version 2.15 : la salle en blanc sur le violet, bien lisible",
+    subtitle: "Version 2.15 — fini le numéro de salle sombre sur fond violet",
+    changes: [
+      "🟣 Le numéro (ou le nom) de salle s'affiche maintenant en BLANC bien contrasté sur l'encart violet SALLE, en gras et en gros, le jour comme la nuit, sur PC comme sur téléphone. C'est partout où tes cours apparaissent : l'onglet Planning, le Calendrier, l'encart Planning de l'accueil et la petite pop-up du jour touché. Le violet de l'encart est aussi un peu plus foncé pour que le blanc ressorte encore mieux.",
+      "🧹 L'onglet vertical « Planning » collé tout à gauche de l'accueil est supprimé : c'était un raccourci en double. L'accès à ton planning se fait par l'encart principal Planning de l'accueil, bien visible comme « Mon Stage en carte » et Moodle, et l'accueil se recentre sans trou à gauche, sur PC comme sur téléphone.",
+      "👀 Même revue de lisibilité pour les autres encarts colorés du planning et du calendrier : le badge de date violet, l'étiquette de ton planning, la pastille d'état et les pastilles des cases du mois (violet planning, bleu Moodle, vert carte) sont en texte blanc en gras sur leur couleur, et dans la pop-up du jour la matière repasse en très gros avec les horaires bien lisibles en dessous.",
+      "✨ Le badge discret de l'accueil affiche « Patch notes 2.15 », avec le numéro de version automatique, et les QR codes pointent automatiquement vers ?v=2.15. Aucune nouvelle donnée n'est collectée et rien d'autre ne change : mêmes cours, même import PDF sans doublon, même bouton Google blanc sans carrés."
+    ] },
   { date: "2026-12-12", title: "🌙 Version 2.14 : bouton Google blanc sans carrés, salles du planning PDF",
     subtitle: "Version 2.14 — le bouton Google blanc propre jour et nuit, et les salles de ton PDF enfin affichées",
     changes: [
@@ -16512,7 +16497,7 @@ function moodleApplyIcs(text, sourceLabel) {
    les cours récupérés sont
    enregistrés dans le compte (cloud privé compris). Cours en
    violet dans le Calendrier, devoirs Moodle en bleu, carte et
-   stage en vert. L'onglet vertical de l'accueil ouvre ce
+   stage en vert. L'encart Planning de l'accueil ouvre ce
    planning seul, sans les devoirs Moodle.
    ============================================================ */
 function netpareoState() {
@@ -16717,28 +16702,9 @@ function bindNetpareoButtons(container) {
   });
 }
 function renderLandingCalendarTab(acc) {
-  var badge = $("landingCalendarBadge");
-  var tab = $("landingCalendarTab");
-  if (!badge || !tab) return;
-  var events = (acc && acc.netpareo && Array.isArray(acc.netpareo.events)) ? acc.netpareo.events : [];
-  var now = Date.now(), limit = now + 7 * 24 * 3600 * 1000, seen = {};
-  var count = events.filter(function (ev) {
-    if (!ev || !ev.date || !ev.title) return false;
-    var key = String(ev.title).trim().toLowerCase() + "|" + ev.date + "|" + (ev.start || "");
-    if (seen[key]) return false;
-    seen[key] = true;
-    var ts = new Date(ev.date + "T" + (ev.start || "00:00") + ":00").getTime();
-    var endTs = new Date((ev.endDate || ev.date) + "T" + (ev.end || ev.start || "23:59") + ":00").getTime();
-    return endTs >= now - 3600 * 1000 && ts <= limit;
-  }).length;
-  badge.textContent = count > 9 ? "9+" : String(count);
-  badge.classList.toggle("hidden", !count);
-  var label = planningLabelFor(acc);
-  tab.setAttribute("aria-label", "Ouvrir ton planning de cours : " + label +
-    " (cours en violet, sans les devoirs Moodle)" +
-    (count ? ". " + count + " cours dans les 7 prochains jours" : ""));
-  tab.title = label + " — ton planning de cours" +
-    (count ? " · " + count + " cours sous 7 jours" : "");
+  /* Onglet vertical Planning supprimé en 2.15 : l'accès au
+     planning se fait par l'encart principal Planning de
+     l'accueil. Fonction gardée vide pour ses anciens appels. */
 }
 /* ---- Planning en PDF (NetParéo ne donne souvent que ça) ----
    Le PDF est analysé sur l'appareil avec pdf.js, chargé seulement
@@ -17559,7 +17525,7 @@ function renderNetpareoSettings() {
       (n.lastError ? "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(n.lastError) + "</p>" : "");
   } else {
     status.innerHTML = "<p><strong>Aucun planning importé pour le moment.</strong> " +
-      "L'onglet vertical de l'accueil ouvre ton planning, mais aucun cours inventé ne s'y affiche. " +
+      "L'encart Planning de l'accueil ouvre ton planning, mais aucun cours inventé ne s'y affiche. " +
       "Le plus simple : ajoute le <strong>PDF de ton planning NetParéo</strong> ci-dessous, le site en extrait tes cours tout seul. " +
       "En secours, lien iCal ou fichier .ics, avec le petit tutoriel.</p>";
   }
@@ -19249,7 +19215,7 @@ var ASST_FEATURES = [
   [/region|bretagne|normandie|occitanie/, "🗺️ **Ta région** : dans Paramètres, Ma région, choisis ta région (toutes les régions françaises) puis « Générer les établissements de ma région » : la carte, la liste et les compteurs ne montrent que cette région, enregistrée pour ton compte. Aujourd'hui, le catalogue chargé est celui des Hauts-de-France ; les autres régions arrivent une par une depuis l'Annuaire de l'action sociale, indiquées « à venir » sans aucun faux établissement.", "parametres"],
   [/filtre|secteur|departement|type/, "⚙ **Les filtres** : bouton « Filtres » au-dessus de la carte ou de la liste — secteur, département, type, tes statuts, favoris. Ou demande-moi : « Cherche les IME à Amiens ».", "etablissements"],
   [/suivi|candidature|statut/, "🎯 **Mon suivi** : tes candidatures, statuts colorés, favoris, priorités, rendez-vous, relances et refus, avec les compteurs. Le statut se change sur chaque fiche, ou demande-moi : « Passe l'IME d'Ercheu en envoyé ».", "suivi"],
-  [/calendrier|apradis|pdf|date de stage/, "📅 **Le Calendrier complet** : grille du mois, tes cours de planning en violet, tes devoirs Moodle en bleu, tes rendez-vous, relances et dates de stage APRADIS en vert (à la main ou par import PDF), export/import .ics. Touche un jour pour la petite pop-up du jour. L'onglet vertical de l'accueil, lui, ouvre uniquement ton planning de cours, sans les devoirs Moodle.", "calendrier"],
+  [/calendrier|apradis|pdf|date de stage/, "📅 **Le Calendrier complet** : grille du mois, tes cours de planning en violet, tes devoirs Moodle en bleu, tes rendez-vous, relances et dates de stage APRADIS en vert (à la main ou par import PDF), export/import .ics. Touche un jour pour la petite pop-up du jour. L'encart Planning de l'accueil, lui, ouvre uniquement ton planning de cours, sans les devoirs Moodle.", "calendrier"],
   [/excel|tableau|csv|import/, "📥 **Import Excel / CSV** : dans Mon suivi et les Paramètres. Ton tableau est analysé, un résumé s'affiche avant, rien n'est appliqué sans ta confirmation, et tu peux annuler. Si un établissement est déjà sur la carte, sa fiche existante est mise à jour : aucun doublon n'est créé.", "suivi"],
   [/mail.*automatique|gmail|analyser.*mail/, "📧 **Analyse des mails de stage** : option dans Mon suivi et les Paramètres, seulement après ton autorisation Google (lecture seule). Les statuts et rendez-vous se mettent à jour tout seuls sur la fiche déjà sur la carte, sans doublon, avec historique et annulation possible.", "suivi"],
   [/parametre|reglage|theme|nuit|jour|avatar|profil/, "⚙ **Les Paramètres** (engrenage en haut) : compte en gros, Ma région, cloud, profil et avatar, confidentialité, lieux de départ, Calendrier / Planning (cours NetParéo depuis le PDF de ton planning, analysé sur ton appareil, iCal/.ics en secours, nom modifiable), Moodle (nom modifiable), thème jour/nuit, rappels, intelligence artificielle, sauvegardes et patch notes. Sections repliables : touche un titre pour l'ouvrir.", "parametres"],
@@ -19267,7 +19233,7 @@ function asstHelp(text) {
     if (ASST_FEATURES[i][0].test(t) && !/que peux|que sais|fonctionnalites|aide moi|a quoi/.test(t)) {
       var f = ASST_FEATURES[i];
       var txt = f[2] === "planning"
-        ? "🟣 **" + planningLabel() + "** : l'encart Planning sur l'accueil (comme « Mon Stage en carte » et Moodle, avec ton prochain cours, matière et salle en gros) et l'onglet vertical sur le côté ouvrent uniquement ton planning de cours, en violet, sans les devoirs Moodle. Sur chaque cours, la matière et la salle s'affichent en gros, les horaires en dessous. Pour importer tes cours NetParéo, touche « 📄 Ajouter un PDF » dans l'onglet Planning (ou dans Paramètres → Calendrier / Planning) et choisis le PDF de ton planning : le site l'analyse sur ton appareil et en extrait tes cours (dates, horaires, intitulés, salles). En secours, lien iCal privé ou fichier .ics là aussi, avec le petit tutoriel d'export. Aucun mot de passe NetParéo n'est demandé ni stocké, le PDF et ton lien restent sur ton appareil, et le nom affiché (« Planning » par défaut, par exemple « NetParéo APRADIS ») se modifie là aussi, pour ton compte seulement."
+        ? "🟣 **" + planningLabel() + "** : l'encart Planning sur l'accueil (comme « Mon Stage en carte » et Moodle, avec ton prochain cours, matière et salle en gros) ouvre uniquement ton planning de cours, en violet, sans les devoirs Moodle. Sur chaque cours, la matière et la salle s'affichent en gros, les horaires en dessous. Pour importer tes cours NetParéo, touche « 📄 Ajouter un PDF » dans l'onglet Planning (ou dans Paramètres → Calendrier / Planning) et choisis le PDF de ton planning : le site l'analyse sur ton appareil et en extrait tes cours (dates, horaires, intitulés, salles). En secours, lien iCal privé ou fichier .ics là aussi, avec le petit tutoriel d'export. Aucun mot de passe NetParéo n'est demandé ni stocké, le PDF et ton lien restent sur ton appareil, et le nom affiché (« Planning » par défaut, par exemple « NetParéo APRADIS ») se modifie là aussi, pour ton compte seulement."
         : f[2] === "moodle"
         ? "🎓 **" + moodleLabel() + "** : page d'accueil → « Accéder à " + moodleLabel() + " ». " +
           (moodleBaseUrl() ? "Ouvre ton Moodle (" + moodleBaseUrl() + "), connecte-toi là-bas, puis " :
@@ -20675,7 +20641,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     ["Importer ton planning en PDF", "#7c3aed", [
       ["Exporte ton PDF", "Dans NetParéo (ou ton autre outil de planning), exporte ton planning en PDF, par exemple le planning détaillé du mois.", "pdf", "PDF"],
       ["Ajoute-le ici", "Dans l’onglet Planning, ou dans Paramètres, Calendrier / Planning, touche « 📄 Ajouter un PDF » et choisis ton fichier. Il est analysé sur ton appareil : aucun mot de passe n’est demandé ni gardé, et le fichier ne part nulle part.", "import", "Ajouter un PDF"],
-      ["Matière et salle en gros", "Tes cours apparaissent dans Planning, le Calendrier et l’encart Planning de l’accueil : le nom du cours en très gros, la salle en gros dans l’encart violet quand elle est écrite dans le PDF.", "summary", "Cours + salle"],
+      ["Matière et salle en gros", "Tes cours apparaissent dans Planning, le Calendrier et l’encart Planning de l’accueil : le nom du cours en très gros, la salle en gros et en blanc bien lisible dans l’encart violet quand elle est écrite dans le PDF.", "summary", "Cours + salle"],
       ["Réimporter sans doublon", "Planning modifié ? Réimporte le nouveau PDF : il remplace l’ancien en entier, sans doublon ni ancien cours fantôme, et aucun événement n’est créé le jour de l’import.", "merge", "Sans doublon"],
       ["En secours : iCal", "Si ton outil propose un lien iCal ou un fichier .ics, tu peux aussi l’importer en secours, toujours sans mot de passe.", "calendar", "iCal / .ics"]
     ]],
