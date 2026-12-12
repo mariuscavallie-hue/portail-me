@@ -6661,6 +6661,787 @@ img,canvas,svg,video{max-width:100%}
 }
 .moodle-cal-day.selected .mcd-num{background:#0284c7}
 
+/* ===== Version 2.24 : bordures contenues, fini les contours
+   qui dépassent =====
+   Retour terrain : « des problèmes de bordure qui dépassent »,
+   surtout sur l'IA. Causes trouvées en regardant le site :
+   1) l'ombre liquid glass dessinait un second trait intérieur
+      (inset 1px sur les quatre côtés) en plus de la vraie
+      bordure : double contour, coins qui se croisent ;
+   2) sur Lia, d'anciennes règles jour/nuit plus spécifiques
+      écrasaient la DA givrée 2.23 : bordures brunes mélangées
+      à la carte claire, zone d'écriture blanche bordée DANS la
+      barre pilule (double ovale), micro cerclé ;
+   3) le résumé « Réglages de la voix » avait un fond aux coins
+      carrés qui dépassait de son encart arrondi, et le bas des
+      réglages était coupé net par la bordure ;
+   4) la barre « Demander à Lia » faisait trois lignes de haut
+      à vide : un gros ovale au lieu de la pilule de la capture.
+   Correction : une seule bordure nette par élément, contenue
+   dans son encart (overflow + coins assortis), sur tout le
+   site et sur Lia, jour et nuit, téléphone et PC. */
+/* --- Tout le site : un seul contour, contenu --- */
+:root{--glass-shadow:0 18px 42px rgba(146,90,40,.16)}
+:root[data-theme="dark"]{--glass-shadow:0 20px 46px rgba(0,0,0,.42)}
+.panel,.subpanel,.card,.landing-entry,.landing-brand,.modal-card,
+.auth-card,.moodle-folder,.counter,.cours-matiere-box,.cours-salle,
+.mobile-bottom-nav,.map-view-toggle,.map-dim-toggle,
+.landing-qr,.mini-qr,.leaflet-bar{
+  background-clip:padding-box;
+}
+.panel,.subpanel{border-width:1.5px}
+.landing-entry,.moodle-folder,.card,.counter,.cours-matiere-box,
+.cours-salle,.mobile-bottom-nav,.map-view-toggle,.map-dim-toggle,
+.landing-qr,.mini-qr{overflow:hidden}
+.counter{border-width:1.5px;box-shadow:none}
+.chip:not([aria-pressed="true"]),.tag{box-shadow:none}
+nav.tabs button{border:1px solid transparent}
+.mobile-bottom-nav button{border:1px solid transparent}
+.map-view-toggle button,.map-dim-toggle button{border:none;border-radius:999px}
+.leaflet-bar{border-radius:14px}
+details.more>summary,.legend>summary,.map-list>summary{border-radius:14px}
+input,select,textarea{background-clip:padding-box}
+.landing-brand{padding-top:1.1rem;padding-bottom:1.1rem}
+.landing-brand-img{display:block;max-height:148px}
+@media (max-width:720px){.landing-brand-img{width:98px;max-height:108px}}
+.landing-qr img,.mini-qr img,.avatar img,.avatar-big img{display:block;border-radius:inherit}
+
+/* --- Lia : la DA givrée gagne partout, jour et nuit --- */
+:root[data-theme="light"] #asstPanel{
+  border:1px solid rgba(255,255,255,.72)!important;color:var(--lia-ink)!important;
+}
+:root[data-theme="dark"] #asstPanel{
+  border:1px solid rgba(255,255,255,.20)!important;color:var(--lia-ink)!important;
+}
+#asstPanel{border-radius:34px;overflow:hidden;background-clip:padding-box}
+:root[data-theme="light"] #aiFab{border:1px solid rgba(255,255,255,.75);color:#20242d}
+:root[data-theme="dark"] #aiFab{border:1px solid rgba(255,255,255,.22);color:#f4f6fb}
+:root[data-theme="light"] #asstPanel .ai-head .icon-btn,
+:root[data-theme="dark"] #asstPanel .ai-head .icon-btn{
+  border:none!important;background:transparent!important;box-shadow:none!important;
+  color:var(--lia-ink);border-radius:50%;
+}
+:root[data-theme="light"] #asstPanel #aiStatePill,
+:root[data-theme="dark"] #asstPanel #aiStatePill{
+  color:var(--lia-ink);background:var(--lia-chip);border:1px solid var(--lia-line);
+  box-shadow:none;
+}
+#asstPanel[data-state="listening"] #aiStatePill,
+#asstPanel[data-state="recording"] #aiStatePill{border-color:rgba(220,38,38,.55);color:#991b1b}
+:root[data-theme="dark"] #asstPanel[data-state="listening"] #aiStatePill,
+:root[data-theme="dark"] #asstPanel[data-state="recording"] #aiStatePill{color:#fee2e2}
+#asstPanel[data-state="thinking"] #aiStatePill,
+#asstPanel[data-state="starting"] #aiStatePill,
+#asstPanel[data-state="retrying"] #aiStatePill{border-color:rgba(217,119,6,.55);color:#713f12}
+:root[data-theme="dark"] #asstPanel[data-state="thinking"] #aiStatePill,
+:root[data-theme="dark"] #asstPanel[data-state="starting"] #aiStatePill,
+:root[data-theme="dark"] #asstPanel[data-state="retrying"] #aiStatePill{color:#fef3c7}
+/* Réglages de la voix : coins contenus, bas jamais coupé */
+:root[data-theme="light"] #asstPanel .ai-voice-details,
+:root[data-theme="dark"] #asstPanel .ai-voice-details{
+  background:var(--lia-inset)!important;border:1px solid var(--lia-line);
+  border-radius:24px;overflow:hidden;background-clip:padding-box;
+  display:block;box-shadow:none;
+}
+#asstPanel .ai-voice-details[open]{display:flex;flex-direction:column}
+:root[data-theme="light"] #asstPanel .ai-voice-details>summary,
+:root[data-theme="dark"] #asstPanel .ai-voice-details>summary{
+  background:var(--lia-inset)!important;color:var(--lia-ink);flex:none;
+  border-radius:24px 24px 0 0;box-shadow:none;
+}
+#asstPanel .ai-voice-details:not([open])>summary,
+:root[data-theme="light"] #asstPanel .ai-voice-details:not([open])>summary,
+:root[data-theme="dark"] #asstPanel .ai-voice-details:not([open])>summary{border-radius:24px}
+:root[data-theme="light"] #asstPanel .ai-voice-settings,
+:root[data-theme="dark"] #asstPanel .ai-voice-settings{
+  color:var(--lia-ink);overflow-y:auto;overscroll-behavior:contain;min-height:0;
+  background:var(--lia-inset);border-radius:0 0 24px 24px;padding-bottom:1.1rem;
+}
+:root[data-theme="light"] .ai-voice-bubble,
+:root[data-theme="dark"] .ai-voice-bubble{
+  background:var(--lia-chip);border:1px solid var(--lia-line);color:var(--lia-ink);
+  box-shadow:none;overflow:hidden;
+}
+:root[data-theme="light"] .ai-voice-bubble.is-selected,
+:root[data-theme="dark"] .ai-voice-bubble.is-selected{
+  border:2px solid #4267f4;color:var(--lia-ink);
+  background:linear-gradient(145deg,rgba(124,92,255,.18),rgba(8,169,214,.16)),var(--lia-chip);
+  box-shadow:none;
+}
+:root[data-theme="light"] .ai-voice-bubble-tag,
+:root[data-theme="dark"] .ai-voice-bubble-tag{
+  color:var(--lia-muted);background:transparent;border:1px solid var(--lia-line);
+}
+:root[data-theme="light"] .ai-voice-bubble-play,
+:root[data-theme="dark"] .ai-voice-bubble-play{
+  color:#4267f4;background:var(--lia-bar);border:1px solid var(--lia-line);box-shadow:none;
+}
+:root[data-theme="light"] #asstPanel .ai-voice-settings .ai-rate-val,
+:root[data-theme="dark"] #asstPanel .ai-voice-settings .ai-rate-val{
+  color:var(--lia-ink);background:var(--lia-bar);border:1px solid var(--lia-line);box-shadow:none;
+}
+:root[data-theme="light"] #asstPanel .own-voice,
+:root[data-theme="dark"] #asstPanel .own-voice{
+  background:var(--lia-chip);border:1px solid var(--lia-line);color:var(--lia-ink);
+  border-radius:20px;overflow:hidden;box-shadow:none;
+}
+:root[data-theme="light"] #asstPanel .own-voice p,
+:root[data-theme="dark"] #asstPanel .own-voice p{color:var(--lia-muted)}
+:root[data-theme="light"] #asstPanel .own-voice-actions button,
+:root[data-theme="dark"] #asstPanel .own-voice-actions button{
+  color:var(--lia-ink);background:var(--lia-bar);border:1px solid var(--lia-line);box-shadow:none;
+}
+:root[data-theme="light"] #asstPanel .own-voice-actions button.is-recording,
+:root[data-theme="dark"] #asstPanel .own-voice-actions button.is-recording{
+  color:#fff;background:#dc2626;border-color:#dc2626;
+}
+/* Conversation : une bordure, quatre coins pareils */
+:root[data-theme="light"] #asstPanel .ai-msg.bot,
+:root[data-theme="dark"] #asstPanel .ai-msg.bot{
+  color:var(--lia-ink)!important;background:var(--lia-inset)!important;
+  border:1px solid var(--lia-line)!important;border-radius:22px;box-shadow:none;
+}
+:root[data-theme="light"] #asstPanel .ai-msg.me,
+:root[data-theme="dark"] #asstPanel .ai-msg.me{
+  color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:22px;
+  background:linear-gradient(145deg,rgba(124,92,255,.92),rgba(66,103,244,.94) 58%,rgba(8,169,214,.92))!important;
+  box-shadow:none;
+}
+:root[data-theme="light"] #asstPanel .ai-msg .ai-actions button,
+:root[data-theme="dark"] #asstPanel .ai-msg .ai-actions button,
+:root[data-theme="light"] #asstPanel #aiChips button,
+:root[data-theme="dark"] #asstPanel #aiChips button{
+  color:var(--lia-ink);background:var(--lia-chip);border:1px solid var(--lia-line);
+  border-radius:999px;box-shadow:none;
+}
+#asstPanel #aiVoiceBar{padding-left:1.05rem;padding-right:1.05rem}
+#asstPanel .ai-voice-meter{
+  background:var(--lia-chip);border:1px solid var(--lia-line);border-radius:999px;
+  overflow:hidden;box-shadow:none;flex:none;
+}
+:root[data-theme="light"] #asstPanel #aiMicStatus,
+:root[data-theme="dark"] #asstPanel #aiMicStatus{
+  color:var(--lia-muted);background:transparent!important;border:none!important;box-shadow:none;
+}
+:root[data-theme="light"] #asstPanel #aiMicStatus.is-listening,
+:root[data-theme="light"] #asstPanel #aiMicStatus.is-error{color:#b91c1c;background:transparent!important}
+:root[data-theme="dark"] #asstPanel #aiMicStatus.is-listening,
+:root[data-theme="dark"] #asstPanel #aiMicStatus.is-error{color:#fca5a5;background:transparent!important}
+/* La barre pilule : une seule bordure, hauteur d'une ligne */
+#asstPanel #asstForm{
+  border:1px solid var(--lia-line);border-radius:32px;overflow:hidden;
+  background:var(--lia-bar);background-clip:padding-box;
+  box-shadow:0 14px 34px rgba(50,62,92,.18);
+}
+:root[data-theme="dark"] #asstPanel #asstForm{box-shadow:0 16px 36px rgba(0,0,0,.38)}
+#asstPanel #asstForm:focus-within{
+  border-color:rgba(66,103,244,.65);
+  box-shadow:0 0 0 3px rgba(66,103,244,.22),0 14px 34px rgba(50,62,92,.18);
+}
+:root[data-theme="light"] #asstPanel #aiInput,
+:root[data-theme="dark"] #asstPanel #aiInput{
+  min-height:64px;max-height:150px;padding:1.08rem 7.4rem 1rem 1.35rem;
+  border:none!important;border-radius:32px;background:transparent!important;
+  color:var(--lia-bar-ink)!important;box-shadow:none!important;outline:none;
+}
+:root[data-theme="light"] #asstPanel #aiInput::placeholder,
+:root[data-theme="dark"] #asstPanel #aiInput::placeholder{color:var(--lia-muted);opacity:1}
+:root[data-theme="light"] #asstPanel #aiInput:focus,
+:root[data-theme="dark"] #asstPanel #aiInput:focus{
+  border:none!important;box-shadow:none!important;outline:none;
+}
+:root[data-theme="light"] #asstPanel #aiMicRoundBtn,
+:root[data-theme="dark"] #asstPanel #aiMicRoundBtn{
+  border:none!important;background:transparent!important;box-shadow:none!important;
+  color:#4267f4;border-radius:50%;
+}
+:root[data-theme="light"] #asstPanel #aiMicRoundBtn.is-starting,
+:root[data-theme="dark"] #asstPanel #aiMicRoundBtn.is-starting{
+  background:rgba(124,92,255,.16)!important;color:#4267f4;
+}
+:root[data-theme="light"] #asstPanel #aiMicRoundBtn.is-listening,
+:root[data-theme="dark"] #asstPanel #aiMicRoundBtn.is-listening{
+  background:rgba(220,38,38,.16)!important;color:#dc2626;
+}
+:root[data-theme="light"] #asstPanel #aiMicRoundBtn.is-off,
+:root[data-theme="dark"] #asstPanel #aiMicRoundBtn.is-off{color:var(--lia-muted)}
+#asstPanel #aiSendBtn{border:none!important;background:transparent!important;box-shadow:none!important;border-radius:50%}
+:root[data-theme="light"] #asstPanel .ai-more>summary,
+:root[data-theme="dark"] #asstPanel .ai-more>summary{
+  color:var(--lia-ink);background:var(--lia-chip);border:1px solid var(--lia-line);box-shadow:none;
+}
+:root[data-theme="light"] #asstPanel .ai-foot,
+:root[data-theme="dark"] #asstPanel .ai-foot{color:var(--lia-muted)}
+.ai-voice-bubble-play{align-self:center;width:46px;height:46px;min-height:46px;flex:none}
+:root[data-theme="light"] #asstPanel .ai-voice-settings input[type="range"]::-webkit-slider-runnable-track,
+:root[data-theme="dark"] #asstPanel .ai-voice-settings input[type="range"]::-webkit-slider-runnable-track{
+  height:7px;border-radius:99px;background:linear-gradient(90deg,#7c5cff,#4267f4,#08a9d6);
+}
+:root[data-theme="light"] #asstPanel .ai-voice-settings input[type="range"]::-moz-range-track,
+:root[data-theme="dark"] #asstPanel .ai-voice-settings input[type="range"]::-moz-range-track{
+  height:7px;border-radius:99px;background:linear-gradient(90deg,#7c5cff,#4267f4,#08a9d6);
+}
+:root[data-theme="light"] #asstPanel .ai-voice-settings input[type="range"]::-webkit-slider-thumb,
+:root[data-theme="dark"] #asstPanel .ai-voice-settings input[type="range"]::-webkit-slider-thumb{
+  background:#fff;border:2px solid #4267f4;
+}
+:root[data-theme="light"] #asstPanel .ai-voice-settings input[type="range"]::-moz-range-thumb,
+:root[data-theme="dark"] #asstPanel .ai-voice-settings input[type="range"]::-moz-range-thumb{
+  background:#fff;border:2px solid #4267f4;
+}
+@media (max-width:720px){
+  #asstPanel{border-radius:0;border-left:none!important;border-right:none!important}
+  :root[data-theme="light"] #asstPanel #aiInput,
+  :root[data-theme="dark"] #asstPanel #aiInput{
+    min-height:64px;max-height:132px;padding:1.08rem 7.35rem 1rem 1.2rem;
+  }
+}
+
+/* ===== Version 2.25 : tour complet, rien ne recouvre rien =====
+   Aperçu de correctif global, fond automne et feuilles conservés.
+   Une seule bordure nette par encart, éléments flottants discrets
+   avec place réservée en bas de page, badges centrés et contrastés,
+   Lia contenue sans cacher les onglets, largeurs utiles pleines. */
+:root{
+  --safe-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  --float-reserve:118px;
+  --edge-line:rgba(122,74,32,.42);
+  --edge-line-soft:rgba(122,74,32,.28);
+}
+:root[data-theme="dark"]{
+  --edge-line:rgba(255,226,190,.46);
+  --edge-line-soft:rgba(255,226,190,.28);
+}
+html{scroll-padding-top:198px;scroll-padding-bottom:132px}
+body{padding-bottom:calc(var(--float-reserve) + var(--safe-bottom))}
+#app{padding-bottom:calc(126px + var(--safe-bottom))}
+main{width:min(1520px,100%);padding-top:.8rem;padding-bottom:calc(2.2rem + var(--safe-bottom))}
+main>section[id],main .panel[id],main h2.section,#view-parametres>.panel,
+#moodleScreen .panel,#authScreen .auth-card{scroll-margin-top:198px}
+#landingScreen,#privacyScreen,#authScreen,#moodleScreen,#app{isolation:isolate}
+.sky-day,.winter-scene-global,.autumn-leaves{z-index:-2!important;pointer-events:none!important}
+.autumn-leaf{opacity:0}
+@keyframes autumnLeafFall{
+  0%{transform:translate3d(0,-8vh,0) rotate(0deg) scaleX(1);opacity:0}
+  7%{opacity:calc(var(--o)*.58)}
+  25%{transform:translate3d(calc(var(--drift)*.65),26vh,0) rotate(calc(var(--spin)*.28)) scaleX(.55);opacity:calc(var(--o)*.58)}
+  50%{transform:translate3d(calc(var(--drift)*-.45),54vh,0) rotate(calc(var(--spin)*.55)) scaleX(1);opacity:calc(var(--o)*.58)}
+  75%{transform:translate3d(calc(var(--drift)*.8),82vh,0) rotate(calc(var(--spin)*.8)) scaleX(.6);opacity:calc(var(--o)*.58)}
+  93%{opacity:calc(var(--o)*.58)}
+  100%{transform:translate3d(var(--drift),114vh,0) rotate(var(--spin)) scaleX(1);opacity:0}
+}
+
+/* --- Flottants discrets, contenu toujours atteignable --- */
+.site-version{
+  right:.75rem;bottom:calc(.65rem + var(--safe-bottom));z-index:1200;
+  max-width:calc(100vw - 1.5rem);padding:.2rem .55rem;font-size:.68rem;line-height:1.25;
+  color:#2b1a0c!important;background:rgba(255,252,246,.94)!important;
+  border:1.5px solid var(--edge-line)!important;box-shadow:0 6px 18px rgba(70,45,25,.18)!important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+:root[data-theme="dark"] .site-version{
+  color:#fff7e8!important;background:rgba(35,24,20,.94)!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.42)!important;
+}
+body:has(.modal-back:not(.hidden)) .site-version,
+body:has(#fiche:not(.hidden)) .site-version,
+body:has(#asstPanel:not(.hidden)) .site-version{display:none!important}
+#aiFab{
+  right:.75rem;bottom:calc(3rem + var(--safe-bottom));z-index:1250;
+  min-height:50px;max-width:calc(100vw - 1.5rem);padding:.32rem .72rem .32rem .38rem;gap:.42rem;
+  font-size:.92rem;border:1.5px solid var(--edge-line)!important;
+  box-shadow:0 10px 26px rgba(50,62,92,.24)!important;
+}
+#aiFab .ai-fab-ico{width:34px;height:34px;flex:none}
+#aiFab .ai-fab-txt{line-height:1.05;text-align:left}
+#aiFab .ai-fab-txt small{display:none}
+#aiFab .ai-dot{width:8px;height:8px;flex:none}
+#authScreen .auth-wrap,#moodleScreen .moodle-wrap{
+  padding-bottom:calc(7.5rem + var(--safe-bottom))!important;
+}
+.landing-wrap{padding-bottom:calc(7.5rem + var(--safe-bottom))!important}
+.forgot-row{position:relative;z-index:1;margin:.35rem 0 .8rem}
+#forgotBtn{min-height:48px;padding:.55rem .75rem}
+
+/* --- Une bordure, coins contenus, pas de carré dans le carré --- */
+.panel,.subpanel,.card,.landing-entry,.landing-brand,.auth-card,.privacy-card,
+.modal-card,.confirm-card,#fiche,.filters-panel,.legend,.map-list,.cal-panel,
+.moodle-hero,.moodle-folder,details.moodle-course,.counter,.list-row,.dep-row,
+.cal-entry,.netpareo-entry,.group-item,.excel-line,.home-card,.tut-card,.tut-step,
+.suggestion-note,.landing-counts>*,.auth-stats span,.cours-matiere-box,.cours-salle,
+.netpareo-pdf-box,.mail-box,.route-line,.history-list li,.same-addr button{
+  border:1.5px solid var(--edge-line-soft)!important;
+  box-shadow:0 12px 30px rgba(70,45,25,.11)!important;
+  background-clip:padding-box!important;
+}
+:root[data-theme="dark"] .panel,:root[data-theme="dark"] .subpanel,
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .landing-entry,
+:root[data-theme="dark"] .auth-card,:root[data-theme="dark"] .modal-card,
+:root[data-theme="dark"] #fiche,:root[data-theme="dark"] .moodle-folder{
+  box-shadow:0 14px 34px rgba(0,0,0,.34)!important;
+}
+.panel,.subpanel,.card,.landing-entry,.auth-card,.modal-card,#fiche,
+.moodle-folder,details.moodle-course,.counter,.list-row,.dep-row,.cal-entry{
+  overflow:hidden;
+}
+.panel:has(.addr-suggest),.panel:has(.cal-day-popup),
+.subpanel:has(.cal-day-popup),.cal-panel{overflow:visible}
+.panel>.subpanel,.subpanel>.subpanel,.panel details.more,.subpanel details.more,
+.panel .netpareo-box,.panel .mail-auto-panel,.panel .excel-import-panel{
+  border-color:var(--edge-line-soft)!important;box-shadow:none!important;
+}
+details.more{background:transparent!important;border:none!important;box-shadow:none!important}
+details.more>summary{
+  border:1.5px solid var(--edge-line-soft);border-radius:16px;background:var(--glass-strong);
+  min-height:48px;display:flex;align-items:center;padding:.55rem .8rem;
+}
+details.more[open]>summary{border-radius:16px 16px 0 0}
+details.more .more-body{
+  border:1.5px solid var(--edge-line-soft);border-top:none;border-radius:0 0 16px 16px;
+  padding:.75rem .85rem;background:var(--glass);
+}
+input,select,textarea{
+  border:1.5px solid var(--edge-line)!important;border-radius:14px;
+  box-shadow:none!important;background-clip:padding-box;
+}
+input:focus,select:focus,textarea:focus{
+  outline:3px solid color-mix(in srgb,var(--accent) 38%,transparent);outline-offset:1px;
+}
+.card{padding-left:1.05rem}
+.card::before{
+  left:7px!important;top:12px!important;bottom:12px!important;width:5px!important;
+  border-radius:999px!important;
+}
+.moodle-folder{border-radius:22px!important;padding-top:1rem}
+.moodle-folder::before{
+  top:0!important;left:14px!important;right:14px!important;width:auto!important;height:5px!important;
+  border-radius:0 0 999px 999px!important;opacity:1!important;
+}
+.counter .bar{height:5px;border-radius:999px;overflow:hidden}
+.landing-counts>*,.auth-stats span{border-radius:16px!important;overflow:hidden}
+.leaflet-bar{border:1.5px solid var(--edge-line)!important;border-radius:14px!important;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.22)!important}
+.leaflet-bar a{border:none!important;border-bottom:1px solid var(--edge-line-soft)!important}
+.leaflet-bar a:last-child{border-bottom:none!important}
+
+/* --- Badges : texte centré, jamais collé au bord, contraste net --- */
+.badge,.tag,.chip,.netpareo-pill,.mf-count,.mc-count,.date-badge,.cal-src-tag,
+.landing-patch-badge,.tab-badge,.filters-badge,.poi-count,.ai-voice-bubble-tag,
+#aiStatePill,.cal-legend-item{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  max-width:100%;min-height:28px;padding:.28rem .68rem!important;
+  text-align:center!important;line-height:1.2!important;white-space:normal;
+  overflow-wrap:anywhere;box-shadow:none!important;
+}
+.badge{gap:.38rem;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important}
+.badge .dot{flex:none;margin:0}
+.tag.status{
+  color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.16),transparent 46%),
+    color-mix(in srgb,var(--status,#475569) 94%,#000)!important;
+  text-shadow:none!important;
+}
+.cal-src-carte .cal-src-tag,.cal-entry.cal-src-carte .date-badge,
+.chip-rdv,.chip-stage,.chip-relance{
+  background:#14532d!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;
+}
+.cal-src-moodle .cal-src-tag,.cal-entry.cal-src-moodle .date-badge,.chip-moodle{
+  background:#075985!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;
+}
+.cal-src-netpareo .cal-src-tag,.cal-entry.cal-src-netpareo .date-badge,
+.chip-netpareo,.netpareo-pill:not(.is-empty){
+  background:#5b21b6!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;
+}
+.card h3,.fiche h2,.fiche h3,.dep-row .grow b,.list-row .grow b{
+  max-width:100%;overflow-wrap:anywhere;text-wrap:balance;
+}
+.card .tags{align-items:center}
+.poi-count{
+  min-width:24px;height:24px;padding:0 .35rem!important;border-radius:999px;
+  background:#111827!important;color:#fff!important;border:2px solid #fff!important;
+  font-size:.72rem;font-weight:900;
+}
+
+/* --- Jour : fini le blanc sur blanc ; nuit : onglets contrastés --- */
+:root[data-theme="light"] .panel,:root[data-theme="light"] .subpanel,
+:root[data-theme="light"] .card,:root[data-theme="light"] .auth-card,
+:root[data-theme="light"] .moodle-folder,:root[data-theme="light"] .counter,
+:root[data-theme="light"] .landing-entry,:root[data-theme="light"] .list-row,
+:root[data-theme="light"] .dep-row,:root[data-theme="light"] .cal-entry{
+  background:linear-gradient(150deg,rgba(255,255,255,.72),transparent 48%),
+    rgba(255,250,240,.88)!important;color:#2b1a0c!important;
+}
+:root[data-theme="light"] .btn:not(.btn-primary):not(.btn-danger),
+:root[data-theme="light"] .chip:not([aria-pressed="true"]),
+:root[data-theme="light"] .tut-link,:root[data-theme="light"] .home-btn,
+:root[data-theme="light"] .settings-btn,:root[data-theme="light"] .icon-btn,
+:root[data-theme="light"] .landing-tutorials-btn{
+  background:rgba(255,252,246,.94)!important;color:#2b1a0c!important;
+  border:1.5px solid var(--edge-line)!important;box-shadow:0 7px 18px rgba(70,45,25,.12)!important;
+}
+.btn-primary,#moodleHeroSyncBtn,.excel-import-btn,.rdv-add-btn,.share-btn,.tour-next{
+  background:#0b5f52!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;
+  box-shadow:0 9px 22px rgba(11,95,82,.28)!important;text-shadow:none!important;
+}
+:root[data-theme="dark"] .btn-primary,:root[data-theme="dark"] #moodleHeroSyncBtn{
+  background:#0f766e!important;color:#fff!important;
+}
+.btn-danger,[data-dep-del],[data-rdv-del],[data-cal-del],#ownVoiceDeleteBtn{
+  background:#991b1b!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.6)!important;
+  box-shadow:0 8px 20px rgba(153,27,27,.28)!important;font-weight:900;
+}
+.g-btn{
+  background:#fff!important;color:#1f2937!important;border:2px solid #64748b!important;
+  box-shadow:0 8px 22px rgba(70,45,25,.18)!important;min-height:52px!important;
+}
+#googleBtnBox,#landingGoogleBtnBox{
+  border:2px solid #64748b!important;border-radius:999px!important;overflow:hidden!important;
+  background:#fff!important;box-shadow:0 8px 22px rgba(70,45,25,.18)!important;
+}
+#googleBtnBox>div,#landingGoogleBtnBox>div,#googleBtnBox iframe,#landingGoogleBtnBox iframe{
+  border:none!important;border-radius:999px!important;overflow:hidden!important;background:#fff!important;
+}
+:root[data-theme="light"] input,:root[data-theme="light"] select,:root[data-theme="light"] textarea{
+  background:#fffdf8!important;color:#211205!important;
+}
+:root[data-theme="light"] input::placeholder,:root[data-theme="light"] textarea::placeholder{
+  color:#5f4630!important;opacity:1!important;
+}
+.landing-theme-btn{border:2px solid var(--edge-line)!important;box-shadow:0 10px 24px rgba(70,45,25,.22)!important}
+.landing-theme-btn .ico-sun{color:#92400e!important;filter:drop-shadow(0 1px 0 #fff)}
+.landing-theme-btn .ico-moon{color:#1e3a8a!important;filter:drop-shadow(0 1px 0 #fff)}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.auth-tabs button{
+  min-height:52px;border-radius:16px!important;border:1.5px solid var(--edge-line)!important;
+  background:rgba(255,252,246,.94)!important;color:#2b1a0c!important;font-weight:900;
+}
+.auth-tabs button[aria-selected="true"]{
+  background:#0b5f52!important;color:#fff!important;border-color:rgba(255,255,255,.55)!important;
+}
+:root[data-theme="dark"] .auth-tabs button{
+  background:#1e293b!important;color:#e2e8f0!important;border-color:rgba(255,226,190,.5)!important;
+}
+:root[data-theme="dark"] .auth-tabs button[aria-selected="true"]{
+  background:#e8f2ff!important;color:#10233f!important;border-color:#fff!important;
+}
+
+/* --- Largeurs utiles et alignements --- */
+#view-carte:not(.hidden){display:block!important;width:100%}
+.map-shell{width:100%;padding:6px;border-radius:28px}
+.map-shell #map,.map-shell #map3d{width:100%;border-radius:23px}
+#view-carte .map-list{
+  position:static!important;width:100%;max-height:none!important;margin-top:1rem;overflow:visible;
+}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))!important;align-items:stretch}
+.card{width:100%;height:100%}
+#view-parametres:not(.hidden){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:1rem;width:100%}
+#view-parametres>.panel,#view-parametres>.settings-top,#view-parametres>.dev-entry{
+  grid-column:1/-1!important;width:100%;max-width:none;margin-left:0!important;margin-right:0!important;
+}
+#view-parametres .panel p{max-width:none}
+#moodleScreen .moodle-wrap{width:min(1180px,100%);max-width:1180px}
+#moodleScreen .moodle-folders{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.moodle-folder{width:100%;height:100%;min-height:96px}
+.moodle-hero .row-btns,#netpareoSettingsBox .row-btns,.netpareo-pdf-box .row-btns{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
+  align-items:stretch;justify-content:stretch;gap:.6rem;width:100%;
+}
+.moodle-hero .row-btns>*{width:100%;min-height:52px}
+#moodleHeroSyncBtn,.moodle-hero .tut-link{
+  display:inline-flex;align-items:center;justify-content:center;border-radius:999px!important;
+  padding:.65rem 1rem;font-weight:900;text-align:center;
+}
+.moodle-hero .tut-link{
+  background:rgba(255,252,246,.94)!important;color:#2b1a0c!important;border:1.5px solid var(--edge-line)!important;
+}
+:root[data-theme="dark"] .moodle-hero .tut-link{background:#1e293b!important;color:#f8fafc!important}
+#netpareoSettingsBox .row-btns>.btn,#netpareoSettingsBox .row-btns>label.btn{
+  width:100%;min-height:52px;display:inline-flex;align-items:center;justify-content:center;text-align:center;
+}
+.form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem 1rem;align-items:stretch}
+.field{display:flex;flex-direction:column;min-width:0}
+.field label{line-height:1.35}
+.field input,.field select,.field textarea{width:100%;margin-top:auto}
+.field input,.field select{min-height:52px}
+#regionPanel .form-grid{max-width:none}
+.dev-switch-row{justify-content:flex-start!important;gap:.85rem}
+.dev-switch-txt{flex:0 1 560px!important}
+.dev-switch-state{min-width:4.2rem}
+.dep-row,.list-row{align-items:center;flex-wrap:wrap}
+.dep-row .grow{flex:1 1 calc(100% - 3rem)!important;min-width:0}
+.dep-row [data-dep-use]{flex:1 1 100%!important;min-height:52px}
+.dep-row [data-dep-edit]{flex:1 1 auto!important;min-height:52px}
+.dep-row [data-dep-del]{flex:0 0 58px!important;min-height:52px;font-size:1.15rem}
+.list-row .grow{flex:1 1 260px;min-width:0}
+.row-btns{align-items:stretch}
+.row-btns>.btn,.row-btns>label.btn,.row-btns>.tut-link{
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:50px;
+}
+
+/* --- Carte : contrôles alignés, légende dedans, mention entière --- */
+.map-view-toggle,.map-dim-toggle{
+  right:.75rem!important;width:172px;max-width:calc(100% - 1.5rem);padding:3px!important;gap:3px!important;
+  border:1.5px solid var(--edge-line)!important;border-radius:999px!important;overflow:hidden;
+  background:rgba(255,252,246,.94)!important;box-shadow:0 10px 24px rgba(0,0,0,.22)!important;
+}
+:root[data-theme="dark"] .map-view-toggle,:root[data-theme="dark"] .map-dim-toggle{
+  background:rgba(30,24,22,.94)!important;
+}
+.map-view-toggle{top:.75rem!important}
+.map-dim-toggle{top:3.85rem!important}
+.map-view-toggle button,.map-dim-toggle button{
+  flex:1 1 0;min-width:0;min-height:42px!important;padding:.45rem .55rem!important;
+  border:none!important;border-radius:999px!important;font-weight:900;text-align:center;
+}
+.map-view-toggle button[aria-pressed="true"],.map-dim-toggle button[aria-pressed="true"]{
+  background:#0b5f52!important;color:#fff!important;
+}
+.leaflet-control-zoom{margin:0 .75rem 3.15rem 0!important}
+.leaflet-bar a{width:44px!important;height:44px!important;line-height:44px!important}
+.map-fs-btn{
+  right:.75rem!important;bottom:8.65rem!important;width:44px!important;height:44px!important;
+  border:1.5px solid var(--edge-line)!important;border-radius:14px!important;
+  background:rgba(255,252,246,.94)!important;color:#2b1a0c!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.22)!important;
+}
+:root[data-theme="dark"] .map-fs-btn{background:rgba(30,24,22,.94)!important;color:#fff7e8!important}
+.map-shell .legend{
+  position:absolute!important;left:.75rem!important;bottom:2.65rem!important;top:auto!important;
+  z-index:900;max-width:min(82vw,320px);border-radius:18px!important;
+  background:rgba(255,252,246,.95)!important;color:#2b1a0c!important;
+}
+:root[data-theme="dark"] .map-shell .legend{background:rgba(30,24,22,.95)!important;color:#fff7e8!important}
+.legend>summary{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}
+.leaflet-control-attribution{
+  max-width:calc(100% - .75rem)!important;margin:0!important;padding:.28rem .5rem!important;
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  line-height:1.35!important;text-align:right;background:rgba(255,252,246,.94)!important;
+  color:#33200f!important;border-radius:10px 0 0 0;
+}
+.leaflet-control-attribution a{color:#075985!important;font-weight:800}
+:root[data-theme="dark"] .leaflet-control-attribution{background:rgba(30,24,22,.94)!important;color:#fff7e8!important}
+:root[data-theme="dark"] .leaflet-control-attribution a{color:#7dd3fc!important}
+.poi-spike{width:24px!important;height:32px!important}
+.poi-wrap.sel .poi-spike{width:29px!important;height:39px!important}
+.dep-spike{width:23px!important;height:31px!important}
+.dep-spike.active{width:28px!important;height:37px!important}
+
+/* --- Planning : matière et salle même hauteur --- */
+.cours-focus{align-items:stretch!important}
+.cours-matiere-box,.cours-salle{
+  min-height:92px;height:100%;display:flex;flex-direction:column;justify-content:center;
+  border-radius:18px!important;overflow:hidden;
+}
+.cours-salle{align-items:center;text-align:center}
+.cours-matiere,.cours-salle-value{overflow-wrap:anywhere;line-height:1.15}
+.cal-popup-netpareo .cours-salle{max-width:none!important;width:100%}
+
+/* --- Fiche : titre mail et avertissement séparés --- */
+.mail-ai-head{display:grid;gap:.45rem;margin:1.05rem 0 .55rem}
+.mail-ai-head h4{margin:0!important;line-height:1.3}
+.mail-ai-head .ai-warn{
+  display:inline-flex!important;align-items:center;justify-content:center;width:fit-content;max-width:100%;
+  margin:0!important;padding:.38rem .7rem;border-radius:999px;text-align:center;line-height:1.35;
+  background:#fef3c7!important;color:#713f12!important;border:1.5px solid #d97706!important;
+  font-size:.82rem!important;font-weight:850!important;text-transform:none!important;letter-spacing:0!important;
+}
+:root[data-theme="dark"] .mail-ai-head .ai-warn{background:#451a03!important;color:#fde68a!important}
+.mail-box{border-style:solid!important;border-radius:18px!important;overflow:hidden}
+
+/* --- Lia contenue : voix petites, messages entiers, pilule nette --- */
+#asstPanel{
+  right:.75rem;bottom:calc(7rem + var(--safe-bottom));
+  width:min(452px,calc(100vw - 1.5rem));
+  height:min(680px,calc(100dvh - 12rem));max-height:calc(100dvh - 12rem);min-height:0;
+  overflow:hidden;
+}
+#asstPanel .ai-head{padding:.7rem .85rem .45rem;gap:.5rem}
+#asstPanel .ai-head .icon-btn{width:42px;height:42px;min-height:42px;flex:none}
+#asstPanel .ai-voice-details{
+  margin:.25rem .85rem .4rem;max-height:42%;border-radius:20px!important;overflow:hidden;
+}
+#asstPanel .ai-voice-details>summary{
+  min-height:46px;padding:.55rem .85rem;border-radius:20px!important;
+}
+#asstPanel .ai-voice-details[open]>summary{border-radius:20px 20px 0 0!important}
+#asstPanel .ai-voice-settings{
+  padding:.55rem .75rem .8rem;gap:.55rem;overflow-y:auto;overscroll-behavior:contain;
+}
+#aiVoiceBubbles{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:.38rem!important;max-height:150px!important;padding:.1rem!important;overflow-y:auto!important;
+}
+.ai-voice-bubble{
+  min-width:0;height:50px;padding:.18rem!important;gap:.18rem!important;
+  border-radius:999px!important;align-items:center!important;overflow:hidden;
+}
+.ai-voice-bubble-main{
+  min-width:0;min-height:0!important;height:100%;padding:.25rem .45rem!important;
+  display:flex;align-items:center;gap:.25rem;border-radius:999px!important;
+}
+.ai-voice-bubble-name{
+  min-width:0;font-size:.76rem;line-height:1.15;font-weight:850;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.ai-voice-bubble-tag{font-size:.58rem!important;min-height:20px;padding:.08rem .38rem!important}
+.ai-voice-bubble-check{width:18px;height:18px;font-size:.68rem;flex:none}
+.ai-voice-bubble-play{
+  width:36px!important;height:36px!important;min-height:36px!important;flex:none;
+  border-radius:50%!important;padding:0!important;font-size:.78rem;
+}
+#asstPanel .ai-voice-settings label{align-items:center}
+.mic-reset-row{display:grid;gap:.35rem;margin-top:.15rem}
+.mic-reset-btn{
+  width:100%;min-height:48px;padding:.55rem .8rem;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  background:#991b1b!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.6)!important;
+  font-weight:900;line-height:1.3;
+}
+.mic-reset-btn.is-reactivate{background:#0b5f52!important}
+.mic-reset-note{margin:0!important;font-size:.78rem;line-height:1.4;color:var(--lia-muted)!important;font-weight:650}
+#asstPanel #aiMessages{
+  padding:.6rem .85rem .45rem;gap:.55rem;overflow-y:auto;overscroll-behavior:contain;
+  scroll-padding-bottom:1rem;
+}
+#asstPanel .ai-msg{max-width:88%;padding:.65rem .8rem;overflow-wrap:anywhere;word-break:normal}
+#asstPanel #aiChips{padding:.3rem .85rem .05rem;gap:.4rem}
+#asstPanel #aiChips button{
+  min-height:42px;max-width:100%;white-space:normal;text-align:center;line-height:1.3;
+}
+#asstPanel #aiVoiceBar{padding:.3rem .85rem .05rem;gap:.5rem}
+#asstPanel #asstForm{
+  margin:.45rem .85rem .45rem;border-radius:999px!important;overflow:hidden;
+}
+#asstPanel #aiInput{
+  height:52px;min-height:52px!important;max-height:112px!important;
+  padding:.82rem 6.15rem .82rem 1rem!important;border-radius:999px!important;
+  font-size:1rem!important;line-height:1.35!important;overflow-y:auto;
+}
+#asstPanel #aiMicRoundBtn{
+  right:.32rem!important;bottom:.32rem!important;width:44px!important;height:44px!important;
+  min-height:44px;color:#1d4ed8!important;background:rgba(219,234,254,.92)!important;
+  border:1.5px solid #2563eb!important;
+}
+#asstPanel #aiMicRoundBtn svg{width:24px;height:24px}
+#asstPanel #aiSendBtn{
+  right:3.25rem!important;bottom:.32rem!important;width:44px!important;height:44px!important;
+  min-height:44px;color:#0b5f52!important;background:rgba(204,251,241,.92)!important;
+  border:1.5px solid #0f766e!important;
+}
+#asstPanel .ai-foot{padding:.05rem .9rem .65rem}
+#asstPanel{display:flex;flex-direction:column}
+#asstPanel .ai-head,#asstPanel .ai-voice-details,#asstPanel #asstForm{flex:none}
+#asstPanel #aiMessages{flex:1 1 auto;min-height:0}
+#asstPanel #aiChips,#asstPanel #aiVoiceBar{flex:0 1 auto;min-height:0;overflow-y:auto}
+#asstPanel #aiVoiceBar{max-height:118px}
+#asstPanel .ai-foot{flex:0 1 auto;min-height:0;max-height:30%;overflow-y:auto}
+#moodleCourses>p,#moodleCourses>.row-btns{grid-column:1/-1;width:100%}
+body:has(#asstPanel:not(.hidden)) .toast{display:none!important}
+.settings-body{
+  border:none!important;border-top:1px solid var(--edge-line-soft)!important;
+  background:transparent!important;box-shadow:none!important;border-radius:0!important;
+  padding-left:0!important;padding-right:0!important;
+}
+.share-edit,.history-list{border-radius:18px!important;overflow:hidden}
+.cal-panel{max-width:none!important;width:100%;margin-left:0!important;margin-right:0!important}
+#asstPanel .ai-foot .mic-reset-btn{margin-top:.45rem}
+
+@media (min-width:721px){
+  #asstPanel{top:11.5rem;height:auto;max-height:none}
+  #asstPanel .ai-voice-details{max-height:36%}
+  #asstPanel .ai-foot{flex:none;max-height:none;overflow:visible}
+  #asstPanel .ai-foot summary{min-height:38px}
+}
+@media (max-width:720px){
+  :root{--float-reserve:150px}
+  html{scroll-padding-top:92px;scroll-padding-bottom:168px}
+  main>section[id],main .panel[id],main h2.section,#view-parametres>.panel,
+  #moodleScreen .panel,#authScreen .auth-card{scroll-margin-top:92px}
+  #app{padding-bottom:calc(158px + var(--safe-bottom))}
+  body:has(#app:not(.hidden)) .site-version{
+    bottom:calc(5.65rem + var(--safe-bottom));right:.65rem;
+  }
+  #aiFab{
+    right:.65rem;bottom:calc(7.65rem + var(--safe-bottom));
+    width:52px;height:52px;min-height:52px;padding:.35rem;justify-content:center;border-radius:50%;
+  }
+  #aiFab .ai-fab-txt,#aiFab .ai-dot{display:none}
+  #aiFab .ai-fab-ico{width:38px;height:38px;border-radius:50%}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  #moodleScreen .moodle-folders{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  #moodleScreen .moodle-folder:nth-child(-n+3){grid-column:span 2}
+  #moodleScreen .moodle-folder:nth-child(n+4){grid-column:span 3}
+  .moodle-folder{min-height:86px;padding:.65rem .4rem}
+  .map-view-toggle,.map-dim-toggle{width:160px;right:.6rem!important}
+  .map-view-toggle{top:.6rem!important}
+  .map-dim-toggle{top:3.65rem!important}
+  .map-fs-btn{right:.6rem!important;bottom:8.45rem!important}
+  .leaflet-control-zoom{margin-right:.6rem!important}
+  .map-shell .legend{left:.6rem!important;bottom:2.65rem!important;max-width:min(76vw,300px)}
+  .cours-focus{grid-template-columns:minmax(0,1fr)!important}
+  .cours-matiere-box,.cours-salle{min-height:84px}
+  body:has(#asstPanel:not(.hidden)) .mobile-bottom-nav{display:grid!important}
+  body:has(#asstPanel:not(.hidden)) #aiFab{display:none!important}
+  #asstPanel{
+    left:.5rem!important;right:.5rem!important;top:.5rem!important;
+    bottom:calc(5.35rem + var(--safe-bottom))!important;
+    width:auto!important;height:auto!important;max-height:none!important;min-height:0!important;
+    border-radius:28px!important;border-left:1px solid rgba(255,255,255,.72)!important;
+    border-right:1px solid rgba(255,255,255,.72)!important;
+  }
+  :root[data-theme="dark"] #asstPanel{
+    border-left-color:rgba(255,255,255,.2)!important;border-right-color:rgba(255,255,255,.2)!important;
+  }
+  #asstPanel .ai-head{padding:.6rem .7rem .4rem}
+  #asstPanel .ai-voice-details{margin:.2rem .65rem .35rem;max-height:38%}
+  #aiVoiceBubbles{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:132px!important}
+  .ai-voice-bubble{height:48px}
+  #asstPanel #aiMessages{padding:.55rem .7rem .4rem}
+  #asstPanel .ai-msg{max-width:92%}
+  #asstPanel #aiChips,#asstPanel #aiVoiceBar{padding-left:.7rem;padding-right:.7rem}
+  #asstPanel #asstForm{margin:.4rem .65rem .4rem}
+  #asstPanel #aiInput{padding-left:.9rem!important;padding-right:6rem!important}
+  #asstPanel .ai-foot{padding:.05rem .75rem .55rem}
+}
+.hidden{display:none!important}
+main h2.section{padding-right:5.25rem}
+.map-fallback{
+  max-width:34rem;margin:0;padding:5.75rem 12.5rem 2rem 1.25rem;
+  color:var(--text);font-weight:750;line-height:1.55;
+}
+@media (max-width:720px){
+  main h2.section{padding-right:4.75rem}
+  .auth-hero{padding:1.05rem 1rem .75rem}
+  .auth-hero h1{font-size:2rem;margin:.1rem 0 .25rem}
+  .auth-hero p{font-size:.95rem;line-height:1.4}
+  .auth-stats{gap:.4rem;margin-top:.65rem}
+  .auth-stats span{padding:.25rem .6rem!important;font-size:.82rem}
+  #authScreen .auth-wrap{padding:.7rem .7rem calc(7.5rem + var(--safe-bottom))!important}
+  #authScreen .auth-card{padding:1rem .9rem}
+  .forgot-row{text-align:left;margin:.2rem 0 .65rem}
+  #forgotBtn{width:fit-content;max-width:calc(100% - 4.75rem);padding-left:0;text-align:left}
+  .filters-bar{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:.5rem;align-items:stretch;
+  }
+  .filters-bar .search{grid-column:1/-1;width:100%}
+  .filters-bar .search input{width:100%;min-height:52px}
+  .filters-bar .filters-toggle,.filters-bar .tut-link{
+    width:100%;min-height:52px;justify-content:center;text-align:center;
+  }
+  .map-fallback{padding:6.25rem 1.1rem 2rem;max-width:none}
+  .map-list>summary{padding-right:4.35rem}
+  #aiFab{width:48px;height:48px;min-height:48px;bottom:calc(7.35rem + var(--safe-bottom))}
+  #aiFab .ai-fab-ico{width:36px;height:36px}
+  #app .panel .row-btns>.btn,#app .subpanel .row-btns>.btn,
+  #app details.more>summary{padding-right:4.25rem}
+  #app .tut-head{padding-right:3.9rem}
+  .cal-legend{padding-right:4.5rem}
+  #asstPanel .ai-voice-details{max-height:42%}
+}
+@media (prefers-reduced-motion:reduce){
+  .autumn-leaf{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -6669,7 +7450,7 @@ img,canvas,svg,video{max-width:100%}
      porte déjà le numéro) : numéro automatique
      (siteVersionLabel, depuis le journal des mises à jour),
      mis à jour tout seul à chaque version. -->
-<p class="site-version" id="siteVersion">V.2.23</p>
+<p class="site-version" id="siteVersion">V.2.25</p>
 <div class="sky-day" aria-hidden="true"></div>
 <div class="winter-scene winter-scene-global" aria-hidden="true">
   <div class="winter-orb"></div>
@@ -6747,7 +7528,7 @@ img,canvas,svg,video{max-width:100%}
       <h2>7. Intelligence artificielle</h2>
       <p>L'IA de Mon Stage en carte est <strong>gratuite par défaut, sans clé</strong> : l'assistant intégré et les brouillons de mail fonctionnent sans que tu aies à payer ni à t'inscrire ailleurs, et les actions dans le site (chercher, filtrer, ouvrir une fiche, changer un statut après ta confirmation, ajouter un rendez-vous, résumer ton suivi) sont traitées sur ton appareil, sans que la conversation soit enregistrée. Si tu le souhaites, tu peux brancher <strong>ta propre clé API</strong> (GPT-4o mini, Claude, Mistral, Gemini ou autre modèle) dans les Paramètres : ta clé reste sur ton appareil, et seuls les textes à traiter partent chez le fournisseur que tu as choisi. L'IA peut se tromper : <strong>relis toujours un mail généré par IA avant de l'envoyer</strong>, et vérifie les mises à jour automatiques de ton suivi. L'assistant peut aussi <strong>lire ses réponses à voix haute</strong> : les voix proposées sont celles de ton navigateur sur ton appareil (synthèse vocale du navigateur, femmes et hommes, de la plus naturelle à la plus simple ; selon la voix choisie, ton navigateur peut faire traiter le texte lu par son propre service de voix, avec ses propres règles, et le site ne promet pas une voix que ton appareil n'a pas), elle ne parle que lorsque tu l'interroges, tu peux choisir ta voix, écouter un aperçu et régler sa vitesse et sa hauteur dans la discussion, et couper ou remettre la voix à tout moment avec le bouton 🔊 ; ces choix sont gardés dans ton compte.</p>
       <p>Tu peux aussi <strong>parler à Lia à l'oral</strong> avec le seul petit bouton micro rond en bas à droite de la zone d'écriture : le micro ne s'active que lorsque tu touches ce bouton et que tu l'autorises dans ton navigateur, et tu peux arrêter l'écoute à tout moment avec le même bouton. La reconnaissance de ta voix est faite par ton navigateur (selon le navigateur et l'appareil, son service de reconnaissance vocale peut traiter ta voix hors de l'appareil, avec ses propres règles) : pour la discussion, <strong>Mon Stage en carte n'enregistre, ne conserve et n'envoie aucun fichier audio</strong>. Seul le texte reconnu est traité comme une question tapée au clavier (actions dans le site sur ton appareil, question générale envoyée à l'IA gratuite sans clé ou à ton modèle si tu as branché ta propre clé), et la conversation n'est pas enregistrée. Si le service vocal de ton navigateur ne répond pas, le site réessaie automatiquement une seule fois, sans conserver d'audio, puis te propose l'écrit sans perdre ta question. Si ton navigateur ou ton appareil ne propose pas la reconnaissance vocale, le site te le dit clairement et tu continues simplement à l'écrit. Lia ne parle jamais toute seule à l'ouverture : elle répond à voix haute seulement quand tu l'interroges et que la voix est activée, et le bouton 🔊 la coupe à tout moment.</p>
-      <p>Tu peux couper complètement le micro dans le site, pour ton compte sur cet appareil, dans <strong>Paramètres → Confidentialité → Micro de Lia</strong> : Lia ne demandera plus l'autorisation et n'écoutera plus tant que tu ne le réactives pas. Ce choix reste sur cet appareil et n'est pas synchronisé dans le cloud. Un site ne peut pas retirer lui-même l'autorisation déjà donnée dans ton navigateur : le pas-à-pas pour la retirer dans Chrome, sur téléphone et sur PC, est affiché au même endroit dans les Paramètres.</p>
+      <p>Tu peux couper complètement le micro dans le site, pour ton compte sur cet appareil, depuis <strong>Lia → Réglages de la voix</strong>, le bas de la fenêtre Lia, ou <strong>Paramètres → Confidentialité → Micro de Lia</strong> : Lia ne demandera plus l'autorisation et n'écoutera plus tant que tu ne le réactives pas. Ce choix reste sur cet appareil et n'est pas synchronisé dans le cloud. Un site ne peut pas retirer lui-même l'autorisation déjà donnée dans ton navigateur : le bouton de réinitialisation coupe le micro dans le site, puis le pas-à-pas pour retirer l'autorisation dans Chrome, sur téléphone et sur PC, est affiché dans les Paramètres ; après ce retrait et une réactivation dans le site, le navigateur redemande l'autorisation au prochain toucher du micro.</p>
       <p>Dans les réglages de voix de Lia, l'option <strong>« Ma voix »</strong> te permet, si tu le choisis, d'enregistrer une courte phrase test avec le micro de ton appareil. Cette phrase est gardée <strong>uniquement dans un stockage local séparé de ce navigateur, sur cet appareil, pour ton compte</strong> : elle n'est jamais envoyée, jamais synchronisée dans le cloud et jamais partagée. Tu peux l'écouter, la réenregistrer ou la supprimer à tout moment dans les réglages de voix, et elle est supprimée quand tu supprimes ton compte. Ce n'est pas un clonage de voix : Lia ne dit pas ses réponses avec ta voix, elle parle avec les voix françaises de ton navigateur, que tu peux régler en hauteur et en vitesse.</p>
 
       <h2>8. Avis, suggestions et signalements</h2>
@@ -6881,7 +7662,7 @@ img,canvas,svg,video{max-width:100%}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.23</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.25</span></span>
       <span class="landing-patch-badge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -7122,7 +7903,7 @@ img,canvas,svg,video{max-width:100%}
         <button type="button" class="btn" id="reportBannerClear">Tout afficher</button>
       </div>
       <div class="filters-bar">
-        <div class="search"><input id="searchInput" type="search" placeholder="Rechercher un établissement, une ville…" aria-label="Rechercher"></div>
+        <div class="search"><input id="searchInput" type="search" placeholder="Rechercher un établissement…" aria-label="Rechercher"></div>
         <button type="button" class="filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filtersPanel">⚙ Filtres <span class="filters-badge hidden" id="filtersBadge"></span></button>
         <button type="button" class="tut-link" data-tut-open="1" aria-label="Ouvrir le tutoriel : Tour des fonctionnalités de la carte">🎓 Tutoriel</button>
       </div>
@@ -8282,6 +9063,10 @@ service cloud.firestore {
         <p>Ta phrase est gardée <strong>uniquement dans ce navigateur, sur cet appareil, pour ce compte</strong> : jamais envoyée, jamais synchronisée dans le cloud, jamais partagée. Tu peux l'écouter, la réenregistrer ou la supprimer quand tu veux.</p>
       </details>
     </div>
+    <div class="mic-reset-row">
+      <button type="button" class="mic-reset-btn" data-mic-reset>Réinitialiser / révoquer l'accès au micro</button>
+      <p class="mic-reset-note">Coupe le micro dans le site. Pour que le navigateur redemande l'autorisation, retire-la aussi dans ses réglages du site, puis réactive ici.</p>
+    </div>
     <button type="button" class="tut-link" data-tut-open="16" aria-label="Ouvrir le tutoriel : Parler avec Lia, l'assistant IA">🎓 Tutoriel</button>
     </div>
   </details>
@@ -8293,7 +9078,7 @@ service cloud.firestore {
   </div>
   <form id="asstForm">
     <div class="ai-input-wrap">
-      <textarea id="aiInput" rows="3" placeholder="Demander à Lia" aria-label="Demander à Lia, l'assistant IA"></textarea>
+      <textarea id="aiInput" rows="1" placeholder="Demander à Lia" aria-label="Demander à Lia, l'assistant IA"></textarea>
       <button type="button" id="aiMicRoundBtn" aria-pressed="false" aria-describedby="aiMicStatus" aria-label="Parler à Lia au lieu d'écrire" title="Parler à Lia">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="liaMicGradient" x1="7" y1="2" x2="17" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7c5cff"/><stop offset=".55" stop-color="#4267f4"/><stop offset="1" stop-color="#08a9d6"/></linearGradient></defs><rect x="9" y="2.5" width="6" height="11" rx="3" fill="url(#liaMicGradient)" stroke="url(#liaMicGradient)"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0" stroke="url(#liaMicGradient)"/><path d="M12 18v2.2M8.2 21.2h7.6" stroke="#08a9d6"/></svg>
       </button>
@@ -8304,8 +9089,9 @@ service cloud.firestore {
     <p>Micro seulement au toucher du 🎙 · L'IA peut se tromper : relis avant d'envoyer.</p>
     <details class="ai-more">
       <summary>En savoir plus</summary>
-      <p>Le micro ne s'active que quand tu touches le petit bouton rond dans la zone d'écriture. Tu peux le couper ou le réactiver dans Paramètres → Confidentialité → Micro de Lia.</p>
+      <p>Le micro ne s'active que quand tu touches le petit bouton rond dans la zone d'écriture. Tu peux le couper ou le réactiver ici, dans les réglages de la voix, ou dans Paramètres → Confidentialité → Micro de Lia.</p>
     </details>
+    <button type="button" class="mic-reset-btn" data-mic-reset>Réinitialiser / révoquer l'accès au micro</button>
   </div>
 </section>
 
@@ -8743,15 +9529,15 @@ function setAccountRegion(regionId, generate) {
 })();
 
 var STATUSES = [
-  ["a_contacter", "À contacter", "#94a3b8"],
-  ["envoye", "Envoyé", "#2563eb"],
-  ["contacte", "Contacté", "#0891b2"],
+  ["a_contacter", "À contacter", "#475569"],
+  ["envoye", "Envoyé", "#1d4ed8"],
+  ["contacte", "Contacté", "#0e7490"],
   ["semi_positif", "Semi-positif", "#a16207"],
-  ["en_attente", "En attente", "#d97706"],
+  ["en_attente", "En attente", "#b45309"],
   ["rendez_vous", "Rendez-vous", "#7c3aed"],
   ["entretien", "Entretien décroché", "#c026d3"],
   ["refuse", "Refusé", "#dc2626"],
-  ["confirme", "Stage confirmé", "#16a34a"]
+  ["confirme", "Stage confirmé", "#15803d"]
 ];
 var STATUS_META = {};
 STATUSES.forEach(function (s) { STATUS_META[s[0]] = { label: s[1], color: s[2] }; });
@@ -8794,6 +9580,9 @@ function hashPass(pass, salt) {
    Mon suivi, aux rappels, à l'assistant et aux tutoriels. */
 function cleanMoodleLabel(v) {
   var s = String(v || "").replace(/\s+/g, " ").trim().slice(0, 60);
+  s = s.replace(/([a-zà-ÿ])(APRADIS)\b/g, "$1 $2")
+       .replace(/\b(Moodle|Planning|NetParéo|NetPareo)([A-ZÀ-Þ])/g, "$1 $2")
+       .replace(/\s+/g, " ").trim();
   return s || "Moodle";
 }
 function moodleLabelFor(acc) {
@@ -8810,6 +9599,9 @@ function moodleLabel() {
    Aucun mot de passe n'est demandé ni stocké. */
 function cleanPlanningLabel(v) {
   var s = String(v || "").replace(/\s+/g, " ").trim().slice(0, 60);
+  s = s.replace(/([a-zà-ÿ])(APRADIS)\b/g, "$1 $2")
+       .replace(/\b(Planning|NetParéo|NetPareo|Moodle)([A-ZÀ-Þ])/g, "$1 $2")
+       .replace(/\s+/g, " ").trim();
   return s || "Planning";
 }
 function planningLabelFor(acc) {
@@ -10434,7 +11226,7 @@ function initMap() {
 }
 function initLeafletMap() {
   if (map || typeof L === "undefined") {
-    if (typeof L === "undefined") $("map").innerHTML = "<p style='padding:2rem;color:var(--text);font-weight:700'>La carte n'a pas pu se charger (réseau). La liste des établissements reste disponible dans l'onglet Établissements.</p>";
+    if (typeof L === "undefined") $("map").innerHTML = "<p class='map-fallback'>La carte n'a pas pu se charger (réseau). La liste des établissements reste disponible dans l'onglet Établissements.</p>";
     return;
   }
   /* Fluidité carte : rendu canvas pour les points, pas de fondu
@@ -10534,7 +11326,7 @@ function renderMarkersNow() {
     } else {
       mk = L.circleMarker([e.lat, e.lng], {
         renderer: canvasRenderer,
-        radius: tracked || st.fav ? 6.5 : 5,
+        radius: tracked || st.fav ? 5.5 : 4.5,
         color: "#ffffff",
         weight: tracked ? 2 : 1.4,
         fillColor: tracked ? STATUS_META[st.status].color : SECTORS[e.sector].color,
@@ -11044,8 +11836,8 @@ function openFiche(e, pan) {
     "</div><div id='editZone'></div>";
 
   /* Mail de candidature par IA */
-  html += "<h4>Mail de candidature par IA" +
-    "<span class='ai-warn'>Ce texte est généré par IA. Il peut contenir des erreurs. Relisez-le avant tout envoi.</span></h4>" +
+  html += "<div class='mail-ai-head'><h4>Mail de candidature par IA</h4>" +
+    "<span class='ai-warn'>Ce texte est généré par IA. Il peut contenir des erreurs. Relisez-le avant tout envoi.</span></div>" +
     "<div class='mail-box'>" +
     "<p id='mailModeNote'>" + (me && me.ai && me.ai.key
       ? "Ta clé API personnelle est branchée : le brouillon sera généré avec ton modèle (" + esc(me.ai.model) + ")."
@@ -11393,10 +12185,39 @@ function renderList() {
     $("mapListEmpty").innerHTML = emptyMsg;
   }
 }
+function isParasiticEtabName(name) {
+  var raw = String(name || "").replace(/\s+/g, " ").trim();
+  if (!raw) return true;
+  var key = norm(raw).replace(/[^a-z0-9]+/g, " ").trim();
+  if (!key || /^\d+$/.test(key)) return true;
+  if (/^(nom|nom etablissement|etablissement|structure|organisme|ville|commune|adresse|telephone|mail|email|statut|date|date envoi|envoi|relance|refus|rendez vous|entretien|notes|commentaires|total|totaux|sous total|nombre|candidatures|suivi|suivi candidatures|liste|feuille|sheet|page|planning|calendrier)$/.test(key)) return true;
+  if (/^(a contacter|envoye|contacte|semi positif|en attente|refuse|confirme|oui|non|vrai|faux|true|false)$/.test(key)) return true;
+  if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(raw)) return true;
+  if (/^(https?:\/\/|www\.)/i.test(raw)) return true;
+  if (/^\+?[\d .()-]{8,}$/.test(raw)) return true;
+  if (/^\d{1,2}[\/.-]\d{1,2}([\/.-]\d{2,4})?$/.test(raw)) return true;
+  if (/^[#=]/.test(raw)) return true;
+  return false;
+}
 function trackedEtabs() {
   if (!me) return [];
-  return Object.keys(me.states).map(function (f) { return byId(f); }).filter(Boolean)
-    .filter(function (e) { return !isHidden(e); });
+  var seen = {}, out = [];
+  Object.keys(me.states).map(function (f) { return byId(f); }).filter(Boolean)
+    .filter(function (e) { return !isHidden(e); })
+    .filter(function (e) { return !(e.custom && isParasiticEtabName(e.name)); })
+    .forEach(function (e) {
+      var key = norm(e.name).replace(/[^a-z0-9]+/g, " ").trim() + "|" +
+        norm(e.commune || "").replace(/[^a-z0-9]+/g, " ").trim() + "|" + (e.postal || "");
+      var prev = seen[key];
+      if (!prev) { seen[key] = e; out.push(e); return; }
+      /* Même établissement en double : on garde la fiche du catalogue,
+         donc son vrai nom, plutôt qu'une copie personnelle importée. */
+      if (prev.custom && !e.custom) {
+        out[out.indexOf(prev)] = e;
+        seen[key] = e;
+      }
+    });
+  return out;
 }
 function updateRefusTabCount() {
   var el = $("refusTabCount");
@@ -11493,8 +12314,8 @@ function renderSuivi() {
   var refusList = tracked.filter(function (e) { return stateOf(e.finess).status === "refuse"; });
   extra += "<div class='subpanel'><h3 class='font-display'>✕ Refus de stage (" + refusList.length + ")</h3>" +
     (refusList.length
-      ? "<div class='cards'>" + refusList.map(cardHtml).join("") + "</div>"
-      : "<p>Aucun refus pour le moment — et c'est très bien comme ça. 🎉 Quand un établissement te répond non, passe sa fiche au statut « Refusé » : il apparaîtra ici, en rouge et barré.</p>") +
+      ? "<p>" + refusList.length + " refus dans ton suivi. Ils restent affichés une seule fois, dans la liste complète ci-dessous, en rouge et barrés.</p>"
+      : "<p>Aucun refus pour le moment — et c'est très bien comme ça. 🎉 Quand un établissement te répond non, passe sa fiche au statut « Refusé » : il apparaîtra dans la liste ci-dessous, en rouge et barré.</p>") +
     "</div>";
   $("suiviExtra").innerHTML = extra;
   bindCards($("suiviExtra"));
@@ -16622,7 +17443,8 @@ function excelSheetEntries(sheet, acc) {
       return idx === undefined ? "" : String(row[idx] == null ? "" : row[idx]).trim();
     }
     var name = val("name");
-    if (!name || excelHeaderField(name) === "name" && name.length < 30 && rIdx === 0 && headerIdx === -1) {
+    if (!name || isParasiticEtabName(name) ||
+        excelHeaderField(name) === "name" && name.length < 30 && rIdx === 0 && headerIdx === -1) {
       acc.ignored++;
       return;
     }
@@ -17595,6 +18417,29 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-12", title: "🧭 Version 2.25 : tour complet, rien ne recouvre rien",
+    subtitle: "Version 2.25 — accueil, carte, établissements, suivi, calendrier, Moodle, Planning, paramètres et Lia revus page par page, fond automne et feuilles conservés",
+    changes: [
+      "🧭 Le bouton Lia et la pastille de version sont discrets et ne cachent plus les titres, adresses, boutons Modifier ou Supprimer, cases du calendrier ni contrôles de la carte : une place est réservée en bas de chaque page, la pastille ne masque plus « Mot de passe oublié » ni les boutons de connexion, et sur téléphone Lia devient un petit rond au-dessus de la navigation.",
+      "🫧 Fini les carrés dans les carrés et les encoches dans les encoches : chaque encart a une seule bordure nette, les encarts imbriqués n'ont plus de double contour, les rectangles à coins carrés ne dépassent plus des cartes arrondies, et les filets colorés suivent les coins, notamment sur les cartes d'établissements et les dossiers Moodle.",
+      "🎙 Lia est contenue : les propositions de voix sont beaucoup plus petites et uniformes, la barre « Réglages de la voix » reste dans son encart, les messages ne sont ni coupés ni recouverts, « Demander à Lia » est une pilule d'une ligne avec le micro intégré sans dépasser, les marges sont alignées et le panneau ne cache plus les onglets. Le bouton « Réinitialiser / révoquer l'accès au micro » est maintenant accessible dans les réglages de la voix et en bas de Lia, en plus des Paramètres, avec le pas-à-pas pour que le navigateur redemande l'autorisation après son retrait dans ses réglages.",
+      "🏷️ Les écritures sur les badges sont centrées, jamais trop sur le côté, avec un contraste lisible le jour comme la nuit : « À contacter », le badge « Carte », les secteurs, statuts, compteurs Moodle et dates du calendrier sont nets, et le nom du lieu n'est plus caché ni collé au bord.",
+      "☀️ Chasse au blanc sur blanc en mode jour : bouton Google bordé et lisible, « Connecter Moodle » contrasté, soleil visible, boutons blancs bordés, cartes crème distinguées du fond beige et champs de connexion nets. La nuit, l'onglet « Se connecter » est contrasté.",
+      "↔️ Fini les grands vides à droite et les affichages trop sur le côté : la carte prend toute la largeur utile, le suivi remplit sa grille, les sections des Paramètres sont en pleine largeur, l'interrupteur développeur n'est plus tout à droite, les lieux de départ restent visibles avec « Modifier » en dessous, et les boutons du Planning sont alignés.",
+      "🎛️ Les boutons sont alignés : Plan / Satellite et 2D / 3D ont la même largeur, zoom et plein écran sont dans la même colonne, les champs du profil des Paramètres sont alignés, « Connecter Moodle » et « Tutoriel » ont la même forme, les tuiles Moodle ne laissent plus de trou vide et les filets colorés suivent les coins.",
+      "✉️ Sur les fiches, le titre « Mail de candidature par IA » ne chevauche plus son avertissement : le titre et la mention de relecture sont séparés et lisibles. « Planning APRADIS » s'affiche avec un espace partout, même si le nom enregistré était collé. Les icônes corbeille et micro sont visibles, l'en-tête collant ne recouvre plus les titres, les feuilles décoratives restent derrière le texte, matière et salle ont des hauteurs uniformes, les épingles de la carte sont plus petites pour moins cacher les noms de villes, la mention OpenStreetMap n'est plus tronquée et la Légende reste dans la carte.",
+      "📋 Dans Mon suivi, les vrais noms d'établissements du catalogue sont gardés quand ils sont connus, les lignes parasites d'import Excel (en-têtes, totaux, dates ou statuts seuls) ne sont plus affichées comme des établissements, les doublons importés sont fusionnés à l'affichage et la liste n'est plus répétée : les refus restent dans la liste complète, une seule fois.",
+      "🎓 Les tutoriels Lia, import Excel et Patch notes sont à jour. Le badge discret de l'accueil affiche « Patch notes 2.25 », les autres pages « V.2.25 » en bas à droite, et les QR codes pointent automatiquement vers ?v=2.25. Aucune nouvelle donnée n'est collectée : le choix de couper ou réactiver le micro reste sur cet appareil, pour ton compte, sans synchronisation cloud."
+    ] },
+  { date: "2026-12-12", title: "🫧 Version 2.24 : bordures contenues, fini les contours qui dépassent",
+    subtitle: "Version 2.24 — sur tout le site et surtout sur Lia, chaque encart a maintenant une seule bordure nette, bien contenue dans ses coins, le jour comme la nuit, sur téléphone et PC",
+    changes: [
+      "🫧 Les bordures qui dépassaient sont corrigées sur tout le site : avant, l'effet verre dessinait un second trait à l'intérieur de chaque encart, en plus de la vraie bordure — double contour, coins qui se croisent, rendu pas net sur l'accueil, la carte, les fiches, les Paramètres, Moodle et le Planning. Maintenant, chaque encart, chaque bouton et chaque pilule a une seule bordure propre, contenue dans ses coins arrondis : rien ne dépasse, rien n'est coupé au bord, le jour comme la nuit, sur téléphone comme sur PC. Le liquid glass reste là (transparence, reflets, flou), juste sans le double trait.",
+      "🎙 Sur Lia, c'était le plus visible : d'anciennes bordures brunes se mélangeaient à la nouvelle carte givrée, la zone d'écriture blanche était bordée à l'intérieur de la barre « Demander à Lia » (un ovale dans l'ovale), et le micro était cerclé. Tout est nettoyé dans le style givré clair le jour et sombre la nuit : la carte, les bulles de discussion, les suggestions, la pastille d'état et le bouton Lia ont une seule bordure assortie, et le micro bleu-violet tout à droite de la barre n'a plus de cercle autour.",
+      "⌨️ La barre « Demander à Lia » redevient une vraie pilule, comme sur la capture : une ligne de haut à vide, le texte centré, la flèche d'envoi discrète et le micro tout à droite bien dans la barre. Quand tu écris un long texte, elle grandit proprement sans que les coins se déforment, et l'écriture n'est jamais cachée.",
+      "🫧 Les réglages de la voix ne dépassent plus de leur encart : avant, le titre « Réglages de la voix » avait des coins carrés qui sortaient de l'encart arrondi, et le bas des réglages pouvait être coupé net par la bordure. Maintenant, tout est contenu dans l'encart givré, les voix en pilules et la voix choisie entourée en bleu restent dedans, et si la liste est longue, elle défile à l'intérieur sans rien couper.",
+      "🤲 Sur l'accueil, la pointe du logo ne touche plus la bordure du bas de son encart, et les compteurs d'établissements, les onglets, la barre du bas sur téléphone et les boutons Plan / Satellite / 2D / 3D de la carte ont aussi leurs contours contenus. Le badge discret de l'accueil affiche « Patch notes 2.24 », les autres pages « V.2.24 » en bas à droite, et les QR codes pointent automatiquement vers ?v=2.24. Aucune nouvelle donnée n'est collectée : c'est uniquement un nettoyage des bordures, mêmes fonctions, même Lia, même micro seulement au toucher."
+    ] },
   { date: "2026-12-12", title: "🎙 Version 2.23 : Lia en barre givrée, bulles du calendrier reliées au jour",
     subtitle: "Version 2.23 — Lia reprend la barre d'assistant montrée en capture, en clair et en sombre, sur téléphone et PC ; les bulles du calendrier sont reliées visuellement au jour cliqué",
     changes: [
@@ -21251,15 +22096,45 @@ function asstMicDisabledMsg() {
   return "Micro coupé. Réactive-le dans Paramètres → Confidentialité → Micro de Lia. Écris en attendant.";
 }
 function renderMicAccessSettings() {
+  var enabled = asstMicEnabled();
+  document.querySelectorAll("[data-mic-reset]").forEach(function (btn) {
+    btn.textContent = enabled
+      ? "Réinitialiser / révoquer l'accès au micro"
+      : "Réactiver le micro";
+    btn.classList.toggle("is-reactivate", !enabled);
+    btn.setAttribute("aria-label", enabled
+      ? "Réinitialiser ou révoquer l'accès au micro de Lia"
+      : "Réactiver le micro de Lia");
+  });
   var status = $("micAccessStatus"), revoke = $("micRevokeBtn"), reactivate = $("micReactivateBtn");
   if (!status || !revoke || !reactivate) return;
-  var enabled = asstMicEnabled();
   status.textContent = enabled
     ? "Micro activé dans le site — Lia écoute seulement quand tu touches le petit micro rond"
     : "Micro coupé dans le site — aucune écoute, aucune demande d'autorisation";
   status.classList.toggle("is-off", !enabled);
   revoke.classList.toggle("hidden", !enabled);
   reactivate.classList.toggle("hidden", enabled);
+}
+function asstMicResetAccess() {
+  if (!me) { toast("Connecte-toi d'abord à ton compte."); return; }
+  if (!asstMicEnabled()) {
+    asstMicSetEnabled(true);
+    asstMicSetStatus("Micro réactivé dans le site. Touche le micro rond : si tu avais retiré l'autorisation dans ton navigateur, il te la redemandera maintenant.", "");
+    return;
+  }
+  asstMicStop(false);
+  if (typeof ownVoiceCancelRecording === "function") ownVoiceCancelRecording();
+  var revokePromise = null;
+  try {
+    if (navigator.permissions && navigator.permissions.revoke)
+      revokePromise = navigator.permissions.revoke({ name: "microphone" });
+  } catch (e) { revokePromise = null; }
+  asstMicSetEnabled(false);
+  var done = function () {
+    asstMicSetStatus("Accès micro réinitialisé dans le site. Pour que le navigateur redemande l'autorisation, retire-la aussi dans ses réglages du site (cadenas → Microphone → Bloquer ou Réinitialiser), puis touche « Réactiver le micro » ici et le micro rond.", "error");
+  };
+  if (revokePromise && revokePromise.then) revokePromise.then(done, done);
+  else done();
 }
 function asstMicSetEnabled(enabled) {
   if (!me) return;
@@ -21272,7 +22147,7 @@ function asstMicSetEnabled(enabled) {
   renderMicAccessSettings();
   if (enabled) {
     asstMicStatusSticky = false;
-    asstMicSyncBtn("Micro réactivé 🎙 Touche le micro rond pour parler.");
+    asstMicSyncBtn("Micro réactivé 🎙 Touche le micro rond : le navigateur redemandera l'autorisation si elle avait été retirée.");
     toast("🎙 Micro réactivé dans le site.");
   } else {
     asstMicSyncBtn(asstMicDisabledMsg(), "error");
@@ -21368,7 +22243,7 @@ function asstMicKeepTextInInput(text) {
   if (input) {
     input.value = kept;
     input.style.height = "auto";
-    input.style.height = Math.min(input.scrollHeight, 190) + "px";
+    input.style.height = Math.min(input.scrollHeight, 112) + "px";
   }
   return kept;
 }
@@ -21533,7 +22408,7 @@ function asstMicStart(isNetworkRetry) {
     if (input && shown) {
       input.value = shown;
       input.style.height = "auto";
-      input.style.height = Math.min(input.scrollHeight, 190) + "px";
+      input.style.height = Math.min(input.scrollHeight, 112) + "px";
     }
     asstMicSyncBtn(shown
       ? "Je t'écoute : « " + (shown.length > 90 ? shown.slice(0, 90) + "…" : shown) + " »"
@@ -21922,8 +22797,11 @@ function asstViewportSync() {
     return;
   }
   var vv = window.visualViewport;
-  panel.style.top = vv.offsetTop + "px";
-  panel.style.height = vv.height + "px";
+  var keyboardOpen = vv.height < window.innerHeight * 0.78;
+  var topInset = 8;
+  var bottomReserve = keyboardOpen ? 8 : 86;
+  panel.style.top = (vv.offsetTop + topInset) + "px";
+  panel.style.height = Math.max(320, vv.height - topInset - bottomReserve) + "px";
   if (document.activeElement === $("aiInput")) asstScroll();
 }
 if (window.visualViewport) {
@@ -21941,7 +22819,7 @@ function asstInputGrow() {
   if (!input) return;
   var mobile = window.matchMedia && window.matchMedia("(max-width:720px)").matches;
   input.style.height = "auto";
-  input.style.height = Math.min(input.scrollHeight, mobile ? 132 : 190) + "px";
+  input.style.height = Math.min(input.scrollHeight, mobile ? 112 : 112) + "px";
 }
 (function () {
   var input = $("aiInput"), form = $("asstForm");
@@ -23158,10 +24036,11 @@ function asstSend(text) {
      la zone d'écriture. Plus de gros bouton « Parler à Lia ». */
   var micRoundBtn = $("aiMicRoundBtn");
   if (micRoundBtn) micRoundBtn.addEventListener("click", asstMicToggle);
-  var micRevokeBtn = $("micRevokeBtn");
-  if (micRevokeBtn) micRevokeBtn.addEventListener("click", function () {
-    asstMicSetEnabled(false);
+  document.querySelectorAll("[data-mic-reset]").forEach(function (btn) {
+    btn.addEventListener("click", asstMicResetAccess);
   });
+  var micRevokeBtn = $("micRevokeBtn");
+  if (micRevokeBtn) micRevokeBtn.addEventListener("click", asstMicResetAccess);
   var micReactivateBtn = $("micReactivateBtn");
   if (micReactivateBtn) micReactivateBtn.addEventListener("click", function () {
     asstMicSetEnabled(true);
@@ -23251,7 +24130,7 @@ function asstSend(text) {
   });
   $("aiInput").addEventListener("input", function (ev) {
     ev.target.style.height = "auto";
-    ev.target.style.height = Math.min(ev.target.scrollHeight, 190) + "px";
+    ev.target.style.height = Math.min(ev.target.scrollHeight, 112) + "px";
   });
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && asst.open) asstClose();
@@ -24217,7 +25096,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Ouvre l’import", "Dans Mon suivi, touche « Importer un fichier Excel ».", "excel", "Excel"],
       ["Choisis ton fichier", "Choisis ton fichier : le site lit les établissements, statuts, rendez-vous, refus et relances.", "table", "Lecture"],
       ["Vérifie, puis confirme", "Vérifie le résumé affiché, puis confirme seulement si tout te paraît juste.", "summary", "Résumé"],
-      ["Sans doublon", "Si l’établissement est déjà sur la carte, sa fiche est mise à jour, sans créer de doublon.", "merge", "Sans doublon"]
+      ["Sans doublon", "Si l’établissement est déjà sur la carte, sa fiche est mise à jour avec son vrai nom, sans créer de doublon. Les lignes parasites du tableau (en-têtes, totaux, dates ou statuts seuls) ne sont pas affichées comme des établissements, et Mon suivi ne répète plus la même liste.", "merge", "Sans doublon"]
     ]],
     ["Analyser ses mails de stage", "#be185d", [
       ["Active l’analyse", "Dans Mon suivi, active « Analyser mes mails de stage automatiquement ».", "mail", "Automatique"],
@@ -24272,7 +25151,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Ton suivi est gardé", "Changer de région n’efface jamais ton suivi, tes favoris ni tes établissements ajoutés à la main.", "backup", "Suivi gardé"]
     ]],
     ["Patch notes : les nouveautés", "#b45309", [
-      ["Le badge sur l’accueil", "Sur l’accueil, le petit badge « Patch notes » porte le numéro de la version en cours, mis à jour tout seul à chaque mise à jour. Sur les autres pages, la petite pastille en bas à droite affiche juste « V. » et le numéro, par exemple « V.2.21 ».", "notes", "Patch notes"],
+      ["Le badge sur l’accueil", "Sur l’accueil, le petit badge « Patch notes » porte le numéro de la version en cours, mis à jour tout seul à chaque mise à jour. Sur les autres pages, la petite pastille en bas à droite affiche juste « V. » et le numéro, par exemple « V.2.25 ».", "notes", "Patch notes"],
       ["Déplie l’historique", "Touche le badge : l’historique complet se déplie, de la dernière mise à jour jusqu’à la création du site. Fais défiler pour tout relire.", "summary", "Historique"],
       ["Aussi dans les Paramètres", "Le même journal reste dans Paramètres, Mises à jour, en lecture seule.", "settings", "Mises à jour"]
     ]],
@@ -24282,12 +25161,12 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Léger sur téléphone", "Les animations restent légères pour ne pas ralentir ton téléphone, et les encarts translucides gardent tout lisible, jour et nuit.", "devices", "Fluide"]
     ]],
     ["Parler avec Lia, l’assistant IA", "#0e7a78", [
-      ["Ouvre Lia", "Touche la pilule givrée « Lia · Assistant IA » en bas à droite, claire le jour et sombre la nuit. Sur téléphone, Lia s’ouvre en plein écran, type application ; sur PC, en carte givrée flottante. Dans les deux cas, tu retrouves son logo et son nom en haut à gauche, et la barre pilule « Demander à Lia » en bas, toujours visible au-dessus du clavier sur téléphone, avec le micro bleu-violet tout à droite. Le bouton se masque tout seul quand une fenêtre ou une fiche est ouverte, pour ne rien cacher. En haut de sa fenêtre, l’orbe qui respire et la pastille d’état te disent où elle en est : « Prête », « Je t’écoute », « Je réfléchis », « Je te réponds » ou « Micro coupé ».", "ai", "Lia"],
+      ["Ouvre Lia", "Touche la pilule givrée « Lia · Assistant IA » en bas à droite, claire le jour et sombre la nuit. Sur téléphone comme sur PC, Lia s’ouvre en carte givrée contenue, sans cacher les onglets de navigation. Dans les deux cas, tu retrouves son logo et son nom en haut à gauche, et la barre pilule « Demander à Lia » en bas, toujours visible au-dessus du clavier sur téléphone, avec le micro bleu-violet tout à droite, bien contenu dans la barre. Le bouton se masque tout seul quand une fenêtre ou une fiche est ouverte, pour ne rien cacher. En haut de sa fenêtre, l’orbe qui respire et la pastille d’état te disent où elle en est : « Prête », « Je t’écoute », « Je réfléchis », « Je te réponds » ou « Micro coupé ».", "ai", "Lia"],
       ["Touche le micro rond", "Il n’y a qu’un seul micro : le micro bleu-violet tout à droite de la barre « Demander à Lia ». Touche-le pour parler au lieu d’écrire ; autorise le micro si ton navigateur te le demande. Quand il se teinte en rouge et pulse, Lia écoute vraiment. Le micro ne s’active jamais tout seul, et l’écriture n’est jamais cachée par le bouton.", "ai", "Micro"],
       ["Parle, puis arrête", "Quand le micro est rouge, parle en français : ce que Lia entend s’écrit en direct dans la zone d’écriture. Retouche le micro rond ou laisse un petit silence : Lia comprend, l’orbe tourne pendant qu’elle réfléchit, puis elle te répond à l’écrit, et à voix haute si la voix est activée, avec les ondes turquoise.", "reread", "À l’oral"],
       ["Voix, vitesse et hauteur", "Le bouton 🔊 coupe ou remet la voix à tout moment. Dans « Réglages de la voix », dans le même style givré que la barre, choisis parmi les voix françaises de ton navigateur (femme ou homme, en pilules, classées de la plus naturelle à la plus simple), touche « ▶ Écouter » pour un aperçu, et règle la vitesse et la hauteur (grave à douce) avec les curseurs en dégradé : c’est gardé dans ton compte, et la voix la plus naturelle est choisie par défaut. Les voix disponibles dépendent de ton navigateur et de ton appareil : s’il n’y en a qu’une, Lia te le dit. Lia ne parle jamais toute seule à l’ouverture, seulement quand tu l’interroges.", "settings", "Réglages"],
       ["Ma voix, en local", "Dans « Réglages de la voix », l’option « Ma voix » te permet d’enregistrer une courte phrase test sur ton appareil, de l’écouter, de la réenregistrer ou de la supprimer. Elle reste uniquement dans ce navigateur, pour ton compte : jamais envoyée, jamais synchronisée, jamais partagée. Ce n’est pas un clonage : Lia ne peut pas dire ses réponses avec ta voix, la phrase sert de repère pour régler sa voix, sa hauteur et sa vitesse.", "privacy", "Ma voix"],
-      ["Couper le micro", "Dans Paramètres → Confidentialité → Micro de Lia, le bouton « Révoquer l’accès au micro » coupe complètement le micro dans le site, pour ton compte sur cet appareil : Lia ne demandera plus l’autorisation et n’écoutera plus tant que tu ne le réactives pas. Un site ne peut pas retirer lui-même l’autorisation de ton navigateur : le pas-à-pas pour Chrome téléphone et PC est juste en dessous (cadenas ou réglages du site → Microphone → Bloquer), avec le bouton pour réactiver dans le site.", "privacy", "Révoquer"],
+      ["Réinitialiser le micro", "Le bouton « Réinitialiser / révoquer l’accès au micro » est dans Lia, dans « Réglages de la voix » et en bas de sa fenêtre, et aussi dans Paramètres → Confidentialité → Micro de Lia. Il coupe complètement le micro dans le site, pour ton compte sur cet appareil. Un site ne peut pas retirer lui-même l’autorisation de ton navigateur : retire-la aussi dans Chrome (cadenas ou réglages du site → Microphone → Bloquer ou Réinitialiser), puis touche « Réactiver le micro » et le micro rond : le navigateur redemandera alors l’autorisation.", "privacy", "Réinitialiser"],
       ["Si le micro ne marche pas", "Si le micro est refusé, bloqué ou non disponible, Lia te le dit clairement dès que tu touches le micro rond, sans faire semblant. Si tu as autorisé le micro mais que le service vocal de ton navigateur ne répond pas, ce n’est pas ton autorisation : Lia réessaie automatiquement une seule fois, et si ça persiste, elle garde ta question dans la zone d’écriture et te propose d’écrire. Pour la discussion, le site n’enregistre aucun audio : seul le texte reconnu est traité, comme une question tapée.", "privacy", "Sans micro"]
     ]],
     ["Paramètres dépliés et mode développeur", "#334155", [
