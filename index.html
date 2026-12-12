@@ -3813,6 +3813,14 @@ nav.tabs button{
 .netpareo-tutorial{margin:.4rem 0 .2rem;padding-left:1.35rem;line-height:1.65}
 .netpareo-tutorial li{margin-bottom:.35rem}
 .netpareo-legend{margin-top:.8rem}
+.netpareo-pdf-box{margin:.9rem 0;padding:.9rem;border-radius:16px;background:rgba(124,58,237,.10)}
+.netpareo-pdf-box h5{margin:.1rem 0 .35rem;font-size:1rem}
+.netpareo-pdf-box p{margin:.3rem 0 .7rem;line-height:1.55}
+.netpareo-pdf-file{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.6rem 0}
+.netpareo-pdf-file .grow{flex:1 1 220px;min-width:0}
+.netpareo-pdf-file b{overflow-wrap:anywhere}
+.netpareo-pdf-zone{margin-top:.6rem}
+label.btn.is-busy{opacity:.65;pointer-events:none}
 #netpareoSettingsBox .row-btns{align-items:stretch}
 #netpareoSettingsBox .row-btns>.btn,
 #netpareoSettingsBox .row-btns>label.btn{
@@ -4093,6 +4101,32 @@ nav.tabs button{
   .cal-month{font-size:.96rem}
   .cal-today{font-size:.8rem;padding:.4rem .42rem}
 }
+
+/* ===== Corrections après le tour complet du site (bugs vus en naviguant) =====
+   1. Accueil téléphone : le sous-titre dépassait à droite et était coupé
+      au bord de l'écran (le bloc d'accueil, enfant flex, gardait la
+      largeur minimale de son contenu au lieu de tenir dans l'écran).
+   2. Paramètres : « Compte créé le 12 décembre 20 26 · cloud G oogle »
+      se cassait au milieu des mots (word-break:break-all hérité).
+   3. Le bouton Assistant IA flottait par-dessus les fenêtres ouvertes
+      (rendez-vous, suggestions, tutoriels…) et cachait les messages
+      de confirmation (« Rendez-vous enregistré… ») : il se masque
+      quand une fenêtre est ouverte, et les messages passent au-dessus
+      de lui, décalés vers le haut sur téléphone. */
+.landing-simple{min-width:0;max-width:100%}
+.landing-subtitle{max-width:100%}
+.landing-entries{max-width:100%}
+.account-big .who-big{min-width:0}
+.account-big .who-big span{word-break:normal;overflow-wrap:anywhere}
+body:has(.modal-back:not(.hidden)) #aiFab{display:none!important}
+.toast{z-index:2450}
+@media (max-width:720px){
+  #aiFab{min-height:46px;padding:.5rem .85rem .5rem .75rem;font-size:.92rem;gap:.42rem;right:.6rem}
+  #aiFab .ai-spark{font-size:1.05rem}
+  .toast,.reminders.pos-bas-droite,.reminders.pos-bas-gauche{
+    bottom:calc(148px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+}
 </style>
 </head>
 <body>
@@ -4151,7 +4185,7 @@ nav.tabs button{
         <li>ton suivi de candidatures : statuts, favoris, priorités, notes, rendez-vous, relances, refus, historique des modifications, établissements ajoutés ou masqués ;</li>
         <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (ta région choisie dans les Paramètres, thème jour / nuit, y compris choisi depuis le bouton de l'écran d'accueil et gardé dans ton compte quand tu es connecté, rappels, sauvegardes, voix de l'assistant IA (activée ou coupée, femme ou homme, vitesse d'élocution), lien de partage du QR code si tu le modifies et affichage ou non de ce QR code sur la page d'accueil (il s'affiche aussi en miniature dans le bandeau du haut, à côté de l'engrenage Paramètres) ; par défaut, ce QR code contient seulement l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.11) pour ouvrir toujours la dernière version sans ancienne page gardée en cache, et sans aucune donnée personnelle) ;</li>
         <li>le nom et l'adresse de ton Moodle que tu renseignes dans les Paramètres (par exemple « Moodle APRADIS » ou « Moodle IRTS »), et tes devoirs et échéances Moodle récupérés, si tu relies ton Moodle ;</li>
-        <li>le nom affiché et l'adresse de ton planning de cours (par défaut « Planning », par exemple « NetParéo APRADIS » si tu le renommes) et tes cours importés par lien iCal ou fichier .ics, si tu importes ton planning ;</li>
+        <li>le nom affiché et l'adresse de ton planning de cours (par défaut « Planning », par exemple « NetParéo APRADIS » si tu le renommes) et tes cours importés depuis le PDF de ton planning (analysé sur ton appareil), ou en secours par lien iCal ou fichier .ics, si tu importes ton planning ; le fichier PDF lui-même reste sur ton appareil et n'est jamais envoyé dans le cloud ;</li>
         <li>les résultats d'un import Excel ou d'une analyse de mails de stage, si tu utilises ces options.</li>
       </ul>
 
@@ -4159,10 +4193,10 @@ nav.tabs button{
       <p>Si tu choisis « Se connecter avec Google », Google transmet à Mon Stage en carte, et seulement à lui, les informations de base de ton profil : <strong>ton nom, ton adresse e-mail et ta photo de profil</strong>. Elles servent uniquement à créer ou retrouver ton compte. Mon Stage en carte n'a accès ni à ton mot de passe Google, ni à ton Google Drive, ni à ton calendrier Google, ni à tes contacts. Tu peux aussi créer un compte avec ton adresse e-mail et un mot de passe, sans Google.</p>
 
       <h2>3. Cloud Google / Firebase gratuit</h2>
-      <p>Ton compte est toujours sauvegardé <strong>sur ton appareil</strong>, dans ton navigateur, en secours et pour fonctionner sans réseau. Si tu te connectes, tes données sont aussi synchronisées dans le cloud gratuit Google Firebase, dans un espace privé réservé à ton compte : tu retrouves ainsi ton suivi, tes rendez-vous, tes échéances Moodle, tes cours de planning et tes réglages sur ton téléphone et ton PC. <strong>Chaque compte ne voit que ses propres données</strong> : aucun autre utilisateur ne voit ton compte ni ton suivi. Ta clé API d'IA personnelle et tes liens iCal privés (Moodle et planning de cours) restent sur ton appareil et ne partent jamais dans le cloud.</p>
+      <p>Ton compte est toujours sauvegardé <strong>sur ton appareil</strong>, dans ton navigateur, en secours et pour fonctionner sans réseau. Si tu te connectes, tes données sont aussi synchronisées dans le cloud gratuit Google Firebase, dans un espace privé réservé à ton compte : tu retrouves ainsi ton suivi, tes rendez-vous, tes échéances Moodle, tes cours de planning et tes réglages sur ton téléphone et ton PC. <strong>Chaque compte ne voit que ses propres données</strong> : aucun autre utilisateur ne voit ton compte ni ton suivi. Ta clé API d'IA personnelle, tes liens iCal privés (Moodle et planning de cours) et le fichier PDF de ton planning restent sur ton appareil et ne partent jamais dans le cloud.</p>
       <h2>4. Ton Moodle et ton planning de cours (noms modifiables)</h2>
       <p>Mon Stage en carte ne demande et ne stocke <strong>jamais ton mot de passe Moodle</strong> : tes identifiants de ton école se saisissent uniquement sur le vrai Moodle. Le nom affiché (par défaut, simplement « Moodle ») et l'adresse de ton Moodle se modifient dans Paramètres → section 🎓 Moodle : ils sont enregistrés dans ton compte seulement, synchronisés dans ton espace cloud privé comme tes autres réglages, et s'appliquent à l'accueil, à la page Moodle, au Calendrier et aux tutoriels. Pour retrouver tes échéances ici, tu colles ton <strong>lien personnel d'export iCal</strong> de ton calendrier Moodle, ou tu importes le <strong>fichier .ics</strong> téléchargé depuis Moodle. Ton lien privé reste sur ton appareil ; les cours, devoirs et échéances récupérés sont enregistrés <strong>dans ton compte seulement</strong>, synchronisés dans ton espace cloud privé comme le reste de ton suivi, et jamais partagés avec les autres comptes. Tu peux retirer Moodle à tout moment depuis la page Moodle.</p>
-      <p>De la même façon, Mon Stage en carte ne demande et ne stocke <strong>jamais ton mot de passe NetParéo</strong> (ni celui d'un autre outil de planning) : tes identifiants se saisissent uniquement sur le vrai NetParéo. Le nom affiché et l'adresse de ton planning (par défaut, simplement « Planning ») se modifient dans Paramètres → Calendrier / Planning, par exemple « NetParéo APRADIS » : ils sont enregistrés dans ton compte seulement et s'applique à l'onglet vertical de l'accueil, au Calendrier et aux Paramètres. Pour retrouver tes cours ici, tu colles ton <strong>lien personnel iCal</strong> NetParéo, ou tu importes le <strong>fichier .ics</strong> de ton planning. Ton lien privé reste sur ton appareil ; tes cours récupérés sont enregistrés <strong>dans ton compte seulement</strong>, synchronisés dans ton espace cloud privé comme le reste de ton suivi, et jamais partagés avec les autres comptes. Sans planning importé, aucun cours inventé ne s'affiche. Tu peux retirer ton planning à tout moment dans Paramètres → Calendrier / Planning.</p>
+      <p>De la même façon, Mon Stage en carte ne demande et ne stocke <strong>jamais ton mot de passe NetParéo</strong> (ni celui d'un autre outil de planning) : tes identifiants se saisissent uniquement sur le vrai NetParéo. Le nom affiché et l'adresse de ton planning (par défaut, simplement « Planning ») se modifient dans Paramètres → Calendrier / Planning, par exemple « NetParéo APRADIS » : ils sont enregistrés dans ton compte seulement et s'applique à l'onglet vertical de l'accueil, au Calendrier et aux Paramètres. Pour retrouver tes cours ici, le plus simple est d'ajouter le <strong>PDF de ton planning NetParéo</strong> (bouton « 📄 Ajouter un PDF » dans l'onglet Planning et dans Paramètres → Calendrier / Planning) : il est analysé <strong>sur ton appareil</strong> pour en extraire tes cours (dates, horaires, intitulés, salles si elles sont écrites), sans aucun envoi du fichier. En secours, tu peux aussi coller ton <strong>lien personnel iCal</strong> NetParéo ou importer le <strong>fichier .ics</strong> de ton planning. Le PDF et ton lien privé restent sur ton appareil ; seuls tes cours reconnus sont enregistrés <strong>dans ton compte seulement</strong>, synchronisés dans ton espace cloud privé comme le reste de ton suivi, et jamais partagés avec les autres comptes. Sans planning importé, aucun cours inventé ne s'affiche. Tu peux retirer ton planning à tout moment dans Paramètres → Calendrier / Planning.</p>
 
       <h2>5. Analyse des mails de stage (optionnelle)</h2>
       <p>Par défaut, Mon Stage en carte ne lit aucun de tes mails. L'analyse automatique ne démarre que si tu l'actives toi-même et que tu autorises, dans la fenêtre Google, un accès à Gmail <strong>en lecture seule</strong> : tes mails récents liés aux stages sont alors analysés pour mettre à jour ton suivi (statuts, rendez-vous, relances, refus, notes et contacts). Mon Stage en carte <strong>n'envoie, ne supprime et ne modifie jamais aucun mail</strong>. Le jeton d'accès Google reste en mémoire le temps de la session et n'est jamais enregistré ; seuls les résultats de l'analyse sont conservés dans ton compte. Tu peux désactiver l'option et révoquer l'accès à tout moment, dans les Paramètres ou dans les autorisations de ton compte Google.</p>
@@ -4286,7 +4320,7 @@ nav.tabs button{
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.11</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.12</span></span>
       <span class="landing-patch-badge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -4745,7 +4779,7 @@ nav.tabs button{
         <div class="tut-head"><h3 class="font-display">☁️ Synchronisation cloud Google</h3><button type="button" class="tut-link" data-tut-open="3" aria-label="Ouvrir le tutoriel : Synchronisation cloud">🎓 Tutoriel</button></div>
         <div id="cloudStatus" role="status" aria-live="polite"></div>
         <p>Quand le cloud Firebase est configuré, ton compte retrouve automatiquement ses informations sur ton téléphone et ton PC : suivi de candidatures, statuts, rendez-vous, relances, refus, favoris, notes, lieux de départ, réglages et thème. Chaque compte ne voit que ses propres données, et une sauvegarde locale reste toujours sur cet appareil en secours, même sans réseau.</p>
-        <p>Par sécurité, ta clé API d'IA et tes liens iCal privés (Moodle et planning de cours) ne partent jamais dans le cloud. Les PDF du calendrier et les sauvegardes locales restent aussi sur cet appareil.</p>
+        <p>Par sécurité, ta clé API d'IA et tes liens iCal privés (Moodle et planning de cours) ne partent jamais dans le cloud. Le PDF de ton planning, les PDF du calendrier et les sauvegardes locales restent aussi sur cet appareil : le PDF du planning est analysé sur ton appareil, seuls les cours reconnus sont enregistrés dans ton compte.</p>
         <div class="row-btns">
           <button class="btn" type="button" id="cloudSyncNowBtn">☁️ Synchroniser maintenant</button>
         </div>
@@ -4786,7 +4820,7 @@ nav.tabs button{
         <details class="more">
           <summary>En savoir plus</summary>
           <div class="more-body">
-            <p>Connexion par compte Google ou par compte e-mail : dans les deux cas, le suivi, les favoris, les notes, les rendez-vous et les réglages sont sauvegardés dans le navigateur de cet appareil et, si le cloud Firebase est activé, synchronisés dans ton espace privé, réservé à ton compte par les règles de sécurité Firestore. Aucune donnée n'est vendue, partagée ou utilisée pour de la publicité. Les services externes ne reçoivent que ce que tu leur demandes : l'adresse tapée pour les suggestions (Base Adresse Nationale), les coordonnées pour le trajet réel, les tuiles du fond de carte, ton identité Google si tu te connectes avec Google, tes mails de stage en lecture seule si tu actives toi-même l'analyse automatique Gmail (rien n'est lu sans ton autorisation, accès révocable), et le texte à générer — ou le texte des mails analysés — si tu branches ta propre clé IA (gratuite par défaut, sans clé). Si tu relies ton Moodle ou ton planning de cours (NetParéo ou autre outil, « Planning » par défaut et renommable par compte), aucun mot de passe n'est demandé ni stocké : tu colles ton lien personnel iCal ou tu importes ton fichier .ics, le lien privé reste sur cet appareil, et tes devoirs, échéances et cours sont enregistrés dans ton compte seulement. Un import Excel est analysé sur cet appareil, avec un résumé à confirmer avant application.</p>
+            <p>Connexion par compte Google ou par compte e-mail : dans les deux cas, le suivi, les favoris, les notes, les rendez-vous et les réglages sont sauvegardés dans le navigateur de cet appareil et, si le cloud Firebase est activé, synchronisés dans ton espace privé, réservé à ton compte par les règles de sécurité Firestore. Aucune donnée n'est vendue, partagée ou utilisée pour de la publicité. Les services externes ne reçoivent que ce que tu leur demandes : l'adresse tapée pour les suggestions (Base Adresse Nationale), les coordonnées pour le trajet réel, les tuiles du fond de carte, ton identité Google si tu te connectes avec Google, tes mails de stage en lecture seule si tu actives toi-même l'analyse automatique Gmail (rien n'est lu sans ton autorisation, accès révocable), et le texte à générer — ou le texte des mails analysés — si tu branches ta propre clé IA (gratuite par défaut, sans clé). Si tu relies ton Moodle ou ton planning de cours (NetParéo ou autre outil, « Planning » par défaut et renommable par compte, par exemple « NetParéo APRADIS »), aucun mot de passe n'est demandé ni stocké : pour ton planning, tu ajoutes le PDF exporté depuis NetParéo, analysé sur ton appareil pour en extraire tes cours (le fichier PDF reste sur cet appareil, jamais envoyé dans le cloud), ou en secours tu colles ton lien personnel iCal ou tu importes ton fichier .ics, le lien privé reste sur cet appareil, et tes devoirs, échéances et cours reconnus sont enregistrés dans ton compte seulement. Un import Excel est analysé sur cet appareil, avec un résumé à confirmer avant application.</p>
             <p>Droit d'accès, de rectification et de suppression : à tout moment, depuis ce compte — modifie ton profil ci-dessus, exporte tes données dans « Sauvegardes », ou supprime ton compte dans la zone sensible en bas des Paramètres.</p>
             <p>Suppression locale après trois mois sans connexion : l'avertissement s'affiche dans Mon Stage en carte dès 75 jours sans connexion, avec la date de suppression prévue, pour te laisser le temps d'exporter tes données ou de te reconnecter. Si le cloud est activé, ta copie synchronisée reste disponible à la reconnexion et n'est supprimée que si tu supprimes ton compte.</p>
             <p id="privacyDates"></p>
@@ -4854,6 +4888,18 @@ nav.tabs button{
             </div>
           </form>
           <div id="netpareoStatus" class="netpareo-status" role="status" aria-live="polite"></div>
+          <div class="netpareo-pdf-box" id="netpareoPdfBox">
+            <h5>📄 Ton planning est en PDF ? C'est le plus simple</h5>
+            <p>Si NetParéo (ou ton autre outil de planning) ne te donne qu'un <strong>PDF</strong>, ajoute-le ici : le site l'analyse <strong>sur ton appareil</strong>, en extrait tes cours (dates, horaires, intitulés et salles quand elles sont écrites) et les affiche en violet dans l'onglet Planning et le Calendrier. <strong>Aucun mot de passe NetParéo n'est demandé ni stocké.</strong> Le fichier PDF reste sur cet appareil ; seuls les cours reconnus sont enregistrés dans ton compte.</p>
+            <div class="row-btns">
+              <label class="btn btn-primary" for="netpareoPdfFile" id="netpareoPdfLabel" style="cursor:pointer">📄 Ajouter un PDF — analyser mon planning</label>
+              <input id="netpareoPdfFile" type="file" accept="application/pdf,.pdf" class="hidden">
+            </div>
+            <div id="netpareoPdfInfo"></div>
+          </div>
+          <details class="more">
+            <summary>Petit tutoriel NetParéo + autre façon (en secours) : lien iCal ou fichier .ics</summary>
+            <div class="more-body">
           <form id="netpareoForm">
             <div class="field"><label for="netpareoFeedUrl" id="netpareoFeedLabel">Ton lien iCal privé (Planning)</label>
               <input id="netpareoFeedUrl" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle ton lien iCal ici">
@@ -4868,19 +4914,21 @@ nav.tabs button{
             </div>
           </form>
           <details class="more" open>
-            <summary>Petit tutoriel : exporter depuis NetParéo</summary>
+            <summary>Petit tutoriel : récupérer ton planning depuis NetParéo</summary>
             <div class="more-body">
               <ol class="netpareo-tutorial">
                 <li>Connecte-toi à <strong>NetParéo</strong> avec tes identifiants, uniquement là-bas : aucun mot de passe NetParéo n'est demandé ni stocké ici.</li>
-                <li>Clique sur <strong>ton nom et ton prénom</strong>, puis sur <strong>Paramètres utilisateur</strong> (le libellé peut varier selon ton école).</li>
-                <li>Descends jusqu'à <strong>Format iCalendar</strong> et copie l'<strong>URL iCal</strong> de ton planning.</li>
-                <li>Colle ce lien ci-dessus, ou, si ton école te donne un <strong>fichier .ics</strong>, importe-le avec le bouton « Importer le fichier .ics ».</li>
+                <li>Ouvre ton <strong>emploi du temps / planning</strong> et télécharge-le ou imprime-le en <strong>PDF</strong> (bouton PDF, Imprimer ou Exporter selon ton école). Choisis la période la plus large possible pour avoir tous tes cours.</li>
+                <li>Reviens ici et touche <strong>« 📄 Ajouter un PDF — analyser mon planning »</strong> ci-dessus, puis choisis ce fichier : tes cours apparaissent dans l'onglet Planning et le Calendrier, en violet.</li>
+                <li>En secours seulement, si ton école le propose : clique sur <strong>ton nom et ton prénom</strong>, puis <strong>Paramètres utilisateur</strong>, descends jusqu'à <strong>Format iCalendar</strong> et copie l'<strong>URL iCal</strong> à coller ci-dessus, ou importe le <strong>fichier .ics</strong>.</li>
               </ol>
-              <p>Ton lien iCal est privé, comme un mot de passe : ne le partage pas. Il reste sur cet appareil ; seuls tes cours récupérés sont enregistrés dans ton compte. Si la lecture directe du lien est bloquée, le site te le dira clairement : importe alors le fichier .ics, ou colle son contenu ci-dessous.</p>
+              <p>Ton lien iCal est privé, comme un mot de passe : ne le partage pas. Il reste sur cet appareil ; seuls tes cours récupérés sont enregistrés dans ton compte. Si la lecture directe du lien est bloquée, le site te le dira clairement : ajoute alors le PDF de ton planning avec le bouton ci-dessus, ou importe le fichier .ics / colle son contenu ci-dessous.</p>
               <div class="field"><label for="netpareoPaste">Ou colle le contenu du fichier .ics</label>
                 <textarea id="netpareoPaste" rows="3" placeholder="BEGIN:VCALENDAR…"></textarea>
               </div>
               <div class="row-btns"><button class="btn" type="button" id="netpareoPasteBtn">Importer ce contenu</button></div>
+            </div>
+          </details>
             </div>
           </details>
           <p class="cal-legend netpareo-legend" aria-label="Légende des couleurs du calendrier">
@@ -6180,7 +6228,7 @@ function newAccount(name, email, pass) {
     mailAuto: { enabled: false, authorizedAt: null, lastCheckAt: null, lastError: "", lastSummary: "", processed: {} },
     mailUpdates: [],
     moodle: { label: "Moodle", url: "", feedUrl: "", events: [], lastSyncAt: null, lastError: "", updatedAt: 0 },
-    netpareo: { label: "Planning", url: "", feedUrl: "", events: [], lastSyncAt: null, lastError: "", updatedAt: 0 },
+    netpareo: { label: "Planning", url: "", feedUrl: "", events: [], pdf: null, source: "", lastSyncAt: null, lastError: "", updatedAt: 0 },
     lastSeenVersion: typeof PORTAL_VERSION === "string" ? PORTAL_VERSION : "",
     updatedAt: Date.now(), fieldUpdatedAt: {}, cloudTombstones: {},
     cloud: { uid: null, lastSyncAt: null, lastRevision: "" },
@@ -6512,6 +6560,13 @@ function cloudPayloadFromAccount(acc) {
     netpareo: { label: planningLabelFor(acc),
       url: (acc.netpareo && acc.netpareo.url) || "",
       events: (acc.netpareo && acc.netpareo.events) || [],
+      source: (acc.netpareo && acc.netpareo.source) || "",
+      pdf: (acc.netpareo && acc.netpareo.pdf)
+        ? { name: acc.netpareo.pdf.name || "", size: acc.netpareo.pdf.size || 0,
+            addedAt: acc.netpareo.pdf.addedAt || null,
+            pages: acc.netpareo.pdf.pages || 0,
+            parsed: acc.netpareo.pdf.parsed || 0 }
+        : null,
       lastSyncAt: (acc.netpareo && acc.netpareo.lastSyncAt) || null,
       updatedAt: (acc.netpareo && acc.netpareo.updatedAt) || 0 },
     ai: { provider: (acc.ai && acc.ai.provider) || "openai",
@@ -6929,6 +6984,7 @@ function cloudApplyPayload(payload) {
   var localMoodleError = me.moodle && me.moodle.lastError ? me.moodle.lastError : "";
   var localPlanningFeed = me.netpareo && me.netpareo.feedUrl ? me.netpareo.feedUrl : "";
   var localPlanningError = me.netpareo && me.netpareo.lastError ? me.netpareo.lastError : "";
+  var localPlanningPdf = me.netpareo && me.netpareo.pdf ? me.netpareo.pdf : null;
   var localPicture = me.picture || "";
   var localDocs = {};
   (me.calDocs || []).forEach(function (d) { localDocs[d.id] = d; });
@@ -6946,6 +7002,15 @@ function cloudApplyPayload(payload) {
     payload.moodle || {}, { feedUrl: localMoodleFeed, lastError: localMoodleError });
   me.netpareo = Object.assign({ label: "Planning", url: "", events: [], lastSyncAt: null },
     payload.netpareo || {}, { feedUrl: localPlanningFeed, lastError: localPlanningError });
+  /* Le fichier PDF du planning reste sur cet appareil (comme les
+     PDF du calendrier) : on garde la copie locale si c'est le même. */
+  if (localPlanningPdf && localPlanningPdf.dataUrl &&
+      me.netpareo.pdf && me.netpareo.pdf.name === localPlanningPdf.name &&
+      me.netpareo.pdf.addedAt === localPlanningPdf.addedAt) {
+    me.netpareo.pdf = localPlanningPdf;
+  } else if (!me.netpareo.pdf && localPlanningPdf) {
+    me.netpareo.pdf = localPlanningPdf;
+  }
   me.calDocs = (payload.calDocs || []).map(function (d) {
     var copy = cloudClone(d);
     copy.dataUrl = localDocs[d.id] && localDocs[d.id].dataUrl ? localDocs[d.id].dataUrl : "";
@@ -9230,7 +9295,7 @@ function renderSettings() {
   $("profPhone").value = me.phone || "";
   $("profFormation").value = me.formation || "";
   $("accountModeText").textContent = cloudConfigured()
-    ? "Ce compte est sauvegardé sur cet appareil et synchronisé dans ton espace privé du cloud Google Firebase : connecte-toi avec le même compte sur ton téléphone et ton PC pour retrouver ton suivi, tes favoris, tes notes, tes rendez-vous, tes lieux de départ, tes réglages et ton thème. Chaque compte ne voit que ses données. Ta clé API d'IA, tes liens iCal privés (Moodle et planning de cours), les PDF du calendrier et les sauvegardes locales restent sur cet appareil. Les autres envois sont ceux des services que tu déclenches : suggestions d'adresse, trajet réel, fond de carte, connexion Google, lecture Gmail en lecture seule si tu l'actives, et génération par ta propre clé IA."
+    ? "Ce compte est sauvegardé sur cet appareil et synchronisé dans ton espace privé du cloud Google Firebase : connecte-toi avec le même compte sur ton téléphone et ton PC pour retrouver ton suivi, tes favoris, tes notes, tes rendez-vous, tes lieux de départ, tes réglages et ton thème. Chaque compte ne voit que ses données. Ta clé API d'IA, tes liens iCal privés (Moodle et planning de cours), le PDF de ton planning, les PDF du calendrier et les sauvegardes locales restent sur cet appareil. Les autres envois sont ceux des services que tu déclenches : suggestions d'adresse, trajet réel, fond de carte, connexion Google, lecture Gmail en lecture seule si tu l'actives, et génération par ta propre clé IA."
     : "Ce compte et toutes ses données sont enregistrés sur cet appareil, dans ce navigateur, en attendant l'activation du cloud Google Firebase (voir la section « Synchronisation cloud Google » ci-dessus). Dès que sa configuration sera collée dans le fichier et le site republié, ce même compte retrouvera son suivi sur tous ses appareils, sans rien perdre. Les seuls envois actuels sont ceux des services que tu déclenches : suggestions d'adresse, trajet réel, fond de carte, connexion Google, lecture Gmail en lecture seule si tu l'actives, et génération par ta propre clé IA.";
   $("deleteModeText").textContent = cloudConfigured()
     ? "La suppression efface définitivement ce compte et son suivi de cet appareil et, si tu es connecté au cloud, de ton espace privé Firebase. Les autres comptes ne sont pas touchés."
@@ -9406,6 +9471,12 @@ $("exportBtn").addEventListener("click", function () {
     appointments: me.appointments || [],
     netpareo: { label: planningLabel(), url: (me.netpareo && me.netpareo.url) || "",
       events: (me.netpareo && me.netpareo.events) || [],
+      source: (me.netpareo && me.netpareo.source) || "",
+      pdf: (me.netpareo && me.netpareo.pdf)
+        ? { name: me.netpareo.pdf.name || "", size: me.netpareo.pdf.size || 0,
+            addedAt: me.netpareo.pdf.addedAt || null,
+            pages: me.netpareo.pdf.pages || 0, parsed: me.netpareo.pdf.parsed || 0 }
+        : null,
       lastSyncAt: (me.netpareo && me.netpareo.lastSyncAt) || null },
     calendar: me.calendar, calDocs: me.calDocs.map(function (d) {
       return { id: d.id, name: d.name, size: d.size, addedAt: d.addedAt, dataUrl: d.dataUrl };
@@ -9439,6 +9510,8 @@ $("importFile").addEventListener("change", function (ev) {
       me.netpareo = { label: cleanPlanningLabel(data.netpareo.label),
         url: typeof data.netpareo.url === "string" ? data.netpareo.url : "", feedUrl: localFeed,
         events: Array.isArray(data.netpareo.events) ? data.netpareo.events : [],
+        source: typeof data.netpareo.source === "string" ? data.netpareo.source : "",
+        pdf: (data.netpareo.pdf && typeof data.netpareo.pdf === "object") ? data.netpareo.pdf : null,
         lastSyncAt: data.netpareo.lastSyncAt || null, lastError: "", updatedAt: Date.now() };
     }
     if (Array.isArray(data.calendar)) me.calendar = data.calendar;
@@ -10491,13 +10564,15 @@ function ensureAccount(acc) {
   acc.moodle.label = cleanMoodleLabel(acc.moodle.label);
   if (acc.moodle.url === undefined || acc.moodle.url === null) acc.moodle.url = "";
   if (!acc.netpareo || typeof acc.netpareo !== "object") {
-    acc.netpareo = { label: "Planning", url: "", feedUrl: "", events: [],
+    acc.netpareo = { label: "Planning", url: "", feedUrl: "", events: [], pdf: null, source: "",
       lastSyncAt: null, lastError: "", updatedAt: 0 };
   }
   if (!Array.isArray(acc.netpareo.events)) acc.netpareo.events = [];
   acc.netpareo.label = cleanPlanningLabel(acc.netpareo.label);
   if (acc.netpareo.url === undefined || acc.netpareo.url === null) acc.netpareo.url = "";
   if (acc.netpareo.feedUrl === undefined || acc.netpareo.feedUrl === null) acc.netpareo.feedUrl = "";
+  if (!acc.netpareo.pdf || typeof acc.netpareo.pdf !== "object") acc.netpareo.pdf = null;
+  if (typeof acc.netpareo.source !== "string") acc.netpareo.source = "";
   if (!acc.createdAt) acc.createdAt = Date.now();
   if (!acc.lastLogin) acc.lastLogin = acc.createdAt;
   if (!acc.updatedAt) acc.updatedAt = acc.lastLogin || acc.createdAt;
@@ -14652,6 +14727,15 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-12", title: "📄 Version 2.12 : ton planning NetParéo en PDF",
+    subtitle: "Version 2.12 — analyse du planning PDF, cours en violet dans l'onglet Planning",
+    changes: [
+      "📄 Ton NetParéo ne te donne que du PDF ? C'est maintenant le moyen principal d'importer ton planning. Nouveau bouton « 📄 Ajouter un PDF — analyser mon planning » dans l'onglet Planning et dans Paramètres → Calendrier / Planning, bien en avant : tu choisis le PDF exporté depuis NetParéo, le site l'analyse sur ton appareil et en extrait tes cours — dates, horaires, intitulés et salles quand elles sont écrites — puis les affiche en violet dans l'onglet Planning et dans le Calendrier complet, avec le badge des cours des 7 prochains jours sur l'accueil.",
+      "🔒 Aucun mot de passe NetParéo n'est demandé ni stocké, comme avant : tes identifiants se saisissent uniquement sur le vrai NetParéo. Le fichier PDF est analysé sur ton appareil et y reste (il n'est jamais envoyé dans le cloud, comme les PDF du calendrier) ; seuls les cours reconnus sont enregistrés dans ton compte, synchronisés dans ton espace cloud privé. Le PDF reste consultable et téléchargeable dans ton planning, et tu peux le retirer à tout moment. Les règles de confidentialité ont été mises à jour en conséquence.",
+      "🟣 Le nom de ton planning reste personnalisable par compte, comme Moodle : « Planning » par défaut pour tout le monde, renomme-le par exemple « NetParéo APRADIS » dans Paramètres → Calendrier / Planning, avec l'adresse de ton NetParéo si tu veux. Quand ton planning change, réimporte le nouveau PDF : les cours reconnus remplacent les anciens, sans doublon.",
+      "🧭 Si aucun cours n'est reconnu dans ton PDF (dates et horaires illisibles, planning en image), le site te le dit clairement, garde le PDF consultable et conserve tes cours déjà importés : aucun cours inventé. Le lien iCal et le fichier .ics restent disponibles en secours, repliés sous « Autre façon (en secours) » dans les Paramètres, avec le petit tutoriel d'export depuis NetParéo mis à jour (PDF d'abord). Pense à vérifier tes cours importés dans ton planning d'origine en cas de doute.",
+      "✨ Le badge discret de l'accueil affiche « Patch notes 2.12 », avec le numéro de version automatique, et les QR codes pointent automatiquement vers ?v=2.12. La mise à jour d'automne (2.11) reste juste en dessous dans l'historique."
+    ] },
   /* Mise à jour de saison : le titre de CETTE mise à jour en gros,
      en haut des patch notes, avec toutes les fonctionnalités
      ajoutées listées en dessous. À la prochaine mise à jour, sa
@@ -14672,7 +14756,8 @@ var CHANGELOG = [
       "🟣 Tes cours NetParéo dans le site : dans Paramètres → Calendrier / Planning, importe ton planning par lien iCal ou fichier .ics, comme pour Moodle, avec un petit tutoriel d'export depuis NetParéo. Aucun mot de passe NetParéo n'est demandé ni stocké, ton lien iCal privé reste sur ton appareil, et tes cours sont enregistrés pour ton compte seulement. Par défaut, l'onglet s'appelle simplement « Planning » : renomme-le comme tu veux, par exemple « NetParéo APRADIS », et mets aussi l'adresse de ton NetParéo si tu veux, comme pour Moodle ; le nom choisi s'applique partout pour ton compte. Si aucun planning n'est importé, le site te le dit clairement et n'affiche aucun cours inventé.",
       "🎓 La page Moodle est refaite comme un vrai espace de cours, dans la DA calendrier du site (liquid glass automne, feuilles en second plan) : mes cours en petits dossiers, devoirs à rendre et échéances bien visibles en bleu, calendrier des deadlines intégré avec le détail au clic sur un jour, beaucoup moins de texte et affichage téléphone simplifié type application. Le nom Moodle reste modifiable par compte, aucun mot de passe n'est demandé ni stocké, et l'import par lien iCal ou fichier .ics ne change pas.",
       "📱 Sur téléphone, tout le site s'affiche comme une vraie application, en version simplifiée et moins grosse — accueil, carte, établissements, suivi, calendrier, Moodle, planning NetParéo, paramètres, fiches, tutoriels et patch notes : plein écran propre, bandeau du haut fixe et clair (Accueil, QR code et engrenage Paramètres, bien alignés), navigation au pouce en bas de l'écran (Carte, Établissements, Suivi, Planning, Calendrier), éléments moins gros mais toujours faciles à toucher et alignés, cartes lisibles, transitions douces sans lag et rien qui dépasse. L'onglet vertical Planning de l'accueil est assez large pour le doigt, et l'assistant IA reste au-dessus de la barre du bas. Sur PC, l'affichage ne change pas.",
-      "🎓 Ton Moodle porte le nom de ton école : par défaut, il s'appelle simplement « Moodle » pour tout le monde. Dans Paramètres → section 🎓 Moodle, mets le nom que tu veux (par exemple « Moodle APRADIS » ou « Moodle IRTS ») et l'adresse de ton Moodle : le nom choisi s'affiche sur l'accueil, la page Moodle, le Calendrier, Mon suivi et les tutoriels, et il est enregistré pour ton compte seulement. Aucun mot de passe Moodle n'est demandé ni stocké."
+      "🎓 Ton Moodle porte le nom de ton école : par défaut, il s'appelle simplement « Moodle » pour tout le monde. Dans Paramètres → section 🎓 Moodle, mets le nom que tu veux (par exemple « Moodle APRADIS » ou « Moodle IRTS ») et l'adresse de ton Moodle : le nom choisi s'affiche sur l'accueil, la page Moodle, le Calendrier, Mon suivi et les tutoriels, et il est enregistré pour ton compte seulement. Aucun mot de passe Moodle n'est demandé ni stocké.",
+      "🐛 Tour complet du site et corrections de bugs : sur téléphone, le sous-titre de l'accueil n'est plus coupé au bord droit de l'écran ; dans les Paramètres, la ligne du compte (« Compte créé le… · sauvegarde locale + cloud Google ») ne se casse plus au milieu des mots ; le bouton Assistant IA, un peu plus discret sur téléphone, ne flotte plus par-dessus les fenêtres ouvertes (rendez-vous, suggestions, tutoriels) et ne cache plus les messages de confirmation comme « Rendez-vous enregistré », qui s'affichent maintenant au-dessus de lui. Le reste du tour (accueil, carte, recherche, filtres, fiches, suivi, planning, calendrier, Moodle, paramètres, tutoriels, QR code, patch notes, jour et nuit, téléphone et PC) n'a montré aucune erreur."
     ] },
   { date: "2026-12-12", title: "Version 2.10 : fond d'écran automne sur tout le site",
     changes: [
@@ -15949,9 +16034,11 @@ function moodleApplyIcs(text, sourceLabel) {
 /* ============================================================
    PLANNING DE COURS (NetParéo ou autre outil)
    Nom neutre « Planning » par défaut, modifiable par compte.
-   Import par lien iCal privé ou fichier .ics, comme Moodle,
-   sans jamais demander ni stocker de mot de passe. Le lien
-   privé reste sur l'appareil ; les cours récupérés sont
+   Import d'abord par PDF (NetParéo ne donne souvent que ça),
+   analysé sur l'appareil, avec lien iCal privé ou fichier .ics
+   en secours, comme Moodle, sans jamais demander ni stocker de
+   mot de passe. Le PDF et le lien privé restent sur l'appareil ;
+   les cours récupérés sont
    enregistrés dans le compte (cloud privé compris). Cours en
    violet dans le Calendrier, devoirs Moodle en bleu, carte et
    stage en vert. L'onglet vertical de l'accueil ouvre ce
@@ -15966,6 +16053,8 @@ function netpareoState() {
   me.netpareo.label = cleanPlanningLabel(me.netpareo.label);
   if (me.netpareo.url === undefined || me.netpareo.url === null) me.netpareo.url = "";
   if (me.netpareo.feedUrl === undefined || me.netpareo.feedUrl === null) me.netpareo.feedUrl = "";
+  if (!me.netpareo.pdf || typeof me.netpareo.pdf !== "object") me.netpareo.pdf = null;
+  if (typeof me.netpareo.source !== "string") me.netpareo.source = "";
   return me.netpareo;
 }
 function netpareoEvents() {
@@ -16022,24 +16111,35 @@ function netpareoPanelHtml(context) {
     (upcoming.length ? " (" + upcoming.length + " cours à venir)" : "") + "</h3>" +
     "<div class='row-btns' style='margin-top:0'>" +
     (n.url ? "<a class='btn' href='" + esc(n.url) + "' target='_blank' rel='noopener'>Ouvrir " + esc(label) + " ↗</a>" : "") +
+    "<label class='btn btn-primary' style='cursor:pointer' data-netpareo-pdf-label>📄 Ajouter un PDF" +
+    "<input type='file' accept='application/pdf,.pdf' class='hidden' data-netpareo-pdf-file></label>" +
     (n.feedUrl ? "<button type='button' class='btn' data-netpareo-sync>↻ Synchroniser</button>" : "") +
     "<button type='button' class='btn' data-netpareo-config>" +
-    (!n.feedUrl && !n.events.length ? "⬆ Importer mon planning" : "⚙ Configurer") + "</button>" +
+    (!n.feedUrl && !n.events.length && !n.pdf ? "⚙ Configurer" : "⚙ Configurer") + "</button>" +
     (context === "planning"
       ? "<button type='button' class='btn' data-calendar-all>📅 Calendrier complet</button>" : "") +
     "</div></div>";
-  if (!n.feedUrl && !n.events.length) {
+  if (!n.feedUrl && !n.events.length && !n.pdf) {
     html += "<p><strong>Aucun planning importé pour le moment.</strong> Aucun cours inventé ne s'affiche ici. " +
-      "Importe-le par lien iCal ou fichier .ics dans " +
-      "Paramètres → Calendrier / Planning : le petit tutoriel NetParéo y est, et aucun mot de passe n'est demandé.</p>";
+      "Le plus simple : touche <strong>« 📄 Ajouter un PDF »</strong> ci-dessus et choisis le PDF de ton planning NetParéo, " +
+      "le site en extrait tes cours tout seul, sans mot de passe. " +
+      "En secours, lien iCal ou fichier .ics dans Paramètres → Calendrier / Planning, avec le petit tutoriel NetParéo.</p>";
   } else if (!upcoming.length) {
-    html += "<p>Aucun cours à venir dans les 21 prochains jours dans le planning importé.</p>";
+    html += "<p>Aucun cours à venir dans les 21 prochains jours dans le planning importé." +
+      (n.pdf && !n.events.length
+        ? " Ton PDF est bien ajouté ci-dessous et consultable, mais aucun cours n'y a été reconnu automatiquement."
+        : "") + "</p>";
   } else {
     html += "<div class='list-rows'>" + upcoming.slice(0, 8).map(netpareoEventHtml).join("") + "</div>";
   }
+  if (n.pdf) html += netpareoPdfInfoHtml();
   if (n.lastSyncAt) {
-    html += "<p class='fiche-meta'>Planning synchronisé le " + esc(fmtDateTimeFr(n.lastSyncAt)) + "." +
-      (n.feedUrl ? " Resynchronisation automatique à l'ouverture du planning et du Calendrier." : "") + "</p>";
+    html += "<p class='fiche-meta'>" +
+      (n.source === "pdf" ? "Planning importé depuis ton PDF le " : "Planning synchronisé le ") +
+      esc(fmtDateTimeFr(n.lastSyncAt)) + "." +
+      (n.source === "pdf"
+        ? " Quand ton planning change, réimporte le nouveau PDF : les cours seront remplacés."
+        : n.feedUrl ? " Resynchronisation automatique à l'ouverture du planning et du Calendrier." : "") + "</p>";
   }
   if (n.lastError) html += "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(n.lastError) + "</p>";
   html += "<p class='cal-legend' aria-label='Légende des couleurs du calendrier'>" +
@@ -16052,6 +16152,7 @@ function netpareoPanelHtml(context) {
 }
 function bindNetpareoButtons(container) {
   if (!container) return;
+  if (typeof bindNetpareoPdf === "function") bindNetpareoPdf(container);
   container.querySelectorAll("[data-netpareo-sync]").forEach(function (b) {
     b.addEventListener("click", function () { netpareoSync(); });
   });
@@ -16087,13 +16188,442 @@ function renderLandingCalendarTab(acc) {
   tab.title = label + " — ton planning de cours" +
     (count ? " · " + count + " cours sous 7 jours" : "");
 }
+/* ---- Planning en PDF (NetParéo ne donne souvent que ça) ----
+   Le PDF est analysé sur l'appareil avec pdf.js, chargé seulement
+   au moment de l'import : aucun mot de passe NetParéo, aucun envoi
+   du fichier. On en extrait les cours reconnaissables (date +
+   horaires + intitulé, salle si elle est écrite). Si rien n'est
+   reconnu, le PDF reste consultable et le site le dit clairement :
+   aucun cours inventé. Le fichier reste sur cet appareil ; seuls
+   les cours reconnus sont enregistrés dans le compte. */
+var NETPAREO_PDFJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+var NETPAREO_PDFJS_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+var netpareoPdfJsPromise = null;
+function netpareoLoadPdfJs() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (netpareoPdfJsPromise) return netpareoPdfJsPromise;
+  netpareoPdfJsPromise = new Promise(function (resolve, reject) {
+    var sc = document.createElement("script");
+    sc.src = NETPAREO_PDFJS_URL;
+    sc.onload = function () {
+      if (window.pdfjsLib) {
+        try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = NETPAREO_PDFJS_WORKER; } catch (e) {}
+        resolve(window.pdfjsLib);
+      } else reject(new Error("pdfjs"));
+    };
+    sc.onerror = function () { netpareoPdfJsPromise = null; reject(new Error("pdfjs")); };
+    document.head.appendChild(sc);
+  });
+  return netpareoPdfJsPromise;
+}
+function netpareoPdfNorm(t) {
+  return String(t || "").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
+}
+var NETPAREO_MONTHS = { janvier: 1, fevrier: 2, mars: 3, avril: 4, mai: 5, juin: 6,
+  juillet: 7, aout: 8, septembre: 9, octobre: 10, novembre: 11, decembre: 12,
+  janv: 1, fevr: 2, avr: 4, juil: 7, sept: 9, oct: 10, nov: 11, dec: 12 };
+var NETPAREO_WEEKDAYS = { lundi: 0, mardi: 1, mercredi: 2, jeudi: 3,
+  vendredi: 4, samedi: 5, dimanche: 6 };
+function netpareoPdfDateStr(y, m, d) {
+  var dt = new Date(y, m - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return "";
+  return y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+}
+function netpareoPdfFindDates(line) {
+  var out = [], m;
+  var reNum = /\b(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4}|\d{2})\b/g;
+  while ((m = reNum.exec(line)) !== null) {
+    var y = Number(m[3]); if (y < 100) y += 2000;
+    var ds = netpareoPdfDateStr(y, Number(m[2]), Number(m[1]));
+    if (ds) out.push({ date: ds, raw: m[0], index: m.index });
+  }
+  var reTxt = /\b(\d{1,2})(?:er)?\s+(janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre|janv\.?|févr\.?|fevr\.?|avr\.?|juil\.?|sept\.?|oct\.?|nov\.?|déc\.?|dec\.?)(?:\s+(\d{4}))?\b/gi;
+  while ((m = reTxt.exec(line)) !== null) {
+    var mon = NETPAREO_MONTHS[netpareoPdfNorm(m[2]).replace(/\./g, "")];
+    if (!mon) continue;
+    var year = m[3] ? Number(m[3]) : new Date().getFullYear();
+    var ds2 = netpareoPdfDateStr(year, mon, Number(m[1]));
+    if (!ds2) continue;
+    /* Sans année écrite : si la date est très loin dans le passé,
+       c'est sans doute l'année scolaire suivante. */
+    if (!m[3]) {
+      var ts = new Date(ds2 + "T12:00:00").getTime();
+      if (ts < Date.now() - 200 * 24 * 3600 * 1000) {
+        ds2 = netpareoPdfDateStr(year + 1, mon, Number(m[1])) || ds2;
+      }
+    }
+    out.push({ date: ds2, raw: m[0], index: m.index });
+  }
+  return out.sort(function (a, b) { return a.index - b.index; });
+}
+function netpareoPdfFindTimes(line) {
+  var m = String(line).match(/\b(\d{1,2})\s*[h:]\s*(\d{2})?\s*(?:-|–|—|à|a)\s*(\d{1,2})\s*[h:]\s*(\d{2})?\b/i);
+  if (m) {
+    var h1 = Number(m[1]), m1 = Number(m[2] || 0), h2 = Number(m[3]), m2 = Number(m[4] || 0);
+    if (h1 <= 23 && h2 <= 23 && m1 <= 59 && m2 <= 59 && (h2 > h1 || (h2 === h1 && m2 > m1))) {
+      return { start: String(h1).padStart(2, "0") + ":" + String(m1).padStart(2, "0"),
+        end: String(h2).padStart(2, "0") + ":" + String(m2).padStart(2, "0"), raw: m[0] };
+    }
+  }
+  var s = String(line).match(/\b(\d{1,2})\s*[h:]\s*(\d{2})\b/);
+  if (s && Number(s[1]) <= 23 && Number(s[2]) <= 59) {
+    return { start: String(Number(s[1])).padStart(2, "0") + ":" + s[2], end: "", raw: s[0] };
+  }
+  return null;
+}
+function netpareoPdfCleanTitle(raw) {
+  var t = String(raw || "").replace(/\s+/g, " ").trim();
+  t = t.replace(/^[\s\-–—:;|•·.,()\[\]]+/, "").replace(/[\s\-–—:;|•·.,]+$/, "").trim();
+  return t.slice(0, 140);
+}
+function netpareoPdfIsGeneric(t) {
+  var n = netpareoPdfNorm(t);
+  if (n.length < 3) return true;
+  if (/^(planning|emploi du temps|semaine( \d+)?|horaires?|cours|date|jour|heure|matiere|salle|enseignant|groupe|classe|page \d+|netpareo)$/.test(n)) return true;
+  if (/^(semaine du|imprime|edite le|genere le|du \d|au \d)/.test(n)) return true;
+  if (/^(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)$/.test(n)) return true;
+  if (/^\d+$/.test(n)) return true;
+  return false;
+}
+function netpareoPdfExtractRoom(title) {
+  var m = String(title).match(/\b(?:salle|amphi(?:théâtre|theatre)?|bâtiment|batiment|lieu)\s*[:\-]?\s*([A-Za-zÀ-ÿ0-9][A-Za-zÀ-ÿ0-9 .'\-]{0,28})/i);
+  if (!m) return { title: title, location: "" };
+  var room = m[0].replace(/\s+/g, " ").trim();
+  var cleaned = netpareoPdfCleanTitle(String(title).replace(m[0], " "));
+  return { title: cleaned.length >= 3 ? cleaned : title, location: room };
+}
+/* pages : tableau de pages, chaque page = lignes de texte.
+   Reconnaît les formats courants d'un planning PDF :
+   - « lundi 15 décembre 2026 9h00-12h00 Psychologie Salle B12 »
+   - date en en-tête, puis lignes « 9h-12h Cours » en dessous
+   - « Semaine du 15 au 19 décembre 2026 », puis jours de semaine
+   - grille hebdo : en-tête de dates, cellules séparées par « | » */
+function netpareoParsePdfLines(pages) {
+  var events = [], seen = {};
+  var minTs = Date.now() - 180 * 24 * 3600 * 1000;
+  var maxTs = Date.now() + 540 * 24 * 3600 * 1000;
+  function addEvent(date, times, rawTitle) {
+    if (!date) return false;
+    var title = netpareoPdfCleanTitle(rawTitle);
+    if (netpareoPdfIsGeneric(title)) return false;
+    var room = netpareoPdfExtractRoom(title);
+    title = room.title;
+    if (netpareoPdfIsGeneric(title)) return false;
+    var ts = new Date(date + "T" + ((times && times.start) || "12:00") + ":00").getTime();
+    if (isNaN(ts) || ts < minTs || ts > maxTs) return false;
+    var key = netpareoPdfNorm(title) + "|" + date + "|" + ((times && times.start) || "") +
+      "|" + ((times && times.end) || "") + "|" + netpareoPdfNorm(room.location);
+    if (seen[key]) return false;
+    seen[key] = true;
+    events.push({
+      id: "netpareo-pdf-" + cloudHash(key),
+      title: title, course: "", date: date,
+      start: times ? times.start : "", end: times ? times.end : "",
+      endDate: date, allDay: !times, location: room.location,
+      description: "Cours extrait du PDF de planning importé. Vérifie-le dans ton planning d'origine en cas de doute.",
+      url: "", updatedAt: Date.now()
+    });
+    return true;
+  }
+  (pages || []).forEach(function (lines) {
+    var currentDate = "", weekMonday = "", columnDates = [];
+    var pendingTitle = "", pendingEvent = null;
+    function flushPending() {
+      if (pendingEvent && pendingTitle) {
+        addEvent(pendingEvent.date, pendingEvent.times, pendingTitle);
+      }
+      pendingEvent = null; pendingTitle = "";
+    }
+    (lines || []).forEach(function (rawLine) {
+      var line = String(rawLine || "").replace(/\s+/g, " ").trim();
+      if (!line) return;
+      var norm = netpareoPdfNorm(line);
+      var dates = netpareoPdfFindDates(line);
+      var times = netpareoPdfFindTimes(line);
+      /* Semaine du X au Y : les jours de semaine suivants se datent. */
+      if (/semaine/.test(norm) && dates.length) {
+        var first = new Date(dates[0].date + "T12:00:00");
+        var monday = new Date(first.getFullYear(), first.getMonth(),
+          first.getDate() - ((first.getDay() + 6) % 7));
+        weekMonday = netpareoPdfDateStr(monday.getFullYear(), monday.getMonth() + 1, monday.getDate());
+        currentDate = dates[0].date;
+        if (!times) return;
+      }
+      /* En-tête de grille : plusieurs dates sur la ligne, sans cours. */
+      if (dates.length >= 2 && !times) {
+        columnDates = dates.map(function (d) { return d.date; });
+        currentDate = dates[0].date;
+        return;
+      }
+      /* Jour de semaine nommé : date du jour si semaine connue. */
+      var wd = norm.match(/\b(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b/);
+      var lineDate = dates.length ? dates[0].date : "";
+      if (!lineDate && wd && weekMonday) {
+        var base = new Date(weekMonday + "T12:00:00");
+        var wdDate = new Date(base.getFullYear(), base.getMonth(),
+          base.getDate() + NETPAREO_WEEKDAYS[wd[1]]);
+        lineDate = netpareoPdfDateStr(wdDate.getFullYear(), wdDate.getMonth() + 1, wdDate.getDate());
+      }
+      /* Titre restant une fois date, jour et horaires retirés. */
+      var rest = line;
+      dates.forEach(function (d) { rest = rest.replace(d.raw, " "); });
+      if (times) rest = rest.replace(times.raw, " ");
+      rest = rest.replace(/\b(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b/gi, " ");
+      rest = netpareoPdfCleanTitle(rest.replace(/\|/g, " "));
+      if (times) {
+        /* Grille : cellules séparées par « | » alignées sur les dates
+           de l'en-tête, quand le nombre correspond exactement. */
+        var cells = line.split("|").map(function (c) {
+          return netpareoPdfCleanTitle(c.replace(times.raw, " "));
+        }).filter(function (c) { return c && !netpareoPdfIsGeneric(c); });
+        if (columnDates.length >= 2 && cells.length === columnDates.length && !lineDate) {
+          cells.forEach(function (cell, i) { addEvent(columnDates[i], times, cell); });
+          pendingTitle = ""; pendingEvent = null;
+          return;
+        }
+        var evDate = lineDate || currentDate;
+        if (evDate) currentDate = evDate;
+        if (rest && !netpareoPdfIsGeneric(rest)) {
+          flushPending();
+          addEvent(evDate, times, rest);
+          pendingTitle = "";
+        } else if (pendingTitle) {
+          addEvent(evDate, times, pendingTitle);
+          pendingTitle = "";
+        } else {
+          pendingEvent = { date: evDate, times: times };
+        }
+        return;
+      }
+      if (lineDate) {
+        flushPending();
+        currentDate = lineDate;
+        /* Date + intitulé sans horaire : cours toute la journée,
+           seulement si l'intitulé est vraiment un intitulé. */
+        if (rest && rest.length >= 4 && !netpareoPdfIsGeneric(rest) &&
+            !/semaine|planning|emploi du temps/.test(netpareoPdfNorm(rest))) {
+          addEvent(lineDate, null, rest);
+        }
+        pendingTitle = "";
+        return;
+      }
+      /* Ligne de texte seule : titre du cours juste avant/après. */
+      if (!netpareoPdfIsGeneric(rest) && rest.length >= 3) {
+        if (pendingEvent) {
+          addEvent(pendingEvent.date, pendingEvent.times, rest);
+          pendingEvent = null; pendingTitle = "";
+        } else {
+          pendingTitle = rest;
+        }
+      }
+    });
+    flushPending();
+  });
+  return events.sort(function (a, b) {
+    return String(a.date + " " + (a.start || "")) < String(b.date + " " + (b.start || "")) ? -1 : 1;
+  }).slice(0, 1200);
+}
+function netpareoPdfLinesFromItems(items) {
+  var rows = {};
+  (items || []).forEach(function (it) {
+    var txt = String(it.str || "").trim();
+    if (!txt) return;
+    var tr = it.transform || [1, 0, 0, 1, 0, 0];
+    var x = tr[4] || 0, y = Math.round((tr[5] || 0) / 3) * 3;
+    if (!rows[y]) rows[y] = [];
+    rows[y].push({ x: x, w: it.width || 0, txt: txt });
+  });
+  return Object.keys(rows).map(Number).sort(function (a, b) { return b - a; })
+    .map(function (y) {
+      var parts = rows[y].sort(function (a, b) { return a.x - b.x; });
+      var line = "", lastEnd = null;
+      parts.forEach(function (part) {
+        if (lastEnd !== null && part.x - lastEnd > 30) line += " | ";
+        else if (line) line += " ";
+        line += part.txt;
+        lastEnd = part.x + (part.w || 0);
+      });
+      return line.replace(/\s+/g, " ").trim();
+    }).filter(Boolean);
+}
+var netpareoPdfBusy = false;
+function netpareoPdfBusyUi(busy) {
+  netpareoPdfBusy = busy;
+  document.querySelectorAll("[data-netpareo-pdf-label], #netpareoPdfLabel").forEach(function (el) {
+    el.classList.toggle("is-busy", busy);
+    if (busy) { el.dataset.label = el.textContent; el.textContent = "📄 Analyse du PDF en cours…"; }
+    else if (el.dataset.label) { el.textContent = el.dataset.label; delete el.dataset.label; }
+  });
+}
+function netpareoPdfInfoHtml() {
+  var n = netpareoState();
+  var pdf = n.pdf;
+  if (!pdf) return "";
+  var html = "<div class='netpareo-pdf-file'><div class='grow'><b>📄 " + esc(pdf.name || "Planning PDF") + "</b>" +
+    "<span class='fiche-meta'>Ajouté le " + esc(fmtDateFr(pdf.addedAt || Date.now())) +
+    (pdf.pages ? " · " + pdf.pages + " page" + (pdf.pages > 1 ? "s" : "") : "") +
+    (pdf.size ? " · " + Math.round(pdf.size / 1024) + " Ko" : "") +
+    " · " + (pdf.parsed
+      ? pdf.parsed + " cours reconnu" + (pdf.parsed > 1 ? "s" : "") + " dans ce PDF"
+      : "aucun cours reconnu automatiquement dans ce PDF") +
+    (pdf.dataUrl ? "" : " · fichier trop gros pour être gardé sur cet appareil, réimporte-le pour le consulter") +
+    "</span></div>" +
+    (pdf.dataUrl
+      ? "<button type='button' class='btn' data-netpareo-pdf-view>Voir le PDF</button>" +
+        "<button type='button' class='btn' data-netpareo-pdf-dl>Télécharger</button>"
+      : "") +
+    "<button type='button' class='btn btn-danger' data-netpareo-pdf-del>Retirer le PDF</button>" +
+    "<button type='button' class='btn btn-danger' data-netpareo-remove-all>Retirer le planning</button></div>" +
+    "<div class='netpareo-pdf-zone' data-netpareo-pdf-zone></div>";
+  return html;
+}
+function netpareoImportPdf(file) {
+  if (!file || !me) return;
+  var isPdf = /pdf$/i.test(file.type || "") || /\.pdf$/i.test(file.name || "");
+  if (!isPdf) { toast("Choisis le fichier PDF de ton planning NetParéo."); return; }
+  if (file.size > 20 * 1024 * 1024) {
+    toast("Ce PDF est trop gros (plus de 20 Mo). Exporte une période plus courte depuis NetParéo.");
+    return;
+  }
+  if (netpareoPdfBusy) return;
+  netpareoPdfBusyUi(true);
+  toast("Analyse de ton planning PDF sur ton appareil…");
+  var dataUrlPromise = new Promise(function (resolve) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var url = String(reader.result || "");
+      resolve(url.length < 1600000 ? url : "");
+    };
+    reader.onerror = function () { resolve(""); };
+    reader.readAsDataURL(file);
+  });
+  file.arrayBuffer().then(function (buffer) {
+    return netpareoLoadPdfJs().then(function (pdfjs) {
+      return pdfjs.getDocument({ data: new Uint8Array(buffer) }).promise;
+    });
+  }).then(function (doc) {
+    var pageCount = Math.min(doc.numPages || 0, 60);
+    var pages = [];
+    var chain = Promise.resolve();
+    for (var i = 1; i <= pageCount; i++) {
+      (function (pageNum) {
+        chain = chain.then(function () {
+          return doc.getPage(pageNum).then(function (page) {
+            return page.getTextContent();
+          }).then(function (tc) {
+            pages.push(netpareoPdfLinesFromItems(tc.items));
+          });
+        });
+      })(i);
+    }
+    return chain.then(function () { return { pages: pages, pageCount: doc.numPages || pageCount }; });
+  }).then(function (result) {
+    return dataUrlPromise.then(function (dataUrl) {
+      var events = netpareoParsePdfLines(result.pages);
+      var n = netpareoState();
+      n.pdf = { name: file.name, size: file.size, addedAt: Date.now(),
+        pages: result.pageCount, parsed: events.length, dataUrl: dataUrl };
+      if (events.length) {
+        n.events = events;
+        n.source = "pdf";
+        n.lastSyncAt = Date.now();
+        n.lastError = "";
+      } else {
+        n.lastError = "Ton PDF est gardé et consultable ici, mais aucun cours n'y a été " +
+          "reconnu automatiquement (dates et horaires illisibles ou planning en image). " +
+          "Tes cours déjà importés sont conservés. Réexporte le PDF depuis NetParéo " +
+          "avec les dates et horaires bien visibles, ou utilise le lien iCal / fichier .ics en secours.";
+      }
+      n.updatedAt = Date.now();
+      persist();
+      netpareoPdfBusyUi(false);
+      renderNetpareoSettings();
+      renderCalendar();
+      if (typeof renderLandingCalendarTab === "function") renderLandingCalendarTab(me);
+      if (events.length) {
+        toast(planningLabel() + " importé depuis le PDF 🟣 " + events.length +
+          " cours reconnu" + (events.length > 1 ? "s" : "") + ". Vérifie-les dans l'onglet Planning.");
+      } else {
+        toast("PDF ajouté 📄 mais aucun cours reconnu automatiquement : il reste consultable dans ton planning.");
+      }
+    });
+  }).catch(function () {
+    netpareoPdfBusyUi(false);
+    toast("Ce PDF n'a pas pu être lu. Vérifie que c'est bien l'export PDF de ton planning, puis réessaye.");
+  });
+}
+function netpareoRemoveAll() {
+  confirmAction("Retirer " + planningLabel() + " ?",
+    "Ton PDF de planning, ton lien iCal privé et tes cours importés seront effacés ici. Le nom et l'adresse de ton planning sont conservés.",
+    "Retirer", function () {
+      var cur = netpareoState();
+      me.netpareo = { label: cleanPlanningLabel(cur.label), url: cur.url || "", feedUrl: "",
+        events: [], pdf: null, source: "", lastSyncAt: null, lastError: "", updatedAt: Date.now() };
+      persist();
+      renderNetpareoSettings();
+      renderCalendar();
+      if (typeof renderLandingCalendarTab === "function") renderLandingCalendarTab(me);
+      toast(planningLabel() + " retiré.");
+    });
+}
+function bindNetpareoPdf(container) {
+  if (!container) return;
+  container.querySelectorAll("[data-netpareo-pdf-file]").forEach(function (input) {
+    input.addEventListener("change", function () {
+      var file = input.files && input.files[0];
+      input.value = "";
+      if (file) netpareoImportPdf(file);
+    });
+  });
+  container.querySelectorAll("[data-netpareo-pdf-view]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = netpareoState();
+      var zone = container.querySelector("[data-netpareo-pdf-zone]");
+      if (!zone || !n.pdf || !n.pdf.dataUrl) return;
+      if (zone.innerHTML) { zone.innerHTML = ""; b.textContent = "Voir le PDF"; return; }
+      zone.innerHTML = "<iframe class='pdf-frame' title='" + esc(n.pdf.name || "Planning PDF") + "'></iframe>";
+      zone.querySelector("iframe").src = n.pdf.dataUrl;
+      b.textContent = "Masquer le PDF";
+    });
+  });
+  container.querySelectorAll("[data-netpareo-pdf-dl]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = netpareoState();
+      if (!n.pdf || !n.pdf.dataUrl) return;
+      var a = document.createElement("a");
+      a.href = n.pdf.dataUrl; a.download = n.pdf.name || "planning.pdf";
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+  });
+  container.querySelectorAll("[data-netpareo-remove-all]").forEach(function (b) {
+    b.addEventListener("click", function () { netpareoRemoveAll(); });
+  });
+  container.querySelectorAll("[data-netpareo-pdf-del]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      confirmAction("Retirer le PDF du planning ?",
+        "Le fichier PDF sera effacé de cet appareil. Les cours déjà reconnus restent dans ton planning ; pour tout effacer, utilise « Retirer le planning » dans les Paramètres.",
+        "Retirer le PDF", function () {
+          var n = netpareoState();
+          n.pdf = null;
+          n.updatedAt = Date.now();
+          persist();
+          renderNetpareoSettings();
+          renderCalendar();
+          toast("PDF du planning retiré.");
+        });
+    });
+  });
+}
 function netpareoApplyIcs(text, sourceLabel) {
   var events = moodleParseIcs(text, { prefix: "netpareo", pastDays: 45, futureDays: 400, limit: 1200 });
   if (!events.length) {
-    throw new Error("Aucun cours trouvé dans ce planning. Vérifie ton lien iCal, ou importe le fichier .ics.");
+    throw new Error("Aucun cours trouvé dans ce planning. Ajoute le PDF de ton planning NetParéo, ou vérifie ton lien iCal / fichier .ics.");
   }
   var n = netpareoState();
   n.events = events;
+  n.source = sourceLabel === "lien iCal" ? "ical" : "ics";
   n.lastSyncAt = Date.now();
   n.lastError = "";
   n.updatedAt = Date.now();
@@ -16121,7 +16651,7 @@ function netpareoSync(opts) {
   opts = opts || {};
   var n = netpareoState();
   if (!n.feedUrl) {
-    if (!opts.auto) toast("Colle d'abord ton lien iCal " + planningLabel() + ", ou importe le fichier .ics.");
+    if (!opts.auto) toast("Ajoute d'abord le PDF de ton planning " + planningLabel() + ", ou colle ton lien iCal.");
     return Promise.resolve(false);
   }
   if (netpareoSyncing) return Promise.resolve(false);
@@ -16147,12 +16677,12 @@ function netpareoSync(opts) {
       if (timer) clearTimeout(timer);
       var n2 = netpareoState();
       n2.lastError = "Lecture directe du lien iCal impossible pour le moment. " +
-        "Tes cours déjà importés sont conservés : importe le fichier .ics ou colle son contenu dans Paramètres → Calendrier / Planning.";
+        "Tes cours déjà importés sont conservés : ajoute le PDF de ton planning, ou importe le fichier .ics dans Paramètres → Calendrier / Planning.";
       n2.updatedAt = Date.now();
       persist();
       renderNetpareoSettings();
       renderCalendar();
-      if (!opts.auto) toast("Lecture directe bloquée : importe le fichier .ics.");
+      if (!opts.auto) toast("Lecture directe bloquée : ajoute le PDF de ton planning.");
       return false;
     });
 }
@@ -16173,9 +16703,15 @@ function renderNetpareoSettings() {
   var pill = $("netpareoStatusPill");
   if (pill) {
     pill.textContent = n.events.length
-      ? n.events.length + " cours importé" + (n.events.length > 1 ? "s" : "")
-      : n.feedUrl ? "Lien enregistré" : "Aucun planning importé";
-    pill.classList.toggle("is-empty", !n.events.length);
+      ? n.events.length + " cours importé" + (n.events.length > 1 ? "s" : "") +
+        (n.source === "pdf" ? " (PDF)" : "")
+      : n.pdf ? "PDF ajouté" : n.feedUrl ? "Lien enregistré" : "Aucun planning importé";
+    pill.classList.toggle("is-empty", !n.events.length && !n.pdf);
+  }
+  var pdfInfo = $("netpareoPdfInfo");
+  if (pdfInfo) {
+    pdfInfo.innerHTML = netpareoPdfInfoHtml();
+    bindNetpareoPdf(pdfInfo);
   }
   var feed = $("netpareoFeedUrl");
   if (feed) {
@@ -16185,7 +16721,7 @@ function renderNetpareoSettings() {
       : "Colle ton lien iCal ici";
   }
   var removeBtn = $("netpareoRemoveBtn");
-  if (removeBtn) removeBtn.classList.toggle("hidden", !n.feedUrl && !n.events.length);
+  if (removeBtn) removeBtn.classList.toggle("hidden", !n.feedUrl && !n.events.length && !n.pdf);
   if (n.events.length) {
     var next = upcoming[0];
     status.innerHTML = "<p><strong>" + esc(label) + " relié ✓</strong> · " +
@@ -16193,17 +16729,23 @@ function renderNetpareoSettings() {
       " · " + upcoming.length + " à venir sous 21 jours" +
       (next ? "<br>Prochain cours : <strong>" + esc(next.title) + "</strong> · " +
         esc(netpareoWhenText(next)) + (next.location ? " · 📍 " + esc(next.location) : "") : "") +
-      (n.lastSyncAt ? "<br>Dernière synchronisation : " + esc(fmtDateTimeFr(n.lastSyncAt)) + "." : "") +
+      (n.lastSyncAt ? "<br>" + (n.source === "pdf" ? "Importé depuis ton PDF le " : "Dernière synchronisation : ") + esc(fmtDateTimeFr(n.lastSyncAt)) + "." : "") +
       "</p>" +
+      (n.lastError ? "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(n.lastError) + "</p>" : "");
+  } else if (n.pdf) {
+    status.innerHTML = "<p><strong>PDF de planning ajouté 📄</strong>, mais aucun cours reconnu automatiquement pour le moment. " +
+      "Le PDF reste consultable ci-dessous. Réexporte-le depuis NetParéo avec les dates et horaires bien visibles, " +
+      "ou utilise le lien iCal / fichier .ics en secours.</p>" +
       (n.lastError ? "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(n.lastError) + "</p>" : "");
   } else if (n.feedUrl) {
     status.innerHTML = "<p><strong>Lien iCal enregistré</strong>, mais aucun cours récupéré pour le moment. " +
-      "Touche « Synchroniser », ou importe le fichier .ics si la lecture directe est bloquée.</p>" +
+      "Touche « Synchroniser », ou ajoute le PDF de ton planning si la lecture directe est bloquée.</p>" +
       (n.lastError ? "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(n.lastError) + "</p>" : "");
   } else {
     status.innerHTML = "<p><strong>Aucun planning importé pour le moment.</strong> " +
       "L'onglet vertical de l'accueil ouvre ton planning, mais aucun cours inventé ne s'y affiche. " +
-      "Suis le petit tutoriel ci-dessous pour exporter depuis NetParéo, puis colle ton lien iCal ou importe ton fichier .ics.</p>";
+      "Le plus simple : ajoute le <strong>PDF de ton planning NetParéo</strong> ci-dessous, le site en extrait tes cours tout seul. " +
+      "En secours, lien iCal ou fichier .ics, avec le petit tutoriel.</p>";
   }
 }
 (function wireNetpareo() {
@@ -16269,13 +16811,19 @@ function renderNetpareoSettings() {
     }
     if (feed) n.feedUrl = feed;
     if (!n.feedUrl) {
-      fail("Colle ton lien iCal, ou importe le fichier .ics avec le bouton à côté.");
+      fail("Colle ton lien iCal, ou ajoute le PDF de ton planning avec le bouton ci-dessus.");
       return;
     }
     n.updatedAt = Date.now();
     persist();
     renderNetpareoSettings();
     netpareoSync();
+  });
+  var pdfInput = $("netpareoPdfFile");
+  if (pdfInput) pdfInput.addEventListener("change", function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    if (file) netpareoImportPdf(file);
   });
   var syncBtn = $("netpareoSyncBtn");
   if (syncBtn) syncBtn.addEventListener("click", function () { netpareoSync(); });
@@ -16309,20 +16857,7 @@ function renderNetpareoSettings() {
     }
   });
   var removeBtn = $("netpareoRemoveBtn");
-  if (removeBtn) removeBtn.addEventListener("click", function () {
-    confirmAction("Retirer " + planningLabel() + " ?",
-      "Ton lien iCal privé et tes cours importés seront effacés ici. Le nom et l'adresse de ton planning sont conservés.",
-      "Retirer", function () {
-        var cur = netpareoState();
-        me.netpareo = { label: cleanPlanningLabel(cur.label), url: cur.url || "", feedUrl: "",
-          events: [], lastSyncAt: null, lastError: "", updatedAt: Date.now() };
-        persist();
-        renderNetpareoSettings();
-        renderCalendar();
-        if (typeof renderLandingCalendarTab === "function") renderLandingCalendarTab(me);
-        toast(planningLabel() + " retiré.");
-      });
-  });
+  if (removeBtn) removeBtn.addEventListener("click", function () { netpareoRemoveAll(); });
 })();
 
 var moodleSyncing = false;
@@ -17901,7 +18436,7 @@ var ASST_FEATURES = [
   [/calendrier|apradis|pdf|date de stage/, "📅 **Le Calendrier complet** : grille du mois, tes cours de planning en violet, tes devoirs Moodle en bleu, tes rendez-vous, relances et dates de stage APRADIS en vert (à la main ou par import PDF), export/import .ics. Touche un jour pour la petite pop-up du jour. L'onglet vertical de l'accueil, lui, ouvre uniquement ton planning de cours, sans les devoirs Moodle.", "calendrier"],
   [/excel|tableau|csv|import/, "📥 **Import Excel / CSV** : dans Mon suivi et les Paramètres. Ton tableau est analysé, un résumé s'affiche avant, rien n'est appliqué sans ta confirmation, et tu peux annuler. Si un établissement est déjà sur la carte, sa fiche existante est mise à jour : aucun doublon n'est créé.", "suivi"],
   [/mail.*automatique|gmail|analyser.*mail/, "📧 **Analyse des mails de stage** : option dans Mon suivi et les Paramètres, seulement après ton autorisation Google (lecture seule). Les statuts et rendez-vous se mettent à jour tout seuls sur la fiche déjà sur la carte, sans doublon, avec historique et annulation possible.", "suivi"],
-  [/parametre|reglage|theme|nuit|jour|avatar|profil/, "⚙ **Les Paramètres** (engrenage en haut) : compte en gros, Ma région, cloud, profil et avatar, confidentialité, lieux de départ, Calendrier / Planning (cours NetParéo par iCal/.ics, nom modifiable), Moodle (nom modifiable), thème jour/nuit, rappels, intelligence artificielle, sauvegardes et patch notes. Sections repliables : touche un titre pour l'ouvrir.", "parametres"],
+  [/parametre|reglage|theme|nuit|jour|avatar|profil/, "⚙ **Les Paramètres** (engrenage en haut) : compte en gros, Ma région, cloud, profil et avatar, confidentialité, lieux de départ, Calendrier / Planning (cours NetParéo depuis le PDF de ton planning, analysé sur ton appareil, iCal/.ics en secours, nom modifiable), Moodle (nom modifiable), thème jour/nuit, rappels, intelligence artificielle, sauvegardes et patch notes. Sections repliables : touche un titre pour l'ouvrir.", "parametres"],
   [/cloud|synchronis|telephone et.*pc|plusieurs appareils/, "☁️ **Le cloud Google** : quand Firebase est configuré, ton suivi te suit sur ton téléphone et ton PC avec le même compte. L'état et le bouton « Synchroniser maintenant » sont dans Paramètres → Synchronisation cloud Google.", "parametres"],
   [/partag|qr|ami|invit/, "🔗 **Partager** : dans Paramètres → Aide et partage → Partager. Par défaut, les deux QR codes (accueil et bandeau du haut, celui du bandeau juste à côté de l'engrenage Paramètres, petit comme celui de l'accueil et qui s'agrandit au survol ou au toucher, avec une croix sur mobile pour le replier) pointent vers l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.8) qui monte tout seul à chaque mise à jour pour éviter l'ancienne version gardée en cache, affichée exactement sous chaque QR code, à copier. Tu peux modifier toi-même ce lien dans le champ « Lien du QR code (modifiable) » : le QR et l'adresse se mettent à jour aussitôt, ton lien est gardé dans ton compte, et « Remettre l'adresse du site » revient à l'adresse par défaut. Le même QR code s'affiche aussi à l'entrée, sur la page d'accueil, avec l'adresse en dessous : tu peux l'activer ou le désactiver dans Paramètres → Aide et partage, choix gardé dans ton compte. Chacun se connecte à son propre compte, ton suivi n'est pas partagé.", "parametres"],
   [/avis|suggestion|signaler|bug|info.*fausse|amelioration/, "💡 **Avis, suggestions et signalements** : bouton « Suggestions & avis » sur l'accueil, ou Paramètres → Aide et partage. La suggestion d'amélioration est choisie par défaut, tu peux aussi donner ton avis en étoiles ou signaler un bug. Sur chaque fiche établissement, le bouton « Signaler » prévient d'une adresse, d'un téléphone ou d'un e-mail faux, d'un point mal placé ou d'un doublon, avec l'établissement déjà rempli. Tout est privé : seul le créateur du site voit les retours, dans son bloc-notes, rien n'est affiché publiquement.", "parametres"],
@@ -17916,7 +18451,7 @@ function asstHelp(text) {
     if (ASST_FEATURES[i][0].test(t) && !/que peux|que sais|fonctionnalites|aide moi|a quoi/.test(t)) {
       var f = ASST_FEATURES[i];
       var txt = f[2] === "planning"
-        ? "🟣 **" + planningLabel() + "** : l'onglet vertical sur le côté de l'accueil ouvre uniquement ton planning de cours, en violet, sans les devoirs Moodle. Pour importer tes cours NetParéo, va dans Paramètres → Calendrier / Planning : petit tutoriel d'export, puis colle ton lien iCal privé ou importe ton fichier .ics. Aucun mot de passe NetParéo n'est demandé ni stocké, ton lien reste sur ton appareil, et le nom affiché (« Planning » par défaut, par exemple « NetParéo APRADIS ») se modifie là aussi, pour ton compte seulement."
+        ? "🟣 **" + planningLabel() + "** : l'onglet vertical sur le côté de l'accueil ouvre uniquement ton planning de cours, en violet, sans les devoirs Moodle. Pour importer tes cours NetParéo, touche « 📄 Ajouter un PDF » dans l'onglet Planning (ou dans Paramètres → Calendrier / Planning) et choisis le PDF de ton planning : le site l'analyse sur ton appareil et en extrait tes cours (dates, horaires, intitulés, salles). En secours, lien iCal privé ou fichier .ics là aussi, avec le petit tutoriel d'export. Aucun mot de passe NetParéo n'est demandé ni stocké, le PDF et ton lien restent sur ton appareil, et le nom affiché (« Planning » par défaut, par exemple « NetParéo APRADIS ») se modifie là aussi, pour ton compte seulement."
         : f[2] === "moodle"
         ? "🎓 **" + moodleLabel() + "** : page d'accueil → « Accéder à " + moodleLabel() + " ». " +
           (moodleBaseUrl() ? "Ouvre ton Moodle (" + moodleBaseUrl() + "), connecte-toi là-bas, puis " :
