@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e6f2f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#102f3d">
@@ -5979,6 +5979,688 @@ body:has(#landingScreen:not(.hidden)) .site-version{display:none}
 .dev-warn{color:#3a2405}
 :root[data-theme="dark"] .dev-warn{color:#ffe9bd}
 
+/* ===== Version 2.22 : Lia optimisée mobile, type application =====
+   Sur téléphone, Lia n'est plus une fenêtre flottante coincée
+   au-dessus de la barre du bas : c'est un écran plein, comme
+   une application de discussion. En-tête compacte (orbe
+   réduite, boutons de 48 px au pouce), réponses pleine
+   largeur lisibles, suggestions et voix en bulles faciles à
+   toucher, et surtout la zone d'écriture ancrée tout en bas,
+   toujours visible au-dessus du clavier : la hauteur du
+   panneau suit le clavier (visualViewport, voir
+   asstViewportSync, plus interactive-widget=resizes-content).
+   Pendant que Lia est ouverte sur mobile, la pastille
+   « V.2.22 », la barre de navigation du bas et le bouton Lia
+   s'effacent : rien ne couvre le micro ni l'envoi. Le PC ne
+   change pas. Jour et nuit, aucun débordement. */
+@media (max-width:720px){
+  body:has(#asstPanel:not(.hidden)) .site-version,
+  body:has(#asstPanel:not(.hidden)) .mobile-bottom-nav,
+  body:has(#asstPanel:not(.hidden)) #aiFab{display:none!important}
+  body:has(#asstPanel:not(.hidden)) .toast{
+    z-index:2450;
+    bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  #asstPanel{
+    left:0;right:0;top:0;bottom:0;width:100%;max-width:none;
+    height:100dvh;min-height:0;border-radius:0;
+    padding-top:env(safe-area-inset-top,0px);
+    overscroll-behavior:contain;
+  }
+  /* Ordre d'application : la saisie est le tout dernier bloc,
+     collée au bas (au-dessus du clavier), la petite ligne
+     d'info juste au-dessus d'elle. */
+  #asstPanel .ai-head{order:0}
+  #asstPanel .ai-voice-details{order:1}
+  #asstPanel #aiMessages{order:2}
+  #asstPanel #aiChips{order:3}
+  #asstPanel #aiVoiceBar{order:4}
+  #asstPanel .ai-foot{order:5}
+  #asstPanel #asstForm{order:6}
+  /* En-tête compacte, orbe pas envahissante */
+  #asstPanel .ai-head{gap:.45rem;padding:.55rem .7rem .5rem}
+  #asstPanel .ai-avatar.ai-orb{width:42px;height:42px}
+  #asstPanel .ai-orb-core{width:34px;height:34px;font-size:1rem}
+  #asstPanel .ai-head-txt b{font-size:1.05rem}
+  #asstPanel #aiModeLine{font-size:.76rem}
+  #asstPanel #aiStatePill{margin-top:.15rem;font-size:.7rem;padding:.14rem .5rem}
+  #asstPanel .ai-head .icon-btn{width:48px;height:48px;flex:none;font-size:1.05rem}
+  /* Réglages de la voix : bulles tactiles, deux par ligne */
+  #asstPanel .ai-voice-details{max-height:46%}
+  #asstPanel .ai-voice-details>summary{
+    min-height:48px;display:flex;align-items:center;padding:.5rem .9rem;
+  }
+  #asstPanel .ai-voice-settings{padding:.35rem .8rem .8rem;gap:.65rem}
+  #aiVoiceBubbles{
+    grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;overflow:visible;
+  }
+  .ai-voice-bubble-main{min-height:56px;padding:.5rem .55rem}
+  .ai-voice-bubble-play{width:48px;min-height:56px}
+  #asstPanel .ai-voice-settings label{grid-template-columns:4rem minmax(0,1fr) auto}
+  #asstPanel .own-voice-actions button{min-height:48px;padding:.55rem .9rem}
+  /* Réponses lisibles, pleine largeur utile */
+  #asstPanel #aiMessages{padding:.8rem .8rem .35rem;gap:.6rem;overscroll-behavior:contain}
+  #asstPanel .ai-msg{max-width:92%;font-size:1rem;line-height:1.55;padding:.72rem .9rem}
+  #asstPanel .ai-msg .ai-actions button{min-height:48px;padding:.55rem .95rem}
+  #asstPanel .ai-listen-btn{min-width:48px;min-height:48px}
+  /* Suggestions : grosses zones au pouce, texte jamais coupé */
+  #asstPanel #aiChips{padding:.45rem .8rem .1rem;gap:.5rem}
+  #asstPanel #aiChips button{
+    min-height:48px;padding:.55rem .95rem;font-size:.92rem;
+    white-space:normal;text-align:left;line-height:1.3;
+  }
+  #asstPanel #aiVoiceBar{padding:.4rem .8rem .05rem;gap:.55rem}
+  #asstPanel .ai-foot{padding:.25rem .85rem 0;font-size:.72rem}
+  /* Barre de saisie ancrée en bas, au-dessus du clavier */
+  #asstPanel #asstForm{
+    gap:.5rem;align-items:flex-end;
+    padding:.55rem .7rem calc(.55rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(150deg,var(--glass-highlight),transparent 52%),var(--veil-strong);
+    border-top:1px solid var(--glass-line);
+  }
+  #asstPanel #aiInput{
+    min-height:56px;max-height:132px;font-size:1.05rem;line-height:1.45;
+    padding:.85rem 4.55rem .85rem .95rem;border-radius:22px;
+  }
+  #asstPanel #aiMicRoundBtn{width:54px;height:54px;right:.42rem;bottom:.42rem}
+  #asstPanel #aiMicRoundBtn svg{width:25px;height:25px}
+  #asstPanel #aiSendBtn{width:54px;height:54px;flex:none;font-size:1.25rem}
+}
+/* Téléphone en paysage / écran bas : on serre encore,
+   la saisie et le micro restent toujours visibles. */
+@media (max-width:720px) and (max-height:500px){
+  #asstPanel .ai-head{padding:.4rem .7rem}
+  #asstPanel .ai-avatar.ai-orb{width:36px;height:36px}
+  #asstPanel .ai-orb-core{width:30px;height:30px}
+  #asstPanel #aiModeLine{display:none}
+  #asstPanel #aiChips{display:none}
+  #asstPanel .ai-foot{display:none}
+  #asstPanel #aiInput{min-height:50px;max-height:92px}
+  #asstPanel #aiMicRoundBtn,#asstPanel #aiSendBtn{width:50px;height:50px}
+}
+
+/* ===== Version 2.22 (suite) : optimisation mobile + fini le
+   blanc sur blanc le jour, partout =====
+   Retour terrain : en mode jour sur téléphone, des écritures
+   passaient en blanc sur blanc et les lieux de départ étaient
+   cachés par les boutons « Modifier ». Cause : le verre très
+   transparent (.32) posé sur le fond automne clair, des textes
+   secondaires pâles et des filtres à 42 % d'opacité. Le jour,
+   le voile liquid glass est donc renforcé (reflets et flou
+   conservés, le fond de saison reste visible en transparence),
+   les textes secondaires sont foncés et un peu plus gras, les
+   bordures deviennent visibles, et les badges colorés à texte
+   blanc sont saturés. Vaut pour l'accueil, la carte, les
+   fiches, Mon suivi, le Calendrier, Moodle, le Planning, les
+   Paramètres, Lia, les tutoriels et toutes les fenêtres, sur
+   téléphone et sur PC. La nuit, qui passait déjà, ne change
+   pas. Exceptions inchangées : salle blanche sur violet,
+   bouton Google blanc en pilule, QR blanc scannable. */
+:root[data-theme="light"]{
+  --text:#211205;--dim:#4d3016;
+  --glass:rgba(255,250,240,.70);--glass-strong:rgba(255,252,246,.90);
+  --surface:rgba(255,250,240,.74);--surface2:rgba(255,246,230,.64);
+  --entry-glass:rgba(255,250,240,.72);
+  --input:rgba(255,253,248,.95);
+  --glass-line:rgba(122,74,32,.40);--glass-border:rgba(122,74,32,.34);
+  --border:rgba(122,74,32,.36);
+}
+/* Textes secondaires du jour : foncés, jamais délavés */
+:root[data-theme="light"] .panel p,:root[data-theme="light"] .subpanel p,
+:root[data-theme="light"] .card .meta,:root[data-theme="light"] .list-row span,
+:root[data-theme="light"] .dep-row span,:root[data-theme="light"] .fiche-meta,
+:root[data-theme="light"] .landing-entry-text small,
+:root[data-theme="light"] .landing-subtitle,
+:root[data-theme="light"] .landing-note,
+:root[data-theme="light"] .landing-region-note,
+:root[data-theme="light"] .settings-intro,
+:root[data-theme="light"] .settings-head-txt span,
+:root[data-theme="light"] .section-sub,
+:root[data-theme="light"] .result-count,
+:root[data-theme="light"] .counter span,
+:root[data-theme="light"] .empty,
+:root[data-theme="light"] .legend .hint,
+:root[data-theme="light"] .cal-legend,
+:root[data-theme="light"] .cal-weekdays span,
+:root[data-theme="light"] .cours-quand,:root[data-theme="light"] .cours-detail,
+:root[data-theme="light"] .rdv-meta,:root[data-theme="light"] .rdv-hint,
+:root[data-theme="light"] .moodle-hero p,
+:root[data-theme="light"] .moodle-folder .mf-sub,
+:root[data-theme="light"] details.moodle-course>summary .mc-next,
+:root[data-theme="light"] .landing-moodle-txt small,
+:root[data-theme="light"] .tut-card-meta,
+:root[data-theme="light"] .tut-detail-sub,
+:root[data-theme="light"] .tut-step p,
+:root[data-theme="light"] .tutorials-intro,
+:root[data-theme="light"] .patch-subtitle,
+:root[data-theme="light"] .changelog-date,
+:root[data-theme="light"] .landing-patch-subtitle,
+:root[data-theme="light"] .landing-patch-hint,
+:root[data-theme="light"] .feedback-intro,
+:root[data-theme="light"] .suggestion-note-meta,
+:root[data-theme="light"] .ai-foot,:root[data-theme="light"] #aiVoiceNote,
+:root[data-theme="light"] #aiMicStatus,
+:root[data-theme="light"] .auth-note,
+:root[data-theme="light"] .cloud-status span,
+:root[data-theme="light"] .account-big .who-big span,
+:root[data-theme="light"] .user-chip .who span,
+:root[data-theme="light"] footer.site,
+:root[data-theme="light"] .leaflet-control-attribution{
+  color:#4d3016;font-weight:640;
+}
+:root[data-theme="light"] .landing-patch-list,
+:root[data-theme="light"] .patch-card ul,
+:root[data-theme="light"] .modal-card p,
+:root[data-theme="light"] details.more .more-body,
+:root[data-theme="light"] .terms-body{color:#33200f;font-weight:600}
+/* Filtres non sélectionnés : lisibles, plus fantômes */
+.chip[aria-pressed="false"]{opacity:.86}
+:root[data-theme="light"] .chip[aria-pressed="false"]{color:#33200f}
+/* Badges à texte blanc : fond saturé, contraste net le jour */
+:root[data-theme="light"] .tag.status{
+  background:linear-gradient(145deg,rgba(255,255,255,.22),transparent 46%),color-mix(in srgb,var(--status,#475569) 92%,#000)!important;
+}
+:root[data-theme="light"] .chip-netpareo,
+:root[data-theme="light"] .netpareo-pill:not(.is-empty){
+  background:linear-gradient(145deg,rgba(255,255,255,.2),transparent 46%),rgba(91,33,182,.94)!important;color:#fff!important}
+:root[data-theme="light"] .chip-moodle{
+  background:linear-gradient(145deg,rgba(255,255,255,.2),transparent 46%),rgba(3,88,140,.94)!important;color:#fff!important}
+:root[data-theme="light"] .chip-rdv,:root[data-theme="light"] .chip-stage,
+:root[data-theme="light"] .chip-relance{
+  background:linear-gradient(145deg,rgba(255,255,255,.2),transparent 46%),rgba(20,83,45,.94)!important;color:#fff!important}
+:root[data-theme="light"] .btn-danger{
+  background:linear-gradient(145deg,rgba(255,255,255,.22),transparent 46%),rgba(153,27,27,.92)!important;color:#fff!important}
+:root[data-theme="light"] .moodle-folder .mf-count,
+:root[data-theme="light"] details.moodle-course>summary .mc-count{
+  background:linear-gradient(145deg,rgba(255,255,255,.2),transparent 46%),color-mix(in srgb,var(--folder-c,#0369a1) 90%,#000)!important;color:#fff!important}
+:root[data-theme="light"] .tut-detail-num,:root[data-theme="light"] .tut-num{
+  background:color-mix(in srgb,var(--tut,#0e7a78) 90%,#000)!important;color:#fff!important}
+:root[data-theme="light"] .netpareo-pill.is-empty{
+  background:rgba(255,252,246,.92)!important;color:#4d3016!important;
+  border:1.5px solid rgba(122,74,32,.45)}
+/* Champs : texte et exemples toujours contrastés */
+:root[data-theme="light"] input,:root[data-theme="light"] select,
+:root[data-theme="light"] textarea{color:#211205}
+:root[data-theme="light"] input::placeholder,
+:root[data-theme="light"] textarea::placeholder{color:#6b4a2a;opacity:1;font-weight:600}
+:root[data-theme="light"] select option{color:#211205;background:#fffdf8}
+/* Liens et résumés repliables du jour */
+:root[data-theme="light"] .panel a,:root[data-theme="light"] .subpanel a,
+:root[data-theme="light"] .modal-card a,:root[data-theme="light"] #fiche a,
+:root[data-theme="light"] .privacy-card a,
+:root[data-theme="light"] .landing-privacy a,
+:root[data-theme="light"] footer.site a{color:#0b4f8a}
+:root[data-theme="light"] details.more>summary{color:#0b5f52;opacity:1}
+/* Lieux de départ : le nom et l'adresse ne sont plus jamais
+   écrasés ni cachés par « Modifier » — les boutons passent
+   dessous dès que la place manque, PC comme téléphone. */
+.dep-row{flex-wrap:wrap}
+.dep-row .grow{flex:1 1 240px;min-width:0}
+.dep-row .grow b,.dep-row .grow span{overflow-wrap:anywhere}
+.dep-row .btn{flex:none}
+.list-row{flex-wrap:wrap}
+.list-row .grow{flex:1 1 240px;min-width:0}
+.list-row .grow b,.list-row .grow span{overflow-wrap:anywhere}
+/* Aucun débordement : médias et longs mots contenus */
+img,canvas,svg,video{max-width:100%}
+.panel,.subpanel,.card,.modal-card,#fiche,.landing-entry{min-width:0}
+.panel p,.card p,.fiche-meta,.list-row span,.dep-row span{overflow-wrap:anywhere}
+
+@media (max-width:720px){
+  /* Navigation type application : barre du bas voilée et
+     lisible le jour, libellés foncés, zones au pouce. */
+  .mobile-bottom-nav{
+    background:linear-gradient(150deg,var(--glass-highlight),transparent 46%),var(--veil)!important;
+    border:1px solid var(--glass-line)!important;
+  }
+  .mobile-bottom-nav button{min-height:60px;font-size:.72rem}
+  :root[data-theme="light"] .mobile-bottom-nav button{color:#4d3016}
+  :root[data-theme="light"] .mobile-bottom-nav button[aria-current="page"]{color:#fff}
+  /* Cibles tactiles d'au moins 48 px partout */
+  .btn,.tut-link,.chip,.toggle-btn,.qa,details.more>summary,
+  .legend>summary,.map-list>summary,.type-list li button,
+  .status-grid button,.sector-chips .chip{min-height:48px}
+  .icon-btn,.cal-day-popup-close,.mini-qr-close,.landing-qr-close,
+  .modal-close,.fiche-close{width:48px;height:48px;min-height:48px}
+  .leaflet-bar a{width:48px!important;height:48px!important;line-height:48px!important}
+  .map-view-toggle button,.map-dim-toggle button{min-height:48px}
+  /* Saisie sans zoom automatique iOS, texte net */
+  input,select,textarea{font-size:16px}
+  /* Lieux de départ sur téléphone : nom + adresse en pleine
+     largeur d'abord, boutons en dessous, rien ne recouvre
+     rien. « Utiliser… » en pleine largeur, puis Modifier et
+     la corbeille côte à côte. */
+  .dep-row{align-items:center;padding:.85rem .9rem;gap:.6rem}
+  .dep-row .grow{flex:1 1 calc(100% - 2.6rem)}
+  .dep-row .grow b{font-size:1.05rem;line-height:1.35}
+  .dep-row .grow span{display:block;margin-top:.15rem;font-size:.94rem;line-height:1.45}
+  .dep-row [data-dep-use]{flex:1 1 100%;min-height:52px}
+  .dep-row [data-dep-edit]{flex:1 1 auto;min-height:52px}
+  .dep-row [data-dep-del]{flex:0 0 56px;min-height:52px}
+  /* Listes (relances, rendez-vous, sauvegardes…) : même
+     principe, le texte d'abord, les actions dessous. */
+  .list-row{align-items:center;padding:.85rem .9rem;gap:.6rem}
+  .list-row .grow{flex:1 1 100%}
+  .list-row .btn{flex:1 1 140px;min-height:52px}
+  /* En-têtes de section : titre et bouton Tutoriel ne se
+     chevauchent jamais */
+  .tut-head{gap:.55rem}
+  .tut-head>h2,.tut-head>h3{flex:1 1 10rem}
+  .tut-head .tut-link{flex:none}
+  /* Boutons en rangée : pleine largeur utile, jamais coupés */
+  .row-btns>.btn,.row-btns>label.btn{flex:1 1 150px;min-width:0;white-space:normal;text-align:center}
+  #regionPanel .row-btns .btn{min-width:0;flex:1 1 100%}
+  /* Tableau des chiffres : il se replie au lieu de défiler
+     de côté */
+  .table-wrap{overflow-x:visible}
+  table.figures-table{min-width:0;font-size:.88rem}
+  table.figures-table th,table.figures-table td{overflow-wrap:anywhere;padding:.5rem .45rem}
+  /* Fiche établissement : actions au pouce, fin jamais cachée */
+  #fiche{max-height:88dvh;overscroll-behavior:contain}
+  #fiche .fiche-actions .btn,#fiche .fiche-quick .qa{min-height:52px}
+  /* Carte : légende et contrôles contenus dans l'écran */
+  .legend{max-width:min(88vw,320px)}
+  .map-view-toggle,.map-dim-toggle{max-width:calc(100vw - 1.2rem)}
+  /* Fluidité : sur téléphone, le voile renforcé suffit —
+     pas de flou individuel sur les boutons répétés. */
+  .btn,.chip,.toggle-btn,.icon-btn,.tut-link,.landing-tutorials-btn,
+  nav.tabs button,.mobile-bottom-nav button{
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+  .panel,.subpanel,.card,.landing-entry{
+    -webkit-backdrop-filter:blur(8px) saturate(140%);
+    backdrop-filter:blur(8px) saturate(140%);
+  }
+}
+@media (prefers-reduced-transparency:reduce){
+  :root[data-theme="light"]{--glass:rgba(255,250,240,.96);--glass-strong:rgba(255,252,246,.98);--entry-glass:rgba(255,250,240,.96)}
+}
+
+/* ===== Version 2.22 (suite) : Lia plus IA, moderne et vivante
+   Orbe qui respire avec un satellite en orbite lente, aura
+   douce teal/ambre qui dérive dans le panneau et change de
+   teinte selon l'état, pastille d'état bien visible et
+   colorée (Prête / Je t'écoute / Je réfléchis / Je te
+   réponds), indicateur de réflexion en vague, micro et
+   bouton Lia qui pulsent doucement. Effets sobres dans la DA
+   du site (liquid glass bulle d'eau, automne translucide) :
+   pas de néon, pas de rétro années 80. L'écriture n'est
+   jamais cachée (marge droite réservée au micro, inchangée),
+   contraste jour renforcé, animations coupées si l'appareil
+   demande moins de mouvements. */
+#asstPanel{isolation:isolate;overflow:hidden}
+#asstPanel::before{
+  content:"";position:absolute;inset:-18%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(42% 34% at 18% 8%,rgba(45,212,191,.20),transparent 70%),
+    radial-gradient(40% 32% at 88% 16%,rgba(240,180,94,.22),transparent 70%),
+    radial-gradient(46% 36% at 50% 104%,rgba(217,123,47,.16),transparent 72%);
+  animation:aiAuraDrift 14s ease-in-out infinite alternate;
+  transition:opacity .6s ease;
+}
+@keyframes aiAuraDrift{
+  from{transform:translate3d(-1.5%,-1%,0) scale(1)}
+  to{transform:translate3d(1.5%,1.2%,0) scale(1.06)}
+}
+#asstPanel[data-state="listening"]::before,
+#asstPanel[data-state="recording"]::before{
+  background:
+    radial-gradient(44% 36% at 16% 8%,rgba(220,38,38,.18),transparent 70%),
+    radial-gradient(40% 32% at 88% 16%,rgba(240,180,94,.20),transparent 70%),
+    radial-gradient(46% 36% at 50% 104%,rgba(185,28,28,.13),transparent 72%);
+  animation-duration:5s;
+}
+#asstPanel[data-state="thinking"]::before,
+#asstPanel[data-state="starting"]::before,
+#asstPanel[data-state="retrying"]::before{
+  background:
+    radial-gradient(44% 36% at 18% 8%,rgba(217,119,6,.20),transparent 70%),
+    radial-gradient(40% 32% at 88% 16%,rgba(124,58,237,.14),transparent 70%),
+    radial-gradient(46% 36% at 50% 104%,rgba(240,180,94,.18),transparent 72%);
+  animation-duration:7s;
+}
+#asstPanel[data-state="speaking"]::before{animation-duration:6s}
+#asstPanel[data-state="off"]::before{opacity:.35;animation:none}
+/* Orbe : satellite en orbite lente + respiration plus ample */
+.ai-orb-ring-1{border-style:dashed;animation:aiOrbOrbit 16s linear infinite}
+.ai-orb-ring-1::after{
+  content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;
+  margin-left:-4px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#f0b45e 62%,#d97b2f);
+  box-shadow:0 0 10px rgba(240,180,94,.75),0 2px 6px rgba(70,45,25,.3);
+}
+@keyframes aiOrbOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.ai-orb-core{animation:aiOrbBreathe 4.2s ease-in-out infinite}
+#asstPanel[data-state="thinking"] .ai-orb-ring-1{animation-duration:3.2s}
+#asstPanel[data-state="listening"] .ai-orb-ring-1,
+#asstPanel[data-state="recording"] .ai-orb-ring-1{animation-duration:5s;border-color:rgba(220,38,38,.55)}
+#asstPanel[data-state="speaking"] .ai-orb-ring-1{animation-duration:7s}
+#asstPanel[data-state="off"] .ai-orb-ring-1{animation:none;opacity:.4}
+/* Pastille d'état : grande, colorée selon l'état, point qui pulse */
+#aiStatePill{
+  padding:.3rem .72rem;font-size:.82rem;gap:.45rem;
+  border:1.5px solid rgba(13,148,136,.5);
+  background:linear-gradient(150deg,rgba(255,255,255,.55),transparent 50%),rgba(204,242,235,.82);
+}
+:root[data-theme="dark"] #aiStatePill{background:linear-gradient(150deg,rgba(255,226,190,.16),transparent 50%),rgba(13,80,72,.72)}
+#aiStatePill::before{width:.6rem;height:.6rem;animation:aiStatePulse 2.4s ease-in-out infinite}
+@keyframes aiStatePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+#asstPanel[data-state="listening"] #aiStatePill,
+#asstPanel[data-state="recording"] #aiStatePill{
+  border-color:rgba(220,38,38,.6);
+  background:linear-gradient(150deg,rgba(255,255,255,.5),transparent 50%),rgba(254,226,226,.9);color:#7f1d1d}
+#asstPanel[data-state="thinking"] #aiStatePill,
+#asstPanel[data-state="starting"] #aiStatePill,
+#asstPanel[data-state="retrying"] #aiStatePill{
+  border-color:rgba(217,119,6,.6);
+  background:linear-gradient(150deg,rgba(255,255,255,.5),transparent 50%),rgba(254,243,199,.92);color:#713f12}
+#asstPanel[data-state="speaking"] #aiStatePill{
+  border-color:rgba(13,148,136,.65);
+  background:linear-gradient(150deg,rgba(255,255,255,.5),transparent 50%),rgba(153,246,228,.85);color:#064e45}
+:root[data-theme="dark"] #asstPanel[data-state="listening"] #aiStatePill,
+:root[data-theme="dark"] #asstPanel[data-state="recording"] #aiStatePill{background:rgba(127,29,29,.72);color:#fee2e2}
+:root[data-theme="dark"] #asstPanel[data-state="thinking"] #aiStatePill,
+:root[data-theme="dark"] #asstPanel[data-state="starting"] #aiStatePill,
+:root[data-theme="dark"] #asstPanel[data-state="retrying"] #aiStatePill{background:rgba(113,63,18,.72);color:#fef3c7}
+:root[data-theme="dark"] #asstPanel[data-state="speaking"] #aiStatePill{background:rgba(6,78,69,.78);color:#ccfbf1}
+#asstPanel[data-state="listening"] #aiStatePill::before,
+#asstPanel[data-state="recording"] #aiStatePill::before{animation-duration:1.1s}
+#asstPanel[data-state="thinking"] #aiStatePill::before{animation-duration:1.4s}
+/* Réflexion : trois points en vague douce, bien visibles */
+.ai-typing{gap:6px;padding:.85rem 1.05rem}
+.ai-typing i{
+  width:9px;height:9px;
+  background:linear-gradient(180deg,#f0b45e,#0d9488);
+  animation:aiThinkWave 1.15s ease-in-out infinite;
+}
+@keyframes aiThinkWave{0%,100%{transform:translateY(0) scale(.82);opacity:.55}45%{transform:translateY(-5px) scale(1.12);opacity:1}}
+/* Bouton Lia et micro : présence vivante, jamais envahissante */
+#aiFab .ai-dot{animation:aiStatePulse 2.6s ease-in-out infinite}
+#aiFab .ai-fab-ico{animation:aiOrbBreathe 4.2s ease-in-out infinite}
+@media (max-width:720px){
+  #asstPanel #aiStatePill{font-size:.8rem;padding:.28rem .68rem}
+  .ai-orb-ring-1::after{width:7px;height:7px;top:-3.5px;margin-left:-3.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  #asstPanel::before,.ai-orb-ring-1,#aiStatePill::before,
+  .ai-typing i,#aiFab .ai-dot,#aiFab .ai-fab-ico{animation:none!important}
+}
+
+
+/* ===== Version 2.23 : Lia façon barre d'assistant givrée =====
+   Référence visuelle fournie par l'utilisateur, en version
+   claire et en version sombre, sur PC comme sur téléphone :
+   grande carte frosted aux coins très arrondis, petit logo et
+   nom en haut à gauche, icônes discrètes en haut à droite,
+   puis la barre pilule « Demander à Lia » avec le micro
+   bleu-violet tout à droite. Les réglages de la voix et le
+   bouton Lia reprennent la même matière givrée. Le logo reste
+   celui de Lia (étincelle originale), pas celui de la référence. */
+#asstPanel{
+  --lia-ink:#20242d;--lia-muted:#5f6673;--lia-line:rgba(91,104,132,.20);
+  --lia-card-a:rgba(246,248,252,.82);--lia-card-b:rgba(218,226,240,.68);
+  --lia-inset:rgba(255,255,255,.58);--lia-bar:rgba(255,255,255,.94);
+  --lia-bar-ink:#252a34;--lia-chip:rgba(255,255,255,.72);
+  --lia-shadow:0 28px 70px rgba(50,62,92,.30);
+  color:var(--lia-ink)!important;border:1px solid rgba(255,255,255,.72)!important;
+  background:linear-gradient(165deg,var(--lia-card-a),var(--lia-card-b) 58%,rgba(198,210,232,.62))!important;
+  box-shadow:var(--lia-shadow),inset 0 1px 0 rgba(255,255,255,.85)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(145%);
+  backdrop-filter:blur(30px) saturate(145%);
+}
+:root[data-theme="dark"] #asstPanel{
+  --lia-ink:#f4f6fb;--lia-muted:#c2c9d6;--lia-line:rgba(205,216,238,.18);
+  --lia-card-a:rgba(88,96,116,.78);--lia-card-b:rgba(48,54,72,.82);
+  --lia-inset:rgba(255,255,255,.10);--lia-bar:rgba(34,38,50,.94);
+  --lia-bar-ink:#f2f4f9;--lia-chip:rgba(255,255,255,.12);
+  --lia-shadow:0 30px 76px rgba(0,0,0,.58);
+  border-color:rgba(255,255,255,.20)!important;
+  background:linear-gradient(165deg,var(--lia-card-a),var(--lia-card-b) 62%,rgba(35,40,56,.88))!important;
+  box-shadow:var(--lia-shadow),inset 0 1px 0 rgba(255,255,255,.22)!important;
+}
+#asstPanel::before{opacity:.32}
+:root[data-theme="dark"] #asstPanel::before{opacity:.22}
+/* En-tête : logo compact + « Lia », actions discrètes à droite */
+#asstPanel .ai-head{
+  gap:.55rem;padding:1rem 1.05rem .55rem;background:transparent!important;
+  border-bottom:none!important;
+}
+#asstPanel .ai-avatar.ai-orb{width:34px;height:34px}
+#asstPanel .ai-orb-core{
+  width:31px;height:31px;border:none!important;box-shadow:none!important;
+  background:linear-gradient(145deg,#7c5cff,#4267f4 55%,#08a9d6)!important;
+  border-radius:11px 11px 11px 4px;
+}
+#asstPanel .ai-orb-core svg{width:20px;height:20px;fill:#fff}
+#asstPanel .ai-orb-ring{display:none}
+#asstPanel[data-state="listening"] .ai-orb-core,
+#asstPanel[data-state="recording"] .ai-orb-core{background:linear-gradient(145deg,#f87171,#dc2626)!important}
+#asstPanel[data-state="thinking"] .ai-orb-core,
+#asstPanel[data-state="starting"] .ai-orb-core,
+#asstPanel[data-state="retrying"] .ai-orb-core{background:linear-gradient(145deg,#f59e0b,#7c5cff)!important}
+#asstPanel .ai-head-txt{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+#asstPanel .ai-head-txt b{font-size:1.18rem;font-weight:750;letter-spacing:-.02em;color:var(--lia-ink)}
+#asstPanel #aiModeLine{font-size:.78rem;font-weight:650;color:var(--lia-muted)}
+#asstPanel #aiStatePill{
+  margin-top:0;padding:.16rem .55rem;font-size:.72rem;font-weight:750;
+  color:var(--lia-ink);background:var(--lia-chip);border:1px solid var(--lia-line);
+}
+#asstPanel .ai-head .icon-btn{
+  width:44px;height:44px;border:none!important;background:transparent!important;
+  box-shadow:none!important;color:var(--lia-ink);font-size:1.05rem;
+}
+#asstPanel .ai-head .icon-btn:hover,#asstPanel .ai-head .icon-btn:focus-visible{background:var(--lia-chip)!important}
+/* Conversation sur la carte givrée, bulles sobres */
+#asstPanel #aiMessages{padding:.65rem 1.05rem .4rem}
+#asstPanel .ai-msg{
+  color:var(--lia-ink)!important;background:var(--lia-inset)!important;
+  border:1px solid var(--lia-line)!important;border-radius:22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+}
+#asstPanel .ai-msg.me{
+  color:#fff!important;border-color:rgba(255,255,255,.28)!important;
+  background:linear-gradient(145deg,rgba(124,92,255,.88),rgba(66,103,244,.9) 58%,rgba(8,169,214,.88))!important;
+}
+#asstPanel .ai-msg .ai-actions button,
+#asstPanel #aiChips button{
+  color:var(--lia-ink);background:var(--lia-chip);border:1px solid var(--lia-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);font-weight:700;
+}
+#asstPanel #aiChips{padding:.35rem 1.05rem .1rem}
+#asstPanel #aiVoiceBar{padding:.35rem 1.05rem .15rem}
+#asstPanel .ai-voice-meter{background:var(--lia-chip);border-color:var(--lia-line)}
+#asstPanel #aiMicStatus{
+  color:var(--lia-muted)!important;background:transparent!important;border:none!important;
+  padding:.2rem 0;font-weight:650;
+}
+#asstPanel #aiMicStatus.is-listening,#asstPanel #aiMicStatus.is-error{color:#dc2626!important}
+:root[data-theme="dark"] #asstPanel #aiMicStatus.is-listening,
+:root[data-theme="dark"] #asstPanel #aiMicStatus.is-error{color:#fca5a5!important}
+/* La barre pilule « Demander à Lia » : envoi discret, micro à droite */
+#asstPanel #asstForm{
+  position:relative;align-items:flex-end;gap:0;margin:.55rem 1rem .5rem;padding:0;
+  background:var(--lia-bar);border:1px solid var(--lia-line);border-radius:999px;
+  box-shadow:0 14px 34px rgba(50,62,92,.18),inset 0 1px 0 rgba(255,255,255,.55);
+}
+:root[data-theme="dark"] #asstPanel #asstForm{box-shadow:0 16px 36px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.14)}
+#asstPanel #asstForm:focus-within{border-color:rgba(66,103,244,.65);box-shadow:0 0 0 3px rgba(66,103,244,.22),0 14px 34px rgba(50,62,92,.18)}
+#asstPanel .ai-input-wrap{flex:1;min-width:0}
+#asstPanel #aiInput{
+  width:100%;min-height:62px;max-height:150px;padding:1.05rem 7.4rem 1rem 1.35rem;
+  border:none!important;border-radius:999px;background:transparent!important;
+  color:var(--lia-bar-ink)!important;font-size:1.08rem;font-weight:550;line-height:1.4;
+  box-shadow:none!important;
+}
+#asstPanel #aiInput::placeholder{color:var(--lia-muted)!important;opacity:1;font-weight:550}
+#asstPanel #aiInput:focus{box-shadow:none!important}
+#asstPanel #aiMicRoundBtn{
+  right:.45rem;bottom:.45rem;width:52px;height:52px;border:none!important;
+  background:transparent!important;box-shadow:none!important;color:#4267f4;
+}
+#asstPanel #aiMicRoundBtn::before{display:none}
+#asstPanel #aiMicRoundBtn svg{width:29px;height:29px}
+#asstPanel #aiMicRoundBtn:hover,#asstPanel #aiMicRoundBtn:focus-visible{background:var(--lia-chip)!important}
+#asstPanel #aiMicRoundBtn.is-starting{background:rgba(124,92,255,.16)!important}
+#asstPanel #aiMicRoundBtn.is-listening{background:rgba(220,38,38,.16)!important;animation:aiMicRingPulse 1.45s ease-in-out infinite}
+#asstPanel #aiSendBtn{
+  position:absolute;right:3.85rem;bottom:.5rem;width:48px;height:48px;flex:none;
+  border:none!important;background:transparent!important;box-shadow:none!important;
+  color:var(--lia-muted);
+}
+#asstPanel #aiSendBtn svg{width:23px;height:23px}
+#asstPanel #aiSendBtn:hover,#asstPanel #aiSendBtn:focus-visible{color:#4267f4;background:var(--lia-chip)!important}
+#asstPanel .ai-foot{padding:.1rem 1.1rem calc(.7rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--lia-muted)!important}
+#asstPanel .ai-more>summary{color:var(--lia-ink);background:var(--lia-chip);border-color:var(--lia-line)}
+/* Réglages de la voix : même carte givrée, pilules et curseurs assortis */
+#asstPanel .ai-voice-details{
+  margin:.25rem 1rem .45rem;border:1px solid var(--lia-line);border-radius:24px;
+  background:var(--lia-inset)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+}
+#asstPanel .ai-voice-details>summary{
+  min-height:52px;display:flex;align-items:center;padding:.65rem 1rem;
+  color:var(--lia-ink);font-weight:750;cursor:pointer;
+}
+#asstPanel .ai-voice-settings{padding:.25rem 1rem .9rem;color:var(--lia-ink);gap:.7rem}
+#asstPanel .ai-voice-label,#asstPanel .ai-voice-settings label{color:var(--lia-ink);font-weight:750}
+#aiVoiceBubbles{gap:.55rem;padding:.15rem}
+.ai-voice-bubble{
+  border-radius:999px;padding:.3rem;color:var(--lia-ink);
+  background:var(--lia-chip);border:1px solid var(--lia-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+}
+.ai-voice-bubble-main{border-radius:999px;padding:.45rem .75rem}
+.ai-voice-bubble-tag{color:var(--lia-muted);background:transparent;border-color:var(--lia-line)}
+.ai-voice-bubble-check{background:linear-gradient(145deg,#7c5cff,#08a9d6)}
+.ai-voice-bubble.is-selected{
+  border:2px solid #4267f4;color:var(--lia-ink);
+  background:linear-gradient(145deg,rgba(124,92,255,.18),rgba(8,169,214,.16)),var(--lia-chip);
+  box-shadow:0 10px 24px rgba(66,103,244,.22);
+}
+.ai-voice-bubble-play{
+  width:46px;border-radius:50%;color:#4267f4;border:1px solid var(--lia-line);
+  background:var(--lia-bar);box-shadow:none;
+}
+#asstPanel .ai-voice-settings input[type="range"]::-webkit-slider-runnable-track{
+  height:7px;background:linear-gradient(90deg,#7c5cff,#4267f4,#08a9d6);
+}
+#asstPanel .ai-voice-settings input[type="range"]::-moz-range-track{
+  height:7px;background:linear-gradient(90deg,#7c5cff,#4267f4,#08a9d6);
+}
+#asstPanel .ai-voice-settings input[type="range"]::-webkit-slider-thumb{
+  width:26px;height:26px;margin-top:-9.5px;background:#fff;border:2px solid #4267f4;
+  box-shadow:0 5px 14px rgba(50,62,92,.30);
+}
+#asstPanel .ai-voice-settings input[type="range"]::-moz-range-thumb{
+  width:22px;height:22px;background:#fff;border:2px solid #4267f4;
+}
+#asstPanel .ai-voice-settings .ai-rate-val{
+  color:var(--lia-ink);background:var(--lia-bar);border-color:var(--lia-line);
+}
+#aiVoiceNote{color:var(--lia-muted)!important;font-weight:650}
+#asstPanel .own-voice{
+  color:var(--lia-ink);background:var(--lia-chip);border:1px solid var(--lia-line);border-radius:20px;
+}
+#asstPanel .own-voice p{color:var(--lia-muted);font-weight:600}
+#asstPanel .own-voice-actions button{
+  color:var(--lia-ink);background:var(--lia-bar);border:1px solid var(--lia-line);border-radius:999px;
+}
+#asstPanel .own-voice-actions button.is-recording{color:#fff;background:#dc2626;border-color:#dc2626}
+/* Bouton Lia : pilule givrée claire ou sombre, logo dégradé */
+#aiFab{
+  color:#20242d;background:linear-gradient(160deg,rgba(248,250,253,.90),rgba(218,226,240,.82));
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 18px 42px rgba(50,62,92,.30),inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(24px) saturate(145%);backdrop-filter:blur(24px) saturate(145%);
+}
+:root[data-theme="dark"] #aiFab{
+  color:#f4f6fb;background:linear-gradient(160deg,rgba(88,96,116,.88),rgba(42,48,64,.92));
+  border-color:rgba(255,255,255,.22);box-shadow:0 20px 46px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.22);
+}
+#aiFab .ai-fab-ico{
+  width:34px;height:34px;display:grid;place-items:center;color:#fff;
+  border-radius:11px 11px 11px 4px;
+  background:linear-gradient(145deg,#7c5cff,#4267f4 55%,#08a9d6);
+}
+#aiFab .ai-fab-ico svg{width:20px;height:20px}
+#aiFab .ai-fab-txt small{color:#5f6673}
+:root[data-theme="dark"] #aiFab .ai-fab-txt small{color:#c2c9d6}
+/* Téléphone : plein écran conservé, même DA claire/sombre */
+@media (max-width:720px){
+  #asstPanel{border-radius:0}
+  #asstPanel .ai-head{padding:.8rem .85rem .45rem}
+  #asstPanel .ai-avatar.ai-orb{width:34px;height:34px}
+  #asstPanel .ai-orb-core{width:31px;height:31px}
+  #asstPanel .ai-head .icon-btn{width:48px;height:48px}
+  #asstPanel .ai-voice-details{margin:.2rem .7rem .4rem}
+  #asstPanel #aiMessages{padding:.55rem .8rem .35rem}
+  #asstPanel #aiChips,#asstPanel #aiVoiceBar{padding-left:.8rem;padding-right:.8rem}
+  #asstPanel #asstForm{
+    margin:.5rem .7rem calc(.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    padding:0;background:var(--lia-bar);border:1px solid var(--lia-line);
+  }
+  #asstPanel #aiInput{min-height:62px;max-height:132px;padding:1.02rem 7.35rem .98rem 1.2rem;font-size:1.06rem}
+  #asstPanel #aiMicRoundBtn{width:52px;height:52px;right:.42rem;bottom:.42rem}
+  #asstPanel #aiSendBtn{width:48px;height:48px;right:3.8rem;bottom:.48rem}
+  #asstPanel .ai-foot{padding-bottom:.55rem}
+}
+@media (prefers-reduced-transparency:reduce){
+  #asstPanel{-webkit-backdrop-filter:none;backdrop-filter:none}
+  :root[data-theme="light"] #asstPanel{background:#e8edf6!important}
+  :root[data-theme="dark"] #asstPanel{background:#343a4c!important}
+}
+
+/* ===== Version 2.23 : bulles du calendrier vraiment reliées =====
+   La flèche était rognée par le défilement interne de la bulle :
+   le contenu défile maintenant dans une zone intérieure, la
+   bulle elle-même laisse dépasser une vraie flèche et un trait
+   de liaison jusqu'à la case du jour cliqué. Le jour choisi est
+   entouré nettement. Calendrier, Planning et Moodle, jour/nuit,
+   téléphone et PC. */
+.cal-day-popup{
+  overflow:visible!important;padding:0!important;border-radius:20px;
+  background:var(--veil-strong)!important;
+  border:1.5px solid var(--glass-border)!important;
+  box-shadow:0 22px 48px rgba(50,40,25,.30),inset 0 1px 0 var(--glass-highlight)!important;
+}
+.cal-day-popup-scroll{
+  max-height:min(48dvh,430px);overflow-y:auto;overscroll-behavior:contain;
+  padding:.85rem .95rem;border-radius:20px;
+}
+.cal-day-popup::before{
+  top:-10px;left:var(--arrow-left,50%);width:18px;height:18px;z-index:2;
+  transform:translateX(-50%) rotate(45deg);
+  background:var(--veil-strong)!important;
+  border-left:1.5px solid var(--glass-border)!important;
+  border-top:1.5px solid var(--glass-border)!important;
+}
+.cal-day-popup::after{
+  content:"";position:absolute;z-index:1;pointer-events:none;
+  left:var(--arrow-left,50%);top:calc(-1 * var(--connector-h,15px));
+  width:3px;height:var(--connector-h,15px);transform:translateX(-50%);
+  border-radius:99px;
+  background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 45%,transparent));
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent);
+}
+.cal-day-popup.is-above::before{
+  top:auto;bottom:-10px;border-left:none!important;border-top:none!important;
+  border-right:1.5px solid var(--glass-border)!important;
+  border-bottom:1.5px solid var(--glass-border)!important;
+}
+.cal-day-popup.is-above::after{
+  top:auto;bottom:calc(-1 * var(--connector-h,15px));
+  background:linear-gradient(0deg,var(--accent),color-mix(in srgb,var(--accent) 45%,transparent));
+}
+.moodle-day-popup{--accent:#0284c7}
+.cal-day.selected,.moodle-cal-day.selected{
+  position:relative;z-index:2;border:2.5px solid var(--accent)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent),0 10px 24px color-mix(in srgb,var(--accent) 24%,transparent);
+}
+.moodle-cal-day.selected{border-color:#0284c7!important;box-shadow:0 0 0 3px rgba(2,132,199,.28),0 10px 24px rgba(2,132,199,.24)}
+.cal-day.selected .cal-day-num,.moodle-cal-day.selected .mcd-num{
+  background:var(--accent);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 45%,transparent);
+}
+.moodle-cal-day.selected .mcd-num{background:#0284c7}
+
 </style>
 </head>
 <body>
@@ -5987,7 +6669,7 @@ body:has(#landingScreen:not(.hidden)) .site-version{display:none}
      porte déjà le numéro) : numéro automatique
      (siteVersionLabel, depuis le journal des mises à jour),
      mis à jour tout seul à chaque version. -->
-<p class="site-version" id="siteVersion">V.2.21</p>
+<p class="site-version" id="siteVersion">V.2.23</p>
 <div class="sky-day" aria-hidden="true"></div>
 <div class="winter-scene winter-scene-global" aria-hidden="true">
   <div class="winter-orb"></div>
@@ -6199,7 +6881,7 @@ body:has(#landingScreen:not(.hidden)) .site-version{display:none}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.21</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.23</span></span>
       <span class="landing-patch-badge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -7556,10 +8238,10 @@ service cloud.firestore {
     <div class="ai-avatar ai-orb" aria-hidden="true">
       <span class="ai-orb-ring ai-orb-ring-2"></span>
       <span class="ai-orb-ring ai-orb-ring-1"></span>
-      <span class="ai-orb-core">✦</span>
+      <span class="ai-orb-core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.7 4.9 2.4 6.9 7.2 7.6-4.8.7-6.5 2.7-7.2 7.6-.7-4.9-2.4-6.9-7.2-7.6C9.6 9.7 11.3 7.7 12 2.8Z"/><circle cx="18.6" cy="17.8" r="1.7"/></svg></span>
     </div>
     <div class="ai-head-txt">
-      <b>Lia · IA</b>
+      <b>Lia</b>
       <span id="aiModeLine">Gratuit, sans clé</span>
       <span id="aiStatePill" role="status">Prête</span>
     </div>
@@ -7611,12 +8293,12 @@ service cloud.firestore {
   </div>
   <form id="asstForm">
     <div class="ai-input-wrap">
-      <textarea id="aiInput" rows="3" placeholder="Ta question à Lia…" aria-label="Ta question à Lia, l'assistant IA"></textarea>
+      <textarea id="aiInput" rows="3" placeholder="Demander à Lia" aria-label="Demander à Lia, l'assistant IA"></textarea>
       <button type="button" id="aiMicRoundBtn" aria-pressed="false" aria-describedby="aiMicStatus" aria-label="Parler à Lia au lieu d'écrire" title="Parler à Lia">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="liaMicGradient" x1="7" y1="2" x2="17" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7c5cff"/><stop offset=".55" stop-color="#4267f4"/><stop offset="1" stop-color="#08a9d6"/></linearGradient></defs><rect x="9" y="2.5" width="6" height="11" rx="3" fill="url(#liaMicGradient)" stroke="url(#liaMicGradient)"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0" stroke="url(#liaMicGradient)"/><path d="M12 18v2.2M8.2 21.2h7.6" stroke="#08a9d6"/></svg>
       </button>
     </div>
-    <button type="submit" id="aiSendBtn" aria-label="Envoyer ma question" title="Envoyer">➤</button>
+    <button type="submit" id="aiSendBtn" aria-label="Envoyer ma question" title="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
   </form>
   <div class="ai-foot">
     <p>Micro seulement au toucher du 🎙 · L'IA peut se tromper : relis avant d'envoyer.</p>
@@ -13806,7 +14488,7 @@ function calMonthHtml() {
       { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     popLabel = popLabel.charAt(0).toUpperCase() + popLabel.slice(1);
     html += "<div class='cal-day-popup' id='calDayPopup' role='dialog' aria-label='" +
-      esc("Éléments du " + popLabel) + "'>" +
+      esc("Éléments du " + popLabel) + "'><div class='cal-day-popup-scroll'>" +
       "<div class='cal-day-popup-head'><h3 class='font-display'>" + esc(popLabel) +
       (calPopupDate === todayStr ? " · aujourd'hui" : "") + "</h3>" +
       "<button type='button' class='cal-day-popup-close' data-cal-popup-close " +
@@ -13849,9 +14531,9 @@ function calMonthHtml() {
         : "Rien d'organisé ce jour-là pour le moment.") + "</p>";
     }
     html += calendarMode === "netpareo"
-      ? "<div class='row-btns'><button type='button' class='btn' data-calendar-all>📅 Voir tout le Calendrier</button></div></div>"
+      ? "<div class='row-btns'><button type='button' class='btn' data-calendar-all>📅 Voir tout le Calendrier</button></div></div></div>"
       : "<div class='row-btns'><button type='button' class='btn rdv-add-btn' " +
-        "data-add-rdv-date='" + calPopupDate + "'>📅 ＋ Ajouter un rendez-vous</button></div></div>";
+        "data-add-rdv-date='" + calPopupDate + "'>📅 ＋ Ajouter un rendez-vous</button></div></div></div>";
   }
   /* Jour choisi : ses rendez-vous, dates APRADIS et relances */
   var sel = calEventsOn(calSelectedDate);
@@ -13971,7 +14653,7 @@ function positionAnchoredDayPopup(popup, day, animate) {
   var panelRect = panel.getBoundingClientRect();
   var dayRect = day.getBoundingClientRect();
   var popW = popup.offsetWidth, popH = popup.offsetHeight;
-  var gap = 12, margin = 8;
+  var gap = 15, margin = 8;
   var centerX = dayRect.left + dayRect.width / 2;
   var leftVp = Math.max(margin, Math.min(centerX - popW / 2,
     window.innerWidth - popW - margin));
@@ -13982,8 +14664,10 @@ function positionAnchoredDayPopup(popup, day, animate) {
   topVp = Math.max(margin, Math.min(topVp,
     window.innerHeight - popH - margin));
   popup.classList.toggle("is-above", above);
-  popup.style.left = (leftVp - panelRect.left + panel.scrollLeft) + "px";
-  popup.style.top = (topVp - panelRect.top + panel.scrollTop) + "px";
+  popup.style.left = (leftVp - panelRect.left - (panel.clientLeft || 0) + panel.scrollLeft) + "px";
+  popup.style.top = (topVp - panelRect.top - (panel.clientTop || 0) + panel.scrollTop) + "px";
+  var connector = above ? dayRect.top - (topVp + popH) : topVp - dayRect.bottom;
+  popup.style.setProperty("--connector-h", Math.max(0, connector) + "px");
   var arrowX = Math.max(20, Math.min(centerX - leftVp, popW - 20));
   popup.style.setProperty("--arrow-left", arrowX + "px");
   popup.style.setProperty("--origin-x", arrowX + "px");
@@ -16911,6 +17595,27 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-12", title: "🎙 Version 2.23 : Lia en barre givrée, bulles du calendrier reliées au jour",
+    subtitle: "Version 2.23 — Lia reprend la barre d'assistant montrée en capture, en clair et en sombre, sur téléphone et PC ; les bulles du calendrier sont reliées visuellement au jour cliqué",
+    changes: [
+      "🎙 Lia change de DA, d'après les deux captures montrées (version sombre puis version claire) : grande carte givrée translucide aux coins très arrondis, petit logo et nom « Lia » en haut à gauche, icônes discrètes en haut à droite, et surtout la barre pilule « Demander à Lia » en bas, avec le micro bleu-violet tout à droite et sa petite base turquoise. En mode jour, la carte est claire et la barre blanche ; en mode nuit, la carte est sombre et la barre presque noire, comme sur les captures. Ça vaut sur téléphone, où Lia reste en plein écran type application, et sur PC, où elle reste en fenêtre flottante. Le logo reste celui de Lia, une étincelle originale en dégradé bleu-violet, pas celui de la capture.",
+      "⌨️ Dans la barre, tu écris directement dans la pilule : elle grandit quand ton texte s'allonge, l'écriture n'est jamais cachée, la flèche d'envoi est discrète juste à gauche du micro, et le micro reste le seul bouton pour parler, tout à droite. Quand Lia écoute, le micro se teinte en rouge et pulse ; le logo et la pastille d'état continuent de dire où elle en est — « Prête », « Je t'écoute », « Je réfléchis », « Je te réponds ».",
+      "🫧 Les réglages de la voix passent dans le même style givré : encart translucide assorti à la carte, voix en pilules faciles à toucher avec la voix choisie entourée en bleu et cochée, bouton ▶ Écouter rond, curseurs vitesse et hauteur en dégradé bleu-violet avec leur valeur en pilule, et « Ma voix » dans le même encart. Le bouton « Lia · Assistant IA » qui ouvre le panneau devient lui aussi une pilule givrée claire le jour et sombre la nuit, avec le nouveau logo. Rien ne change côté fonctionnement : mêmes voix de ton navigateur, micro seulement au toucher, révocation dans Paramètres → Confidentialité.",
+      "📅 Les bulles du calendrier sont enfin reliées au jour cliqué : avant, la petite flèche était rognée et la bulle semblait apparaître dans le vide sous le jour, reliée seulement par son contenu. Maintenant, une vraie flèche et un trait de liaison partent de la bulle jusqu'à la case du jour touché, la case choisie est entourée nettement avec son numéro en couleur, et la bulle s'ouvre toujours depuis cette case. Si la place manque en bas, la bulle passe au-dessus du jour et le trait la relie par en dessous. Ça vaut pour le Calendrier, le Planning et le calendrier Moodle, le jour comme la nuit, sur téléphone comme sur PC, et le contenu de la bulle défile toujours à l'intérieur si elle est longue.",
+      "🎓 Le tutoriel « Parler avec Lia » décrit la nouvelle barre « Demander à Lia », le micro à droite et les réglages de voix en pilules ; les tutoriels Planning et Moodle disent que la bulle du jour est reliée à la case touchée par une flèche et un trait. Le badge discret de l'accueil affiche « Patch notes 2.23 », les autres pages « V.2.23 » en bas à droite, et les QR codes pointent automatiquement vers ?v=2.23. Aucune nouvelle donnée n'est collectée : même Lia, même micro seulement au toucher, mêmes cours et mêmes deadlines."
+    ] },
+  { date: "2026-12-12", title: "📱 Version 2.22 : tout optimisé sur mobile, fini le blanc sur blanc le jour",
+    subtitle: "Version 2.22 — sur téléphone, tout le site est optimisé type application : Lia en plein écran, écritures bien contrastées le jour partout, lieux de départ jamais cachés",
+    changes: [
+      "👀 Chasse complète au blanc sur blanc en mode jour, sur toutes les pages : accueil, carte, fiches, Mon suivi, Calendrier, Moodle, Planning, Paramètres, Lia, tutoriels et fenêtres. Le voile liquid glass du jour est renforcé — reflets et transparence conservés, le fond de saison reste visible — les textes secondaires sont foncés et plus nets, les bordures se voient, les filtres non sélectionnés ne sont plus fantômes, et les badges colorés à texte blanc sont saturés. Vérifié aussi sur PC ; la nuit, qui passait déjà, ne change pas. La salle reste en blanc gras sur violet et le bouton Google reste blanc en pilule.",
+      "⌂ Tes lieux de départ ne sont plus cachés par les boutons « Modifier » : sur téléphone, le nom et l'adresse du lieu s'affichent d'abord en pleine largeur, bien lisibles, puis les boutons passent en dessous — « Utiliser comme point de départ » en pleine largeur, « Modifier » et la corbeille côte à côte, gros au pouce. Même principe pour les listes (relances, rendez-vous, sauvegardes) : le texte d'abord, les actions dessous, rien ne recouvre rien.",
+      "📱 Navigation mobile optimisée type application sur tout le site : barre du bas voilée et lisible le jour avec des libellés foncés, boutons tactiles d'au moins 48 px partout (fermetures, tutoriels, filtres, contrôles de la carte), aucun débordement de côté — le tableau des chiffres se replie au lieu de défiler —, saisie sans zoom automatique, et fluidité renforcée sur téléphone (moins de flou individuel sur les boutons répétés, le voile renforcé suffit).",
+      "✦ Lia fait plus IA, moderne et vivante, dans la DA du site : son orbe respire avec un petit satellite en orbite lente, une aura douce teal et ambre dérive dans le panneau et change de teinte selon ce qu'elle fait, et sa pastille d'état, plus grande et colorée, dit clairement où elle en est — « Prête », « Je t'écoute », « Je réfléchis », « Je te réponds » — avec un point qui pulse. Pendant qu'elle réfléchit, trois points dansent en vague douce. Effets sobres en liquid glass, pas de néon rétro ; l'écriture n'est jamais cachée et le contraste du jour est renforcé, sur téléphone comme sur PC.",
+      "📱 Sur mobile, l'onglet IA (Lia) est refait type application : fini la fenêtre flottante coincée au-dessus de la barre du bas, Lia s'ouvre maintenant en plein écran, comme une application de discussion. En-tête compacte avec une orbe réduite qui ne prend plus toute la place, boutons du haut (voix, nouvelle conversation, fermer) agrandis pour le pouce, et réponses affichées en pleine largeur utile, bien lisibles, le jour comme la nuit. Sur PC, Lia ne change pas.",
+      "⌨️ Le grand encart d'écriture est ancré tout en bas de l'écran et reste toujours visible au-dessus du clavier : quand le clavier du téléphone s'ouvre, Lia se redimensionne avec lui au lieu de passer dessous. L'encart grandit au fur et à mesure que tu écris (sans pousser le micro hors de l'écran) et revient à sa taille après l'envoi. Le micro rond et le bouton d'envoi, bien gros au pouce, sont juste à côté, toujours accessibles.",
+      "🫧 Les suggestions et les voix sont en bulles faciles à toucher : suggestions jamais coupées, voix deux par ligne avec leur bouton ▶ Écouter agrandi, curseurs vitesse et hauteur inchangés. Pendant que Lia est ouverte sur mobile, la barre de navigation du bas, le bouton Lia et la pastille « V.2.22 » s'effacent : aucun bouton caché, aucun débordement, et la version ne couvre jamais le micro. En paysage sur petit écran, Lia se serre encore pour garder la saisie visible.",
+      "✨ Le badge discret de l'accueil affiche « Patch notes 2.22 », avec le numéro de version automatique, les autres pages affichent « V.2.22 » en bas à droite, et les QR codes pointent automatiquement vers ?v=2.22. Aucune nouvelle donnée n'est collectée : même Lia, même micro seulement au toucher, mêmes voix de ton navigateur, et les nouveautés de la 2.21 sont toujours là (paramètres importants dépliés, interrupteur du mode développeur, blanc sur blanc corrigé)."
+    ] },
   { date: "2026-12-12", title: "🟣 Version 2.21 : Planning uniforme, Paramètres dépliés et mode développeur",
     subtitle: "Version 2.21 — matière et salle uniformes, engrenage Paramètres sur l'accueil, réglages importants dépliés d'emblée et interrupteur du mode développeur",
     changes: [
@@ -19724,13 +20429,13 @@ function renderMoodleCalendar() {
       { weekday: "long", day: "numeric", month: "long" });
     selLabel = selLabel.charAt(0).toUpperCase() + selLabel.slice(1);
     html += "<div class='cal-day-popup moodle-day-popup' id='moodleDayPopup' role='dialog' aria-label='" +
-      esc("Deadlines du " + selLabel) + "'>" +
+      esc("Deadlines du " + selLabel) + "'><div class='cal-day-popup-scroll'>" +
       "<div class='cal-day-popup-head'><h3 class='font-display'>🔵 " + esc(selLabel) + "</h3>" +
       "<button type='button' class='cal-day-popup-close' data-moodle-popup-close " +
       "aria-label='Fermer la bulle du jour'>✕</button></div>" +
       (sel.length
         ? "<div class='list-rows'>" + sel.map(moodleEventHtml).join("") + "</div>"
-        : "<p class='cal-popup-empty'>Rien à rendre ce jour-là.</p>") + "</div>";
+        : "<p class='cal-popup-empty'>Rien à rendre ce jour-là.</p>") + "</div></div>";
   }
   html += "<div class='moodle-cal-detail'><p>Touche un jour : sa bulle s'ouvre depuis la case du jour, avec ses deadlines en bleu.</p></div>";
   box.innerHTML = html;
@@ -20146,7 +20851,7 @@ function openSettingsPanel(id) {
   if (!view) return;
   /* Longs paragraphes → « En savoir plus » replié (texte conservé). */
   view.querySelectorAll(".panel p").forEach(function (p) {
-    if (p.closest("details") || p.closest("#accountPanel")) return;
+    if (p.closest("details") || p.closest("#accountPanel") || p.closest("#devModePanel")) return;
     if (p.querySelector("button,input,select,textarea")) return;
     if ((p.textContent || "").trim().length < 170) return;
     var det = document.createElement("details");
@@ -21203,11 +21908,57 @@ function ownVoiceDeleteForAccount(id) {
     ownVoiceSessionSample = null;
 }
 
+/* Lia mobile plein écran (2.22) : la hauteur du panneau suit
+   la zone réellement visible, clavier compris, pour que la
+   zone d'écriture, le micro et l'envoi restent toujours
+   au-dessus du clavier. Sur PC, on ne touche à rien. */
+function asstViewportSync() {
+  var panel = $("asstPanel");
+  if (!panel) return;
+  var mobile = window.matchMedia && window.matchMedia("(max-width:720px)").matches;
+  if (!mobile || panel.classList.contains("hidden") || !window.visualViewport) {
+    panel.style.height = "";
+    panel.style.top = "";
+    return;
+  }
+  var vv = window.visualViewport;
+  panel.style.top = vv.offsetTop + "px";
+  panel.style.height = vv.height + "px";
+  if (document.activeElement === $("aiInput")) asstScroll();
+}
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", asstViewportSync);
+  window.visualViewport.addEventListener("scroll", asstViewportSync);
+}
+window.addEventListener("orientationchange", function () {
+  setTimeout(asstViewportSync, 120);
+});
+/* L'encart d'écriture grandit avec le texte (borné), puis
+   revient à sa taille après l'envoi : grand encart confortable
+   sans jamais pousser le micro hors de l'écran. */
+function asstInputGrow() {
+  var input = $("aiInput");
+  if (!input) return;
+  var mobile = window.matchMedia && window.matchMedia("(max-width:720px)").matches;
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, mobile ? 132 : 190) + "px";
+}
+(function () {
+  var input = $("aiInput"), form = $("asstForm");
+  if (input) input.addEventListener("input", asstInputGrow);
+  if (form) form.addEventListener("submit", function () {
+    setTimeout(function () {
+      var el = $("aiInput");
+      if (el) el.style.height = "";
+    }, 60);
+  });
+})();
 function asstOpen() {
   if (!me) return;
   asstSyncVisibility();
   asst.open = true;
   $("asstPanel").classList.remove("hidden");
+  asstViewportSync();
   $("aiFab").setAttribute("aria-expanded", "true");
   $("aiModeLine").textContent = asstModeLabel();
   asstVoiceSyncBtn();
@@ -21237,6 +21988,7 @@ function asstClose() {
   asstSpeakStop();
   asst.open = false;
   $("asstPanel").classList.add("hidden");
+  asstViewportSync();
   $("aiFab").setAttribute("aria-expanded", "false");
 }
 function asstScroll() {
@@ -23440,7 +24192,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Choisis la période", "Choisis « Tous les événements » et les 60 prochains jours.", "options", "60 jours"],
       ["Télécharge le fichier .ics", "Télécharge le fichier .ics, ou copie l’URL du calendrier proposée par {{MOODLE}}.", "download", ".ics"],
       ["Importe-le ici", "Reviens ici, dans Accéder à {{MOODLE}}, puis Connecter, et importe le fichier ou colle le lien. Tes devoirs et échéances arrivent dans le site. Aucun mot de passe Moodle n’est demandé ni gardé.", "import", "Connecter"],
-      ["Ton calendrier d’échéances", "Sur la page {{MOODLE}}, tes devoirs sont en petits dossiers, avec un calendrier des échéances : touche un jour pour voir ce qui est à rendre. Le nom affiché de ton Moodle se change dans Paramètres, pour ton compte seulement.", "calendar", "Échéances"]
+      ["Ton calendrier d’échéances", "Sur la page {{MOODLE}}, tes devoirs sont en petits dossiers, avec un calendrier des échéances : touche un jour, sa bulle s’ouvre depuis la case touchée, reliée à elle par une flèche et un trait, pour voir ce qui est à rendre. Le nom affiché de ton Moodle se change dans Paramètres, pour ton compte seulement.", "calendar", "Échéances"]
     ]],
     ["Tour des fonctionnalités de la carte", "#1d7a5f", [
       ["Cherche", "Cherche un établissement, une ville ou un mot-clé dans la barre de recherche de la carte.", "search", "Rechercher"],
@@ -23503,7 +24255,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     ["Importer ton planning en PDF", "#7c3aed", [
       ["Exporte ton PDF", "Dans NetParéo (ou ton autre outil de planning), exporte ton planning en PDF, par exemple le planning détaillé du mois.", "pdf", "PDF"],
       ["Ajoute-le ici", "Dans l’onglet Planning, ou dans Paramètres, Calendrier / Planning, touche « 📄 Ajouter un PDF » et choisis ton fichier. Il est analysé sur ton appareil : aucun mot de passe n’est demandé ni gardé, et le fichier ne part nulle part.", "import", "Ajouter un PDF"],
-      ["Matière et salle en gros", "Tes cours apparaissent dans Planning, le Calendrier et l’encart Planning de l’accueil : le nom du cours en très gros, la salle en gros et en blanc bien lisible dans l’encart violet quand elle est écrite dans le PDF.", "summary", "Cours + salle"],
+      ["Matière et salle en gros", "Tes cours apparaissent dans Planning, le Calendrier et l’encart Planning de l’accueil : le nom du cours en très gros, la salle en gros et en blanc bien lisible dans l’encart violet quand elle est écrite dans le PDF. Touche un jour du calendrier : sa bulle s’ouvre depuis la case du jour, reliée à elle par une flèche et un trait, avec la case choisie entourée nettement.", "summary", "Cours + salle"],
       ["Réimporter sans doublon", "Planning modifié ? Réimporte le nouveau PDF : il remplace l’ancien en entier, sans doublon ni ancien cours fantôme, et aucun événement n’est créé le jour de l’import.", "merge", "Sans doublon"],
       ["En secours : iCal", "Si ton outil propose un lien iCal ou un fichier .ics, tu peux aussi l’importer en secours, toujours sans mot de passe.", "calendar", "iCal / .ics"]
     ]],
@@ -23530,10 +24282,10 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Léger sur téléphone", "Les animations restent légères pour ne pas ralentir ton téléphone, et les encarts translucides gardent tout lisible, jour et nuit.", "devices", "Fluide"]
     ]],
     ["Parler avec Lia, l’assistant IA", "#0e7a78", [
-      ["Ouvre Lia", "Touche le bouton transparent « Lia · Assistant IA » en bas à droite. Il se masque tout seul quand une fenêtre ou une fiche est ouverte, pour ne rien cacher. En haut de sa fenêtre, l’orbe qui respire et la pastille d’état te disent où elle en est : « Prête », « Je t’écoute », « Je réfléchis », « Je te réponds » ou « Micro coupé ».", "ai", "Lia"],
-      ["Touche le micro rond", "Il n’y a qu’un seul micro : le petit bouton rond en bas à droite de la zone d’écriture. Touche-le pour parler au lieu d’écrire ; autorise le micro si ton navigateur te le demande. L’anneau orange en pointillés veut dire que le micro démarre, le rouge pulsant et les ondes rouges veulent dire que Lia écoute vraiment. Le micro ne s’active jamais tout seul, et l’écriture n’est jamais cachée par le bouton.", "ai", "Micro"],
+      ["Ouvre Lia", "Touche la pilule givrée « Lia · Assistant IA » en bas à droite, claire le jour et sombre la nuit. Sur téléphone, Lia s’ouvre en plein écran, type application ; sur PC, en carte givrée flottante. Dans les deux cas, tu retrouves son logo et son nom en haut à gauche, et la barre pilule « Demander à Lia » en bas, toujours visible au-dessus du clavier sur téléphone, avec le micro bleu-violet tout à droite. Le bouton se masque tout seul quand une fenêtre ou une fiche est ouverte, pour ne rien cacher. En haut de sa fenêtre, l’orbe qui respire et la pastille d’état te disent où elle en est : « Prête », « Je t’écoute », « Je réfléchis », « Je te réponds » ou « Micro coupé ».", "ai", "Lia"],
+      ["Touche le micro rond", "Il n’y a qu’un seul micro : le micro bleu-violet tout à droite de la barre « Demander à Lia ». Touche-le pour parler au lieu d’écrire ; autorise le micro si ton navigateur te le demande. Quand il se teinte en rouge et pulse, Lia écoute vraiment. Le micro ne s’active jamais tout seul, et l’écriture n’est jamais cachée par le bouton.", "ai", "Micro"],
       ["Parle, puis arrête", "Quand le micro est rouge, parle en français : ce que Lia entend s’écrit en direct dans la zone d’écriture. Retouche le micro rond ou laisse un petit silence : Lia comprend, l’orbe tourne pendant qu’elle réfléchit, puis elle te répond à l’écrit, et à voix haute si la voix est activée, avec les ondes turquoise.", "reread", "À l’oral"],
-      ["Voix, vitesse et hauteur", "Le bouton 🔊 coupe ou remet la voix à tout moment. Dans « Réglages de la voix », choisis parmi les voix françaises de ton navigateur (femme ou homme, classées de la plus naturelle à la plus simple), touche « ▶ Écouter » pour un aperçu, et règle la vitesse et la hauteur (grave à douce) : c’est gardé dans ton compte, et la voix la plus naturelle est choisie par défaut. Les voix disponibles dépendent de ton navigateur et de ton appareil : s’il n’y en a qu’une, Lia te le dit. Lia ne parle jamais toute seule à l’ouverture, seulement quand tu l’interroges.", "settings", "Réglages"],
+      ["Voix, vitesse et hauteur", "Le bouton 🔊 coupe ou remet la voix à tout moment. Dans « Réglages de la voix », dans le même style givré que la barre, choisis parmi les voix françaises de ton navigateur (femme ou homme, en pilules, classées de la plus naturelle à la plus simple), touche « ▶ Écouter » pour un aperçu, et règle la vitesse et la hauteur (grave à douce) avec les curseurs en dégradé : c’est gardé dans ton compte, et la voix la plus naturelle est choisie par défaut. Les voix disponibles dépendent de ton navigateur et de ton appareil : s’il n’y en a qu’une, Lia te le dit. Lia ne parle jamais toute seule à l’ouverture, seulement quand tu l’interroges.", "settings", "Réglages"],
       ["Ma voix, en local", "Dans « Réglages de la voix », l’option « Ma voix » te permet d’enregistrer une courte phrase test sur ton appareil, de l’écouter, de la réenregistrer ou de la supprimer. Elle reste uniquement dans ce navigateur, pour ton compte : jamais envoyée, jamais synchronisée, jamais partagée. Ce n’est pas un clonage : Lia ne peut pas dire ses réponses avec ta voix, la phrase sert de repère pour régler sa voix, sa hauteur et sa vitesse.", "privacy", "Ma voix"],
       ["Couper le micro", "Dans Paramètres → Confidentialité → Micro de Lia, le bouton « Révoquer l’accès au micro » coupe complètement le micro dans le site, pour ton compte sur cet appareil : Lia ne demandera plus l’autorisation et n’écoutera plus tant que tu ne le réactives pas. Un site ne peut pas retirer lui-même l’autorisation de ton navigateur : le pas-à-pas pour Chrome téléphone et PC est juste en dessous (cadenas ou réglages du site → Microphone → Bloquer), avec le bouton pour réactiver dans le site.", "privacy", "Révoquer"],
       ["Si le micro ne marche pas", "Si le micro est refusé, bloqué ou non disponible, Lia te le dit clairement dès que tu touches le micro rond, sans faire semblant. Si tu as autorisé le micro mais que le service vocal de ton navigateur ne répond pas, ce n’est pas ton autorisation : Lia réessaie automatiquement une seule fois, et si ça persiste, elle garde ta question dans la zone d’écriture et te propose d’écrire. Pour la discussion, le site n’enregistre aucun audio : seul le texte reconnu est traité, comme une question tapée.", "privacy", "Sans micro"]
