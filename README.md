@@ -1,6 +1,6 @@
 # Mon Stage en carte
 
-Mon Stage en carte aide les étudiants en formation dans le secteur social et médico-social à trouver leur stage. Trouve ton stage dans le secteur social et médico-social. Carte interactive des établissements de France, région par région : explore les établissements de ta région, suis tes candidatures et retrouve tes cours, devoirs et échéances Moodle au même endroit. Les régions sont ajoutées progressivement ; la couverture affichée dans le site fait foi.
+Mon Stage en carte aide les étudiants en formation dans le secteur social et médico-social à trouver leur stage partout en France, région par région.
 
 👉 Accéder au site : https://mariuscavallie-hue.github.io/portail-me/
 
@@ -17,11 +17,13 @@ Mon Stage en carte aide les étudiants en formation dans le secteur social et m�
 
 ## Fonctionnalités
 
-- Carte interactive et annuaire des établissements, région par région (source : Annuaire de l'action sociale / FINESS)
+- Carte interactive et annuaire des établissements sociaux et médico-sociaux de France, région par région (source : Annuaire de l'action sociale / FINESS)
 - Fiches établissements, filtres, recherche et itinéraires
 - Suivi des candidatures et statistiques personnelles
 - Calendrier et devoirs Moodle APRADIS
-- Assistant Lia pour préparer tes candidatures
+- Planning pour organiser son emploi du temps
+- Lia, assistante gratuite spécialisée dans le social et le médico-social, pour préparer tes candidatures
+- Notifications pour ne rien manquer
 
 ## Aperçu
 
@@ -39,8 +41,8 @@ Mon Stage en carte aide les étudiants en formation dans le secteur social et m�
 
 ## Confidentialité
 
-Tes données restent privées : compte et suivi sont sauvegardés sur ton appareil et synchronisés dans ton espace cloud privé. Vérifie toujours les coordonnées d'un établissement sur sa fiche Annuaire avant de candidater.
+Le site est public, tandis que ton compte reste privé. Aucun nom ni prénom du créateur n'est publié : il est désigné comme « le créateur du site ». Tes données restent privées : compte et suivi sont sauvegardés sur ton appareil et synchronisés dans ton espace cloud privé. Vérifie toujours les coordonnées d'un établissement sur sa fiche Annuaire avant de candidater.
 
 ## Contact
 
-Une question, un bug, une suggestion : createur.sites.support@gmail.com
+Une question, un bug, une suggestion : contacte le créateur du site à createur.sites.support@gmail.com
