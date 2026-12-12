@@ -3420,6 +3420,60 @@ body::after{
   :root.sky-anim .autumn-canopy-b,:root.sky-anim .autumn-canopy-c,
   :root.sky-anim .autumn-canopy-d{transition:none}
 }
+/* ---- Feuilles d'automne animées, sur tout le site ----
+   De vraies petites feuilles orangées et dorées qui tombent
+   doucement en se balançant DERRIÈRE les carrés / encarts
+   liquid glass : z-index:-1, dans la même couche que le fond
+   (ciel, collines, arbres), mais placées après lui dans la
+   page, donc visibles sur le fond, entre le fond d'écran et
+   les cartes. Les écrans (#landingScreen, #app, Moodle,
+   paramètres, confidentialité…) sont en z-index:0, donc tous
+   les encarts, fiches, fenêtres et boutons passent devant les
+   feuilles, sur toutes les pages (accueil, carte,
+   établissements, suivi, calendrier, Moodle, paramètres…),
+   jour et nuit, PC et téléphone. Animation 100 % transform
+   (carte graphique), quelques feuilles seulement — 16 sur PC,
+   8 sur téléphone — pour rester fluide sans lag. Elles ne
+   captent aucun clic (pointer-events:none), donc la lecture
+   et les boutons ne sont jamais gênés. */
+.autumn-leaves{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+}
+.autumn-leaf{
+  position:absolute;top:-6vh;left:var(--x);
+  width:var(--s);height:calc(var(--s)*.74);
+  background:linear-gradient(135deg,var(--c2),var(--c1) 62%);
+  border-radius:2px 92% 2px 92%;
+  box-shadow:inset 0 0 0 1px rgba(120,60,20,.18);
+  opacity:0;will-change:transform,opacity;
+  animation:autumnLeafFall var(--d) linear infinite;
+  animation-delay:var(--delay);
+}
+/* Nervure centrale de la feuille */
+.autumn-leaf::after{
+  content:"";position:absolute;left:8%;top:50%;width:88%;height:1.5px;
+  background:rgba(110,55,18,.45);border-radius:99px;
+  transform:rotate(-38deg);transform-origin:left center;
+}
+:root[data-theme="dark"] .autumn-leaf{filter:brightness(.82) saturate(1.05)}
+@keyframes autumnLeafFall{
+  0%{transform:translate3d(0,-8vh,0) rotate(0deg) scaleX(1);opacity:0}
+  7%{opacity:var(--o)}
+  25%{transform:translate3d(calc(var(--drift)*.65),26vh,0) rotate(calc(var(--spin)*.28)) scaleX(.55)}
+  50%{transform:translate3d(calc(var(--drift)*-.45),54vh,0) rotate(calc(var(--spin)*.55)) scaleX(1)}
+  75%{transform:translate3d(calc(var(--drift)*.8),82vh,0) rotate(calc(var(--spin)*.8)) scaleX(.6)}
+  93%{opacity:var(--o)}
+  100%{transform:translate3d(var(--drift),114vh,0) rotate(var(--spin)) scaleX(1);opacity:0}
+}
+@media (max-width:720px){
+  /* Téléphone : 8 feuilles seulement, un peu plus petites,
+     toujours animées mais sans lag */
+  .autumn-leaf:nth-child(n+9){display:none}
+  .autumn-leaf{width:calc(var(--s)*.82);height:calc(var(--s)*.6)}
+}
+@media (prefers-reduced-motion:reduce){
+  .autumn-leaves{display:none}
+}
 </style>
 </head>
 <body>
@@ -3438,6 +3492,28 @@ body::after{
     <path class="hill-front" d="M0 320 C220 255 420 345 680 300 C940 255 1150 350 1440 295 L1440 420 L0 420 Z"/>
   </svg>
   <div class="winter-snow"></div>
+</div>
+<!-- Feuilles d'automne animées : présentes sur tout le site,
+     jour et nuit, derrière les encarts liquid glass (sur le
+     fond, entre le fond d'écran et les cartes), sans jamais
+     capter les clics -->
+<div class="autumn-leaves" aria-hidden="true">
+  <span class="autumn-leaf" style="--x:6%;--s:18px;--d:17s;--delay:-3s;--drift:64px;--spin:420deg;--o:.85;--c1:#d97b2f;--c2:#f0b45e"></span>
+  <span class="autumn-leaf" style="--x:18%;--s:14px;--d:21s;--delay:-11s;--drift:-52px;--spin:-340deg;--o:.75;--c1:#e3a93c;--c2:#f6cf7d"></span>
+  <span class="autumn-leaf" style="--x:31%;--s:20px;--d:15s;--delay:-7s;--drift:78px;--spin:520deg;--o:.8;--c1:#b8542a;--c2:#e08a4c"></span>
+  <span class="autumn-leaf" style="--x:44%;--s:13px;--d:23s;--delay:-16s;--drift:-66px;--spin:300deg;--o:.7;--c1:#c98a2e;--c2:#eec26a"></span>
+  <span class="autumn-leaf" style="--x:57%;--s:17px;--d:18s;--delay:-5s;--drift:58px;--spin:-460deg;--o:.85;--c1:#c25e33;--c2:#eda05f"></span>
+  <span class="autumn-leaf" style="--x:70%;--s:15px;--d:20s;--delay:-13s;--drift:-74px;--spin:380deg;--o:.75;--c1:#e0b34e;--c2:#f8dd94"></span>
+  <span class="autumn-leaf" style="--x:83%;--s:19px;--d:16s;--delay:-9s;--drift:70px;--spin:480deg;--o:.8;--c1:#d97b2f;--c2:#f2bc68"></span>
+  <span class="autumn-leaf" style="--x:94%;--s:14px;--d:22s;--delay:-18s;--drift:-58px;--spin:-320deg;--o:.72;--c1:#a86a2a;--c2:#d9a854"></span>
+  <span class="autumn-leaf" style="--x:11%;--s:12px;--d:24s;--delay:-14s;--drift:48px;--spin:280deg;--o:.65;--c1:#9a8c3d;--c2:#c9bc72"></span>
+  <span class="autumn-leaf" style="--x:25%;--s:16px;--d:19s;--delay:-2s;--drift:-62px;--spin:440deg;--o:.78;--c1:#e3a93c;--c2:#f4c96e"></span>
+  <span class="autumn-leaf" style="--x:38%;--s:12px;--d:25s;--delay:-20s;--drift:54px;--spin:-300deg;--o:.68;--c1:#b8542a;--c2:#dd9257"></span>
+  <span class="autumn-leaf" style="--x:51%;--s:21px;--d:14s;--delay:-6s;--drift:-80px;--spin:560deg;--o:.82;--c1:#d97b2f;--c2:#f0b45e"></span>
+  <span class="autumn-leaf" style="--x:64%;--s:13px;--d:22s;--delay:-15s;--drift:60px;--spin:340deg;--o:.7;--c1:#c98a2e;--c2:#eec26a"></span>
+  <span class="autumn-leaf" style="--x:76%;--s:16px;--d:18s;--delay:-4s;--drift:-56px;--spin:-420deg;--o:.8;--c1:#c25e33;--c2:#eda05f"></span>
+  <span class="autumn-leaf" style="--x:89%;--s:12px;--d:26s;--delay:-22s;--drift:46px;--spin:260deg;--o:.62;--c1:#e0b34e;--c2:#f8dd94"></span>
+  <span class="autumn-leaf" style="--x:2%;--s:15px;--d:20s;--delay:-10s;--drift:68px;--spin:400deg;--o:.76;--c1:#a86a2a;--c2:#d9a854"></span>
 </div>
 
 <!-- ===================== RÈGLES DE CONFIDENTIALITÉ (page publique, #confidentialite) ===================== -->
@@ -13241,9 +13317,9 @@ var CHANGELOG = [
      propre entrée prendra la tête (en gros) et celle-ci restera
      en dessous dans l'historique, avec ses fonctionnalités. */
   { date: "2026-12-12", title: "🍂 Mise à jour d'automne",
-    subtitle: "Version 2.11 — fond automne, avis, suggestions et signalements privés",
+    subtitle: "Version 2.11 — fond automne animé, avis, suggestions et signalements privés",
     changes: [
-      "🍂 Fond automne sur tout le site : techniquement, on est encore en automne, pas en hiver. Le fond hiver (ciel bleu très clair, collines enneigées, sapins et neige) est remplacé par une ambiance automne, feuilles orangées et dorées, arbres d'automne et lumière chaude douce, avec quelques feuilles qui tombent à la place de la neige. Il est sur tout le site, sans exception : accueil, carte, établissements, mon suivi, calendrier, Moodle, paramètres, confidentialité et tutoriels, en thème jour comme en thème nuit, sur téléphone et sur PC. Les encarts liquid glass translucides et le slide lune / soleil restent identiques, et le fond reste léger, sans animation lourde, pour garder le site fluide sur téléphone.",
+      "🍂 Fond automne animé sur tout le site : techniquement, on est encore en automne, pas en hiver. Le fond hiver (ciel bleu très clair, collines enneigées, sapins et neige) est remplacé par une ambiance automne, arbres d'automne et lumière chaude douce, et de vraies feuilles orangées et dorées tombent doucement en animation, en se balançant et en tournoyant, à la place de la neige. Elles sont sur tout le site, sans exception : accueil, carte, établissements, mon suivi, calendrier, Moodle, paramètres, confidentialité et tutoriels, en thème jour comme en thème nuit, sur téléphone et sur PC. L'animation reste légère (quelques feuilles seulement, encore moins sur téléphone) pour garder le site fluide sans lag, et les feuilles ne gênent ni les clics ni la lecture. Les encarts liquid glass translucides et le slide lune / soleil restent identiques.",
       "💬 Nouveau bouton « Suggestions & avis » sur l'accueil, et dans Paramètres, Aide et partage : tu peux donner ton avis avec des étoiles, faire une suggestion d'amélioration (mise en avant, choisie par défaut) ou signaler un bug, directement depuis le portail. Pseudo et contact sont facultatifs, aucune donnée personnelle n'est obligatoire.",
       "🚩 Sur chaque fiche établissement, un nouveau bouton « Signaler » permet de prévenir en cas d'adresse, de téléphone ou d'e-mail faux, de point mal placé ou de doublon : l'établissement, sa ville et son numéro FINESS sont déjà remplis, il ne reste qu'à choisir le problème et écrire un petit message.",
       "🔒 Tous ces retours sont privés : seul Marius, l'éditeur du site, les voit, dans son bloc-notes privé en forme de petites notes. Rien n'est affiché publiquement et les autres utilisateurs ne voient jamais les retours des autres. Quand la réception directe est activée côté serveur et que tu es connecté, ton retour part directement dans ce bloc-notes ; sinon, ton application mail s'ouvre avec le message pré-rempli vers l'adresse support du site, marius.cavallie+support@gmail.com, et tu n'as qu'à appuyer sur Envoyer. Les règles de confidentialité expliquent tout ça.",
