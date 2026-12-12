@@ -4388,6 +4388,388 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
 .chip-netpareo{background:#6d28d9;color:#ffffff!important;font-weight:800}
 .chip-moodle{background:#0369a1;color:#ffffff!important;font-weight:800}
 .chip-rdv,.chip-stage,.chip-relance{background:#166534;color:#ffffff!important;font-weight:800}
+/* ============================================================
+   VERSION 2.16 — Lia à l'oral, bouton transparent, liquid glass
+   Revue complète du site : accueil, carte, établissements, suivi,
+   calendrier, Moodle, Planning, paramètres, fiches, fenêtres,
+   tutoriels, patch notes, avis, Lia. Toutes les surfaces passent
+   en verre translucide (fond de saison visible derrière, bord fin
+   lumineux, flou léger). Exceptions fonctionnelles gardées :
+   bouton Google blanc en pilule, salle blanche sur violet,
+   marqueurs et couleurs de statut, QR codes scannables.
+   ============================================================ */
+/* Grandes surfaces : verre translucide, flou modéré anti-lag */
+header.topbar .topbar-in,nav.tabs,.landing-entry,.landing-qr,.mini-qr,
+.landing-patch-btn,.landing-patch-body,.auth-card,.privacy-card,
+.panel,.subpanel,.modal-card,.confirm-card,#fiche,.filters-panel,
+.legend,.map-list,.cal-panel,.cal-day-popup,.moodle-hero,
+.moodle-cal-detail,.netpareo-box,.feedback-card,.patch-card,
+.tutorials-card,.tour-bubble,.toast,.reminder,.region-banner,
+.report-banner,.mode-banner,.google-setup,.cloud-panel,
+.mail-auto-panel,.excel-import-panel,.rdv-results,.addr-suggest,
+#asstPanel,.mobile-bottom-nav,.map-shell,footer.site{
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 44%),var(--glass)!important;
+  border:1px solid var(--glass-line)!important;
+  box-shadow:var(--glass-shadow)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(152%);
+  backdrop-filter:blur(18px) saturate(152%);
+}
+/* Fenêtres et fiches : un voile de plus pour rester lisibles */
+.modal-card,.confirm-card,#fiche,.tour-bubble,#asstPanel,.cal-day-popup,.toast{
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 42%),var(--glass-strong)!important;
+}
+/* Cartes répétées : translucides sans flou individuel (fluidité) */
+.card,.list-row,.counter,.empty,.figure,.table-wrap,.type-list,
+.group-item,.dev-card,.excel-card,.suggestion-note,.tut-card,
+.tut-step,.cal-day,.cal-entry,.moodle-folder,details.moodle-course,
+.moodle-cal-day,.netpareo-entry,.auth-stats span,.landing-counts>*,
+.settings-body,.share-edit,.history-list,.landing-moodle-item,
+.landing-planning-next,.cours-matiere-box,.rdv-item,.dep-row,
+.excel-line,.feedback-note,.changelog-entry,.landing-patch-entry{
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass)!important;
+  border:1px solid var(--glass-line)!important;
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 10px 26px rgba(70,45,25,.10)!important;
+}
+.suggestion-note{background:linear-gradient(150deg,rgba(255,255,255,.55),transparent 48%),rgba(255,214,140,.34)!important}
+:root[data-theme="dark"] .suggestion-note{background:linear-gradient(150deg,rgba(255,226,190,.18),transparent 48%),rgba(120,72,30,.34)!important}
+/* Champs : verre clair, texte toujours contrasté */
+.field input,.field select,.field textarea,.filters-bar .search input,
+.filters-grid select,.filters select,#fiche textarea,textarea.wide,
+select.code-files,#aiInput,.ai-msg textarea.ai-draft,
+input[type="text"],input[type="email"],input[type="password"],
+input[type="tel"],input[type="search"],input[type="url"],
+input[type="date"],input[type="time"],input[type="number"],select,textarea{
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 52%),var(--glass-strong)!important;
+  border:1px solid var(--glass-line)!important;color:var(--text)!important;
+  box-shadow:inset 0 1px 0 var(--glass-highlight)!important;
+}
+/* Boutons ordinaires : pilules de verre, alignées au centre */
+.btn,.chip:not(.chip-netpareo):not(.chip-moodle):not(.chip-rdv):not(.chip-stage):not(.chip-relance),
+.toggle-btn,.icon-btn,.settings-btn,.home-btn,.filters-toggle,
+.tut-link,.tut-back,.cal-nav,.cal-today,.qa,.fav-btn,.load-more,
+.landing-tutorials-btn,.suggestion-report,.suggestion-dev-btn,
+nav.tabs button,.auth-tabs button,.mobile-bottom-nav button,
+.feedback-type span,.map-view-toggle button,.map-dim-toggle button,
+#aiChips button,.ai-msg .ai-actions button,.ai-listen-btn,
+.ai-voice-details summary,.step-picker button,.type-actions button{
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass)!important;
+  border:1px solid var(--glass-line)!important;color:var(--text)!important;
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 8px 20px rgba(70,45,25,.10)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(148%);
+  backdrop-filter:blur(12px) saturate(148%);
+}
+.btn,.tut-link,.tut-back,.filters-toggle,.landing-tutorials-btn,
+.suggestion-report,.cal-today,.home-btn,.settings-btn{
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+}
+.icon-btn,.cal-nav{display:inline-grid;place-items:center}
+.row-btns{align-items:center}
+.row-btns>.btn,.row-btns>label.btn,.row-btns>.tut-link{align-self:center}
+/* Actions principales et états actifs : verre teinté, jamais d'aplat */
+.btn-primary,.excel-import-btn,.rdv-add-btn,.share-btn,.tour-next,
+.excel-apply,.reminder .row-btns .btn.main,.tab-indicator,
+.auth-tabs button[aria-selected="true"],nav.tabs button[aria-selected="true"],
+.filters-toggle[aria-expanded="true"],.map-view-toggle button[aria-pressed="true"],
+.map-dim-toggle button[aria-pressed="true"],.settings-btn[aria-current="page"],
+#fiche .fiche-quick .qa-call,#fiche .toggle-row .toggle-btn[aria-pressed="true"],
+.mine-toggle[aria-pressed="true"],.feedback-type input:checked+span,
+.mobile-bottom-nav button[aria-current="page"],
+.ai-msg .ai-actions button.primary,#aiVoiceBtn[aria-pressed="true"]{
+  background:linear-gradient(145deg,rgba(255,255,255,.38),transparent 46%),rgba(13,107,95,.78)!important;
+  border:1px solid rgba(255,255,255,.55)!important;color:#ffffff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 28px rgba(11,84,74,.26)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(155%);
+  backdrop-filter:blur(14px) saturate(155%);
+}
+:root[data-theme="dark"] .btn-primary,:root[data-theme="dark"] .tour-next,
+:root[data-theme="dark"] nav.tabs button[aria-selected="true"],
+:root[data-theme="dark"] .mobile-bottom-nav button[aria-current="page"]{
+  background:linear-gradient(145deg,rgba(255,255,255,.22),transparent 46%),rgba(18,122,108,.66)!important;
+}
+.mobile-bottom-nav button[data-mobile-nav="planning"][aria-current="page"]{
+  background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 46%),rgba(109,40,217,.74)!important;color:#fff!important;
+}
+.btn-danger{background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 46%),rgba(185,28,28,.68)!important;color:#fff!important;border:1px solid rgba(255,255,255,.5)!important}
+/* Icônes et avatars : verre teinté plutôt que pastille pleine */
+.avatar,.avatar-big,.home-card .home-ico,.landing-entry-icon,
+.settings-logo,.ai-avatar,.tut-detail-num,.cloud-ico{
+  background:linear-gradient(145deg,rgba(255,255,255,.5),transparent 48%),rgba(18,122,108,.42)!important;
+  border:1px solid var(--glass-line)!important;color:var(--text)!important;
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 8px 20px rgba(70,45,25,.12)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);
+}
+.landing-patch-badge{background:linear-gradient(145deg,rgba(255,255,255,.36),transparent 46%),rgba(13,107,95,.72)!important;color:#fff!important;border:1px solid rgba(255,255,255,.5)}
+/* Tutoriel guidé : fini la bulle opaque, verre lisible jour et nuit */
+.tour-bubble{color:var(--text)!important}
+.tour-head,.tour-body,.tour-foot{background:transparent!important;color:var(--text)!important}
+.tour-bubble #tourPrev{background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass)!important;color:var(--text)!important;border:1px solid var(--glass-line)!important}
+.tour-progress{background:rgba(120,120,120,.22)!important}
+.tour-dots i{background:rgba(120,120,120,.35)!important}
+.tour-dots i.on{background:rgba(18,122,108,.85)!important}
+/* Carte : contrôles et pop-ups Leaflet en verre, tuiles intactes */
+.leaflet-bar a,.leaflet-control-layers,.leaflet-popup-content-wrapper{
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass-strong)!important;
+  border:1px solid var(--glass-line)!important;color:var(--text)!important;
+  box-shadow:var(--glass-shadow)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+}
+.leaflet-popup-tip{background:var(--glass-strong)!important}
+.leaflet-control-attribution{background:var(--glass)!important;color:var(--dim)!important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* Code (Paramètres) : verre fumé lisible, pas de noir plein */
+.code-view,.firebase-rules,.setup pre{
+  background:linear-gradient(150deg,rgba(255,255,255,.14),transparent 48%),rgba(28,20,18,.78)!important;
+  border:1px solid var(--glass-line)!important;color:#fdf3e7!important;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+/* Messages de Lia : bulles de verre, la mienne teintée */
+.ai-msg.bot{background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass)!important;border:1px solid var(--glass-line)!important;color:var(--text)!important}
+.ai-msg.me{background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 46%),rgba(13,107,95,.72)!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important}
+.ai-typing{background:var(--glass)!important;border:1px solid var(--glass-line)!important}
+/* Bouton Lia : transparent, liquid glass, libellé clair */
+#aiFab{
+  min-height:58px;padding:.55rem 1rem .55rem .6rem;gap:.65rem;
+  color:var(--text)!important;
+  background:linear-gradient(145deg,var(--glass-highlight),transparent 46%),var(--glass)!important;
+  border:1px solid var(--glass-line)!important;
+  box-shadow:inset 0 1px 0 var(--glass-highlight),inset 0 -1px 0 rgba(120,90,60,.14),0 16px 38px rgba(70,45,25,.20)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(158%);backdrop-filter:blur(18px) saturate(158%);
+  transition:transform .22s ease,background-color .22s ease,box-shadow .22s ease;
+}
+#aiFab:hover{background:linear-gradient(145deg,var(--glass-highlight),transparent 40%),var(--glass-strong)!important;transform:translateY(-1px)}
+#aiFab:active{transform:scale(.97)}
+#aiFab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#aiFab .ai-fab-ico{
+  width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;
+  color:var(--accent);
+  background:linear-gradient(145deg,rgba(255,255,255,.55),transparent 48%),rgba(18,122,108,.20);
+  border:1px solid var(--glass-line);
+  box-shadow:inset 0 1px 0 var(--glass-highlight);
+}
+#aiFab .ai-fab-ico svg{width:22px;height:22px;display:block}
+#aiFab .ai-fab-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.08;text-align:left}
+#aiFab .ai-fab-txt strong{font-size:1.08rem;font-weight:900;letter-spacing:.01em}
+#aiFab .ai-fab-txt small{font-size:.76rem;font-weight:800;color:var(--dim)}
+#aiFab .ai-dot{width:9px;height:9px;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.22)}
+body:has(.modal-back:not(.hidden)) #aiFab,body:has(#fiche:not(.hidden)) #aiFab{display:none!important}
+/* Barre micro de Lia */
+#aiVoiceBar{display:flex;align-items:center;gap:.65rem;padding:.45rem 1rem .1rem}
+#aiMicBtn{
+  flex:none;min-height:52px;padding:.65rem 1rem;border-radius:999px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  font:inherit;font-weight:900;font-size:.98rem;color:var(--text);
+  background:linear-gradient(145deg,var(--glass-highlight),transparent 46%),var(--glass);
+  border:1px solid var(--glass-line);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 10px 24px rgba(70,45,25,.14);
+  -webkit-backdrop-filter:blur(14px) saturate(155%);backdrop-filter:blur(14px) saturate(155%);
+  transition:transform .2s ease,background-color .2s ease;
+}
+#aiMicBtn svg{width:21px;height:21px;flex:none}
+#aiMicBtn:hover{background:linear-gradient(145deg,var(--glass-highlight),transparent 40%),var(--glass-strong)}
+#aiMicBtn:active{transform:scale(.97)}
+#aiMicBtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#aiMicBtn.is-listening{
+  color:#fff;background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 46%),rgba(185,28,28,.72);
+  border-color:rgba(255,255,255,.55);animation:aiMicPulse 1.25s ease-in-out infinite;
+}
+#aiMicBtn:disabled{opacity:.62;cursor:not-allowed;transform:none}
+@keyframes aiMicPulse{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 0 rgba(185,28,28,.34)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 9px rgba(185,28,28,0)}}
+#aiMicStatus{margin:0;flex:1;min-width:0;font-size:.86rem;line-height:1.4;font-weight:700;color:var(--dim)}
+#asstPanel.ai-listening .ai-avatar{animation:aiMicPulse 1.25s ease-in-out infinite}
+#aiSendBtn{
+  color:var(--text)!important;
+  background:linear-gradient(145deg,var(--glass-highlight),transparent 46%),rgba(18,122,108,.30)!important;
+  border:1px solid var(--glass-line)!important;
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 10px 24px rgba(70,45,25,.16)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(155%);backdrop-filter:blur(14px) saturate(155%);
+}
+
+/* Couleurs des encarts en verre teinté : codes couleur gardés,
+   aplats remplacés par des teintes translucides avec reflet. */
+.landing-entry-portal{background:linear-gradient(150deg,rgba(255,255,255,.5),transparent 46%),rgba(18,122,108,.16)!important}
+.landing-entry-planning{background:linear-gradient(150deg,rgba(255,255,255,.5),transparent 46%),rgba(124,58,237,.17)!important}
+.landing-entry-moodle{background:linear-gradient(150deg,rgba(255,255,255,.5),transparent 46%),rgba(2,132,199,.16)!important}
+:root[data-theme="dark"] .landing-entry-portal{background:linear-gradient(150deg,rgba(255,255,255,.16),transparent 46%),rgba(18,122,108,.24)!important}
+:root[data-theme="dark"] .landing-entry-planning{background:linear-gradient(150deg,rgba(255,255,255,.16),transparent 46%),rgba(124,58,237,.26)!important}
+:root[data-theme="dark"] .landing-entry-moodle{background:linear-gradient(150deg,rgba(255,255,255,.16),transparent 46%),rgba(2,132,199,.24)!important}
+.landing-entry-planning .landing-entry-icon{background:linear-gradient(145deg,rgba(255,255,255,.55),transparent 48%),rgba(124,58,237,.28)!important}
+.landing-entry-moodle .landing-entry-icon{background:linear-gradient(145deg,rgba(255,255,255,.55),transparent 48%),rgba(2,132,199,.28)!important}
+.cal-entry.cal-src-netpareo,.netpareo-entry,.cal-popup-netpareo{background:linear-gradient(150deg,rgba(255,255,255,.45),transparent 48%),rgba(124,58,237,.17)!important}
+.cal-entry.cal-src-moodle,.moodle-entry,.cal-popup-moodle{background:linear-gradient(150deg,rgba(255,255,255,.45),transparent 48%),rgba(2,132,199,.16)!important}
+.cal-entry.cal-src-carte,.cal-popup-carte{background:linear-gradient(150deg,rgba(255,255,255,.45),transparent 48%),rgba(22,163,74,.15)!important}
+:root[data-theme="dark"] .cal-entry.cal-src-netpareo,:root[data-theme="dark"] .netpareo-entry{background:linear-gradient(150deg,rgba(255,255,255,.14),transparent 48%),rgba(124,58,237,.25)!important}
+:root[data-theme="dark"] .cal-entry.cal-src-moodle,:root[data-theme="dark"] .moodle-entry{background:linear-gradient(150deg,rgba(255,255,255,.14),transparent 48%),rgba(2,132,199,.24)!important}
+:root[data-theme="dark"] .cal-entry.cal-src-carte{background:linear-gradient(150deg,rgba(255,255,255,.14),transparent 48%),rgba(22,163,74,.22)!important}
+/* Petits badges colorés : verre saturé translucide, texte blanc */
+.cal-entry.cal-src-netpareo .date-badge,.cal-src-netpareo .cal-src-tag,
+.chip-netpareo,.netpareo-pill:not(.is-empty){
+  background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 46%),rgba(109,40,217,.82)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px rgba(109,40,217,.24)!important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.cal-entry.cal-src-moodle .date-badge,.cal-src-moodle .cal-src-tag,.chip-moodle{
+  background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 46%),rgba(3,105,161,.82)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px rgba(3,105,161,.24)!important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.cal-entry.cal-src-carte .date-badge,.cal-src-carte .cal-src-tag,
+.chip-rdv,.chip-stage,.chip-relance{
+  background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 46%),rgba(22,101,52,.82)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px rgba(22,101,52,.24)!important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+/* Dossiers et cours Moodle : teinte du dossier en verre */
+.moodle-folder{background:linear-gradient(150deg,rgba(255,255,255,.5),transparent 48%),color-mix(in srgb,var(--folder-c,#0284c7) 17%,transparent)!important}
+:root[data-theme="dark"] .moodle-folder{background:linear-gradient(150deg,rgba(255,255,255,.15),transparent 48%),color-mix(in srgb,var(--folder-c,#0284c7) 26%,transparent)!important}
+.moodle-folder::before{background:linear-gradient(180deg,rgba(255,255,255,.4),transparent),color-mix(in srgb,var(--folder-c,#0284c7) 72%,transparent)!important}
+.moodle-folder .mf-count,details.moodle-course>summary .mc-count{
+  background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 46%),color-mix(in srgb,var(--folder-c,#0284c7) 78%,transparent)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.45);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+details.moodle-course{background:linear-gradient(150deg,rgba(255,255,255,.45),transparent 48%),rgba(2,132,199,.13)!important}
+:root[data-theme="dark"] details.moodle-course{background:linear-gradient(150deg,rgba(255,255,255,.13),transparent 48%),rgba(2,132,199,.2)!important}
+/* Tutoriels, secteurs, statuts : leur couleur en verre teinté */
+.tut-card,.tut-step{background:linear-gradient(150deg,rgba(255,255,255,.48),transparent 48%),color-mix(in srgb,var(--tut,#0e7a78) 13%,transparent)!important}
+:root[data-theme="dark"] .tut-card,:root[data-theme="dark"] .tut-step{background:linear-gradient(150deg,rgba(255,255,255,.14),transparent 48%),color-mix(in srgb,var(--tut,#0e7a78) 22%,transparent)!important}
+.tut-detail-num{background:linear-gradient(145deg,rgba(255,255,255,.38),transparent 46%),color-mix(in srgb,var(--tut,#0e7a78) 76%,transparent)!important;color:#fff!important}
+.card::before{background:linear-gradient(180deg,rgba(255,255,255,.42),transparent 55%),color-mix(in srgb,var(--sector,#999) 76%,transparent)!important}
+.tag.status{
+  background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 46%),color-mix(in srgb,var(--status,#64748b) 80%,transparent)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.tag,.tag.prio,.tag.loop{background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass)!important;border:1px solid var(--glass-line);color:var(--text)}
+.step-picker .step-dot{background:linear-gradient(145deg,rgba(255,255,255,.45),transparent 48%),color-mix(in srgb,var(--step,#94a3b8) 80%,transparent)!important;border:1px solid rgba(255,255,255,.55)}
+.tab-badge{background:linear-gradient(145deg,rgba(255,255,255,.36),transparent 46%),rgba(3,105,161,.8)!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)}
+.landing-moodle-due.urgent{background:linear-gradient(145deg,rgba(255,255,255,.32),transparent 46%),rgba(185,28,28,.78)!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)}
+
+/* Bulle d'eau : encore plus transparent, reflets aqueux, bord brillant.
+   Le fond de saison se voit à travers encarts, boutons et fenêtres. */
+:root[data-theme="light"]{
+  --glass:rgba(255,251,243,.32);--glass-strong:rgba(255,252,246,.56);
+  --surface:rgba(255,251,243,.36);--surface2:rgba(255,248,235,.3);
+  --input:rgba(255,252,246,.58);--glass-line:rgba(255,255,255,.78);
+  --glass-shadow:0 18px 42px rgba(146,90,40,.14),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -12px 24px rgba(255,255,255,.18),inset 1px 0 0 rgba(255,255,255,.55);
+}
+:root[data-theme="dark"]{
+  --glass:rgba(46,30,28,.34);--glass-strong:rgba(40,26,24,.6);
+  --surface:rgba(46,30,28,.38);--surface2:rgba(62,40,34,.32);
+  --input:rgba(30,20,18,.62);--glass-line:rgba(255,226,190,.42);
+  --glass-shadow:0 20px 46px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,226,190,.42),inset 0 -12px 24px rgba(255,214,170,.07),inset 1px 0 0 rgba(255,226,190,.2);
+}
+header.topbar .topbar-in,nav.tabs,.landing-entry,.landing-qr,.mini-qr,
+.landing-patch-btn,.landing-patch-body,.auth-card,.privacy-card,
+.panel,.subpanel,.modal-card,.confirm-card,#fiche,.filters-panel,
+.legend,.map-list,.cal-panel,.cal-day-popup,.moodle-hero,
+.moodle-cal-detail,.netpareo-box,.feedback-card,.patch-card,
+.tutorials-card,.tour-bubble,.toast,.reminder,.region-banner,
+.report-banner,.mode-banner,.google-setup,.cloud-panel,
+.mail-auto-panel,.excel-import-panel,.rdv-results,.addr-suggest,
+#asstPanel,.mobile-bottom-nav,footer.site,
+.card,.list-row,.counter,.empty,.figure,.table-wrap,.type-list,
+.group-item,.dev-card,.excel-card,.suggestion-note,.tut-card,
+.tut-step,.cal-day,.cal-entry,.moodle-folder,details.moodle-course,
+.moodle-cal-day,.netpareo-entry,.auth-stats span,.landing-counts>*,
+.btn,.chip:not(.chip-netpareo):not(.chip-moodle):not(.chip-rdv):not(.chip-stage):not(.chip-relance),
+.toggle-btn,.icon-btn,.settings-btn,.home-btn,.filters-toggle,
+.tut-link,.tut-back,.cal-nav,.cal-today,.qa,.fav-btn,.load-more,
+.landing-tutorials-btn,nav.tabs button,.auth-tabs button,
+.mobile-bottom-nav button,.feedback-type span,#aiFab,#aiMicBtn,#aiSendBtn{
+  background:
+    radial-gradient(130% 95% at 16% -10%,rgba(255,255,255,.58),transparent 44%),
+    radial-gradient(90% 80% at 88% 112%,rgba(255,255,255,.22),transparent 52%),
+    linear-gradient(150deg,var(--glass-highlight),transparent 46%),
+    var(--glass)!important;
+  border:1px solid var(--glass-line)!important;
+  box-shadow:var(--glass-shadow)!important;
+}
+:root[data-theme="dark"] header.topbar .topbar-in,:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .landing-entry,
+:root[data-theme="dark"] .modal-card,:root[data-theme="dark"] #asstPanel,
+:root[data-theme="dark"] #aiFab,:root[data-theme="dark"] .btn{
+  background:
+    radial-gradient(130% 95% at 16% -10%,rgba(255,226,190,.26),transparent 44%),
+    radial-gradient(90% 80% at 88% 112%,rgba(255,214,170,.1),transparent 52%),
+    linear-gradient(150deg,var(--glass-highlight),transparent 46%),
+    var(--glass)!important;
+}
+/* Fenêtres : bulle un peu plus voilée, toujours transparente */
+.modal-card,.confirm-card,#fiche,.tour-bubble,#asstPanel,.cal-day-popup,.toast{
+  background:
+    radial-gradient(130% 95% at 16% -10%,rgba(255,255,255,.5),transparent 44%),
+    linear-gradient(150deg,var(--glass-highlight),transparent 44%),
+    var(--glass-strong)!important;
+}
+/* Vert, violet, bleu : bulles teintées transparentes, texte net */
+.landing-entry-portal{background:radial-gradient(130% 95% at 16% -10%,rgba(255,255,255,.55),transparent 44%),linear-gradient(150deg,rgba(255,255,255,.42),transparent 48%),rgba(18,122,108,.13)!important}
+.landing-entry-planning{background:radial-gradient(130% 95% at 16% -10%,rgba(255,255,255,.55),transparent 44%),linear-gradient(150deg,rgba(255,255,255,.42),transparent 48%),rgba(124,58,237,.14)!important}
+.landing-entry-moodle{background:radial-gradient(130% 95% at 16% -10%,rgba(255,255,255,.55),transparent 44%),linear-gradient(150deg,rgba(255,255,255,.42),transparent 48%),rgba(2,132,199,.13)!important}
+.cal-entry.cal-src-netpareo,.netpareo-entry{background:radial-gradient(130% 95% at 16% -10%,rgba(255,255,255,.5),transparent 44%),linear-gradient(150deg,rgba(255,255,255,.38),transparent 48%),rgba(124,58,237,.14)!important}
+.cal-entry.cal-src-moodle,.moodle-entry{background:radial-gradient(130% 95% at 16% -10%,rgba(255,255,255,.5),transparent 44%),linear-gradient(150deg,rgba(255,255,255,.38),transparent 48%),rgba(2,132,199,.13)!important}
+.cal-entry.cal-src-carte{background:radial-gradient(130% 95% at 16% -10%,rgba(255,255,255,.5),transparent 44%),linear-gradient(150deg,rgba(255,255,255,.38),transparent 48%),rgba(22,163,74,.12)!important}
+.btn-primary,.excel-import-btn,.rdv-add-btn,.share-btn,.tour-next,
+.excel-apply,.tab-indicator,.auth-tabs button[aria-selected="true"],
+nav.tabs button[aria-selected="true"],.filters-toggle[aria-expanded="true"],
+.map-view-toggle button[aria-pressed="true"],.map-dim-toggle button[aria-pressed="true"],
+.settings-btn[aria-current="page"],.mobile-bottom-nav button[aria-current="page"],
+.ai-msg .ai-actions button.primary,#aiVoiceBtn[aria-pressed="true"]{
+  background:radial-gradient(130% 110% at 18% -20%,rgba(255,255,255,.62),transparent 46%),
+    linear-gradient(150deg,rgba(255,255,255,.4),transparent 48%),rgba(13,107,95,.34)!important;
+  color:#063f37!important;border:1px solid rgba(255,255,255,.72)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.45);
+}
+:root[data-theme="dark"] .btn-primary,:root[data-theme="dark"] .tour-next,
+:root[data-theme="dark"] nav.tabs button[aria-selected="true"],
+:root[data-theme="dark"] .mobile-bottom-nav button[aria-current="page"],
+:root[data-theme="dark"] .settings-btn[aria-current="page"]{
+  background:radial-gradient(130% 110% at 18% -20%,rgba(255,255,255,.3),transparent 46%),
+    linear-gradient(150deg,rgba(255,255,255,.16),transparent 48%),rgba(45,212,191,.3)!important;
+  color:#eafffa!important;text-shadow:none;
+}
+.mobile-bottom-nav button[data-mobile-nav="planning"][aria-current="page"]{
+  background:radial-gradient(130% 110% at 18% -20%,rgba(255,255,255,.6),transparent 46%),
+    linear-gradient(150deg,rgba(255,255,255,.38),transparent 48%),rgba(124,58,237,.36)!important;
+  color:#3b1470!important;
+}
+:root[data-theme="dark"] .mobile-bottom-nav button[data-mobile-nav="planning"][aria-current="page"]{color:#f1eaff!important}
+.ai-msg.me{background:radial-gradient(130% 110% at 18% -20%,rgba(255,255,255,.55),transparent 46%),linear-gradient(150deg,rgba(255,255,255,.36),transparent 48%),rgba(13,107,95,.38)!important;color:#063f37!important}
+:root[data-theme="dark"] .ai-msg.me{color:#eafffa!important;background:radial-gradient(130% 110% at 18% -20%,rgba(255,255,255,.26),transparent 46%),linear-gradient(150deg,rgba(255,255,255,.14),transparent 48%),rgba(45,212,191,.32)!important}
+/* Petits badges colorés : bulle saturée mais translucide */
+.cal-entry.cal-src-netpareo .date-badge,.cal-src-netpareo .cal-src-tag,.chip-netpareo,.netpareo-pill:not(.is-empty){
+  background:radial-gradient(130% 120% at 18% -30%,rgba(255,255,255,.55),transparent 48%),linear-gradient(150deg,rgba(255,255,255,.3),transparent 48%),rgba(109,40,217,.68)!important}
+.cal-entry.cal-src-moodle .date-badge,.cal-src-moodle .cal-src-tag,.chip-moodle{
+  background:radial-gradient(130% 120% at 18% -30%,rgba(255,255,255,.55),transparent 48%),linear-gradient(150deg,rgba(255,255,255,.3),transparent 48%),rgba(3,105,161,.68)!important}
+.cal-entry.cal-src-carte .date-badge,.cal-src-carte .cal-src-tag,.chip-rdv,.chip-stage,.chip-relance{
+  background:radial-gradient(130% 120% at 18% -30%,rgba(255,255,255,.55),transparent 48%),linear-gradient(150deg,rgba(255,255,255,.3),transparent 48%),rgba(22,101,52,.68)!important}
+.tag.status{background:radial-gradient(130% 120% at 18% -30%,rgba(255,255,255,.5),transparent 48%),linear-gradient(150deg,rgba(255,255,255,.28),transparent 48%),color-mix(in srgb,var(--status,#64748b) 68%,transparent)!important;text-shadow:0 1px 2px rgba(0,0,0,.28)}
+.moodle-folder .mf-count,details.moodle-course>summary .mc-count{
+  background:radial-gradient(130% 120% at 18% -30%,rgba(255,255,255,.5),transparent 48%),linear-gradient(150deg,rgba(255,255,255,.28),transparent 48%),color-mix(in srgb,var(--folder-c,#0284c7) 66%,transparent)!important}
+@media (max-width:720px){
+  #aiFab{min-height:56px;padding:.5rem .9rem .5rem .55rem;right:.65rem}
+  #aiFab .ai-fab-ico{width:40px;height:40px}
+  #aiVoiceBar{padding:.4rem .8rem .05rem;gap:.55rem}
+  #aiMicBtn{min-height:52px;padding:.6rem .85rem;font-size:.94rem}
+  #aiMicStatus{font-size:.82rem}
+}
+@media (prefers-reduced-motion:reduce){
+  #aiFab,#aiMicBtn{transition:none}
+  #aiMicBtn.is-listening,#asstPanel.ai-listening .ai-avatar{animation:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  header.topbar .topbar-in,nav.tabs,.landing-entry,.auth-card,.privacy-card,
+  .panel,.subpanel,.modal-card,#fiche,.filters-panel,.legend,.cal-panel,
+  .moodle-hero,.feedback-card,.tour-bubble,.toast,.reminder,#asstPanel,
+  #aiFab,#aiMicBtn,.mobile-bottom-nav{
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    background:var(--glass-strong)!important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -4467,6 +4849,7 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
 
       <h2>7. Intelligence artificielle</h2>
       <p>L'IA de Mon Stage en carte est <strong>gratuite par défaut, sans clé</strong> : l'assistant intégré et les brouillons de mail fonctionnent sans que tu aies à payer ni à t'inscrire ailleurs, et les actions dans le site (chercher, filtrer, ouvrir une fiche, changer un statut après ta confirmation, ajouter un rendez-vous, résumer ton suivi) sont traitées sur ton appareil, sans que la conversation soit enregistrée. Si tu le souhaites, tu peux brancher <strong>ta propre clé API</strong> (GPT-4o mini, Claude, Mistral, Gemini ou autre modèle) dans les Paramètres : ta clé reste sur ton appareil, et seuls les textes à traiter partent chez le fournisseur que tu as choisi. L'IA peut se tromper : <strong>relis toujours un mail généré par IA avant de l'envoyer</strong>, et vérifie les mises à jour automatiques de ton suivi. L'assistant peut aussi <strong>lire ses réponses à voix haute</strong> : la voix est celle de ton appareil (synthèse vocale du navigateur), le texte lu ne part vers aucun service de voix, et elle ne parle que lorsque tu l'interroges, tu peux choisir une voix de femme ou d'homme et régler sa vitesse d'élocution dans la discussion, et couper ou remettre la voix à tout moment avec le bouton 🔊 ; ces choix sont gardés dans ton compte.</p>
+      <p>Tu peux aussi <strong>parler à Lia à l'oral</strong> avec le bouton « Parler à Lia » : le micro ne s'active que lorsque tu touches ce bouton et que tu l'autorises dans ton navigateur, et tu peux arrêter l'écoute à tout moment avec le même bouton. La reconnaissance de ta voix est faite par ton navigateur (selon le navigateur et l'appareil, son service de reconnaissance vocale peut traiter ta voix hors de l'appareil, avec ses propres règles) : <strong>Mon Stage en carte n'enregistre, ne conserve et n'envoie aucun fichier audio</strong>. Seul le texte reconnu est traité comme une question tapée au clavier (actions dans le site sur ton appareil, question générale envoyée à l'IA gratuite sans clé ou à ton modèle si tu as branché ta propre clé), et la conversation n'est pas enregistrée. Si ton navigateur ou ton appareil ne propose pas la reconnaissance vocale, le site te le dit clairement et tu continues simplement à l'écrit. Lia ne parle jamais toute seule à l'ouverture : elle répond à voix haute seulement quand tu l'interroges et que la voix est activée, et le bouton 🔊 la coupe à tout moment.</p>
 
       <h2>8. Avis, suggestions et signalements</h2>
       <p>Tu peux donner ton avis, proposer une suggestion d'amélioration et signaler un bug ou une information fausse sur une fiche, directement depuis Mon Stage en carte. <strong>Ces retours sont envoyés uniquement au créateur du site, et ne sont jamais affichés publiquement</strong> : les autres utilisateurs ne voient jamais les retours des autres. Aucune donnée personnelle n'est obligatoire : le prénom ou pseudo et le contact pour te répondre sont facultatifs.</p>
@@ -4586,7 +4969,7 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.15</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.16</span></span>
       <span class="landing-patch-badge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -5884,14 +6267,16 @@ service cloud.firestore {
 </div>
 
 <!-- Assistant IA intégré : bouton flottant + discussion liquid glass -->
-<button type="button" id="aiFab" class="hidden" aria-expanded="false" aria-controls="asstPanel" aria-label="Ouvrir l'assistant IA">
-  <span class="ai-spark" aria-hidden="true">✨</span> Assistant IA <span class="ai-dot" aria-hidden="true"></span>
+<button type="button" id="aiFab" class="hidden" aria-expanded="false" aria-controls="asstPanel" aria-label="Ouvrir Lia, l'assistant IA">
+  <span class="ai-fab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18 9.2l-4.3 1.6L12 15.4l-1.7-4.6L6 9.2l4.3-1.6L12 3Z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg></span>
+  <span class="ai-fab-txt"><strong>Lia</strong><small>Assistant IA</small></span>
+  <span class="ai-dot" aria-hidden="true"></span>
 </button>
-<section id="asstPanel" class="hidden" role="dialog" aria-label="Assistant IA de Mon Stage en carte">
+<section id="asstPanel" class="hidden" role="dialog" aria-label="Lia, assistant IA de Mon Stage en carte">
   <div class="ai-head">
-    <div class="ai-avatar" aria-hidden="true">✨</div>
+    <div class="ai-avatar" aria-hidden="true">✦</div>
     <div class="ai-head-txt">
-      <b>Assistant IA</b>
+      <b>Lia · Assistant IA</b>
       <span id="aiModeLine">Gratuit, sans clé</span>
     </div>
     <button type="button" class="icon-btn" id="aiVoiceBtn" aria-pressed="true" title="Couper la voix de l'assistant" aria-label="Couper la voix de l'assistant">🔊</button>
@@ -5911,15 +6296,23 @@ service cloud.firestore {
       <input type="range" id="aiVoiceRate" min="0.7" max="1.4" step="0.05" value="1" aria-label="Vitesse d'élocution de l'assistant">
       <span class="ai-rate-val" id="aiVoiceRateVal">×1,00</span>
     </label>
+    <button type="button" class="tut-link" data-tut-open="16" aria-label="Ouvrir le tutoriel : Parler avec Lia, l'assistant IA">🎓 Tutoriel</button>
     </div>
   </details>
   <div id="aiMessages" aria-live="polite"></div>
   <div id="aiChips" aria-label="Suggestions"></div>
+  <div id="aiVoiceBar">
+    <button type="button" id="aiMicBtn" aria-pressed="false" aria-describedby="aiMicStatus">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>
+      <span id="aiMicLabel">Parler à Lia</span>
+    </button>
+    <p id="aiMicStatus" role="status">Touche le micro, parle, Lia te répond.</p>
+  </div>
   <form id="asstForm">
-    <textarea id="aiInput" rows="3" placeholder="Écris ta question…" aria-label="Ta question à l'assistant IA"></textarea>
+    <textarea id="aiInput" rows="3" placeholder="Écris ta question à Lia…" aria-label="Ta question à Lia, l'assistant IA"></textarea>
     <button type="submit" id="aiSendBtn" aria-label="Envoyer ma question" title="Envoyer">➤</button>
   </form>
-  <p class="ai-foot">L'IA peut se tromper : relis avant d'envoyer. Questions générales envoyées à l'IA, conversation non enregistrée.</p>
+  <p class="ai-foot">Micro seulement quand tu touches « Parler à Lia ». L'IA peut se tromper : relis avant d'envoyer.</p>
 </section>
 
 <div class="toast hidden" id="toast" role="status"></div>
@@ -8966,7 +9359,7 @@ function cardHtml(e) {
   if (effEmail(e)) html += "<br>✉ " + esc(effEmail(e));
   if (st.appointment) html += "<br>📅 Rendez-vous : " + esc(fmtDateTimeFr(new Date(st.appointment).getTime()));
   html += "</div><div class='tags'>";
-  html += "<span class='tag status' style='background:" + STATUS_META[st.status].color + "'>" + esc(STATUS_META[st.status].label) + "</span>";
+  html += "<span class='tag status' style='--status:" + STATUS_META[st.status].color + "'>" + esc(STATUS_META[st.status].label) + "</span>";
   if (st.fav) html += "<span class='tag'>★ Favori</span>";
   if (st.priority) html += "<span class='tag prio'>⚑ Priorité</span>";
   if (st.loop) html += "<span class='tag loop'>🧭 Boucle CV</span>";
@@ -11223,7 +11616,7 @@ function openGroup(group) {
       (effGestionnaire(e) ? "<br>Association gestionnaire : " + esc(effGestionnaire(e)) : "") +
       (effPhone(e) ? "<br>📞 " + esc(fmtPhone(effPhone(e))) : "") + "</div>" +
       "<div class='tags' style='display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem'>" +
-      (st.status !== "a_contacter" ? "<span class='tag status' style='background:" + STATUS_META[st.status].color + "'>" + esc(STATUS_META[st.status].label) + "</span>" : "<span class='tag'>À contacter</span>") +
+      (st.status !== "a_contacter" ? "<span class='tag status' style='--status:" + STATUS_META[st.status].color + "'>" + esc(STATUS_META[st.status].label) + "</span>" : "<span class='tag'>À contacter</span>") +
       (st.fav ? "<span class='tag'>★ Favori</span>" : "") +
       (st.priority ? "<span class='tag prio'>⚑ Priorité</span>" : "") + "</div>" +
       "<div class='fiche-actions'><button type='button' class='btn' data-group-open='" + esc(e.finess) + "'>Ouvrir cette fiche →</button></div></div>";
@@ -11715,7 +12108,7 @@ function rdvItemHtml(r, hideFicheBtn) {
   }
   if (r.location) html += "<span class='rdv-meta'>📍 " + esc(r.location) + "</span>";
   if (r.status && STATUS_META[r.status]) {
-    html += "<span class='tag status' style='background:" + STATUS_META[r.status].color +
+    html += "<span class='tag status' style='--status:" + STATUS_META[r.status].color +
       ";display:inline-block;margin-top:.3rem'>" + esc(STATUS_META[r.status].label) + "</span>";
   }
   if (r.notes) html += "<span class='rdv-notes'>📝 " + esc(r.notes).replace(/\n/g, "<br>") + "</span>";
@@ -14729,7 +15122,7 @@ function excelRelanceTs(entry) {
   return null;
 }
 function excelEntryTags(e) {
-  var tags = ["<span class='tag status' style='background:" + STATUS_META[e.status].color + "'>" +
+  var tags = ["<span class='tag status' style='--status:" + STATUS_META[e.status].color + "'>" +
     esc(STATUS_META[e.status].label) + "</span>"];
   if (e.rdv) tags.push("<span class='tag'>📅 " + esc(fmtDateTimeFr(new Date(excelAppointmentValue(e)).getTime())) +
     (e.rdv.hasTime ? "" : " (heure à préciser)") + "</span>");
@@ -15147,6 +15540,15 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-12", title: "🎙 Version 2.16 : parle avec Lia, liquid glass partout",
+    subtitle: "Version 2.16 — conversation orale avec Lia, bouton transparent, tout le site en verre translucide",
+    changes: [
+      "🎙 Tu peux maintenant converser avec Lia à l'oral : dans sa fenêtre, le gros bouton « Parler à Lia » active le micro seulement quand tu le touches (ton navigateur te demande l'autorisation), tu parles en français, ce que Lia entend s'écrit en direct dans le grand encart, puis tu touches « Arrêter l'écoute » ou tu laisses un petit silence : Lia comprend, répond à l'écrit et à voix haute si la voix est activée. Le bouton 🔊 coupe la voix à tout moment, la voix femme ou homme et la vitesse se règlent dans « Réglages de la voix » et restent gardées dans ton compte, et Lia ne parle jamais toute seule à l'ouverture, seulement quand tu l'interroges. Ses réponses sont plus courtes et simples, pensées pour être écoutées.",
+      "🔒 Le site n'enregistre aucun audio : la reconnaissance de ta voix est celle de ton navigateur, seul le texte reconnu est traité comme une question tapée, et la conversation n'est pas enregistrée — c'est écrit dans les règles de confidentialité et les conditions. Honnêtement, l'oral dépend de ton navigateur et de ton appareil : si la reconnaissance vocale n'y est pas disponible, ou si le micro est refusé, Lia te le dit clairement dans sa fenêtre et tu continues à l'écrit, sans faire semblant.",
+      "🫧 Le bouton de l'assistant est refait en mode transparent : une pilule liquid glass translucide comme les encarts du site, bord fin lumineux, « Lia · Assistant IA » bien lisible, fini l'aplat de couleur qui faisait cheap. Même soin pour la fenêtre de Lia et le bouton micro : verre translucide, fond de saison visible derrière, jour et nuit, facile à toucher sur téléphone, aligné, sans lag, et le bouton se masque toujours quand une fenêtre, une pop-up ou une fiche est ouverte pour ne rien cacher.",
+      "✨ Revue complète du site, page par page, tout passe en liquid glass très transparent, effet bulle d'eau avec reflets lumineux doux, bords fins brillants et dégradés aqueux : accueil et ses encarts, carte (contrôles et pop-ups), établissements, Mon suivi, Calendrier, Moodle, Planning, Paramètres, fiches, fenêtres et pop-ups, tutoriels (y compris la bulle du tutoriel guidé, qui n'est plus opaque), patch notes, Donner mon avis et ses notes, champs de saisie, boutons et barre du bas sur téléphone. Les couleurs des encarts aussi passent en verre teinté translucide avec reflets doux : violet du Planning, bleu de Moodle, vert de la carte, couleurs des dossiers, des tutoriels, des secteurs et des statuts, plutôt que des aplats opaques, en gardant leurs codes couleur bien reconnaissables, le vert, le violet et le bleu en bulles teintées transparentes plutôt qu'en aplats. Les boutons principaux deviennent du verre teinté plutôt que des aplats, le fond de saison et les feuilles restent visibles en second plan derrière les encarts, avec un flou léger pour ne pas ralentir téléphone ni PC, jour et nuit. Exceptions gardées lisibles et fonctionnelles : le bouton Google blanc en pilule sans carrés blancs, la salle en blanc gras sur le violet, les marqueurs de la carte, les couleurs de statut et les QR codes scannables. Alignement des boutons vérifié au passage.",
+      "🎓 Nouveau tutoriel « Parler avec Lia, l'assistant IA » dans la section Tutoriels, avec le petit bouton « Tutoriel » dans les réglages de voix de Lia. Le badge discret de l'accueil affiche « Patch notes 2.16 », avec le numéro de version automatique, et les QR codes pointent automatiquement vers ?v=2.16. Rien d'autre ne change : même import planning PDF sans doublon, même salle en blanc sur violet, même bouton Google blanc sans carrés, mêmes feuilles en second plan."
+    ] },
   { date: "2026-12-12", title: "🟣 Version 2.15 : la salle en blanc sur le violet, bien lisible",
     subtitle: "Version 2.15 — fini le numéro de salle sombre sur fond violet",
     changes: [
@@ -15574,7 +15976,7 @@ function renderTerms() {
     ["2. Fonctionnement au quotidien", "La carte et la liste montrent les mêmes établissements, filtrables par secteur, département, type et statut. Chaque fiche donne les coordonnées, le trajet depuis ton point de départ et tes actions de suivi : appeler, écrire, mettre un statut, un favori, une priorité, une note ou un rendez-vous. Des tutoriels illustrés, intégrés au site et sans aucune donnée personnelle dans leurs illustrations, expliquent les principales fonctionnalités : ils peuvent être rouverts à tout moment depuis l’accueil ou les Paramètres, et un petit bouton « Tutoriel » à côté de chaque fonctionnalité ouvre directement le tutoriel correspondant."],
     ["3. Comptes, connexion Google et cloud", "Mon Stage en carte est multi-utilisateurs : chacun crée son compte, par la connexion Google ou par un compte e-mail. Les données sont toujours sauvegardées dans le navigateur de l'appareil. Si la synchronisation cloud Google Firebase est activée dans cette version, elles sont aussi synchronisées dans l'espace privé du compte pour être retrouvées sur ses différents appareils, avec une fusion qui garde les informations des deux côtés. Chaque compte ne peut accéder qu'à ses propres données. Sans cloud configuré, tout reste uniquement sur l'appareil, avec export puis import du suivi en secours."],
     ["4. Suivi de candidature, ton Moodle et ton planning de cours", "Chaque compte suit ses propres candidatures : statuts, favoris, priorités, notes, rendez-vous, établissements ajoutés à la main et boucle de tournée. Tu peux aussi importer ton tableau de suivi Excel ou CSV : l'analyse se fait sur l'appareil (ou avec ta propre clé d'IA si tu en as renseigné une), un résumé est montré avant application, et l'import peut être annulé. Ces données sont privées : aucun autre compte ne les voit, rien n'est partagé entre comptes, et la copie cloud éventuelle est réservée au compte par les règles de sécurité Firebase. Si tu relies ton Moodle, aucun mot de passe Moodle n'est demandé ni stocké : le nom affiché (par défaut « Moodle ») et l'adresse de ton école se modifient dans Paramètres → section 🎓 Moodle et sont enregistrés dans ton compte seulement, tu colles ton lien personnel d'export iCal ou tu importes ton fichier .ics, le lien privé reste sur ton appareil, et tes devoirs et échéances sont enregistrés dans ton compte seulement. Si tu importes ton planning de cours (NetParéo ou autre outil), aucun mot de passe n'est demandé ni stocké non plus : le nom affiché, « Planning » par défaut, et l'adresse se modifient dans Paramètres → Calendrier / Planning (par exemple « NetParéo APRADIS ») et sont enregistrés dans ton compte seulement, tu colles ton lien iCal privé ou tu importes ton fichier .ics, le lien privé reste sur ton appareil, et tes cours sont enregistrés dans ton compte seulement, en violet dans le Calendrier. Sans planning importé, aucun cours inventé ne s'affiche. Si tu actives l'analyse automatique de tes mails de stage, Mon Stage en carte lit en lecture seule, après ton autorisation Google explicite, tes mails récents liés aux stages pour mettre à jour ce suivi (statuts, rendez-vous, relances, refus, notes et contacts), avec pop-up, historique et annulation possible ; il n'envoie jamais de mail et l'accès est révocable à tout moment. Sans cette autorisation, aucun mail n'est lu et l'import manuel d'un mail reste possible."],
-    ["5. Assistant IA et mails générés par IA", "Mon Stage en carte intègre un assistant IA, gratuit par défaut et sans clé, qui peut agir dans le site (recherche, filtres, fiches, statuts et rendez-vous après ta confirmation, brouillons, résumé du suivi, vérification des doublons de points et suppression des fiches personnelles en double après ta confirmation) sur ton appareil, et répondre à des questions générales via l'IA gratuite en ligne sans clé ou via ta propre clé d'IA externe si tu en enregistres une. Mon Stage en carte peut aussi générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé personnelle optionnelle). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie. De même, l'analyse automatique des mails peut se tromper d'établissement ou de statut : vérifie les mises à jour dans Mon suivi, où chacune peut être annulée."],
+    ["5. Assistant IA et mails générés par IA", "Mon Stage en carte intègre un assistant IA, gratuit par défaut et sans clé, qui peut agir dans le site (recherche, filtres, fiches, statuts et rendez-vous après ta confirmation, brouillons, résumé du suivi, vérification des doublons de points et suppression des fiches personnelles en double après ta confirmation) sur ton appareil, et répondre à des questions générales via l'IA gratuite en ligne sans clé ou via ta propre clé d'IA externe si tu en enregistres une. Tu peux parler à l'assistant à l'oral avec le bouton « Parler à Lia » : le micro ne s'active qu'après ton toucher et ton autorisation dans le navigateur, la reconnaissance vocale est celle de ton navigateur (qui peut, selon le navigateur, traiter ta voix avec son propre service), Mon Stage en carte n'enregistre aucun audio, et seul le texte reconnu est traité comme une question écrite ; si la reconnaissance vocale n'est pas disponible sur ton appareil, l'assistant te le dit et reste utilisable à l'écrit. Mon Stage en carte peut aussi générer des brouillons de mail de candidature (IA gratuite sur l'appareil, ou ta propre clé personnelle optionnelle). Un brouillon généré par IA peut contenir des erreurs : relis-le toujours avant de l'envoyer. L'envoi se fait depuis ta propre messagerie. De même, l'analyse automatique des mails peut se tromper d'établissement ou de statut : vérifie les mises à jour dans Mon suivi, où chacune peut être annulée."],
     ["6. Rappels automatiques", "En mode automatique, Mon Stage en carte affiche des rappels quand une candidature reste sans réponse depuis quatorze jours. Ces rappels sont des aides-mémoire : ils ne contactent jamais un établissement à ta place."],
     ["7. Invitation et QR code", "Tu peux inviter un ami avec un lien ou un QR code qui ouvrent directement Mon Stage en carte, sur sa page de connexion. Le QR code de partage s'affiche en miniature dans le bandeau du haut, à côté de l'engrenage Paramètres, et peut aussi s'afficher en miniature sur la page d'accueil du site ; il s'agrandit au survol ou au toucher avec l'adresse en dessous. Tu peux activer ou désactiver l'affichage sur l'accueil dans Paramètres, Aide et partage, et ton choix est gardé dans ton compte. Tu peux modifier toi-même le lien contenu dans le QR code dans Paramètres, Aide et partage, ou dans la fenêtre Partager ; il est alors gardé dans ton compte, et tu peux revenir à l'adresse du site à tout moment. L'ami crée son propre compte : tes données et les siennes restent totalement séparées."],
     ["8. Exactitude et responsabilités", "Les informations d'établissements viennent de l'Annuaire de l'action sociale et de FINESS : données à titre indicatif, elles peuvent contenir des erreurs ou des retards de mise à jour. Vérifie les coordonnées auprès de l'établissement. Si tu repères une information fausse, le bouton « Signaler » de chaque fiche permet de la signaler en privé à l'éditeur du site. Mon Stage en carte ne garantit pas l'obtention d'un stage ; chaque utilisateur reste responsable de ses candidatures."],
@@ -18294,11 +18696,12 @@ function asstSyncVisibility() {
   if (me && asst.accountId !== me.id) {
     asst.accountId = me.id;
     asst.history = []; asst.pending = null; asst.lastResults = [];
-    asst.lastEtab = null; asst.greeted = false;
+    asst.lastEtab = null; asst.greeted = false; asst.voiceReply = false;
     $("aiMessages").innerHTML = "";
   }
   $("aiModeLine").textContent = asstModeLabel();
   asstVoiceSyncBtn();
+  if (typeof asstMicSyncBtn === "function") asstMicSyncBtn();
 }
 
 /* ---------- Assistant IA qui parle ----------
@@ -18412,6 +18815,134 @@ if (asstVoiceSupported() && window.speechSynthesis.addEventListener) {
   window.speechSynthesis.addEventListener("voiceschanged", function () { asstPickVoice(); });
 }
 
+/* ---------- Lia écoute : conversation orale ----------
+   Reconnaissance vocale du navigateur (SpeechRecognition /
+   webkitSpeechRecognition), en français, seulement après le
+   toucher sur « Parler à Lia » et l'autorisation du navigateur.
+   Le site n'enregistre aucun audio : seul le texte reconnu part
+   dans la discussion, comme une question tapée. Si le navigateur
+   ne propose pas la reconnaissance vocale, on le dit clairement
+   et l'écrit reste disponible. */
+var asstRec = null, asstListening = false, asstRecFinal = "",
+    asstRecSendOnEnd = true, asstRecHadError = false, asstRecErrorMsg = "";
+function asstMicCtor() {
+  if (typeof window === "undefined") return null;
+  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+}
+function asstMicSupported() { return !!asstMicCtor(); }
+function asstMicSetStatus(txt) {
+  var st = $("aiMicStatus"); if (st) st.textContent = txt;
+}
+function asstMicSyncBtn(statusTxt) {
+  var b = $("aiMicBtn"), label = $("aiMicLabel");
+  if (!b || !label) return;
+  var panel = $("asstPanel");
+  if (panel) panel.classList.toggle("ai-listening", asstListening);
+  if (!asstMicSupported()) {
+    b.disabled = true;
+    b.classList.remove("is-listening");
+    b.setAttribute("aria-pressed", "false");
+    label.textContent = "Micro non disponible";
+    asstMicSetStatus(statusTxt ||
+      "La reconnaissance vocale n'est pas disponible sur ce navigateur ou cet appareil. Écris ta question, Lia te répond à l'écrit.");
+    return;
+  }
+  b.disabled = false;
+  b.classList.toggle("is-listening", asstListening);
+  b.setAttribute("aria-pressed", asstListening ? "true" : "false");
+  label.textContent = asstListening ? "Arrêter l'écoute" : "Parler à Lia";
+  if (statusTxt) asstMicSetStatus(statusTxt);
+  else if (!asstListening) asstMicSetStatus("Touche le micro, parle, Lia te répond.");
+}
+function asstMicStop(sendFinal) {
+  asstRecSendOnEnd = !!sendFinal;
+  if (!asstRec || !asstListening) { asstListening = false; asstMicSyncBtn(); return; }
+  try { if (sendFinal) asstRec.stop(); else asstRec.abort(); }
+  catch (e) { asstListening = false; asstMicSyncBtn(); }
+}
+function asstMicStart() {
+  if (!me) { toast("Connecte-toi d'abord à ton compte."); return; }
+  if (asst.busy) { asstMicSetStatus("Lia réfléchit, attends sa réponse puis parle-lui."); return; }
+  var Ctor = asstMicCtor();
+  if (!Ctor) { asstMicSyncBtn(); return; }
+  asstSpeakStop();
+  asstRecFinal = ""; asstRecHadError = false; asstRecErrorMsg = ""; asstRecSendOnEnd = true;
+  var rec;
+  try { rec = new Ctor(); } catch (e) { asstMicSyncBtn("Le micro n'a pas pu démarrer sur cet appareil. Écris ta question à Lia."); return; }
+  asstRec = rec;
+  rec.lang = "fr-FR";
+  rec.interimResults = true;
+  rec.continuous = false;
+  rec.maxAlternatives = 1;
+  rec.onstart = function () {
+    asstListening = true;
+    asstMicSyncBtn("Je t'écoute… parle, puis touche « Arrêter l'écoute » ou laisse un petit silence.");
+  };
+  rec.onresult = function (ev) {
+    var interim = "";
+    for (var i = ev.resultIndex; i < ev.results.length; i++) {
+      var txt = ev.results[i][0] ? ev.results[i][0].transcript : "";
+      if (ev.results[i].isFinal) asstRecFinal += txt;
+      else interim += txt;
+    }
+    var shown = (asstRecFinal + interim).trim();
+    var input = $("aiInput");
+    if (input && shown) {
+      input.value = shown;
+      input.style.height = "auto";
+      input.style.height = Math.min(input.scrollHeight, 190) + "px";
+    }
+    if (shown) asstMicSetStatus("Je t'écoute : « " +
+      (shown.length > 90 ? shown.slice(0, 90) + "…" : shown) + " »");
+  };
+  rec.onerror = function (ev) {
+    asstRecHadError = true;
+    var code = ev && ev.error ? String(ev.error) : "";
+    var msg;
+    if (code === "not-allowed" || code === "service-not-allowed")
+      msg = "Micro refusé : autorise le micro pour ce site dans ton navigateur, ou écris ta question à Lia.";
+    else if (code === "no-speech")
+      msg = "Je n'ai rien entendu. Retouche « Parler à Lia » et parle près du micro, ou écris ta question.";
+    else if (code === "audio-capture")
+      msg = "Aucun micro utilisable n'a été trouvé sur cet appareil. Écris ta question à Lia.";
+    else if (code === "network")
+      msg = "La reconnaissance vocale de ton navigateur a besoin du réseau et n'a pas répondu. Écris ta question à Lia.";
+    else if (code === "aborted")
+      msg = "Écoute arrêtée. Touche « Parler à Lia » quand tu veux, ou écris ta question.";
+    else
+      msg = "L'écoute n'a pas marché sur ce navigateur. Écris ta question à Lia, elle te répond à l'écrit.";
+    asstRecErrorMsg = msg;
+    asstMicSetStatus(msg);
+  };
+  rec.onend = function () {
+    var finalText = asstRecFinal.trim();
+    var send = asstRecSendOnEnd && finalText && !asstRecHadError;
+    asstListening = false; asstRec = null; asstRecFinal = "";
+    if (send) {
+      asstMicSyncBtn("J'ai compris, je te réponds…");
+      asstSend(finalText);
+      setTimeout(function () { if (!asstListening) asstMicSyncBtn(); }, 1200);
+    } else if (asstRecHadError) {
+      asstMicSyncBtn(asstRecErrorMsg || undefined);
+    } else {
+      asstMicSyncBtn(finalText ? undefined :
+        "Je n'ai rien entendu de net. Retouche « Parler à Lia », ou écris ta question.");
+    }
+    asstRecHadError = false; asstRecErrorMsg = "";
+  };
+  try { rec.start(); }
+  catch (e) {
+    asstListening = false; asstRec = null;
+    asstMicSyncBtn("Le micro n'a pas pu démarrer. Écris ta question à Lia.");
+  }
+}
+function asstMicToggle() {
+  if (asstListening) {
+    asstMicSetStatus("Je termine d'écouter…");
+    asstMicStop(true);
+  } else asstMicStart();
+}
+
 function asstOpen() {
   if (!me) return;
   asstSyncVisibility();
@@ -18420,16 +18951,22 @@ function asstOpen() {
   $("aiFab").setAttribute("aria-expanded", "true");
   $("aiModeLine").textContent = asstModeLabel();
   asstVoiceSyncBtn();
+  asstMicSyncBtn();
   if (!asst.greeted) {
     asst.greeted = true;
+    asst.voiceReply = false; /* jamais de voix surprise à l'ouverture */
     var first = me.name ? String(me.name).trim().split(/\s+/)[0] : "";
-    asstBot("Bonjour" + (first ? " " + first : "") + " 👋 Que veux-tu faire ?");
+    asstBot("Bonjour" + (first ? " " + first : "") + " 👋 Je suis Lia. " +
+      (asstMicSupported()
+        ? "Écris-moi, ou touche « Parler à Lia » pour me parler à l'oral."
+        : "Écris-moi ta question : sur ce navigateur, le micro n'est pas disponible."));
   }
   asstRenderChips();
   setTimeout(function () { $("aiInput").focus(); }, 60);
   asstScroll();
 }
 function asstClose() {
+  asstMicStop(false);
   asstSpeakStop();
   asst.open = false;
   $("asstPanel").classList.add("hidden");
@@ -19208,6 +19745,7 @@ function asstDuplicates() {
   });
 }
 var ASST_FEATURES = [
+  [/parler|oral|micro|voix|ecouter|lia/, "🎙 **Parler avec Lia** : touche « Parler à Lia » dans cette fenêtre, autorise le micro si ton navigateur le demande, parle en français, puis touche « Arrêter l'écoute » ou laisse un petit silence : je comprends et je te réponds à l'écrit, et à voix haute si la voix est activée (bouton 🔊 pour la couper). Le micro ne s'active que quand tu touches le bouton, le site n'enregistre aucun audio, et si ton navigateur ne propose pas la reconnaissance vocale, je te le dis et on continue à l'écrit. Voix femme ou homme et vitesse se règlent dans « Réglages de la voix », gardés dans ton compte.", "parametres"],
   [/netpareo|planning|cours/, "", "planning"],
   [/moodle|devoir|echeance/, "", "moodle"],
   [/doublon|en double/, "🧹 **Les doublons** : demande-moi « Cherche les doublons » et je regarde tous les points de ta carte, sur ton appareil. Les services différents à la même adresse forment un seul point avec le nombre, chacun garde sa fiche. Si une fiche que tu as ajoutée fait double emploi avec une fiche existante, je te la montre et je la supprime seulement après ta confirmation, en fusionnant ton suivi et tes rendez-vous sur la fiche gardée, avec annulation possible.", "carte"],
@@ -19222,7 +19760,7 @@ var ASST_FEATURES = [
   [/cloud|synchronis|telephone et.*pc|plusieurs appareils/, "☁️ **Le cloud Google** : quand Firebase est configuré, ton suivi te suit sur ton téléphone et ton PC avec le même compte. L'état et le bouton « Synchroniser maintenant » sont dans Paramètres → Synchronisation cloud Google.", "parametres"],
   [/partag|qr|ami|invit/, "🔗 **Partager** : dans Paramètres → Aide et partage → Partager. Par défaut, les deux QR codes (accueil et bandeau du haut, celui du bandeau juste à côté de l'engrenage Paramètres, petit comme celui de l'accueil et qui s'agrandit au survol ou au toucher, avec une croix sur mobile pour le replier) pointent vers l'adresse du site, https://mariuscavallie-hue.github.io/portail-me/ , suivie du numéro de version automatique (par exemple ?v=2.8) qui monte tout seul à chaque mise à jour pour éviter l'ancienne version gardée en cache, affichée exactement sous chaque QR code, à copier. Tu peux modifier toi-même ce lien dans le champ « Lien du QR code (modifiable) » : le QR et l'adresse se mettent à jour aussitôt, ton lien est gardé dans ton compte, et « Remettre l'adresse du site » revient à l'adresse par défaut. Le même QR code s'affiche aussi à l'entrée, sur la page d'accueil, avec l'adresse en dessous : tu peux l'activer ou le désactiver dans Paramètres → Aide et partage, choix gardé dans ton compte. Chacun se connecte à son propre compte, ton suivi n'est pas partagé.", "parametres"],
   [/avis|suggestion|signaler|bug|info.*fausse|amelioration/, "💡 **Avis, suggestions et signalements** : bouton « Suggestions & avis » sur l'accueil, ou Paramètres → Aide et partage. La suggestion d'amélioration est choisie par défaut, tu peux aussi donner ton avis en étoiles ou signaler un bug. Sur chaque fiche établissement, le bouton « Signaler » prévient d'une adresse, d'un téléphone ou d'un e-mail faux, d'un point mal placé ou d'un doublon, avec l'établissement déjà rempli. Tout est privé : seul le créateur du site voit les retours, dans son bloc-notes, rien n'est affiché publiquement.", "parametres"],
-  [/tutoriel|guide|apprendre/, "🎓 **Les tutoriels** : bouton « Tutoriels » sur l’accueil, ou Paramètres → Aide et partage. Onze tutoriels en cartes numérotées (Moodle .ics, carte, domicile et points personnalisés, cloud, Excel, mails, rendez-vous et relances, mail IA, QR code, sauvegardes, avis et suggestions) : chaque étape en image à gauche, texte à droite, en faisant défiler. Un petit bouton « Tutoriel » à côté de chaque fonctionnalité ouvre directement le tutoriel correspondant, sans chercher dans la liste. Le tutoriel guidé en bulles reste aussi dans Paramètres → Aide et partage.", "parametres"],
+  [/tutoriel|guide|apprendre/, "🎓 **Les tutoriels** : bouton « Tutoriels » sur l’accueil, ou Paramètres → Aide et partage. Des tutoriels en cartes numérotées (Moodle .ics, carte, domicile et points personnalisés, cloud, Excel, mails, rendez-vous et relances, mail IA, QR code, sauvegardes, avis et suggestions, planning PDF, région, patch notes, mode nuit et parler avec Lia) : chaque étape en image à gauche, texte à droite, en faisant défiler. Un petit bouton « Tutoriel » à côté de chaque fonctionnalité ouvre directement le tutoriel correspondant, sans chercher dans la liste. Le tutoriel guidé en bulles reste aussi dans Paramètres → Aide et partage.", "parametres"],
   [/relance|rappel/, "🔔 **Les relances** : après 14 jours sans réponse à une candidature « Envoyé » ou « Contacté », une bulle te rappelle de relancer (position réglable dans les Paramètres). Demande-moi « Quelles relances je dois faire ? ».", "suivi"],
   [/lieu de depart|distance|trajet|domicile/, "⌂ **Les lieux de départ** : Paramètres → Mes lieux de départ (domicile, école…). Point noir sur la carte, distances et trajets calculés depuis le lieu actif.", "parametres"],
   [/sauvegarde|export|rgpd|confidentialite|supprimer mon compte/, "🔒 **Données et sauvegardes** : Paramètres → Sauvegardes (copies locales, export) et Confidentialité (RGPD). Tu peux voir, corriger, exporter ou supprimer tes données à tout moment.", "parametres"]
@@ -19268,7 +19806,8 @@ function asstSystemPrompt() {
   return "Tu es l'assistant IA intégré à Mon Stage en carte, un site qui aide les étudiants en formation dans le secteur social et médico-social " +
     "à trouver un stage dans les établissements sociaux et médico-sociaux " +
     "des Hauts-de-France (carte interactive, fiches, suivi de candidatures, calendrier, relances). " +
-    "Réponds en français, en tutoyant, de façon claire, courte et concrète. " +
+    "Tu t'appelles Lia. Réponds en français, en tutoyant, de façon très courte et simple : " +
+    "deux ou trois phrases au maximum, faciles à écouter à voix haute, sans listes longues. " +
     "N'invente jamais un établissement, une adresse, une date ou un fait : si tu ne sais pas, dis-le. " +
     "Pour les actions dans le portail (chercher, filtrer, statut, rendez-vous, relance, mail), " +
     "explique que l'utilisateur peut te les demander directement ici, en une phrase. " +
@@ -19577,6 +20116,7 @@ function asstSend(text) {
   text = String(text || "").trim();
   if (!text || asst.busy) return;
   if (!me) { toast("Connecte-toi d'abord à ton compte."); return; }
+  if (asstListening) asstMicStop(false);
   asstSpeakStop();
   asst.voiceReply = true;
   asstAddMsg("me", text);
@@ -19591,6 +20131,9 @@ function asstSend(text) {
     if (asst.open) asstClose(); else asstOpen();
   });
   $("aiCloseBtn").addEventListener("click", asstClose);
+  var micBtn = $("aiMicBtn");
+  if (micBtn) micBtn.addEventListener("click", asstMicToggle);
+  asstMicSyncBtn();
   var voiceBtn = $("aiVoiceBtn");
   if (voiceBtn) voiceBtn.addEventListener("click", function () {
     if (!asstVoiceSupported()) { toast("La voix n'est pas disponible sur cet appareil."); return; }
@@ -19601,6 +20144,7 @@ function asstSend(text) {
     if (asstVoiceOn()) asstSpeak("D'accord, je parle à voix haute.", true);
   });
   $("aiClearBtn").addEventListener("click", function () {
+    asstMicStop(false);
     asstSpeakStop();
     asst.voiceReply = false;
     asst.history = []; asst.pending = null; asst.greeted = false;
@@ -20665,6 +21209,13 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Bascule jour / nuit", "Sur l’accueil, la bascule lune-soleil change le thème ; tu peux aussi le régler dans les Paramètres. Ton choix est enregistré pour ton compte.", "night", "Jour / nuit"],
       ["Le fond de saison", "Le fond du site suit les saisons, avec de petites animations en second plan derrière les encarts : feuilles qui tombent en automne, neige en hiver, et la suite au fil de l’année.", "layers", "Saisons"],
       ["Léger sur téléphone", "Les animations restent légères pour ne pas ralentir ton téléphone, et les encarts translucides gardent tout lisible, jour et nuit.", "devices", "Fluide"]
+    ]],
+    ["Parler avec Lia, l’assistant IA", "#0e7a78", [
+      ["Ouvre Lia", "Touche le bouton transparent « Lia · Assistant IA » en bas à droite. Il se masque tout seul quand une fenêtre ou une fiche est ouverte, pour ne rien cacher.", "ai", "Lia"],
+      ["Touche « Parler à Lia »", "Dans la fenêtre de Lia, touche le gros bouton micro « Parler à Lia » et autorise le micro si ton navigateur te le demande. Le micro ne s’active jamais tout seul.", "ai", "Micro"],
+      ["Parle, puis arrête", "Parle en français : ce que Lia entend s’écrit en direct dans le grand encart. Touche « Arrêter l’écoute » ou laisse un petit silence : Lia comprend et te répond à l’écrit, et à voix haute si la voix est activée.", "reread", "À l’oral"],
+      ["Voix et vitesse", "Le bouton 🔊 coupe ou remet la voix à tout moment. Dans « Réglages de la voix », choisis une voix de femme ou d’homme et la vitesse : c’est gardé dans ton compte. Lia ne parle jamais toute seule à l’ouverture, seulement quand tu l’interroges.", "settings", "Réglages"],
+      ["Si le micro n’est pas disponible", "Certains navigateurs ou appareils ne proposent pas la reconnaissance vocale : Lia te le dit clairement dans sa fenêtre, sans faire semblant, et tu continues simplement à l’écrit dans le grand encart. Le site n’enregistre aucun audio : seul le texte reconnu est traité, comme une question tapée.", "privacy", "Sans micro"]
     ]]
   ];
 
