@@ -4291,27 +4291,53 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
   }
 }
 
-/* ===== Mode nuit : contours doux, aucun blanc dur =====
-   Le bouton « Se connecter avec Google » restait une pilule
-   blanche avec un contour clair autour du logo G, en plein
-   fond automne nuit. En nuit : pilule sombre cohérente
-   (même rendu que le vrai bouton Google en thème
-   filled_black, voir initGoogle), bordure chaude discrète,
-   aucun halo, logo net. Le jour, la pilule blanche propre
-   ne change pas. Accueil et écran de connexion, PC et
-   téléphone. Les autres contours durs en nuit (survol des
-   encarts d'accueil et de l'onglet Planning en blanc .98,
-   pastilles blanches Moodle) passent en bordure chaude
-   translucide, cohérente avec le fond automne nuit. */
-:root[data-theme="dark"] .g-btn{
-  background:#131314!important;color:#e3e3e3!important;
-  border:1px solid rgba(255,214,170,.38)!important;
-  box-shadow:none!important;
+/* ===== Version 2.14 : bouton Google BLANC sans carrés + revue nuit =====
+   Le bouton « Se connecter avec Google » est blanc le jour ET la
+   nuit, bien découpé en pilule. Le vrai bouton Google est rendu
+   par Google dans un cadre rectangulaire (iframe) : ses coins,
+   hors de la pilule, apparaissaient comme des carrés blancs sur
+   le fond nuit. Le conteneur et le cadre sont donc découpés en
+   pilule (border-radius + overflow hidden + clip-path) avec un
+   fond blanc exactement de la couleur du bouton : aucun carré,
+   aucun contour blanc ne dépasse, ni autour du logo G (SVG
+   transparent, sans fond), ni aux coins. Même règle pour le
+   bouton maison de secours, sur l'accueil et l'écran de
+   connexion, PC et téléphone. */
+.g-btn{
+  background:#ffffff!important;color:#1f1f1f!important;
+  border:1px solid #dadce0!important;border-radius:999px!important;
+  box-shadow:none!important;overflow:hidden;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
-:root[data-theme="dark"] .g-btn:focus-visible{
-  outline:3px solid rgba(255,214,170,.75);outline-offset:3px;
-}
+.g-btn svg{background:transparent!important;flex:none;display:block}
 .g-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#googleBtnBox,#landingGoogleBtnBox{
+  display:flex;justify-content:center;align-items:center;
+  width:fit-content;max-width:100%;min-height:0;margin:0 auto;padding:0;
+  background:#ffffff;border:1px solid #dadce0;border-radius:999px;
+  overflow:hidden;line-height:0;box-shadow:none;
+  -webkit-clip-path:inset(0 round 999px);clip-path:inset(0 round 999px);
+}
+#googleBtnBox.hidden,#landingGoogleBtnBox.hidden{display:none}
+#googleBtnBox>div,#landingGoogleBtnBox>div{
+  background:#ffffff!important;border:none!important;box-shadow:none!important;
+  border-radius:999px!important;overflow:hidden!important;line-height:0;
+  -webkit-clip-path:inset(0 round 999px);clip-path:inset(0 round 999px);
+}
+#googleBtnBox iframe,#landingGoogleBtnBox iframe{
+  display:block;border:none!important;border-radius:999px!important;
+  overflow:hidden!important;background:#ffffff!important;box-shadow:none!important;
+  -webkit-clip-path:inset(0 round 999px);clip-path:inset(0 round 999px);
+  color-scheme:light;
+}
+.landing-entry #landingGoogleBtnBox{margin:0}
+/* Revue mode nuit de tout le site : les seuls blancs durs restants
+   étaient les défauts des bibliothèques et du navigateur — fond
+   et pop-up de la carte Leaflet, cadre des QR codes (le blanc du
+   QR lui-même reste, c'est ce qui le rend scannable, mais avec
+   une bordure chaude et des coins doux), champs remplis
+   automatiquement par le navigateur. Les survols d'encarts et
+   pastilles Moodle gardent la bordure chaude de la 2.13. */
 :root[data-theme="dark"] .landing-entry:hover,
 :root[data-theme="dark"] .landing-entry-portal:hover,
 :root[data-theme="dark"] .landing-calendar-tab:hover{
@@ -4330,11 +4356,7 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
 :root[data-theme="dark"] nav.tabs button[aria-selected="true"] .tab-badge{
   background:rgba(255,226,190,.92);color:#4a2c14;
 }
-/* Revue nuit de tout le site : infobulles et contrôles de la
-   carte (blancs par défaut chez Leaflet), cadre du QR de
-   partage et fond du lecteur PDF adoucis. Le blanc du QR
-   lui-même reste, c'est ce qui le rend scannable, mais avec
-   une bordure chaude et des coins doux, pas un carré dur. */
+:root[data-theme="dark"] .leaflet-container{background:#2a1a16}
 :root[data-theme="dark"] .leaflet-tooltip{
   background:rgba(40,26,24,.94);color:#fdf3e7;
   border:1px solid rgba(255,214,170,.4);border-radius:12px;
@@ -4344,6 +4366,13 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
 :root[data-theme="dark"] .leaflet-tooltip-bottom:before{border-bottom-color:rgba(40,26,24,.94)}
 :root[data-theme="dark"] .leaflet-tooltip-left:before{border-left-color:rgba(40,26,24,.94)}
 :root[data-theme="dark"] .leaflet-tooltip-right:before{border-right-color:rgba(40,26,24,.94)}
+:root[data-theme="dark"] .leaflet-popup-content-wrapper,
+:root[data-theme="dark"] .leaflet-popup-tip{
+  background:rgba(40,26,24,.97);color:#fdf3e7;
+  border:1px solid rgba(255,214,170,.4);
+  box-shadow:0 10px 26px rgba(0,0,0,.5);
+}
+:root[data-theme="dark"] .leaflet-popup-close-button{color:#ffd9a8!important}
 :root[data-theme="dark"] .leaflet-bar a{
   background:rgba(40,26,24,.92)!important;color:#fdf3e7!important;
   border-bottom-color:rgba(255,214,170,.3)!important;
@@ -4352,11 +4381,20 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
   background:rgba(40,26,24,.82)!important;color:#e8cdb4!important;
 }
 :root[data-theme="dark"] .leaflet-control-attribution a{color:#ffd9a8!important}
-:root[data-theme="dark"] .qr-box{
+:root[data-theme="dark"] .qr-box,
+:root[data-theme="dark"] .landing-qr-box,
+:root[data-theme="dark"] .mini-qr-box{
   border:1px solid rgba(255,214,170,.4);
   box-shadow:0 12px 32px rgba(0,0,0,.55);
 }
 :root[data-theme="dark"] .pdf-frame{background:#2a1a16}
+:root[data-theme="dark"] input:-webkit-autofill,
+:root[data-theme="dark"] textarea:-webkit-autofill,
+:root[data-theme="dark"] select:-webkit-autofill{
+  -webkit-text-fill-color:#fdf3e7;caret-color:#fdf3e7;
+  -webkit-box-shadow:0 0 0 60px #2a1a16 inset;box-shadow:0 0 0 60px #2a1a16 inset;
+  transition:background-color 9999s ease-out;
+}
 </style>
 </head>
 <body>
@@ -4426,7 +4464,7 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
       <p>Ton compte est toujours sauvegardé <strong>sur ton appareil</strong>, dans ton navigateur, en secours et pour fonctionner sans réseau. Si tu te connectes, tes données sont aussi synchronisées dans le cloud gratuit Google Firebase, dans un espace privé réservé à ton compte : tu retrouves ainsi ton suivi, tes rendez-vous, tes échéances Moodle, tes cours de planning et tes réglages sur ton téléphone et ton PC. <strong>Chaque compte ne voit que ses propres données</strong> : aucun autre utilisateur ne voit ton compte ni ton suivi. Ta clé API d'IA personnelle, tes liens iCal privés (Moodle et planning de cours) et le fichier PDF de ton planning restent sur ton appareil et ne partent jamais dans le cloud.</p>
       <h2>4. Ton Moodle et ton planning de cours (noms modifiables)</h2>
       <p>Mon Stage en carte ne demande et ne stocke <strong>jamais ton mot de passe Moodle</strong> : tes identifiants de ton école se saisissent uniquement sur le vrai Moodle. Le nom affiché (par défaut, simplement « Moodle ») et l'adresse de ton Moodle se modifient dans Paramètres → section 🎓 Moodle : ils sont enregistrés dans ton compte seulement, synchronisés dans ton espace cloud privé comme tes autres réglages, et s'appliquent à l'accueil, à la page Moodle, au Calendrier et aux tutoriels. Pour retrouver tes échéances ici, tu colles ton <strong>lien personnel d'export iCal</strong> de ton calendrier Moodle, ou tu importes le <strong>fichier .ics</strong> téléchargé depuis Moodle. Ton lien privé reste sur ton appareil ; les cours, devoirs et échéances récupérés sont enregistrés <strong>dans ton compte seulement</strong>, synchronisés dans ton espace cloud privé comme le reste de ton suivi, et jamais partagés avec les autres comptes. Tu peux retirer Moodle à tout moment depuis la page Moodle.</p>
-      <p>De la même façon, Mon Stage en carte ne demande et ne stocke <strong>jamais ton mot de passe NetParéo</strong> (ni celui d'un autre outil de planning) : tes identifiants se saisissent uniquement sur le vrai NetParéo. Le nom affiché et l'adresse de ton planning (par défaut, simplement « Planning ») se modifient dans Paramètres → Calendrier / Planning, par exemple « NetParéo APRADIS » : ils sont enregistrés dans ton compte seulement et s'applique à l'onglet vertical de l'accueil, au Calendrier et aux Paramètres. Pour retrouver tes cours ici, le plus simple est d'ajouter le <strong>PDF de ton planning NetParéo</strong> (bouton « 📄 Ajouter un PDF » dans l'onglet Planning et dans Paramètres → Calendrier / Planning) : il est analysé <strong>sur ton appareil</strong> pour en extraire tes cours (dates, horaires, intitulés, salles si elles sont écrites), sans aucun envoi du fichier. En secours, tu peux aussi coller ton <strong>lien personnel iCal</strong> NetParéo ou importer le <strong>fichier .ics</strong> de ton planning. Le PDF et ton lien privé restent sur ton appareil ; seuls tes cours reconnus sont enregistrés <strong>dans ton compte seulement</strong>, synchronisés dans ton espace cloud privé comme le reste de ton suivi, et jamais partagés avec les autres comptes. Sans planning importé, aucun cours inventé ne s'affiche. Tu peux retirer ton planning à tout moment dans Paramètres → Calendrier / Planning.</p>
+      <p>De la même façon, Mon Stage en carte ne demande et ne stocke <strong>jamais ton mot de passe NetParéo</strong> (ni celui d'un autre outil de planning) : tes identifiants se saisissent uniquement sur le vrai NetParéo. Le nom affiché et l'adresse de ton planning (par défaut, simplement « Planning ») se modifient dans Paramètres → Calendrier / Planning, par exemple « NetParéo APRADIS » : ils sont enregistrés dans ton compte seulement et s'applique à l'onglet vertical de l'accueil, au Calendrier et aux Paramètres. Pour retrouver tes cours ici, le plus simple est d'ajouter le <strong>PDF de ton planning NetParéo</strong> (bouton « 📄 Ajouter un PDF » dans l'onglet Planning et dans Paramètres → Calendrier / Planning) : il est analysé <strong>sur ton appareil</strong> pour en extraire tes cours (dates, horaires, intitulés, salles si elles sont écrites), sans aucun envoi du fichier. En secours, tu peux aussi coller ton <strong>lien personnel iCal</strong> NetParéo ou importer le <strong>fichier .ics</strong> de ton planning. Le PDF et ton lien privé restent sur ton appareil ; seuls tes cours reconnus (matière, salle quand elle est écrite dans le PDF, dates et horaires) sont enregistrés <strong>dans ton compte seulement</strong>, synchronisés dans ton espace cloud privé comme le reste de ton suivi, et jamais partagés avec les autres comptes. Réimporter un PDF remplace l'ancien planning en entier, sans doublon, et aucun événement n'est créé le jour de l'importation : seuls les vrais cours du PDF, à leurs vraies dates, s'affichent. Sans planning importé, aucun cours inventé ne s'affiche. Tu peux retirer ton planning à tout moment dans Paramètres → Calendrier / Planning.</p>
 
       <h2>5. Analyse des mails de stage (optionnelle)</h2>
       <p>Par défaut, Mon Stage en carte ne lit aucun de tes mails. L'analyse automatique ne démarre que si tu l'actives toi-même et que tu autorises, dans la fenêtre Google, un accès à Gmail <strong>en lecture seule</strong> : tes mails récents liés aux stages sont alors analysés pour mettre à jour ton suivi (statuts, rendez-vous, relances, refus, notes et contacts). Mon Stage en carte <strong>n'envoie, ne supprime et ne modifie jamais aucun mail</strong>. Le jeton d'accès Google reste en mémoire le temps de la session et n'est jamais enregistré ; seuls les résultats de l'analyse sont conservés dans ton compte. Tu peux désactiver l'option et révoquer l'accès à tout moment, dans les Paramètres ou dans les autorisations de ton compte Google.</p>
@@ -4561,7 +4599,7 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.13</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.14</span></span>
       <span class="landing-patch-badge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -5001,7 +5039,7 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
       </div>
 
       <div class="panel" id="regionPanel">
-        <h3 class="font-display">🗺️ Ma région</h3>
+        <div class="tut-head"><h3 class="font-display">🗺️ Ma région</h3><button type="button" class="tut-link" data-tut-open="13" aria-label="Ouvrir le tutoriel : Choisir ta région">🎓 Tutoriel</button></div>
         <p>Mon Stage en carte devient un annuaire du social revisité, plus facile à utiliser. Choisis ta région : la carte, la liste des établissements et les compteurs ne montrent que les établissements sociaux et médico-sociaux de cette région. Ton choix est enregistré pour ton compte seulement (et synchronisé dans ton espace cloud privé quand il est configuré). Par défaut, c'est les Hauts-de-France.</p>
         <div class="form-grid">
           <div class="field"><label for="regionSelect">Région des établissements</label>
@@ -5104,7 +5142,7 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
       </div>
 
       <div class="panel" id="calPanel">
-        <h3 class="font-display">📅 Calendrier / Planning</h3>
+        <div class="tut-head"><h3 class="font-display">📅 Calendrier / Planning</h3><button type="button" class="tut-link" data-tut-open="11" aria-label="Ouvrir le tutoriel : Importer ton planning en PDF">🎓 Tutoriel</button></div>
         <p>Ton planning de cours, tes périodes de stage et tes rendez-vous, pour ton compte seulement.</p>
         <div class="subpanel netpareo-box" id="netpareoSettingsBox">
           <div class="netpareo-head">
@@ -5321,7 +5359,7 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
       </div>
 
       <div class="panel" id="updatesPanel">
-        <h3 class="font-display">Mises à jour — Patch notes</h3>
+        <div class="tut-head"><h3 class="font-display">Mises à jour — Patch notes</h3><button type="button" class="tut-link" data-tut-open="14" aria-label="Ouvrir le tutoriel : Patch notes, les nouveautés">🎓 Tutoriel</button></div>
         <p>Le journal des modifications du portail, en lecture seule. À chaque nouvelle version, une petite pop-up te présente les nouveautés à l'ouverture, puis le détail reste ici.</p>
         <div id="changelogList"></div>
       </div>
@@ -9616,14 +9654,9 @@ function applyTheme(theme) {
   }
   if (planLayer && !$("app").classList.contains("hidden")) planLayer.setUrl(planTileUrl(theme));
   if (mapMode === "google" && gmap) gmap.setOptions({ styles: googleMapStyles() });
-  /* Bouton Google : redessiné dans le thème du site quand il est
-     déjà affiché (pilule blanche le jour, sombre la nuit). */
-  var gTheme = theme === "dark" ? "filled_black" : "outline";
-  if (typeof googleBtnThemeRendered !== "undefined" &&
-      googleBtnThemeRendered && googleBtnThemeRendered !== gTheme &&
-      typeof initGoogle === "function") {
-    setTimeout(initGoogle, 650);
-  }
+  /* Bouton Google : pilule BLANCHE le jour comme la nuit, donc
+     aucun redessin au changement de thème. */
+  /* (Le bouton Google reste blanc : rien à redessiner ici.) */
 }
 function toggleTheme() {
   /* Depuis l'accueil comme depuis les Paramètres : si un compte est
@@ -10214,6 +10247,22 @@ function handleGoogleCredential(response) {
   enterApp();
 }
 var googleBtnThemeRendered = "";
+var googleBtnWidthRendered = 0;
+function googleButtonWidth() {
+  /* Largeur du bouton maison visible (accueil ou connexion) pour
+     que le vrai bouton Google prenne exactement sa place, sans
+     dépasser sur téléphone ; sinon, largeur de l'écran. */
+  var w = 0;
+  ["landingGoogleBtn", "googleBtn"].forEach(function (id) {
+    if (w) return;
+    var b = $(id);
+    if (b && !b.classList.contains("hidden")) {
+      w = b.getBoundingClientRect().width || 0;
+    }
+  });
+  if (!w) w = Math.min(340, window.innerWidth - 96);
+  return Math.max(200, Math.min(400, Math.round(w)));
+}
 function initGoogle() {
   if (!googleConfigured()) return;
   if (!(window.google && google.accounts && google.accounts.id)) return;
@@ -10222,19 +10271,21 @@ function initGoogle() {
     callback: handleGoogleCredential,
     auto_select: false
   });
-  /* Pilule Google cohérente jour et nuit : blanche le jour
-     (outline), sombre la nuit (filled_black) — plus de contour
-     ni de halo blanc autour du logo G sur le fond automne nuit.
-     applyTheme rappelle initGoogle quand le thème change. */
-  var btnTheme = document.documentElement.getAttribute("data-theme") === "dark"
-    ? "filled_black" : "outline";
+  /* Pilule Google BLANCHE le jour et la nuit (thème outline),
+     bien découpée : le conteneur est clippé en pilule en CSS,
+     donc les coins rectangulaires du cadre Google ne montrent
+     plus aucun carré blanc sur le fond nuit, et le logo G n'a
+     aucun fond carré derrière lui. */
+  var btnTheme = "outline";
+  var btnWidth = googleButtonWidth();
   googleBtnThemeRendered = btnTheme;
+  googleBtnWidthRendered = btnWidth;
   var box = $("googleBtnBox");
   box.innerHTML = "";
   google.accounts.id.renderButton(box, {
-    type: "standard", theme: btnTheme, size: "medium",
+    type: "standard", theme: btnTheme, size: "large",
     text: "signin_with", shape: "pill", logo_alignment: "left",
-    width: 300, locale: "fr"
+    width: btnWidth, locale: "fr"
   });
   box.classList.remove("hidden");
   $("googleBtn").classList.add("hidden");
@@ -10242,13 +10293,24 @@ function initGoogle() {
   var lbox = $("landingGoogleBtnBox");
   lbox.innerHTML = "";
   google.accounts.id.renderButton(lbox, {
-    type: "standard", theme: btnTheme, size: "medium",
+    type: "standard", theme: btnTheme, size: "large",
     text: "signin_with", shape: "pill", logo_alignment: "left",
-    width: 300, locale: "fr"
+    width: btnWidth, locale: "fr"
   });
   lbox.classList.remove("hidden");
   $("landingGoogleBtn").classList.add("hidden");
 }
+/* Rotation / redimensionnement : le bouton Google est redessiné
+   à la bonne largeur, toujours en pilule blanche découpée. */
+var googleResizeTimer = null;
+window.addEventListener("resize", function () {
+  if (!googleBtnWidthRendered) return;
+  clearTimeout(googleResizeTimer);
+  googleResizeTimer = setTimeout(function () {
+    if (Math.abs(googleButtonWidth() - googleBtnWidthRendered) > 24 &&
+        typeof initGoogle === "function") initGoogle();
+  }, 300);
+});
 function landingGoogleMessage(msg) {
   var box = $("landingGoogleMsg");
   if (!msg) { box.classList.add("hidden"); box.textContent = ""; return; }
@@ -10658,7 +10720,7 @@ var TOUR_STEPS = [
   {
     target: ".map-shell", color: "#2563eb",
     title: "Bienvenue sur la carte 🗺",
-    text: "Voici les établissements des Hauts-de-France, en petits points : violet pour le handicap, rouge pour la protection de l'enfance, gris pour les autres secteurs, et tes lieux de départ en noir. Aucun nom n'est écrit sur la carte : touche un point pour ouvrir sa fiche. Un nombre sur le point = plusieurs établissements à la même adresse. Le bouton Plan / Satellite, en haut de la carte, bascule gratuitement entre le plan clair et la vue satellite.",
+    text: "Voici les établissements de ta région (choisie dans Paramètres, Ma région), en petits points : violet pour le handicap, rouge pour la protection de l'enfance, gris pour les autres secteurs, et tes lieux de départ en noir. Aucun nom n'est écrit sur la carte : touche un point pour ouvrir sa fiche. Un nombre sur le point = plusieurs établissements à la même adresse. Le bouton Plan / Satellite, en haut de la carte, bascule gratuitement entre le plan clair et la vue satellite.",
     cheer: "Super début, tu es au bon endroit ! 🎉",
     prepare: function () { closeFicheSilent(); switchView("carte"); }
   },
@@ -10697,7 +10759,7 @@ var TOUR_STEPS = [
   {
     target: "#statusGrid", color: "#b45309",
     title: "Suis ta candidature 🎯",
-    text: "Choisis l'étape de ta candidature dans le sélecteur : seule l'étape actuelle s'affiche, touche-la pour en choisir une autre (À contacter, Envoyé, Contacté, Semi-positif, Entretien décroché, Refusé…). La couleur de l'étape se voit directement sur la carte. En dessous : rendez-vous, notes, et le mail de candidature par IA, gratuit sans clé, avec ton calendrier APRADIS.",
+    text: "Choisis l'étape de ta candidature dans le sélecteur : seule l'étape actuelle s'affiche, touche-la pour en choisir une autre (À contacter, Envoyé, Contacté, Semi-positif, Entretien décroché, Refusé…). La couleur de l'étape se voit directement sur la carte. En dessous : rendez-vous, notes, et le mail de candidature par IA, gratuit sans clé, avec ton calendrier de stages.",
     cheer: "Excellent, tu sais suivre tes candidatures ! 🚀",
     prepare: function () {
       if (!selected) { tourDemo = tourExample(); if (tourDemo) openFiche(tourDemo, false); }
@@ -10715,14 +10777,14 @@ var TOUR_STEPS = [
   {
     target: "#calendarContent", color: "#1d4ed8",
     title: "Ton calendrier 📅",
-    text: "Une vraie vue mensuelle comme le calendrier de ton téléphone : jours de la semaine en haut, aujourd'hui repéré en bleu, pastilles de couleur les jours de rendez-vous, de stage ou de relance. Touche un jour pour voir son détail et ajouter un rendez-vous à cette date. Tes dates APRADIS s'ajoutent à la main ou par le PDF du calendrier, et tout s'exporte en .ics.",
+    text: "Une vraie vue mensuelle comme le calendrier de ton téléphone : jours de la semaine en haut, aujourd'hui repéré en bleu, pastilles de couleur les jours de rendez-vous, de stage ou de relance. Touche un jour pour voir son détail et ajouter un rendez-vous à cette date. Ton planning de cours s'importe en PDF (bouton « Ajouter un PDF » : matière en gros, salle en encart violet), tes échéances Moodle arrivent par le fichier .ics, et tout s'exporte en .ics.",
     cheer: "Tes dates sont en sécurité ! 📅",
     prepare: function () { closeFicheSilent(); switchView("calendrier"); }
   },
   {
     target: "#depPanel", color: "#334155",
     title: "Tes lieux de départ et les Paramètres ⌂",
-    text: "Dans les Paramètres, ajoute ton domicile et ton lieu de cours : ils apparaissent en points noirs sur la carte, distances recalculées. Tu y règles aussi ton profil et ton avatar, le thème jour / nuit, le mode automatique ou manuel, la position des bulles de rappel, ta clé IA optionnelle, tes sauvegardes et les patch notes.",
+    text: "Dans les Paramètres, ajoute ton domicile et ton lieu de cours : ils apparaissent en points noirs sur la carte, distances recalculées. Tu y choisis aussi ta région, le nom de ton Moodle et de ton Planning, ton profil et ton avatar, le thème jour / nuit, le mode automatique ou manuel, la position des bulles de rappel, ta clé IA optionnelle, tes sauvegardes et les patch notes.",
     cheer: "Presque terminé, champion·ne ! 🏆",
     prepare: function () { switchView("parametres"); }
   },
@@ -15108,6 +15170,16 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-12", title: "🌙 Version 2.14 : bouton Google blanc sans carrés, salles du planning PDF",
+    subtitle: "Version 2.14 — le bouton Google blanc propre jour et nuit, et les salles de ton PDF enfin affichées",
+    changes: [
+      "⚪ Le bouton « Se connecter avec Google » est maintenant BLANC le jour comme la nuit, bien découpé en pilule, sans aucun carré blanc ni contour blanc autour du logo G. Les carrés venaient des coins rectangulaires du cadre dans lequel Google dessine son bouton : le cadre est maintenant découpé exactement en pilule, donc rien ne dépasse, ni sur l'accueil ni sur l'écran de connexion, sur PC comme sur téléphone. Le logo G multicolore n'a aucun fond carré derrière lui.",
+      "🟣 Les salles de ton planning PDF s'affichent enfin dans l'encart violet SALLE, à côté de la matière en très gros, dans l'onglet Planning, le Calendrier et l'encart Planning de l'accueil. L'analyse du PDF reconnaît maintenant les formats réels NetYParéo : « VILLE-Salle 12 », « VILLE-Salle B204 », « VILLE-AMPHI » (affiché « Amphi · VILLE »), les salles nommées comme « VILLE-Salle Polyvalente Bât. A », et même deux salles pour un même cours (« VILLE-Salle 18, VILLE-Salle 59 » : les deux s'affichent). Le nom du cours s'affiche en très gros, seul, sans le code cours, sans les groupes entre parenthèses, sans la salle et sans le formateur, y compris quand le titre contient deux-points ou est coupé sur deux lignes. La salle est cherchée partout dans le bloc du cours : en colonne de droite, avant « Formateur : », ou insérée au milieu du texte quand l'extraction mélange les colonnes. Ça marche aussi pour un autre lieu, par exemple « LILLE-Salle 12 » ou « RENNES-AMPHI ». « Non indiquée dans le planning » ne s'affiche que si aucune salle n'est écrite pour ce cours : aucune salle inventée.",
+      "📄 Réimporte ton PDF NetYParéo une fois cette version en ligne pour récupérer les salles de tes cours déjà importés. Le réimport remplace l'ancien planning en entier : même cours (même date, mêmes horaires, même matière) = une seule fois, aucun doublon ; si une salle ou un horaire a changé, c'est la nouvelle version qui gagne ; les anciens cours absents du nouveau PDF ne restent pas en fantômes. Et aucun événement n'est créé le jour de l'importation : le pied de page « Edité le … », l'en-tête avec ton nom et les numéros de page sont ignorés, un cours n'existe qu'avec une vraie date, une matière et des horaires complets, et les faux événements déjà créés un jour d'import disparaissent au réimport. Seuls les vrais cours du PDF, à leurs vraies dates, apparaissent dans Planning, le calendrier et l'accueil.",
+      "🌙 Revue complète du mode nuit, accueil, carte, établissements, Mon suivi, calendrier, Moodle, Planning et paramètres, sur PC et sur téléphone : les derniers blancs durs sont corrigés — fond et pop-up de la carte, cadre des QR codes (le blanc du QR lui-même reste, c'est ce qui le rend scannable, avec une bordure chaude et des coins doux), champs remplis automatiquement par le navigateur, survols d'encarts et pastilles Moodle en bordure chaude. Le fond automne nuit, les feuilles en second plan et le liquid glass ne changent pas.",
+      "🎓 Les tutoriels sont à jour : cinq nouveaux tutoriels (importer ton planning en PDF, les encarts Planning et Moodle de l'accueil, choisir ta région, les Patch notes, mode nuit et saisons), le tutoriel Moodle complété avec le calendrier des échéances, des boutons « Tutoriel » à côté de Ma région, du Planning et des Mises à jour, et le tutoriel guidé qui pointe les bonnes fonctionnalités.",
+      "✨ Le badge discret de l'accueil affiche « Patch notes 2.14 », avec le numéro de version automatique, et les QR codes pointent automatiquement vers ?v=2.14. Aucune nouvelle donnée n'est collectée : ce sont les mêmes cours et la même connexion Google, affichés proprement."
+    ] },
   { date: "2026-12-12", title: "🟣 Version 2.13 : matière et salle en gros, Planning sur l'accueil",
     subtitle: "Version 2.13 — sur tes cours, l'essentiel d'abord : la matière et la salle",
     changes: [
@@ -16341,8 +16413,10 @@ function moodleParseIcs(text, opts) {
     var location = clean(field(block, "LOCATION"));
     if (!location) {
       /* Salle écrite dans la description plutôt que dans LOCATION. */
-      var lm = desc.match(/\b(?:salle|amphi(?:théâtre|theatre)?|bâtiment|batiment)\s*[:\-]\s*([^\n<,;]{1,40})/i);
-      if (lm) location = lm[0].replace(/\s+/g, " ").trim();
+      var descRooms = netpareoPdfFindRooms(desc);
+      if (descRooms.length) {
+        location = descRooms.map(function (r) { return r.display; }).join(" + ");
+      }
     }
     var uidv = clean(field(block, "UID")) || (title + "|" + start.date + "|" + start.start);
     var exKeys = {};
@@ -16496,36 +16570,40 @@ function netpareoWhenText(ev) {
    inventée : si elle n'est écrite nulle part, on le dit. */
 function netpareoSalleAffichee(brute) {
   var s = String(brute || "").replace(/\s+/g, " ").trim();
-  s = s.replace(/^(?:salle|lieu)\s*[:\-]?\s*(?:n°\s*)?/i, "").trim();
+  /* L'encart est déjà intitulé « Salle » : « Salle 12 · VILLE »
+     s'affiche « 12 · VILLE », double salle comprise. */
+  s = s.replace(/^(?:salle|lieu)\s*[:\-]?\s*(?:n°\s*)?/i, "")
+    .replace(/\+\s*(?:salle|lieu)\s*[:\-]?\s*(?:n°\s*)?/gi, "+ ").trim();
   return s || String(brute || "").trim();
 }
 function netpareoMatiereSalle(ev) {
   var title = String((ev && ev.title) || "").trim();
   var course = String((ev && ev.course) || "").trim();
   var salle = String((ev && ev.location) || "").trim();
+  var salleRooms = salle.indexOf("·") === -1 ? netpareoPdfFindRooms(salle) : [];
+  if (salleRooms.length) {
+    salle = salleRooms.map(function (r) { return r.display; }).join(" + ");
+  }
   var memeTexte = course && title &&
     course.toLowerCase() === title.toLowerCase();
   var matiere = course && !memeTexte ? course : title;
   var detail = course && !memeTexte ? title : "";
   function ressortirSalle(texte) {
-    var m = String(texte).match(/\b(?:salle|amphi(?:théâtre|theatre)?|bâtiment|batiment)\s*[:\-]?\s*(?:n°\s*)?([A-Za-zÀ-ÿ0-9][A-Za-zÀ-ÿ0-9 .'\-]{0,24})/i);
-    if (!m) {
-      m = String(texte).match(/[\(\[]\s*(?:salle\s*)?([A-Za-z]\d{2,3}[A-Za-z]?|\d{2,3})\s*[\)\]]\s*$/);
-      if (m) return { texte: netpareoPdfCleanTitle(String(texte).replace(m[0], " ")),
-        salle: "Salle " + m[1] };
-      m = String(texte).match(/[-–—]\s*(?:salle\s*)?([A-Z]\d{2,3})\s*$/);
-      if (m) return { texte: netpareoPdfCleanTitle(String(texte).replace(m[0], " ")),
-        salle: "Salle " + m[1] };
-      return null;
+    var rooms = netpareoPdfFindRooms(texte);
+    if (rooms.length) {
+      var propre = netpareoPdfCleanCourseTitle(
+        netpareoPdfRemoveRooms(texte, rooms));
+      if (propre.length < 3) return null;
+      return { texte: propre,
+        salle: rooms.map(function (r) { return r.display; }).join(" + ") };
     }
-    var propre = netpareoPdfCleanTitle(String(texte).replace(m[0], " "));
-    if (propre.length < 3) return null;
-    /* Salle courte : « Salle B12 » plutôt que tout ce qui suit. */
-    var mots = String(m[1] || "").trim().split(/\s+/).filter(Boolean);
-    var garde = mots.slice(0, /\d/.test(mots[0] || "") ? 1 : 2);
-    if (garde.length === 1 && /^\d+$/.test(mots[1] || "")) garde.push(mots[1]);
-    var motCle = (m[0].match(/^(?:salle|amphi(?:théâtre|theatre)?|bâtiment|batiment)/i) || ["Salle"])[0];
-    return { texte: propre, salle: motCle + " " + garde.join(" ") };
+    var m = String(texte).match(/[\(\[]\s*(?:salle\s*)?([A-Za-z]\d{2,3}[A-Za-z]?|\d{2,3})\s*[\)\]]\s*$/);
+    if (m) return { texte: netpareoPdfCleanCourseTitle(String(texte).replace(m[0], " ")),
+      salle: "Salle " + m[1] };
+    m = String(texte).match(/[-–—]\s*(?:salle\s*)?([A-Z]\d{2,3})\s*$/);
+    if (m) return { texte: netpareoPdfCleanCourseTitle(String(texte).replace(m[0], " ")),
+      salle: "Salle " + m[1] };
+    return null;
   }
   var trouvee = ressortirSalle(matiere);
   if (trouvee && (!salle ||
@@ -16612,7 +16690,7 @@ function netpareoPanelHtml(context) {
       (n.source === "pdf" ? "Planning importé depuis ton PDF le " : "Planning synchronisé le ") +
       esc(fmtDateTimeFr(n.lastSyncAt)) + "." +
       (n.source === "pdf"
-        ? " Quand ton planning change, réimporte le nouveau PDF : les cours seront remplacés."
+        ? " Quand ton planning change, réimporte le nouveau PDF : il remplace l'ancien en entier, sans doublon et sans ancien cours fantôme."
         : n.feedUrl ? " Resynchronisation automatique à l'ouverture du planning et du Calendrier." : "") + "</p>";
   }
   if (n.lastError) html += "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(n.lastError) + "</p>";
@@ -16697,6 +16775,7 @@ function netpareoPdfNorm(t) {
 }
 var NETPAREO_MONTHS = { janvier: 1, fevrier: 2, mars: 3, avril: 4, mai: 5, juin: 6,
   juillet: 7, aout: 8, septembre: 9, octobre: 10, novembre: 11, decembre: 12,
+  aecembre: 12,
   janv: 1, fevr: 2, avr: 4, juil: 7, sept: 9, oct: 10, nov: 11, dec: 12 };
 var NETPAREO_WEEKDAYS = { lundi: 0, mardi: 1, mercredi: 2, jeudi: 3,
   vendredi: 4, samedi: 5, dimanche: 6 };
@@ -16713,7 +16792,7 @@ function netpareoPdfFindDates(line) {
     var ds = netpareoPdfDateStr(y, Number(m[2]), Number(m[1]));
     if (ds) out.push({ date: ds, raw: m[0], index: m.index });
   }
-  var reTxt = /\b(\d{1,2})(?:er)?\s+(janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre|janv\.?|févr\.?|fevr\.?|avr\.?|juil\.?|sept\.?|oct\.?|nov\.?|déc\.?|dec\.?)(?:\s+(\d{4}))?\b/gi;
+  var reTxt = /\b(\d{1,2})(?:er)?\s+(janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre|aécembre|aecembre|janv\.?|févr\.?|fevr\.?|avr\.?|juil\.?|sept\.?|oct\.?|nov\.?|déc\.?|dec\.?)(?:\s+(\d{4}))?\b/gi;
   while ((m = reTxt.exec(line)) !== null) {
     var mon = NETPAREO_MONTHS[netpareoPdfNorm(m[2]).replace(/\./g, "")];
     if (!mon) continue;
@@ -16757,154 +16836,393 @@ function netpareoPdfIsGeneric(t) {
   if (n.length < 3) return true;
   if (/^(planning|emploi du temps|semaine( \d+)?|horaires?|cours|date|jour|heure|matiere|salle|enseignant|groupe|classe|page \d+|netpareo)$/.test(n)) return true;
   if (/^(semaine du|imprime|edite le|genere le|du \d|au \d)/.test(n)) return true;
+  if (/^(formateurs?\b|edite le|sous reserve|planning detaille|netypareo|ypareo|netpareo)/.test(n)) return true;
+  if (/sous reserve de modification/.test(n)) return true;
+  /* En-tête de page « NOM Prénom » (étudiant) : jamais un cours. */
+  if (/^[A-ZÀ-Þ][A-ZÀ-Þ'’-]{1,}\s+[A-ZÀ-Þ][a-zà-ÿ'’-]+$/.test(String(t).trim())) return true;
   if (/^(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)$/.test(n)) return true;
   if (/^\d+$/.test(n)) return true;
+  if (/^\d+\s*\/\s*\d+$/.test(n)) return true;
   return false;
 }
-function netpareoPdfExtractRoom(title) {
-  var m = String(title).match(/\b(?:salle|amphi(?:théâtre|theatre)?|bâtiment|batiment|lieu)\s*[:\-]?\s*(?:n°\s*)?([A-Za-zÀ-ÿ0-9][A-Za-zÀ-ÿ0-9 .'\-]{0,28})/i);
-  if (!m) {
-    /* Salle en code à la fin : « Psychologie (B12) », « Psychologie — B12 ». */
-    m = String(title).match(/[\(\[]\s*(?:salle\s*)?([A-Za-z]\d{2,3}[A-Za-z]?|\d{2,3})\s*[\)\]]\s*$/) ||
-        String(title).match(/[-–—]\s*(?:salle\s*)?([A-Z]\d{2,3})\s*$/);
-    if (!m) return { title: title, location: "" };
-    var propre = netpareoPdfCleanTitle(String(title).replace(m[0], " "));
-    if (propre.length < 3) return { title: title, location: "" };
-    return { title: propre, location: "Salle " + m[1] };
+/* Salles d'un planning PDF, cherchées PARTOUT dans le bloc du
+   cours (colonne de droite, avant « Formateur : », ou insérées
+   au milieu du texte quand l'extraction mélange les colonnes) :
+   - « VILLE-Salle 12 », « LILLE-Salle 12 » : lieu en capitales,
+     tiret, Salle + code ;
+   - « VILLE-AMPHI », « RENNES-AMPHI » : amphithéâtre ;
+   - « VILLE-Salle Polyvalente Bât. A » : salle nommée ;
+   - deux salles pour un même cours, séparées par une virgule :
+     les deux sont gardées ;
+   - formes simples : « Salle B12 », « Amphi Descartes »,
+     « Bâtiment C », « Salle de conférence ».
+   Affichage lisible : « Salle 12 · VILLE », « Amphi · VILLE ».
+   Aucune salle inventée : sans motif, rien n'est renvoyé. */
+function netpareoPdfFindRooms(text) {
+  var src = String(text || "");
+  var out = [], taken = [], m;
+  function overlaps(s, e) {
+    return taken.some(function (r) { return s < r[1] && e > r[0]; });
   }
-  /* Salle courte : « Salle B12 », « Amphi Descartes », sans la suite. */
-  var mots = String(m[1] || "").trim().split(/\s+/).filter(Boolean);
-  var garde = mots.slice(0, /\d/.test(mots[0] || "") ? 1 : 2);
-  if (garde.length === 1 && /^\d+$/.test(mots[1] || "")) garde.push(mots[1]);
-  var motCle = (m[0].match(/^(?:salle|amphi(?:théâtre|theatre)?|bâtiment|batiment|lieu)/i) || ["Salle"])[0];
-  var room = motCle + " " + garde.join(" ");
-  var cleaned = netpareoPdfCleanTitle(String(title).replace(m[0], " "));
-  return { title: cleaned.length >= 3 ? cleaned : title, location: room };
+  function push(raw, index, display) {
+    raw = String(raw || "").trim();
+    if (!raw || !display || overlaps(index, index + raw.length)) return;
+    taken.push([index, index + raw.length]);
+    out.push({ raw: raw, index: index, display: display });
+  }
+  function lieuPropre(lieu) {
+    var mots = String(lieu || "").replace(/\s+/g, " ").trim().split(" ");
+    while (mots.length > 1 &&
+        /^(ME|TISF|ES|EJE|ASS|CESF|PROMO|GROUPE|ANNEE|ANNÉE)$/.test(mots[0])) {
+      mots.shift();
+    }
+    while (mots.length > 1 && mots[0].length <= 2 &&
+        !/^(LE|LA|DE|DU|EN)$/.test(mots[0])) mots.shift();
+    return mots.join(" ");
+  }
+  var reLieu = /\b([A-ZÀ-Þ][A-ZÀ-Þ'’-]*(?:\s+[A-ZÀ-Þ][A-ZÀ-Þ'’-]*)*?)\s*-\s*(?:Salle\s+([A-Za-z0-9][A-Za-z0-9.\/-]*)|(AMPHI(?:TH[ÉE]ÂTRE)?)\b|([A-ZÀ-Þ][a-zà-ÿ]+(?:\s+(?![Bb]ât\b)(?:[A-ZÀ-Þ][a-zà-ÿ]+|de|du|des|la|le)){0,3}(?:\s+Bât\.?\s*[A-Z0-9])?))/g;
+  while ((m = reLieu.exec(src)) !== null) {
+    var lieu = lieuPropre(m[1]);
+    if (!lieu || lieu.length < 2) continue;
+    if (m[2]) {
+      push(m[0], m.index, "Salle " + m[2].replace(/[.,;]+$/, "") + " · " + lieu);
+    } else if (m[3]) {
+      push(m[0], m.index, "Amphi · " + lieu);
+    } else if (m[4]) {
+      push(m[0], m.index, m[4].replace(/\s+/g, " ").trim() + " · " + lieu);
+    }
+  }
+  var rePlain = /\b(Salle|Amphi(?:théâtre|theatre)?|Bâtiment|Batiment|Lieu)\s*[:\-]?\s*(?:n°\s*)?([A-Za-zÀ-ÿ0-9][A-Za-zÀ-ÿ0-9.'\-]*(?:\s+(?:de|du|des|la|le)\s+[A-Za-zÀ-ÿ]+|\s+\d+)?)/gi;
+  while ((m = rePlain.exec(src)) !== null) {
+    var mot = netpareoPdfNorm(m[1]);
+    var code = String(m[2] || "").replace(/[.,;]+$/, "").trim();
+    if (!code || /^(de|du|des|la|le|et|a|au|aux)$/i.test(code)) continue;
+    /* « sans salle écrite » n'est pas une salle : un nom de salle
+       sans chiffre est un code, un nom propre ou un type connu. */
+    var premierMot = code.split(" ")[0];
+    if (mot.indexOf("salle") === 0 && !/\d/.test(premierMot) &&
+        /^[a-zà-ÿ]/.test(premierMot) &&
+        !/^(polyvalente|informatique|multimédia|multimedia|conférence|conference|réunion|reunion|formation|cours|examen|lecture|détente|detente|sport|musique|arts|technologie|physique|chimie|biologie|langues|de|du|des)$/i.test(premierMot)) continue;
+    /* « Salle de conférence » : garder le nom entier. */
+    var suite = src.slice(m.index + m[0].length);
+    if (/^(de|du|des)$/i.test(code.split(" ")[0]) && code.split(" ").length < 2) {
+      var sm = suite.match(/^\s+([A-Za-zÀ-ÿ]+)/);
+      if (sm) { code += " " + sm[1]; m[0] += " " + sm[1]; }
+    }
+    var display = mot.indexOf("salle") === 0 ? "Salle " + code
+      : mot.indexOf("amphi") === 0 ? "Amphi " + code
+      : mot.indexOf("batiment") === 0 ? "Bâtiment " + code
+      : code;
+    push(m[0], m.index, display);
+  }
+  return out.sort(function (a, b) { return a.index - b.index; });
+}
+function netpareoPdfRemoveRooms(text, rooms) {
+  var out = String(text || "");
+  (rooms || []).slice().sort(function (a, b) { return b.index - a.index; })
+    .forEach(function (r) {
+      out = out.slice(0, r.index) + " " + out.slice(r.index + r.raw.length);
+    });
+  return out;
+}
+/* Intitulé propre d'un cours : sans code cours, sans groupe,
+   sans « Formateur(s) : … », sans salle (déjà extraite). */
+function netpareoPdfCleanCourseTitle(raw) {
+  var t = String(raw || "").replace(/\|/g, " ").replace(/\s+/g, " ").trim();
+  t = t.replace(/\bFormateurs?\s*(?:\(s\))?\s*:.*$/i, " ").trim();
+  /* Fragments du pied de page mélangés au titre par l'extraction. */
+  t = t.replace(/\bEdité le\b.*$/i, " ")
+    .replace(/sous réserve de modification/gi, " ")
+    .replace(/réserve de modification/gi, " ");
+  t = t.replace(/\([^)]*(?:ANNEE|ANNÉE|PROMO|GROUPE)[^)]*\)/gi, " ");
+  t = t.replace(/\(\s*[,;]?\s*\)/g, " ");
+  t = t.replace(/\b(?:ME|TISF|ES|EJE|ASS|CESF)\s+[A-ZÀ-Þ' -]+\d\s*E\s+ANN[ÉE]E\b.*$/i, " ");
+  var sansCode = t.replace(/^(?:[A-Z]{2,}[A-Z0-9]*\d+(?:\.\d+)?)\s*[-–—:]?\s+/, "");
+  if (sansCode.length >= 3) t = sansCode;
+  t = t.replace(/^de\s+(?=[A-ZÀ-Þ])/i, "").replace(/\s+(?:de|à|a)$/i, "");
+  if (!/de la modification$/i.test(t)) {
+    t = t.replace(/\s*\(?\s*modification\s*$/i, "");
+  }
+  t = t.replace(/\s*\(\s*$/, "")
+    .replace(/\s*\([^)]*(?:ANNEE|ANNÉE|TISF|[A-ZÀ-Þ]{4,})[^)]*$/i, "");
+  /* Fragments de groupes coupés sur deux lignes par l'extraction :
+     « ANNEE, TISF … », « VILLE 1E ANNEE) » en fin de titre. */
+  t = t.replace(/^\s*ANNEE\s*[,;]\s*/, "")
+    .replace(/\b(?:ME|TISF|ES|EJE|ASS|CESF)\s+[A-ZÀ-Þ' -]*\d\s*E\s+ANNEE\b[^)]*\)?/gi, " ")
+    .replace(/\s+[A-ZÀ-Þ]{3,}\s+\d\s*E\s+ANNEE\s*\)?\s*$/, "")
+    .replace(/\s+ANNEE\s*\)?\s*$/, "")
+    .replace(/\s*\(\s*$/, "");
+  return netpareoPdfCleanTitle(t.replace(/[,;]\s*$/g, ""));
+}
+function netpareoPdfRoomOnly(text) {
+  var s = String(text || "").replace(/\s+/g, " ").trim();
+  var m = s.match(/^(?:salle\s*)?([A-Z]\d{2,3}[A-Z]?|\d{2,3}|[A-Z]\.\d{2,3})$/i);
+  if (m) return "Salle " + m[1].toUpperCase();
+  if (/^amphi(?:théâtre|theatre)?$/i.test(s)) return "Amphi";
+  if (/^(rdc|rez-de-chaussée|rez de chaussée)$/i.test(s)) return "Rez-de-chaussée";
+  return "";
+}
+function netpareoPdfExtractRoom(title) {
+  var rooms = netpareoPdfFindRooms(title);
+  if (!rooms.length) {
+    var seule = netpareoPdfRoomOnly(title);
+    if (seule) return { title: title, location: seule, rooms: [seule] };
+    /* Salle en code à la fin : « Psychologie (B12) », « Psychologie — B12 ». */
+    var m = String(title).match(/[\(\[]\s*(?:salle\s*)?([A-Za-z]\d{2,3}[A-Za-z]?|\d{2,3})\s*[\)\]]\s*$/) ||
+        String(title).match(/[-–—]\s*(?:salle\s*)?([A-Z]\d{2,3})\s*$/);
+    if (!m) return { title: title, location: "", rooms: [] };
+    var propre = netpareoPdfCleanCourseTitle(String(title).replace(m[0], " "));
+    if (propre.length < 3) return { title: title, location: "", rooms: [] };
+    return { title: propre, location: "Salle " + m[1], rooms: ["Salle " + m[1]] };
+  }
+  var cleaned = netpareoPdfCleanCourseTitle(netpareoPdfRemoveRooms(title, rooms));
+  var displays = rooms.map(function (r) { return r.display; });
+  return { title: cleaned.length >= 3 ? cleaned : title,
+    location: displays.join(" + "), rooms: displays };
 }
 /* pages : tableau de pages, chaque page = lignes de texte.
-   Reconnaît les formats courants d'un planning PDF :
-   - « lundi 15 décembre 2026 9h00-12h00 Psychologie Salle B12 »
-   - date en en-tête, puis lignes « 9h-12h Cours » en dessous
-   - « Semaine du 15 au 19 décembre 2026 », puis jours de semaine
-   - grille hebdo : en-tête de dates, cellules séparées par « | » */
+   Reconnaît les formats courants d'un planning PDF, dont le
+   « planning détaillé mensuel » NetYParéo : date en en-tête de
+   jour, bloc de cours sur plusieurs lignes (code + matière +
+   groupe, salle en colonne de droite ou au milieu du texte,
+   « Formateur : … », horaires « de 09h00 à 12h30 »). La salle
+   est cherchée partout dans le bloc et rattachée au bon cours,
+   même quand elle est sur sa propre ligne après l'intitulé. */
 function netpareoParsePdfLines(pages) {
-  var events = [], seen = {};
+  var events = [];
   var minTs = Date.now() - 180 * 24 * 3600 * 1000;
   var maxTs = Date.now() + 540 * 24 * 3600 * 1000;
-  function addEvent(date, times, rawTitle) {
-    if (!date) return false;
-    var title = netpareoPdfCleanTitle(rawTitle);
-    if (netpareoPdfIsGeneric(title)) return false;
-    var room = netpareoPdfExtractRoom(title);
-    title = room.title;
-    if (netpareoPdfIsGeneric(title)) return false;
+  function attachRooms(ev, displays) {
+    if (!ev || !displays || !displays.length) return;
+    var actuelles = ev.location ? ev.location.split(" + ") : [];
+    displays.forEach(function (d) {
+      if (d && !actuelles.some(function (a) {
+        return netpareoPdfNorm(a) === netpareoPdfNorm(d);
+      })) actuelles.push(d);
+    });
+    ev.location = actuelles.join(" + ");
+  }
+  function addEvent(date, times, rawTitle, extraRooms) {
+    /* Un cours n'existe qu'avec une vraie date, une matière et
+       des horaires complets « de HHhMM à HHhMM » : un pied de
+       page « Edité le 12/12/2026 à 19h38 » ne crée rien. */
+    if (!date || !times || !times.start || !times.end) return null;
+    var room = netpareoPdfExtractRoom(netpareoPdfCleanTitle(rawTitle));
+    var title = netpareoPdfCleanCourseTitle(room.title);
+    if (netpareoPdfIsGeneric(title) || title.length < 3) return null;
     var ts = new Date(date + "T" + ((times && times.start) || "12:00") + ":00").getTime();
-    if (isNaN(ts) || ts < minTs || ts > maxTs) return false;
-    var key = netpareoPdfNorm(title) + "|" + date + "|" + ((times && times.start) || "") +
-      "|" + ((times && times.end) || "") + "|" + netpareoPdfNorm(room.location);
-    if (seen[key]) return false;
-    seen[key] = true;
-    events.push({
+    if (isNaN(ts) || ts < minTs || ts > maxTs) return null;
+    var existing = events.filter(function (ev) {
+      return ev.date === date &&
+        netpareoPdfNorm(ev.title) === netpareoPdfNorm(title) &&
+        (ev.start || "") === ((times && times.start) || "") &&
+        (ev.end || "") === ((times && times.end) || "");
+    })[0];
+    if (existing) {
+      attachRooms(existing, room.rooms.concat(extraRooms || []));
+      return existing;
+    }
+    var key = netpareoPdfNorm(title) + "|" + date + "|" +
+      ((times && times.start) || "") + "|" + ((times && times.end) || "");
+    var ev = {
       id: "netpareo-pdf-" + cloudHash(key),
       title: title, course: "", date: date,
       start: times ? times.start : "", end: times ? times.end : "",
-      endDate: date, allDay: !times, location: room.location,
+      endDate: date, allDay: !times, location: "",
       description: "Cours extrait du PDF de planning importé. Vérifie-le dans ton planning d'origine en cas de doute.",
       url: "", updatedAt: Date.now()
-    });
-    return true;
+    };
+    attachRooms(ev, room.rooms.concat(extraRooms || []));
+    events.push(ev);
+    return ev;
   }
   (pages || []).forEach(function (lines) {
     var currentDate = "", weekMonday = "", columnDates = [];
-    var pendingTitle = "", pendingEvent = null;
+    var pendingTitle = "", pendingRooms = [], pendingEvent = null;
+    var lastEvent = null, lastByDate = {}, detailSinceEvent = 99;
+    function remember(ev) {
+      if (!ev) return null;
+      lastEvent = ev;
+      lastByDate[ev.date] = ev;
+      detailSinceEvent = 0;
+      return ev;
+    }
     function flushPending() {
       if (pendingEvent && pendingTitle) {
-        addEvent(pendingEvent.date, pendingEvent.times, pendingTitle);
+        remember(addEvent(pendingEvent.date, pendingEvent.times,
+          pendingTitle, pendingRooms));
       }
-      pendingEvent = null; pendingTitle = "";
+      /* Titre sans horaires complets : aucun événement créé. */
+      pendingEvent = null; pendingTitle = ""; pendingRooms = [];
+    }
+    function resetBlock() {
+      pendingEvent = null; pendingTitle = ""; pendingRooms = [];
+      lastEvent = null; detailSinceEvent = 99;
+    }
+    function handleRoomsOnly(displays) {
+      if (!displays.length) return;
+      if (pendingEvent || pendingTitle) {
+        pendingRooms = pendingRooms.concat(displays);
+      } else if (lastEvent && (detailSinceEvent <= 3 || !lastEvent.location)) {
+        attachRooms(lastEvent, displays);
+      } else {
+        pendingRooms = pendingRooms.concat(displays);
+      }
+      detailSinceEvent++;
+    }
+    function handleTextLine(rest) {
+      var rooms = netpareoPdfFindRooms(rest);
+      var displays = rooms.map(function (r) { return r.display; });
+      var remainder = netpareoPdfCleanCourseTitle(
+        netpareoPdfRemoveRooms(rest, rooms));
+      if (!displays.length) {
+        var seule = netpareoPdfRoomOnly(remainder);
+        if (seule) displays = [seule];
+      }
+      if (netpareoPdfIsGeneric(remainder) || remainder.length < 3 ||
+          displays.length && netpareoPdfRoomOnly(remainder)) {
+        handleRoomsOnly(displays);
+        return;
+      }
+      if (pendingEvent) {
+        remember(addEvent(pendingEvent.date, pendingEvent.times,
+          remainder, pendingRooms.concat(displays)));
+        pendingEvent = null; pendingTitle = ""; pendingRooms = [];
+        return;
+      }
+      /* Suite d'intitulé sur la ligne suivante (minuscule ou
+         intitulé coupé) : elle complète le cours qui vient d'être
+         créé, au lieu de devenir un faux cours. */
+      if (lastEvent && detailSinceEvent === 0 && !pendingTitle &&
+          (/^[a-zà-ÿ]/.test(remainder) || /[-,:]$/.test(lastEvent.title))) {
+        lastEvent.title = netpareoPdfCleanCourseTitle(
+          lastEvent.title + " " + remainder);
+        attachRooms(lastEvent, displays);
+        detailSinceEvent++;
+        return;
+      }
+      pendingTitle = pendingTitle ? pendingTitle + " " + remainder : remainder;
+      pendingRooms = pendingRooms.concat(displays);
     }
     (lines || []).forEach(function (rawLine) {
       var line = String(rawLine || "").replace(/\s+/g, " ").trim();
       if (!line) return;
       var norm = netpareoPdfNorm(line);
+      if (/\b(edite le|imprime le|genere le)\b/.test(norm) ||
+          /sous reserve de modification/.test(norm)) return;
+      if (/^\d+\s*\/\s*\d+$/.test(norm)) return;
       var dates = netpareoPdfFindDates(line);
       var times = netpareoPdfFindTimes(line);
       /* Semaine du X au Y : les jours de semaine suivants se datent. */
-      if (/semaine/.test(norm) && dates.length) {
+      if (/semaine/.test(norm) && dates.length && !times) {
+        flushPending(); resetBlock();
         var first = new Date(dates[0].date + "T12:00:00");
         var monday = new Date(first.getFullYear(), first.getMonth(),
           first.getDate() - ((first.getDay() + 6) % 7));
         weekMonday = netpareoPdfDateStr(monday.getFullYear(), monday.getMonth() + 1, monday.getDate());
         currentDate = dates[0].date;
-        if (!times) return;
+        return;
       }
       /* En-tête de grille : plusieurs dates sur la ligne, sans cours. */
       if (dates.length >= 2 && !times) {
+        flushPending(); resetBlock();
         columnDates = dates.map(function (d) { return d.date; });
         currentDate = dates[0].date;
         return;
       }
-      /* Jour de semaine nommé : date du jour si semaine connue. */
       var wd = norm.match(/\b(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b/);
       var lineDate = dates.length ? dates[0].date : "";
-      if (!lineDate && wd && weekMonday) {
+      if (!lineDate && wd && weekMonday && !times) {
         var base = new Date(weekMonday + "T12:00:00");
         var wdDate = new Date(base.getFullYear(), base.getMonth(),
           base.getDate() + NETPAREO_WEEKDAYS[wd[1]]);
         lineDate = netpareoPdfDateStr(wdDate.getFullYear(), wdDate.getMonth() + 1, wdDate.getDate());
       }
-      /* Titre restant une fois date, jour et horaires retirés. */
+      if (times && !times.end) return;
       var rest = line;
       dates.forEach(function (d) { rest = rest.replace(d.raw, " "); });
       if (times) rest = rest.replace(times.raw, " ");
       rest = rest.replace(/\b(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b/gi, " ");
-      rest = netpareoPdfCleanTitle(rest.replace(/\|/g, " "));
+      rest = netpareoPdfCleanTitle(rest);
       if (times) {
-        /* Grille : cellules séparées par « | » alignées sur les dates
-           de l'en-tête, quand le nombre correspond exactement. */
+        var evDate = lineDate || currentDate;
+        if (evDate) currentDate = evDate;
+        /* Grille : cellules séparées par « | » alignées sur les
+           dates de l'en-tête, quand le nombre correspond. */
         var cells = line.split("|").map(function (c) {
           return netpareoPdfCleanTitle(c.replace(times.raw, " "));
         }).filter(function (c) { return c && !netpareoPdfIsGeneric(c); });
         if (columnDates.length >= 2 && cells.length === columnDates.length && !lineDate) {
-          cells.forEach(function (cell, i) { addEvent(columnDates[i], times, cell); });
-          pendingTitle = ""; pendingEvent = null;
+          cells.forEach(function (cell, i) {
+            var ev = addEvent(columnDates[i], times, cell, []);
+            if (ev) lastByDate[columnDates[i]] = ev;
+            lastEvent = ev || lastEvent;
+          });
+          pendingTitle = ""; pendingRooms = []; pendingEvent = null;
+          detailSinceEvent = 0;
           return;
         }
-        var evDate = lineDate || currentDate;
-        if (evDate) currentDate = evDate;
-        if (rest && !netpareoPdfIsGeneric(rest)) {
-          flushPending();
-          addEvent(evDate, times, rest);
-          pendingTitle = "";
+        var rooms = netpareoPdfFindRooms(rest);
+        var displays = rooms.map(function (r) { return r.display; });
+        var remainder = netpareoPdfCleanCourseTitle(
+          netpareoPdfRemoveRooms(rest, rooms));
+        var title = "";
+        if (remainder && !netpareoPdfIsGeneric(remainder) && remainder.length >= 3) {
+          title = pendingTitle &&
+              netpareoPdfNorm(remainder).indexOf(netpareoPdfNorm(pendingTitle)) === -1
+            ? pendingTitle + " " + remainder : remainder;
         } else if (pendingTitle) {
-          addEvent(evDate, times, pendingTitle);
-          pendingTitle = "";
+          title = pendingTitle;
+        }
+        if (title) {
+          remember(addEvent(evDate, times, title,
+            pendingRooms.concat(displays)));
+          pendingTitle = ""; pendingRooms = []; pendingEvent = null;
         } else {
           pendingEvent = { date: evDate, times: times };
+          pendingRooms = pendingRooms.concat(displays);
         }
         return;
       }
       if (lineDate) {
-        flushPending();
+        flushPending(); resetBlock();
         currentDate = lineDate;
-        /* Date + intitulé sans horaire : cours toute la journée,
-           seulement si l'intitulé est vraiment un intitulé. */
-        if (rest && rest.length >= 4 && !netpareoPdfIsGeneric(rest) &&
-            !/semaine|planning|emploi du temps/.test(netpareoPdfNorm(rest))) {
-          addEvent(lineDate, null, rest);
+        if (rest && !/semaine|planning|emploi du temps/.test(netpareoPdfNorm(rest))) {
+          handleTextLine(rest);
         }
-        pendingTitle = "";
         return;
       }
-      /* Ligne de texte seule : titre du cours juste avant/après. */
-      if (!netpareoPdfIsGeneric(rest) && rest.length >= 3) {
-        if (pendingEvent) {
-          addEvent(pendingEvent.date, pendingEvent.times, rest);
-          pendingEvent = null; pendingTitle = "";
-        } else {
-          pendingTitle = rest;
+      /* Grille sans horaire : une cellule par jour, souvent la
+         salle ou le formateur du cours de chaque colonne. */
+      if (columnDates.length >= 2 && line.indexOf("|") !== -1) {
+        var gridCells = line.split("|").map(function (c) {
+          return netpareoPdfCleanTitle(c);
+        });
+        if (gridCells.length === columnDates.length) {
+          var roomCells = gridCells.map(function (cell) {
+            var rs = netpareoPdfFindRooms(cell);
+            var rem = netpareoPdfCleanCourseTitle(
+              netpareoPdfRemoveRooms(cell, rs));
+            var ds = rs.map(function (r) { return r.display; });
+            if (!ds.length && netpareoPdfRoomOnly(rem)) {
+              ds = [netpareoPdfRoomOnly(rem)];
+            }
+            return { displays: ds, remainder: rem };
+          });
+          if (roomCells.every(function (c) {
+            return c.displays.length &&
+              (netpareoPdfIsGeneric(c.remainder) || c.remainder.length < 3 ||
+               netpareoPdfRoomOnly(c.remainder));
+          })) {
+            roomCells.forEach(function (c, i) {
+              attachRooms(lastByDate[columnDates[i]], c.displays);
+            });
+            detailSinceEvent++;
+            return;
+          }
         }
       }
+      handleTextLine(rest);
     });
     flushPending();
   });
@@ -16913,27 +17231,32 @@ function netpareoParsePdfLines(pages) {
   }).slice(0, 1200);
 }
 function netpareoPdfLinesFromItems(items) {
-  var rows = {};
-  (items || []).forEach(function (it) {
-    var txt = String(it.str || "").trim();
-    if (!txt) return;
+  /* Regroupe les fragments par ligne (même hauteur, tolérance
+     de quelques points) et marque les colonnes par « | » quand
+     l'écart horizontal est grand (salle en colonne de droite). */
+  var frags = (items || []).map(function (it) {
     var tr = it.transform || [1, 0, 0, 1, 0, 0];
-    var x = tr[4] || 0, y = Math.round((tr[5] || 0) / 3) * 3;
-    if (!rows[y]) rows[y] = [];
-    rows[y].push({ x: x, w: it.width || 0, txt: txt });
+    return { x: tr[4] || 0, y: tr[5] || 0, w: it.width || 0,
+      txt: String(it.str || "").trim() };
+  }).filter(function (f) { return f.txt; })
+    .sort(function (a, b) { return b.y - a.y || a.x - b.x; });
+  var rows = [];
+  frags.forEach(function (f) {
+    var row = rows.filter(function (r) { return Math.abs(r.y - f.y) <= 3; })[0];
+    if (!row) { row = { y: f.y, parts: [] }; rows.push(row); }
+    row.parts.push(f);
   });
-  return Object.keys(rows).map(Number).sort(function (a, b) { return b - a; })
-    .map(function (y) {
-      var parts = rows[y].sort(function (a, b) { return a.x - b.x; });
-      var line = "", lastEnd = null;
-      parts.forEach(function (part) {
-        if (lastEnd !== null && part.x - lastEnd > 30) line += " | ";
-        else if (line) line += " ";
-        line += part.txt;
-        lastEnd = part.x + (part.w || 0);
-      });
-      return line.replace(/\s+/g, " ").trim();
-    }).filter(Boolean);
+  return rows.sort(function (a, b) { return b.y - a.y; }).map(function (row) {
+    var parts = row.parts.sort(function (a, b) { return a.x - b.x; });
+    var line = "", lastEnd = null;
+    parts.forEach(function (part) {
+      if (lastEnd !== null && part.x - lastEnd > 24) line += " | ";
+      else if (line) line += " ";
+      line += part.txt;
+      lastEnd = part.x + (part.w || 0);
+    });
+    return line.replace(/\s+/g, " ").trim();
+  }).filter(Boolean);
 }
 var netpareoPdfBusy = false;
 function netpareoPdfBusyUi(busy) {
@@ -17031,7 +17354,8 @@ function netpareoImportPdf(file) {
       if (typeof renderLandingCalendarTab === "function") renderLandingCalendarTab(me);
       if (events.length) {
         toast(planningLabel() + " importé depuis le PDF 🟣 " + events.length +
-          " cours reconnu" + (events.length > 1 ? "s" : "") + ". Vérifie-les dans l'onglet Planning.");
+          " cours reconnu" + (events.length > 1 ? "s" : "") +
+          ", ancien planning remplacé sans doublon. Vérifie-les dans l'onglet Planning.");
       } else {
         toast("PDF ajouté 📄 mais aucun cours reconnu automatiquement : il reste consultable dans ton planning.");
       }
@@ -20287,7 +20611,8 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Va dans le calendrier", "Dans {{MOODLE}}, va dans Calendrier, puis « Exporter le calendrier ».", "calendar", "Exporter"],
       ["Choisis la période", "Choisis « Tous les événements » et les 60 prochains jours.", "options", "60 jours"],
       ["Télécharge le fichier .ics", "Télécharge le fichier .ics, ou copie l’URL du calendrier proposée par {{MOODLE}}.", "download", ".ics"],
-      ["Importe-le ici", "Reviens ici, dans Accéder à {{MOODLE}}, puis Connecter, et importe le fichier ou colle le lien. Tes devoirs et échéances arrivent dans le site. Aucun mot de passe Moodle n’est demandé ni gardé.", "import", "Connecter"]
+      ["Importe-le ici", "Reviens ici, dans Accéder à {{MOODLE}}, puis Connecter, et importe le fichier ou colle le lien. Tes devoirs et échéances arrivent dans le site. Aucun mot de passe Moodle n’est demandé ni gardé.", "import", "Connecter"],
+      ["Ton calendrier d’échéances", "Sur la page {{MOODLE}}, tes devoirs sont en petits dossiers, avec un calendrier des échéances : touche un jour pour voir ce qui est à rendre. Le nom affiché de ton Moodle se change dans Paramètres, pour ton compte seulement.", "calendar", "Échéances"]
     ]],
     ["Tour des fonctionnalités de la carte", "#1d7a5f", [
       ["Cherche", "Cherche un établissement, une ville ou un mot-clé dans la barre de recherche de la carte.", "search", "Rechercher"],
@@ -20346,6 +20671,34 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Avis en étoiles", "Pour donner ton avis, choisis « Donner mon avis », mets tes étoiles et un petit commentaire si tu veux.", "stars", "Mon avis"],
       ["Signaler une fiche ou un bug", "Sur la fiche d’un établissement, touche « Signaler » : adresse, téléphone, e-mail, point mal placé ou doublon, l’établissement est déjà rempli. Pour un bug du site, c’est dans Paramètres, Aide et partage.", "flag", "Signaler"],
       ["Privé, pour le créateur seulement", "Seul le créateur du site voit ton retour, dans son bloc-notes privé : rien n’est affiché publiquement. Si l’envoi direct n’est pas actif, ton appli mail s’ouvre avec le message prêt, tu n’as qu’à appuyer sur Envoyer.", "privacy", "Privé"]
+    ]],
+    ["Importer ton planning en PDF", "#7c3aed", [
+      ["Exporte ton PDF", "Dans NetParéo (ou ton autre outil de planning), exporte ton planning en PDF, par exemple le planning détaillé du mois.", "pdf", "PDF"],
+      ["Ajoute-le ici", "Dans l’onglet Planning, ou dans Paramètres, Calendrier / Planning, touche « 📄 Ajouter un PDF » et choisis ton fichier. Il est analysé sur ton appareil : aucun mot de passe n’est demandé ni gardé, et le fichier ne part nulle part.", "import", "Ajouter un PDF"],
+      ["Matière et salle en gros", "Tes cours apparaissent dans Planning, le Calendrier et l’encart Planning de l’accueil : le nom du cours en très gros, la salle en gros dans l’encart violet quand elle est écrite dans le PDF.", "summary", "Cours + salle"],
+      ["Réimporter sans doublon", "Planning modifié ? Réimporte le nouveau PDF : il remplace l’ancien en entier, sans doublon ni ancien cours fantôme, et aucun événement n’est créé le jour de l’import.", "merge", "Sans doublon"],
+      ["En secours : iCal", "Si ton outil propose un lien iCal ou un fichier .ics, tu peux aussi l’importer en secours, toujours sans mot de passe.", "calendar", "iCal / .ics"]
+    ]],
+    ["L’accueil : tes encarts Planning et Moodle", "#0369a1", [
+      ["Trois entrées", "Sur l’accueil, trois encarts bien visibles : Mon Stage en carte, ton Moodle et ton Planning, chacun avec tes prochains cours ou échéances.", "notes", "Accueil"],
+      ["Renomme-les", "Le nom de ton Moodle et de ton Planning se change dans les Paramètres, pour ton compte seulement : par exemple « Moodle APRADIS » ou « NetParéo APRADIS », ou simplement « Moodle » et « Planning ».", "settings", "Mon compte"],
+      ["Tes prochains cours", "L’encart Planning montre tes prochains cours avec la matière et la salle en gros. Sans planning importé, aucun cours inventé ne s’affiche.", "clock", "Prochains cours"]
+    ]],
+    ["Choisir ta région", "#15803d", [
+      ["Ouvre Ma région", "Va dans Paramètres, puis « 🗺️ Ma région ».", "settings", "Paramètres"],
+      ["Choisis et génère", "Choisis ta région, puis touche « Générer les établissements de ma région » : la carte, la liste et les compteurs ne montrent que les établissements sociaux et médico-sociaux de ta région, comme un annuaire du social revisité, plus simple.", "region", "Ma région"],
+      ["Région pas encore chargée", "Les établissements se chargent région par région, sans rien inventer. Si ta région n’est pas encore chargée, le site le dit honnêtement, avec les compteurs à 0, et tu peux la demander en un toucher.", "privacy", "Sans faux chiffre"],
+      ["Ton suivi est gardé", "Changer de région n’efface jamais ton suivi, tes favoris ni tes établissements ajoutés à la main.", "backup", "Suivi gardé"]
+    ]],
+    ["Patch notes : les nouveautés", "#b45309", [
+      ["Le badge sur l’accueil", "Sur l’accueil, le petit badge « Patch notes » porte le numéro de la version en cours, mis à jour tout seul à chaque mise à jour.", "notes", "Patch notes"],
+      ["Déplie l’historique", "Touche le badge : l’historique complet se déplie, de la dernière mise à jour jusqu’à la création du site. Fais défiler pour tout relire.", "summary", "Historique"],
+      ["Aussi dans les Paramètres", "Le même journal reste dans Paramètres, Mises à jour, en lecture seule.", "settings", "Mises à jour"]
+    ]],
+    ["Mode nuit, jour et saisons", "#334155", [
+      ["Bascule jour / nuit", "Sur l’accueil, la bascule lune-soleil change le thème ; tu peux aussi le régler dans les Paramètres. Ton choix est enregistré pour ton compte.", "night", "Jour / nuit"],
+      ["Le fond de saison", "Le fond du site suit les saisons, avec de petites animations en second plan derrière les encarts : feuilles qui tombent en automne, neige en hiver, et la suite au fil de l’année.", "layers", "Saisons"],
+      ["Léger sur téléphone", "Les animations restent légères pour ne pas ralentir ton téléphone, et les encarts translucides gardent tout lisible, jour et nuit.", "devices", "Fluide"]
     ]]
   ];
 
@@ -20466,6 +20819,12 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
           var fill = i < 4 ? "#f59e0b" : "#e2e8f0";
           return "<path d='M" + x + " 30l4.6 10.4 11.4 1.2-8.5 7.7 2.4 11.2L" + x + " 55l-9.9 5.5 2.4-11.2-8.5-7.7 11.4-1.2Z' fill='" + fill + "' stroke='" + col + "' stroke-width='2'/>";
         }).join("") + bars(48, 74, 64);
+      case "pdf": return "<rect x='48' y='14' width='64' height='80' rx='9' fill='#fff' stroke='#c7d8e6'/><path d='M92 14l20 20H92Z' fill='#c7d8e6'/>" + bars(60, 46, 40) + bars(60, 66, 40) +
+        "<rect x='56' y='78' width='48' height='22' rx='7' fill='" + col + "'/><text x='80' y='94' text-anchor='middle' font-size='14' font-weight='900' fill='#fff'>PDF</text>";
+      case "region": return "<path d='M30 34l34-12 32 12 34-12v64l-34 12-32-12-34 12Z' fill='#e0f2fe' stroke='#c7d8e6'/><path d='M64 22v64M96 34v64' stroke='#fff' stroke-width='5'/>" + pin(80, 46, 15, col) + pin(44, 66, 9, "#94a3b8") + pin(118, 62, 9, "#94a3b8");
+      case "night": return "<rect x='24' y='18' width='112' height='76' rx='14' fill='#1e293b'/><path d='M96 34a22 22 0 1 0 12 34 26 26 0 0 1-12-34Z' fill='#fde68a'/>" +
+        "<circle cx='48' cy='40' r='3' fill='#fff'/><circle cx='62' cy='62' r='2.4' fill='#fff'/><circle cx='40' cy='76' r='2' fill='#fff'/><circle cx='118' cy='30' r='2.4' fill='#fff'/>" +
+        "<rect x='52' y='80' width='56' height='20' rx='10' fill='" + col + "'/><circle cx='64' cy='90' r='7' fill='#fbbf24'/>";
       case "flag": return pin(52, 46, 15, "#94a3b8") +
         "<path d='M96 92V26' stroke='" + INK + "' stroke-width='6' stroke-linecap='round'/>" +
         "<path d='M96 28c14-8 24 4 40-3v24c-16 7-26-5-40 3Z' fill='" + col + "'/>" +
