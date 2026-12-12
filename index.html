@@ -5008,11 +5008,11 @@ details.more>summary{padding-left:.35rem}
 }
 .landing-brand-pin{
   position:relative;z-index:1;flex:none;overflow:visible;
-  width:clamp(76px,11vw,96px);height:auto;color:#52737a;
-  filter:drop-shadow(0 14px 20px rgba(90,55,25,.2));
+  width:clamp(76px,11vw,96px);height:auto;color:#1f4d57;
+  filter:drop-shadow(0 10px 14px rgba(46,32,18,.38)) drop-shadow(0 2px 3px rgba(31,77,87,.35));
 }
 :root[data-theme="dark"] .landing-brand-pin{
-  color:#d9f2ef;filter:drop-shadow(0 14px 22px rgba(0,0,0,.42));
+  color:#f4fffc;filter:drop-shadow(0 10px 16px rgba(0,0,0,.6)) drop-shadow(0 0 7px rgba(190,240,232,.45));
 }
 .landing-brand-name{
   position:relative;z-index:1;min-width:0;
@@ -5524,7 +5524,7 @@ details.more>summary{padding-left:.35rem}
           <defs>
             <linearGradient id="brandPinGlass" x1="18" y1="10" x2="110" y2="142" gradientUnits="userSpaceOnUse">
               <stop offset="0" stop-color="#ffffff" stop-opacity=".86"/>
-              <stop offset=".42" stop-color="#dff3f2" stop-opacity=".36"/>
+              <stop offset=".42" stop-color="#cfecea" stop-opacity=".52"/>
               <stop offset=".74" stop-color="#f7d9a8" stop-opacity=".3"/>
               <stop offset="1" stop-color="#ffffff" stop-opacity=".6"/>
             </linearGradient>
@@ -5534,14 +5534,31 @@ details.more>summary{padding-left:.35rem}
               <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
             </radialGradient>
           </defs>
-          <ellipse cx="64" cy="140" rx="47" ry="11" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.72)" stroke-width="1.6"/>
-          <ellipse cx="64" cy="138" rx="34" ry="7" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.2"/>
-          <path d="M64 139C49 121 19 94 19 59 19 33 39 13 64 13c25 0 45 20 45 46 0 35-30 62-45 80Z" fill="url(#brandPinGlass)" stroke="rgba(255,255,255,.94)" stroke-width="2.4"/>
-          <path d="M64 128C52 114 28 91 28 60c0-22 16-38 36-38s36 16 36 38c0 31-24 54-36 68Z" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="1.4"/>
-          <path d="M35 36c7-11 18-17 29-17" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="5" stroke-linecap="round" opacity=".62"/>
-          <path d="M42 90V46l22 24 22-24v44" fill="none" stroke="rgba(58,83,88,.3)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.6 2.2)"/>
-          <path d="M42 90V46l22 24 22-24v44" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" opacity=".84"/>
-          <path d="M42 90V46l22 24 22-24v44" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1 -1.2)"/>
+          <!-- Logo n°5 choisi par Marius : épingle liquid glass, lettre S
+               (le social) à la place du M, entourée de deux bras qui
+               entourent et soutiennent. Contraste renforcé (contours
+               teal profonds le jour, blanc lumineux la nuit, ombres
+               portées) pour ressortir sur l'encart verre et le fond
+               automne, sans perdre l'effet bulle d'eau. -->
+          <ellipse cx="64" cy="142" rx="48" ry="11" fill="rgba(36,64,70,.2)" stroke="rgba(255,255,255,.85)" stroke-width="1.8"/>
+          <ellipse cx="64" cy="140" rx="34" ry="7" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.3"/>
+          <path d="M64 140C49 122 19 95 19 59 19 33 39 13 64 13c25 0 45 20 45 46 0 36-30 63-45 81Z" fill="url(#brandPinGlass)" stroke="currentColor" stroke-width="3.4" stroke-opacity=".62"/>
+          <path d="M64 140C49 122 19 95 19 59 19 33 39 13 64 13c25 0 45 20 45 46 0 36-30 63-45 81Z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="1.6"/>
+          <path d="M64 129C52 115 28 92 28 60c0-22 16-38 36-38s36 16 36 38c0 31-24 55-36 69Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>
+          <path d="M35 36c7-11 18-17 29-17" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="5.5" stroke-linecap="round" opacity=".75"/>
+          <!-- Lettre S, bien contrastée : ombre, trait plein, reflet -->
+          <path d="M83 47C77 36 52 34 46.5 49 41.5 63 57 67.5 67.5 72 80 77.5 86.5 84 81 95.5 75 107.5 49.5 106.5 43.5 93" fill="none" stroke="rgba(30,58,64,.38)" stroke-width="10.5" stroke-linecap="round" transform="translate(1.8 2.4)"/>
+          <path d="M83 47C77 36 52 34 46.5 49 41.5 63 57 67.5 67.5 72 80 77.5 86.5 84 81 95.5 75 107.5 49.5 106.5 43.5 93" fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round"/>
+          <path d="M83 47C77 36 52 34 46.5 49 41.5 63 57 67.5 67.5 72 80 77.5 86.5 84 81 95.5 75 107.5 49.5 106.5 43.5 93" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.6" stroke-linecap="round" transform="translate(-1.4 -1.6)"/>
+          <!-- Deux bras qui entourent l'épingle, mains aux extrémités -->
+          <path d="M104 82C98 104 72 117 40 114" fill="none" stroke="rgba(30,58,64,.34)" stroke-width="13" stroke-linecap="round" transform="translate(1.6 2.4)"/>
+          <path d="M104 82C98 104 72 117 40 114" fill="none" stroke="currentColor" stroke-width="11.5" stroke-linecap="round" opacity=".94"/>
+          <path d="M104 82C98 104 72 117 40 114" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="3" stroke-linecap="round" transform="translate(-1.2 -2)"/>
+          <path d="M24 82C30 102 54 112 88 108" fill="none" stroke="rgba(30,58,64,.34)" stroke-width="13" stroke-linecap="round" transform="translate(1.6 2.4)"/>
+          <path d="M24 82C30 102 54 112 88 108" fill="none" stroke="currentColor" stroke-width="11.5" stroke-linecap="round" opacity=".94"/>
+          <path d="M24 82C30 102 54 112 88 108" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="3" stroke-linecap="round" transform="translate(-1.2 -2)"/>
+          <path d="M88 108l9-3M89 112l9 0M87 103l8-5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M40 114l-9 3M39 110l-9 0M41 119l-8 4" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
           <circle cx="34" cy="78" r="5" fill="url(#brandDrop)" stroke="rgba(255,255,255,.78)"/>
           <circle cx="93" cy="55" r="4" fill="url(#brandDrop)" stroke="rgba(255,255,255,.75)"/>
           <circle cx="80" cy="98" r="3.5" fill="url(#brandDrop)" stroke="rgba(255,255,255,.72)"/>
@@ -5626,7 +5643,7 @@ details.more>summary{padding-left:.35rem}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.18</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.19</span></span>
       <span class="landing-patch-badge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -16308,6 +16325,13 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-12", title: "🤲 Version 2.19 : nouveau logo, l'épingle S entourée de deux bras",
+    subtitle: "Version 2.19 — le logo de l'accueil dit enfin le social : un S à la place du M, soutenu par deux bras",
+    changes: [
+      "🤲 Le logo de l'accueil change, maquette n°5 choisie parmi six propositions : l'épingle de carte liquid glass garde sa forme de bulle d'eau, mais la lettre M laisse la place à un S, comme social, entouré de deux bras qui entourent et soutiennent l'épingle. Le nom « Mon Stage / en carte » reste juste à côté, en typographie moderne simple sur deux lignes.",
+      "💧 Contraste renforcé pour que le logo ressorte bien sur l'encart liquid glass et le fond automne : contours plus profonds le jour, blanc lumineux la nuit, ombres portées et reflets de verre conservés. Lisible sur téléphone et sur PC, jour et nuit, sans chevauchement avec le nom.",
+      "✨ Le badge discret de l'accueil affiche « Patch notes 2.19 », avec le numéro de version automatique, et les QR codes pointent automatiquement vers ?v=2.19. Rien d'autre ne change : même carte, même suivi, même Lia, aucune nouvelle donnée collectée."
+    ] },
   { date: "2026-12-12", title: "💧 Version 2.18 : nouveau nom, orbe de Lia, micro rond seul et bulles ancrées",
     subtitle: "Version 2.18 — nom redesigné liquid glass, panneau Lia en orbe IA, révocation du micro, Ma voix locale et calendrier ancré au jour",
     changes: [
