@@ -1,0 +1,66 @@
+name: Captures PC
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Captures PC du site en ligne
+        run: |
+          cat > captures.mjs <<'EOF'
+          import { chromium } from 'playwright-core';
+          const base = 'https://mariuscavallie-hue.github.io/portail-me/';
+          const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+          const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, locale: 'fr-FR', timezoneId: 'Europe/Paris' });
+          async function pause(ms) { await page.waitForTimeout(ms); }
+          async function clickText(text) {
+            const loc = page.getByText(text, { exact: true }).first();
+            if (await loc.isVisible().catch(() => false)) { await loc.click().catch(() => {}); await pause(900); return true; }
+            return false;
+          }
+          async function dismiss() {
+            for (let round = 0; round < 3; round++) {
+              let acted = false;
+              for (const label of ['Passer le tutoriel', 'Passer', 'Ignorer', 'Plus tard', "J'ai compris", 'Compris', 'Non merci', 'Continuer sans compte', 'Continuer en invité']) {
+                if (await clickText(label)) acted = true;
+              }
+              const close = page.locator('button[aria-label*="Fermer" i]').first();
+              if (await close.isVisible().catch(() => false)) { await close.click().catch(() => {}); await pause(700); acted = true; }
+              if (!acted) break;
+            }
+          }
+          async function chooseRegion() {
+            const select = page.locator('select:visible').first();
+            if (await select.isVisible().catch(() => false)) { await select.selectOption({ label: 'Hauts-de-France' }).catch(() => {}); await pause(900); }
+            await clickText('Hauts-de-France');
+          }
+          async function shot(hash, file, wait) {
+            await page.goto(base + hash, { waitUntil: 'domcontentloaded', timeout: 60000 });
+            await pause(wait);
+            await dismiss();
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await pause(600);
+            await page.screenshot({ path: file });
+            console.log(file, await page.title());
+          }
+          await page.goto(base + '#accueil', { waitUntil: 'domcontentloaded', timeout: 60000 });
+          await pause(5000);
+          await chooseRegion();
+          await dismiss();
+          await chooseRegion();
+          await shot('#accueil', 'captures/accueil-2.31.png', 3500);
+          await shot('#etablissements', 'captures/etablissements-2.31.png', 4500);
+          await shot('#carte', 'captures/carte-2.31.png', 8000);
+          await browser.close();
+          EOF
+          npm init -y > /dev/null
+          npm install playwright-core > /dev/null
+          node captures.mjs
+          rm -f captures.mjs package.json package-lock.json
+          rm -rf node_modules
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add captures/accueil-2.31.png captures/etablissements-2.31.png captures/carte-2.31.png
+          if git diff --cached --quiet; then echo "Aucun changement"; else git commit -m "Mise à jour d'automne"; git push; fi
