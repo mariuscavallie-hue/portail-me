@@ -9402,7 +9402,7 @@ body:has(.mini-qr.is-open) .site-version{display:none!important}
      porte déjà le numéro) : numéro automatique
      (siteVersionLabel, depuis le journal des mises à jour),
      mis à jour tout seul à chaque version. -->
-<p class="site-version" id="siteVersion">V.2.36</p>
+<p class="site-version" id="siteVersion">V.2.37</p>
 <div class="sky-day" aria-hidden="true"></div>
 <div class="winter-scene winter-scene-global" aria-hidden="true">
   <div class="winter-orb"></div>
@@ -9655,7 +9655,7 @@ body:has(.mini-qr.is-open) .site-version{display:none!important}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.36</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.37</span></span>
       <span class="landing-patch-badge" id="landingPatchBadge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -10657,7 +10657,7 @@ body:has(.mini-qr.is-open) .site-version{display:none!important}
           <ol>
             <li>Ouvre <a href="https://console.cloud.google.com" target="_blank" rel="noopener">console.cloud.google.com</a>, choisis le projet <strong>portail-me</strong>, puis <strong>API et services → Identifiants</strong>.</li>
             <li>Clique la clé du site (libellé du type « Browser key (auto created by Firebase) »). Ne la supprime pas et ne la régénère pas sans mettre à jour <code>FIREBASE_CONFIG</code>, sinon la connexion et le cloud tombent.</li>
-            <li><strong>Restrictions d'application → Sites web</strong>, ajoute exactement ces deux référents, un par ligne :<br><code>mariuscavallie-hue.github.io/*</code><br><code>cheerful-rabanadas-ac85dc.netlify.app/*</code><br>(<code>localhost/*</code> seulement le temps d'un test local, puis retire-le.)</li>
+            <li><strong>Restrictions d'application → Sites web</strong>, ajoute exactement ces deux référents, un par ligne :<br><code>mon-stage-en-carte.github.io/*</code><br><code>cheerful-rabanadas-ac85dc.netlify.app/*</code><br>(<code>localhost/*</code> seulement le temps d'un test local, puis retire-le.)</li>
             <li><strong>Restrictions d'API → Restreindre la clé</strong> : ne garde que les API réellement utilisées par le site (connexion Google / Firebase Authentication, Firestore, Gmail en lecture seule si l'analyse des mails est activée). En cas de doute, enregistre d'abord la restriction « Sites web », teste connexion, cloud et mails, puis resserre les API avec aide plutôt que de tout couper d'un coup.</li>
             <li>Clique <strong>Enregistrer</strong>, attends quelques minutes (propagation Google), puis reteste sur le site publié : connexion Google, synchronisation cloud, envoi d'un avis. L'alerte Google disparaît ensuite d'elle-même.</li>
           </ol>
@@ -10666,7 +10666,7 @@ body:has(.mini-qr.is-open) .site-version{display:none!important}
         <ol style="line-height:1.65;padding-left:1.35rem">
           <li>Va sur <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a> avec ton compte Google. Clique <strong>Ajouter un projet</strong> : choisis ton projet Google existant « portail-me » si Firebase le propose, sinon crée un projet gratuit du même nom. Google Analytics est facultatif : tu peux le désactiver.</li>
           <li>Dans le menu de gauche, ouvre <strong>Build → Authentication</strong>, clique <strong>Commencer</strong>, puis dans <strong>Sign-in method</strong> active <strong>Google</strong> et <strong>E-mail/Mot de passe</strong>.</li>
-          <li>Toujours dans Authentication, onglet <strong>Settings → Authorized domains</strong>, ajoute les adresses du site publié, sans chemin : <code>mariuscavallie-hue.github.io</code> et <code>cheerful-rabanadas-ac85dc.netlify.app</code>.</li>
+          <li>Toujours dans Authentication, onglet <strong>Settings → Authorized domains</strong>, ajoute les adresses du site publié, sans chemin : <code>mon-stage-en-carte.github.io</code> et <code>cheerful-rabanadas-ac85dc.netlify.app</code>.</li>
           <li>Ouvre <strong>Build → Firestore Database</strong>, clique <strong>Créer une base de données</strong>, choisis le <strong>mode production</strong> et une localisation en <strong>Europe</strong> (eur3 ou europe-west selon le libellé affiché).</li>
           <li>Dans Firestore, onglet <strong>Règles</strong>, remplace tout le texte par les règles ci-dessous, puis clique <strong>Publier</strong>. Ce sont elles qui garantissent que chaque compte ne voit que ses données.</li>
           <li>Reviens à l'accueil du projet, clique l'engrenage <strong>Paramètres du projet</strong>, puis dans « Tes applications » clique l'icône <strong>Web &lt;/&gt;</strong>, nomme l'application « Mon Stage en carte » et enregistre-la. Firebase affiche un objet <code>firebaseConfig</code>.</li>
@@ -12414,8 +12414,8 @@ function downloadSite() {
       out = out.replace(/<script src="https:\/\/unpkg\.com\/leaflet@1\.9\.4\/dist\/leaflet\.js"[^>]*><\/script>/,
         "<script>\n" + parts[1].replace(/<\/script/g, "<\\/script") + "\n<\/script>");
     }
-    downloadFile("portail-me.html", out);
-    toast("Fichier « portail-me.html » téléchargé : dépose-le sur ton hébergeur pour publier le site.");
+    downloadFile("mon-stage-en-carte.html", out);
+    toast("Fichier « mon-stage-en-carte.html » téléchargé : dépose-le sur ton hébergeur pour publier le site.");
   });
 }
 document.querySelectorAll("[data-download-html]").forEach(function (b) {
@@ -16352,7 +16352,7 @@ $("geoBtn").addEventListener("click", function () {
   }, { timeout: 10000 });
 });
 $("exportBtn").addEventListener("click", function () {
-  downloadFile("mon-suivi-portail-me.json", JSON.stringify({
+  downloadFile("mon-suivi-mon-stage-en-carte.json", JSON.stringify({
     exporteLe: new Date().toISOString(), compte: me.email,
     profil: { name: me.name, phone: me.phone, formation: me.formation, theme: me.theme, picture: me.picture },
     states: me.states, customs: me.customs, hidden: me.hidden, history: me.history,
@@ -17122,7 +17122,7 @@ if (window.__gisLoaded) initGoogle();
    l'adresse du site » revient à l'adresse par défaut. Le QR est
    dessiné sur l'appareil, aucune adresse n'est envoyée à un
    service extérieur. */
-var SHARE_SITE_URL = "https://mariuscavallie-hue.github.io/portail-me/";
+var SHARE_SITE_URL = "https://mon-stage-en-carte.github.io/mon-stage-en-carte/";
 /* Numéro de version affiché en bas à droite de l'accueil :
    genre « 2.1 », calculé automatiquement
    à partir du journal des mises à jour (CHANGELOG). Chaque mise
@@ -17178,6 +17178,13 @@ function isSiteShareUrl(url) {
     var keys = [];
     u.searchParams.forEach(function (v, k) { keys.push(k); });
     if (keys.some(function (k) { return k !== "v"; })) return false;
+    if (u.hostname === "mon-stage-en-carte.github.io") {
+      return u.pathname === "/mon-stage-en-carte/" || u.pathname === "/mon-stage-en-carte" ||
+             u.pathname === "/mon-stage-en-carte/index.html";
+    }
+    /* Ancienne adresse du site (avant le 2026-12-13) : reconnue
+       seulement pour la remplacer automatiquement par la nouvelle
+       adresse dans les QR codes et liens enregistrés. */
     if (u.hostname === "mariuscavallie-hue.github.io") {
       return u.pathname === "/portail-me/" || u.pathname === "/portail-me" ||
              u.pathname === "/portail-me/index.html";
@@ -17789,7 +17796,7 @@ document.addEventListener("keydown", function (ev) {
    par l'équivalent local : import, saisie manuelle, export. */
 /* Ancienne constante, conservee pour compatibilite : la version
    reelle vient du journal (siteVersionLabel). */
-var PORTAL_VERSION = "2.35";
+var PORTAL_VERSION = "2.37";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "blocnotes", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -19058,7 +19065,7 @@ function downloadIcs(events) {
       "END:VEVENT");
   });
   lines.push("END:VCALENDAR");
-  downloadFile("portail-me-calendrier.ics", lines.filter(Boolean).join("\r\n"), "text/calendar;charset=utf-8");
+  downloadFile("mon-stage-en-carte-calendrier.ics", lines.filter(Boolean).join("\r\n"), "text/calendar;charset=utf-8");
   toast("Calendrier exporté en .ics ⬇");
 }
 function calEventsOn(dateStr) {
@@ -20518,7 +20525,7 @@ function applyMailAnalyses(analyses, source) {
    mises à jour ont été appliquées. Rien n'est inventé : seuls
    les mails réellement lus après autorisation Gmail en lecture
    seule arrivent ici, et la notification reste dans ce compte.
-   Positif comme négatif (refus) : dans les deux cas, Marius voit
+   Positif comme négatif (refus) : dans les deux cas, l'utilisateur voit
    tout de suite ce que la réponse a engrangé. */
 function notifyMailOutcomes(events, batchId) {
   (events || []).forEach(function (ev) {
@@ -22474,6 +22481,14 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-13", title: "🍂 Mise à jour d'automne — Version 2.37 : nouvelle adresse du site",
+    subtitle: "Version 2.37 — le site déménage à sa nouvelle adresse, avec le nom du site dedans : mon-stage-en-carte.github.io/mon-stage-en-carte. QR codes, lien de partage et guides mis à jour, mêmes comptes et mêmes établissements.",
+    changes: [
+      "🌐 Nouvelle adresse du site : https://mon-stage-en-carte.github.io/mon-stage-en-carte/ — mets-la en favori et utilise-la pour partager le site. L'ancienne adresse ne fonctionne plus, les anciens QR codes et anciens liens partagés sont à remplacer par les nouveaux.",
+      "🔳 QR codes et partage à jour : les QR codes de l'accueil, du bandeau du haut et de la fenêtre Partager pointent automatiquement vers la nouvelle adresse (?v=2.37), le bouton « Partager le lien » génère le texte avec la nouvelle adresse, et un ancien lien du site encore enregistré dans ton compte est remplacé tout seul par la nouvelle adresse.",
+      "🔐 Connexion Google et cloud inchangés pour toi : mêmes comptes privés, même suivi, mêmes réglages. Les guides du mode développeur indiquent la nouvelle adresse pour les autorisations Google et Firebase. Aucune donnée nouvelle n'est collectée ; règles de confidentialité et mentions légales à jour avec la nouvelle adresse.",
+      "🎓 Rien d'autre ne change : les 5 champs et leurs compteurs (4 391 établissements au total), la Carte, le Calendrier avec le Planning, Moodle, Lia et le liquid glass cristal restent comme en 2.36. Le badge de l'accueil affiche « Patch notes 2.37 », les autres pages « V.2.37 »."
+    ] },
   { date: "2026-12-13", title: "🍂 Mise à jour d'automne — Version 2.36 : correctif téléphone, les 5 champs et les filtres réparés",
     subtitle: "Version 2.36 — sur téléphone, logo jour / nuit à la place du Aa dans la barre du haut (taille du site dans les Paramètres), logos du haut alignés, barre de raccourcis toujours visible sur téléphone, transparence appliquée à la palette, QR avec logo du site au centre, ouvert dans l'écran et partage du lien avec les outils du téléphone ou de l'ordinateur, QR centré dans sa bulle, loupe rentrée, fini les carrés, zoom au doigt sans + / − sur téléphone, légende compacte, Lia en bas à droite, barre du haut refaite avec les raccourcis sur les côtés, Planning et Calendrier différenciés, bouton cible avec point bleu « tu es ici » sur ta position actuelle, notification détaillée dès qu'un mail positif ou négatif Gmail est repéré, plannings Moodle / APRADIS en pleine largeur, soleil / lune réparés, logo d'accueil animé, bulle deadline Moodle entièrement visible, version plus bas et encart Moodle compact, les 5 champs d'établissements (Handicap, Protection de l'enfance, Réinsertion sociale, Psychiatrie et le nouveau champ Personnes âgées en orange) à la place d'« Autres », sur l'accueil et dans les filtres de la Carte, filtres par champ réparés (un toucher = ce champ seul, retoucher = tout réafficher), tutoriels mis à jour",
     changes: [
