@@ -9394,6 +9394,43 @@ body:has(.mini-qr.is-open) .site-version{display:none!important}
 .cal-src-ecole .date-badge,.cal-entry.cal-src-ecole .date-badge,.cal-src-ecole .cal-src-tag{background:linear-gradient(140deg,rgba(255,255,255,.18),transparent 48%),color-mix(in srgb,var(--planning-btn) 88%,#000)!important;color:var(--planning-btn-text,#ffffff)!important}
 #calendarPlanningPanel,#calendarStageEcolePanel{scroll-margin-top:110px}
 #calendarStageEcolePanel{background:var(--crystal-sheen),color-mix(in srgb,var(--planning-btn) calc(var(--planning-alpha) * 14%),transparent)!important}
+
+/* ===== Version 2.39 : légende de la Carte facile à replier =====
+   La légende ouverte se replie de deux façons évidentes : son
+   titre devient « Replier la légende » et un gros bouton
+   « Replier la légende » est en bas de l'encart, là où le pouce
+   arrive. Zone à toucher d'au moins 48 px, téléphone compris
+   (avant : 34 px), et la légende passe au-dessus des contrôles
+   de la carte pour qu'aucun toucher ne soit intercepté. */
+.map-shell .legend{pointer-events:auto;z-index:950}
+.legend>summary{min-height:48px;padding:.55rem 1rem;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.legend>summary:active{background:color-mix(in srgb,currentColor 10%,transparent)}
+.legend .legend-label-open{display:none}
+.legend[open] .legend-label-open{display:inline}
+.legend[open] .legend-label-closed{display:none}
+.legend-fold-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:.65rem;padding:.55rem .9rem;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 45%,transparent);background:color-mix(in srgb,currentColor 8%,transparent);color:inherit;font:inherit;font-weight:900;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.legend-fold-btn:active{transform:scale(.98)}
+@media (max-width:720px){
+  .legend>summary{min-height:48px!important;padding:.55rem 1rem!important;font-size:.92rem}
+}
+/* Petite flèche liquid glass pour replier/déplier la légende :
+   badge rond bien visible à droite du titre, surtout sur
+   téléphone. Flèche vers le haut = déplier, elle pivote vers
+   le bas quand la légende est ouverte = replier. Tout le titre
+   reste la zone à toucher (48 px), la flèche montre où toucher. */
+.legend>summary{justify-content:space-between;gap:.7rem}
+details.legend>summary::before,details.legend[open]>summary::before{content:none}
+.legend-arrow{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1.5px solid color-mix(in srgb,currentColor 40%,transparent);background:linear-gradient(150deg,var(--glass-highlight),transparent 55%),color-mix(in srgb,currentColor 10%,transparent);box-shadow:inset 0 1px 0 var(--glass-highlight),0 4px 12px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(8px) saturate(150%);backdrop-filter:blur(8px) saturate(150%)}
+.legend-arrow svg{width:17px;height:17px;transition:transform .25s ease}
+.legend[open] .legend-arrow svg{transform:rotate(180deg)}
+.legend>summary:active .legend-arrow{transform:scale(.92)}
+@media (max-width:720px){
+  .legend-arrow{width:36px;height:36px}
+  .legend-arrow svg{width:19px;height:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  .legend-arrow svg{transition:none}
+}
 </style>
 </head>
 <body>
@@ -9402,7 +9439,7 @@ body:has(.mini-qr.is-open) .site-version{display:none!important}
      porte déjà le numéro) : numéro automatique
      (siteVersionLabel, depuis le journal des mises à jour),
      mis à jour tout seul à chaque version. -->
-<p class="site-version" id="siteVersion">V.2.37</p>
+<p class="site-version" id="siteVersion">V.2.39</p>
 <div class="sky-day" aria-hidden="true"></div>
 <div class="winter-scene winter-scene-global" aria-hidden="true">
   <div class="winter-orb"></div>
@@ -9655,7 +9692,7 @@ body:has(.mini-qr.is-open) .site-version{display:none!important}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.37</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.39</span></span>
       <span class="landing-patch-badge" id="landingPatchBadge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -9993,8 +10030,8 @@ body:has(.mini-qr.is-open) .site-version{display:none!important}
           <button type="button" class="map-recenter-btn" id="mapRecenterBtn" aria-label="Recentrer la carte sur ma position actuelle" title="Recentrer sur ma position actuelle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3"/></svg><span class="recenter-label">Ma position</span></button>
           <button type="button" class="map-fs-btn" id="mapFsBtn" aria-pressed="false" aria-label="Mettre la carte en plein écran" title="Plein écran">⛶</button>
         </div>
-        <details class="legend">
-          <summary>Légende</summary>
+        <details class="legend" id="mapLegend">
+          <summary aria-label="Légende de la carte : toucher pour la déplier ou la replier"><span class="legend-label-closed">Légende</span><span class="legend-label-open">Replier la légende</span><span class="legend-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></span></summary>
           <div class="legend-body">
             <ul>
               <li><span class="dot" style="background:#7c3aed;border:2px solid #ffffff"></span> Handicap</li>
@@ -10007,6 +10044,7 @@ body:has(.mini-qr.is-open) .site-version{display:none!important}
             </ul>
             <p class="hint">Touche un point pour ouvrir sa fiche. Le centre d'un point suivi prend la couleur de ton statut. Un nombre = plusieurs établissements à la même adresse.</p>
             <div class="status-dots" id="legendStatuses"></div>
+            <button type="button" class="legend-fold-btn" id="legendFoldBtn">▴ Replier la légende</button>
           </div>
         </details>
       </div>
@@ -10356,7 +10394,9 @@ body:has(.mini-qr.is-open) .site-version{display:none!important}
           <p class="cal-legend netpareo-legend" aria-label="Légende des couleurs du calendrier">
             <span class="cal-legend-item"><i class="cal-dot dot-netpareo"></i> <span id="netpareoLegendLabel">Planning</span> : tes cours</span>
             <span class="cal-legend-item"><i class="cal-dot dot-moodle"></i> Moodle : devoirs et échéances</span>
-            <span class="cal-legend-item"><i class="cal-dot dot-carte"></i> Carte : rendez-vous de stage, relances, dates de stage</span>
+            <span class="cal-legend-item"><i class="cal-dot dot-carte"></i> Carte : rendez-vous, relances</span>
+            <span class="cal-legend-item"><i class="cal-fond cal-fond-stage"></i> Fond rayé : période de stage</span>
+            <span class="cal-legend-item"><i class="cal-fond cal-fond-ecole"></i> Fond plein : date de ton école</span>
           </p>
         </div>
         <h4 class="font-display">🎓 Dates de stage de ton école</h4>
@@ -16649,6 +16689,16 @@ function buildFilterUi() {
   $("legendStatuses").innerHTML = STATUSES.map(function (s) {
     return "<span><i style='background:" + s[2] + "'></i>" + esc(s[1]) + "</span>";
   }).join("");
+  /* Légende de la Carte (2.39) : le gros bouton en bas de
+     l'encart replie la légende, en plus du titre. */
+  var legendFoldBtn = $("legendFoldBtn");
+  if (legendFoldBtn && !legendFoldBtn.dataset.bound) {
+    legendFoldBtn.dataset.bound = "1";
+    legendFoldBtn.addEventListener("click", function () {
+      var legend = $("mapLegend");
+      if (legend) legend.removeAttribute("open");
+    });
+  }
   $("authStats").innerHTML =
     "<span><i style='color:#7c3aed;font-style:normal'>●</i> " + counts.handicap.toLocaleString("fr-FR") + " handicap</span>" +
     "<span><i style='color:#dc2626;font-style:normal'>●</i> " + counts.enfance.toLocaleString("fr-FR") + " protection de l'enfance</span>" +
@@ -17796,7 +17846,7 @@ document.addEventListener("keydown", function (ev) {
    par l'équivalent local : import, saisie manuelle, export. */
 /* Ancienne constante, conservee pour compatibilite : la version
    reelle vient du journal (siteVersionLabel). */
-var PORTAL_VERSION = "2.37";
+var PORTAL_VERSION = "2.39";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "blocnotes", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -19173,11 +19223,11 @@ function calMonthHtml() {
   html += calendarMode === "netpareo"
     ? "<p class='cal-legend' aria-label='Légende des couleurs du planning'>" +
       "<span class='cal-legend-item'><i class='cal-dot dot-netpareo'></i> " + esc(planningLabel()) + " : tes cours</span>" +
-      "<span class='cal-legend-item'><i class='cal-dot dot-stage-period'></i> Périodes de stage (rayées)</span>" +
+      "<span class='cal-legend-item'><i class='cal-fond cal-fond-stage'></i> Fond rayé : période de stage</span>" +
+      "<span class='cal-legend-item'><i class='cal-fond cal-fond-cours'></i> Fond léger : jour de cours</span>" +
       "<button type='button' class='btn' data-calendar-all>📅 Voir tout le Calendrier</button></p>"
     : "<p class='cal-legend' aria-label='Légende des couleurs du calendrier'>" +
       "<span class='cal-legend-item'><i class='cal-dot dot-netpareo'></i> " + esc(planningLabel()) + " : tes cours</span>" +
-      "<span class='cal-legend-item'><i class='cal-dot dot-stage-period'></i> Périodes de stage (rayées)</span>" +
       "<span class='cal-legend-item'><i class='cal-dot dot-moodle'></i> " + esc(moodleLabel()) + " : devoirs et échéances</span>" +
       "<span class='cal-legend-item'><i class='cal-dot dot-carte'></i> Carte : rendez-vous, relances</span>" +
       "<span class='cal-legend-item'><i class='cal-fond cal-fond-stage'></i> Fond rayé : période de stage</span>" +
@@ -19321,9 +19371,7 @@ function calendarHtml(compact) {
        au lieu de titres posés sans fond sous les rendez-vous. */
     html += "<div class='subpanel' id='calendarStageEcolePanel'>" +
       "<h3 class='font-display' style='font-size:1.25rem;margin:.2rem 0 .5rem'>🧭 Dates de stage et de ton école</h3>" +
-      "<p class='cal-legend' aria-label='Fonds des dates de stage et de ton école'>" +
-      "<span class='cal-legend-item'><i class='cal-fond cal-fond-stage'></i> Fond rayé : période de stage</span>" +
-      "<span class='cal-legend-item'><i class='cal-fond cal-fond-ecole'></i> Fond plein : date de ton école</span></p>";
+      "<p>Tes périodes de stage ont un fond rayé dans la grille du mois ci-dessus, les dates de ton école un fond plein : la légende complète est sous la grille, une seule fois.</p>";
     var stageList = (typeof stageEvents === "function" ? stageEvents() : []);
     if (stageList.length) {
       html += "<div class='list-rows'>" + stageList.map(stageEventHtml).join("") + "</div>";
@@ -22481,6 +22529,19 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-13", title: "🍂 Mise à jour d'automne — Version 2.39 : la légende de la Carte se replie facilement",
+    subtitle: "Version 2.39 — correctif de la Carte : la légende ouverte se replie en un toucher, avec un gros bouton « Replier la légende ».",
+    changes: [
+      "🗺️ Légende de la Carte facile à replier : quand elle est ouverte, son titre devient « Replier la légende », une petite flèche liquid glass bien visible à droite du titre pivote pour montrer le sens (vers le haut pour déplier, vers le bas pour replier), et un gros bouton « ▴ Replier la légende » apparaît en bas de l'encart, là où le pouce arrive. La zone à toucher fait maintenant au moins 48 px sur téléphone (avant 34 px, trop petite), et rien ne recouvre la légende sur la carte.",
+      "🔳 QR codes et partage suivent automatiquement la version (?v=2.39), toujours à l'adresse mon-stage-en-carte.github.io/mon-stage-en-carte. Aucune donnée nouvelle n'est collectée : mêmes comptes privés, mêmes 5 champs et compteurs (4 391 établissements), même liquid glass cristal. Le badge de l'accueil affiche « Patch notes 2.39 », les autres pages « V.2.39 »."
+    ] },
+  { date: "2026-12-13", title: "🍂 Mise à jour d'automne — Version 2.38 : légende du Calendrier en un seul exemplaire, périodes de stage gardées",
+    subtitle: "Version 2.38 — correctif du Calendrier : fini les légendes en double, et tes périodes de stage ne disparaissent plus quand tu réimportes ton planning.",
+    changes: [
+      "🧭 Une seule légende dans le Calendrier : elle était répétée sous la grille du mois, dans l'encart Planning et dans l'encart Dates de stage et de ton école. Elle ne s'affiche plus qu'une fois, complète, sous la grille du mois : tes cours, Moodle, Carte, fond rayé pour les périodes de stage, fond plein pour les dates de ton école, fond léger pour les jours de cours.",
+      "📅 Tes périodes de stage sont gardées : réimporter le PDF de ton planning (ou synchroniser le lien iCal / fichier .ics) remplace tes cours, mais ne peut plus effacer les périodes de stage déjà répertoriées depuis le PDF du calendrier de ton école. Elles restent visibles au Calendrier, fond rayé dans la grille du mois, dans la liste Dates de stage et de ton école, et au toucher du jour, aux vraies dates du document, en privé pour ton compte, sans doublon.",
+      "🔳 QR codes et partage suivent automatiquement la version (?v=2.38), toujours à la nouvelle adresse mon-stage-en-carte.github.io/mon-stage-en-carte. Aucune donnée nouvelle n'est collectée : mêmes comptes privés, mêmes 5 champs et compteurs (4 391 établissements), même liquid glass cristal. Le badge de l'accueil affiche « Patch notes 2.38 », les autres pages « V.2.38 »."
+    ] },
   { date: "2026-12-13", title: "🍂 Mise à jour d'automne — Version 2.37 : nouvelle adresse du site",
     subtitle: "Version 2.37 — le site déménage à sa nouvelle adresse, avec le nom du site dedans : mon-stage-en-carte.github.io/mon-stage-en-carte. QR codes, lien de partage et guides mis à jour, mêmes comptes et mêmes établissements.",
     changes: [
@@ -24293,6 +24354,30 @@ function netpareoUpcoming(days) {
 function stageEvents() {
   return netpareoEvents().filter(function (ev) { return ev.kind === "stage"; });
 }
+/* Réimport du planning (PDF ou iCal/.ics) : les cours sont
+   remplacés en entier, mais les périodes de stage déjà
+   répertoriées (PDF du calendrier de ton école) sont gardées
+   si le nouvel import n'en contient pas, sans doublon.
+   Sans ça, réimporter son planning effaçait ses périodes
+   de stage du calendrier. */
+function netpareoMergeStageEvents(existing, fresh) {
+  var out = (fresh || []).slice();
+  var known = {};
+  out.forEach(function (ev) {
+    if (ev && ev.id) known["id:" + ev.id] = true;
+    if (ev) known[(ev.kind || "cours") + "|" + String(ev.title || "").trim().toLowerCase() +
+      "|" + ev.date + "|" + (ev.endDate || "")] = true;
+  });
+  (existing || []).forEach(function (ev) {
+    if (!ev || ev.kind !== "stage") return;
+    var key = "stage|" + String(ev.title || "").trim().toLowerCase() +
+      "|" + ev.date + "|" + (ev.endDate || "");
+    if ((ev.id && known["id:" + ev.id]) || known[key]) return;
+    known[key] = true;
+    out.push(ev);
+  });
+  return out;
+}
 function stageCoversDate(ev, dateStr) {
   return ev && ev.kind === "stage" && ev.date <= dateStr &&
     (ev.endDate || ev.date) >= dateStr;
@@ -24461,14 +24546,10 @@ function netpareoPanelHtml(context) {
         : n.feedUrl ? " Resynchronisation automatique à l'ouverture du planning et du Calendrier." : "") + "</p>";
   }
   if (n.lastError) html += "<p style='color:var(--warn);font-weight:700'>⚠ " + esc(n.lastError) + "</p>";
-  html += "<p class='cal-legend' aria-label='Légende des couleurs du calendrier'>" +
-    "<span class='cal-legend-item'><i class='cal-dot dot-netpareo'></i> " + esc(label) + " : tes cours</span>" +
-    "<span class='cal-legend-item'><i class='cal-fond cal-fond-stage'></i> Fond rayé : période de stage</span>" +
-    "<span class='cal-legend-item'><i class='cal-fond cal-fond-ecole'></i> Fond plein : date de ton école</span>" +
-    (context === "planning" ? ""
-      : "<span class='cal-legend-item'><i class='cal-dot dot-moodle'></i> " + esc(moodleLabel()) + " : devoirs et échéances</span>" +
-        "<span class='cal-legend-item'><i class='cal-dot dot-carte'></i> Carte : rendez-vous, relances</span>") +
-    "</p>";
+  /* Pas de légende ici (2.38) : la légende complète est déjà
+     affichée une seule fois sous la grille du mois, dans les
+     deux modes. La répéter dans chaque encart donnait des
+     légendes en double dans le Calendrier. */
   return html;
 }
 function bindNetpareoButtons(container) {
@@ -25148,7 +25229,7 @@ function netpareoImportPdf(file) {
         pages: result.pageCount, parsed: events.length - stageCount,
         parsedStages: stageCount, dataUrl: dataUrl };
       if (events.length) {
-        n.events = events;
+        n.events = netpareoMergeStageEvents(n.events, events);
         n.source = "pdf";
         n.lastSyncAt = Date.now();
         n.lastError = "";
@@ -25248,7 +25329,7 @@ function netpareoApplyIcs(text, sourceLabel) {
     throw new Error("Aucun cours trouvé dans ce planning. Ajoute le PDF de ton planning NetParéo, ou vérifie ton lien iCal / fichier .ics.");
   }
   var n = netpareoState();
-  n.events = events;
+  n.events = netpareoMergeStageEvents(n.events, events);
   n.source = sourceLabel === "lien iCal" ? "ical" : "ics";
   n.lastSyncAt = Date.now();
   n.lastError = "";
