@@ -22,9 +22,9 @@
   try {
     var d = document.documentElement;
     var scale = localStorage.getItem("msc-ui-scale") || "auto";
-    var map = { petit: .92, normal: 1, grand: 1.12, "tres-grand": 1.24 };
+    var map = { petit: .88, normal: 1, grand: 1.08, "tres-grand": 1.17 };
     var f = map[scale];
-    if (!f) { var w = window.innerWidth || 1024; f = w <= 380 ? .94 : (w >= 1600 ? 1.06 : 1); scale = "auto"; }
+    if (!f) { var w = window.innerWidth || 1024; f = w <= 380 ? .9 : (w <= 720 ? .94 : (w >= 1600 ? 1.05 : 1)); scale = "auto"; }
     d.style.fontSize = (16 * f) + "px";
     d.setAttribute("data-ui-scale", scale);
     var ok = ["vert","bleu","ciel","turquoise","violet","rose","orange"];
@@ -8679,6 +8679,181 @@ main{padding-bottom:2.6rem}
 @media (max-width:720px){
   .map-fallback{max-width:calc(100% - 1.4rem);margin-top:11.5rem!important}
 }
+/* ===== Version 2.35 : optimisation téléphone =====
+   Tout est plus petit et plus agréable au doigt sur téléphone :
+   contrôles de carte compacts, carte visible agrandie, en-tête
+   fin, accueil en tuiles, Lia / badge / QR / patch notes qui ne
+   recouvrent plus rien. PC inchangé, DA liquid glass gardée. */
+html{transition:font-size .25s ease}
+@media (prefers-reduced-motion:reduce){html{transition:none}}
+@media (max-width:720px){
+  /* --- En-tête fin (~48 px + onglets compacts) --- */
+  header.topbar .topbar-in{padding:.35rem .5rem;gap:.35rem;row-gap:.35rem;border-radius:22px}
+  .home-btn{min-height:40px;padding:.35rem .55rem;font-size:1rem}
+  .home-btn .home-label{display:none}
+  .notif-btn,.settings-btn{width:40px;height:40px;min-width:40px;min-height:40px;font-size:1rem}
+  .topbar-size .landing-size-toggle{width:40px;height:40px;min-width:40px;min-height:40px;font-size:.9rem}
+  .topbar-qr.mini-qr:not(.is-open){width:40px;height:40px}
+  nav.tabs{gap:.3rem}
+  nav.tabs button{min-height:40px;padding:.35rem .5rem;font-size:.82rem}
+  main{padding:.55rem .55rem 1rem}
+  /* Le long bandeau d'info ne mange plus la carte */
+  body:has(#view-carte:not(.hidden)) .mode-banner{display:none}
+  .mode-banner{font-size:.8rem;padding:.55rem .7rem;margin:.2rem 0 .5rem}
+  /* --- Recherche + Filtres sur une seule rangée fine --- */
+  .filters-bar{display:flex;flex-wrap:nowrap;gap:.4rem;align-items:center}
+  .filters-bar .search{flex:1 1 auto;min-width:0}
+  .filters-bar .search input{width:100%;min-height:44px;font-size:16px;padding:.45rem .8rem}
+  .filters-bar .filters-toggle{flex:none;width:auto;min-height:44px;padding:.45rem .75rem;font-size:.88rem}
+  .filters-bar .tut-link{flex:none;width:auto;min-height:44px;padding:.45rem .6rem;font-size:.82rem}
+  .result-count{margin:.35rem .15rem;font-size:.85rem}
+  /* --- Filtres : chips une rangée défilante, pied collant --- */
+  .filters-panel{max-height:72dvh;overflow-y:auto;overscroll-behavior:contain;padding:.7rem .7rem .6rem}
+  .sector-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:.4rem;padding-bottom:.3rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sector-chips::-webkit-scrollbar{display:none}
+  .sector-chips .chip{flex:none;white-space:nowrap;min-height:38px;padding:.35rem .7rem;font-size:.85rem}
+  .chip{min-height:40px}
+  .filters-grid{gap:.45rem}
+  .filters-grid select,.filters-grid .chip{min-height:44px;font-size:.9rem}
+  .filters-apply{position:sticky;bottom:0;z-index:3;width:100%;min-height:48px;margin-top:.6rem;font-weight:900}
+  /* --- Carte visible agrandie --- */
+  #map,#map3d{height:calc(100dvh - 315px);min-height:360px}
+  .map-shell{padding:4px;border-radius:24px}
+  .map-list{margin-top:.55rem}
+  .map-list>summary{min-height:48px;display:flex;align-items:center;padding:.5rem .9rem;font-size:.92rem}
+  /* --- Contrôles de carte compacts, ancrés à droite (8 px) --- */
+  .map-right-controls{top:8px;right:8px;gap:6px}
+  .map-right-controls .map-view-toggle,.map-right-controls .map-dim-toggle{
+    width:auto;max-width:none;padding:2px!important;gap:2px!important}
+  .map-view-toggle button,.map-dim-toggle button{
+    flex:none;min-height:34px!important;padding:.3rem .65rem!important;font-size:.8rem;line-height:1.1}
+  .map-recenter-btn{
+    width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;
+    align-self:flex-end;justify-content:center;font-size:1.05rem}
+  .map-recenter-btn .recenter-label{display:none}
+  .map-right-controls .map-fs-btn{width:38px!important;height:38px!important;align-self:flex-end;font-size:1rem}
+  .leaflet-control-zoom{margin:8px 0 0 8px!important}
+  .leaflet-bar a{width:38px!important;height:38px!important;line-height:38px!important;font-size:17px!important}
+  #map3d .maplibregl-ctrl-group button{width:34px;height:34px}
+  #map3d .maplibregl-ctrl-top-left{top:8px;left:8px}
+  .map-shell .legend{left:8px!important;bottom:8px!important;max-width:min(78vw,300px)}
+  .legend>summary{min-height:38px;padding:.3rem .8rem;font-size:.85rem}
+  .leaflet-control-attribution{
+    margin:0 3.4rem .3rem 0!important;font-size:.62rem;padding:.1rem .45rem;max-width:62%}
+  /* --- Lia : bouton rond au-dessus de la navigation, jamais
+     par-dessus les Filtres ni la liste --- */
+  #aiFab{
+    width:50px;height:50px;min-height:50px;right:12px;
+    bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+  body:has(#filtersPanel:not(.hidden)) #aiFab{display:none!important}
+  #app{padding-bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .mobile-bottom-nav button{min-height:56px;font-size:.68rem;padding:.3rem .1rem}
+  .mobile-bottom-nav .mbn-icon{font-size:1.15rem}
+  /* --- Badge version discret, à gauche, ne recouvre rien --- */
+  body:has(#app:not(.hidden)) .site-version,.site-version{
+    left:.65rem;right:auto;pointer-events:none;font-size:.68rem;opacity:.9;
+    bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* --- Accueil : tuiles 2 colonnes, plus de grand vide --- */
+  .landing-wrap{padding:.4rem .6rem calc(5.6rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;justify-content:flex-start}
+  .landing-brand{padding:.55rem .8rem;gap:.6rem;margin-top:3.4rem}
+  .landing-brand-logo{width:62px}
+  .landing-bonjour{font-size:1.5rem;margin:.5rem 0 .1rem}
+  .landing-bonjour-sub{font-size:.92rem;margin:0 0 .6rem}
+  .landing-subtitle{font-size:.85rem}
+  .landing-entries{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
+  .landing-entry-portal{grid-column:1/-1}
+  .landing-entry{min-height:108px;padding:.75rem .8rem;border-radius:24px;gap:.55rem}
+  .landing-entry-icon{width:44px;height:44px;border-radius:14px;font-size:1.3rem}
+  .landing-entry-icon svg{width:24px;height:24px}
+  .landing-entry-text strong{font-size:1.06rem}
+  .landing-entry-text small{font-size:.82rem;margin-top:.15rem}
+  .landing-entry-chev{font-size:1.25rem}
+  .landing-counts{font-size:.8rem;gap:.35rem .7rem}
+  .landing-theme-btn{width:64px;height:36px;right:.6rem;top:calc(.6rem + env(safe-area-inset-top,0px))}
+  .landing-theme-btn svg{width:18px;height:18px}
+  .landing-size{left:.6rem;top:calc(.6rem + 52px + env(safe-area-inset-top,0px))}
+  .landing-size-toggle{width:42px;height:42px;min-width:42px;min-height:42px}
+  .landing-help-row{gap:.5rem;margin-top:.7rem}
+  .landing-tutorials-btn{min-height:44px;padding:.45rem .8rem;font-size:.88rem}
+  /* QR accueil : pastille dégagée, ouvert = modale centrée */
+  .landing-qr.mini-qr:not(.is-open){width:54px;margin-top:.7rem}
+  .mini-qr.is-open{
+    position:fixed;left:50%;top:50%;right:auto;bottom:auto;z-index:3200;
+    transform:translate(-50%,-50%);width:min(85vw,330px);max-width:85vw;
+    box-shadow:0 0 0 100vmax rgba(10,25,35,.48),0 24px 60px rgba(0,0,0,.35)}
+  .mini-qr.is-open .mini-qr-close{
+    display:flex!important;width:42px;height:42px;min-width:42px;min-height:42px;
+    align-items:center;justify-content:center}
+  .mini-qr.is-open .mini-qr-more{max-height:none}
+  /* --- Patch notes : feuille du bas, max 70 % de l'écran --- */
+  .landing-patch{right:.6rem;bottom:calc(.6rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .landing-patch.is-open{
+    position:fixed;left:.5rem;right:.5rem;z-index:3100;width:auto;
+    bottom:calc(.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-height:70dvh;border-radius:26px}
+  .landing-patch-btn{min-height:44px}
+  .landing-patch-ok{position:sticky;top:0;z-index:2;min-height:44px;width:100%}
+  #patchModal{align-items:flex-end}
+  #patchModal .modal-card{width:100%;max-width:none;max-height:70dvh;overflow-y:auto;border-radius:26px 26px 0 0}
+  #patchModal .modal-close{width:42px;height:42px;min-width:42px;min-height:42px}
+  /* --- Connexion : Google pilule lisible, champs 48 px --- */
+  .auth-hero{padding:.8rem .9rem .5rem}
+  .auth-hero h1{font-size:1.65rem}
+  .g-btn{min-height:50px;width:100%;font-size:.98rem;padding:.6rem .9rem}
+  .auth-tabs button{min-height:46px;font-size:.95rem}
+  .field input,.field select{min-height:50px;font-size:16px}
+  .auth-card{padding:.9rem .85rem}
+}
+
+/* 2.35 (suite) : en-tête vraiment fin, Lia rond sans micro
+   coupé, feuille de liste entièrement dégagée. */
+@media (max-width:720px){
+  header.topbar .topbar-in{align-items:center;min-height:0;padding:.4rem .5rem}
+  .home-btn,.settings-btn,.notif-btn{
+    width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+    flex:none;align-self:center;padding:0!important;border-radius:50%}
+  #aiFab{padding:0;overflow:hidden}
+  #aiFab .ai-fab-input,#aiFab .ai-fab-mic{display:none!important}
+  #aiFab .ai-fab-open{width:50px;height:50px;min-width:50px;min-height:50px;border-radius:50%}
+  #map,#map3d{height:calc(100dvh - 388px);min-height:330px}
+  .map-list>summary{padding-right:4.6rem}
+  body:has(#view-carte:not(.hidden)) .site-version{display:none!important}
+  .filters-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 .3rem;border-radius:999px;font-size:.72rem;font-weight:900}
+  .filters-badge.hidden{display:none!important}
+}
+
+/* 2.35 (suite) : téléphone seulement — navigation aussi
+   maniable et fluide qu'un défilement au doigt type Instagram,
+   minimaliste, sans copier Instagram : défilement doux sans
+   à-coups, gestes naturels, aucun délai au toucher. La DA
+   liquid glass cristal et la version PC ne changent pas. */
+@media (max-width:720px){
+  html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+  body{overscroll-behavior-y:none;touch-action:manipulation}
+  main,.filters-panel,.sector-chips,#fiche,.landing-patch-body,
+  .cal-day-popup-scroll,.notif-list,.modal-card{
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .sector-chips{scroll-snap-type:x proximity}
+  .sector-chips .chip{scroll-snap-align:start}
+  button,a,summary,input,select{touch-action:manipulation}
+  .mobile-bottom-nav button{transition:transform .15s ease,background .2s ease}
+  .mobile-bottom-nav button:active{transform:scale(.94)}
+  .btn:active,.chip:active,.landing-entry:active{transform:scale(.98)}
+  .map-list>summary,.legend>summary{transition:background .2s ease}
+  /* Attribution dégagée de Lia : réserve fixe en px (insensible
+     au réglage Aa) à droite du pied de page — le bouton rond
+     Lia (50 px, à 12 px du bord) ne recouvre jamais la fin de
+     la ligne « Établissements : Annuaire… », qui reste entière,
+     lisible et tactile ; en fin de défilement, le pied de page
+     s'arrête au-dessus de Lia grâce au padding-bottom de #app. */
+  footer.site{padding-right:78px;padding-bottom:1rem}
+  #app{padding-bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media (max-width:720px) and (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .mobile-bottom-nav button,.btn,.chip{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -8687,7 +8862,7 @@ main{padding-bottom:2.6rem}
      porte déjà le numéro) : numéro automatique
      (siteVersionLabel, depuis le journal des mises à jour),
      mis à jour tout seul à chaque version. -->
-<p class="site-version" id="siteVersion">V.2.34</p>
+<p class="site-version" id="siteVersion">V.2.35</p>
 <div class="sky-day" aria-hidden="true"></div>
 <div class="winter-scene winter-scene-global" aria-hidden="true">
   <div class="winter-orb"></div>
@@ -8928,7 +9103,7 @@ main{padding-bottom:2.6rem}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.34</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.35</span></span>
       <span class="landing-patch-badge" id="landingPatchBadge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -9225,6 +9400,9 @@ main{padding-bottom:2.6rem}
           <button type="button" class="chip" id="countersBtn">📊 Compteurs par secteur et département</button>
           <button type="button" class="chip" id="filtersReset">↺ Tout réinitialiser</button>
         </div>
+        <button type="button" class="btn btn-primary filters-apply" id="filtersApply">Voir les résultats</button>
+        <div class="filters-grid" hidden aria-hidden="true">
+        </div>
       </div>
       <div class="region-banner hidden" id="regionBanner" role="status">
         <span id="regionBannerText"></span>
@@ -9249,7 +9427,7 @@ main{padding-bottom:2.6rem}
             <button type="button" id="map2dBtn" aria-pressed="true">2D</button>
             <button type="button" id="map3dBtn" aria-pressed="false">3D</button>
           </div>
-          <button type="button" class="map-recenter-btn" id="mapRecenterBtn" aria-label="Recentrer la carte sur ta région" title="Recentrer la carte sur ta région">⌂ Recentrer</button>
+          <button type="button" class="map-recenter-btn" id="mapRecenterBtn" aria-label="Recentrer la carte sur ta région" title="Recentrer la carte sur ta région"><span aria-hidden="true">⌂</span><span class="recenter-label">Recentrer</span></button>
           <button type="button" class="map-fs-btn" id="mapFsBtn" aria-pressed="false" aria-label="Mettre la carte en plein écran" title="Plein écran">⛶</button>
         </div>
         <details class="legend">
@@ -10927,6 +11105,17 @@ function recenterMap() {
       [region.center[0] + 3.2, region.center[1] + 4.6]));
   }
   map.flyTo(region.center, region.zoom, { duration: 0.6 });
+  /* Filet de sécurité : si le vol a été interrompu (filtres,
+     fiche, redimensionnement), on repose la carte au centre. */
+  setTimeout(function () {
+    if (!map || !map.getCenter) return;
+    var c = map.getCenter();
+    if (Math.abs(c.lat - region.center[0]) > 0.02 ||
+        Math.abs(c.lng - region.center[1]) > 0.02 ||
+        map.getZoom() !== region.zoom) {
+      map.setView(region.center, region.zoom);
+    }
+  }, 750);
 }
 function panMapToEtab(e) {
   if (!map || !window.L) return;
@@ -14758,7 +14947,7 @@ $("landingThemeBtn").addEventListener("click", toggleTheme);
    Choix gardes dans le compte quand il est connecte, et sur
    l'appareil sinon. Les couleurs des secteurs et des statuts de la
    carte ne changent pas. */
-var UI_SCALES = { "petit": .92, "normal": 1, "grand": 1.12, "tres-grand": 1.24 };
+var UI_SCALES = { "petit": .88, "normal": 1, "grand": 1.08, "tres-grand": 1.17 };
 var UI_SCALE_LABELS = { "auto": "Automatique", "petit": "Petit", "normal": "Normal", "grand": "Grand", "tres-grand": "Très grand" };
 var UI_COLORS = [
   ["vert", "Vert", "#0e7a78"], ["bleu", "Bleu", "#1e6fd9"], ["ciel", "Ciel", "#0284c7"],
@@ -14820,7 +15009,7 @@ function readableAccent(hex) {
 function btnTextFor(hex) { return hexLuminance(hex) > .35 ? "#14202b" : "#ffffff"; }
 function uiAutoFactor() {
   var w = window.innerWidth || 1024;
-  return w <= 380 ? .94 : (w >= 1600 ? 1.06 : 1);
+  return w <= 380 ? .9 : (w <= 720 ? .94 : (w >= 1600 ? 1.05 : 1));
 }
 function uiStatus(msg) {
   var el = $("uiDisplayStatus");
@@ -15565,6 +15754,8 @@ function buildFilterUi() {
     setFiltersOpen($("filtersPanel").classList.contains("hidden"));
   });
   $("countersBtn").addEventListener("click", function () { setFiltersOpen(false); switchView("hautsdefrance"); });
+  var filtersApplyBtn = $("filtersApply");
+  if (filtersApplyBtn) filtersApplyBtn.addEventListener("click", function () { setFiltersOpen(false); });
   $("filtersReset").addEventListener("click", function () {
     filters.q = ""; filters.dept = ""; filters.type = ""; filters.status = "";
     filters.favOnly = false; filters.mineOnly = false; filters.sort = "name";
@@ -16616,7 +16807,7 @@ document.addEventListener("keydown", function (ev) {
    par l'équivalent local : import, saisie manuelle, export. */
 /* Ancienne constante, conservee pour compatibilite : la version
    reelle vient du journal (siteVersionLabel). */
-var PORTAL_VERSION = "2.34";
+var PORTAL_VERSION = "2.35";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "blocnotes", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -21126,6 +21317,19 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-13", title: "🍂 Version 2.35 : mise à jour d'automne — optimisation téléphone",
+    subtitle: "Version 2.35 — sur téléphone, tout est plus petit et plus agréable : icônes de la carte réduites, carte bien plus visible, en-tête fin, accueil en tuiles, Lia, badge, QR et patch notes qui ne recouvrent plus rien, et taille du site qui ne déforme plus",
+    changes: [
+      "📱 Icônes de la carte moins gros : Plan / Satellite et 2D / 3D deviennent des contrôles segmentés compacts, Recentrer un petit bouton rond avec juste la maison, plein écran et Légende en petites icônes, zoom réduit — tout est ancré à droite avec de petites marges, et la zone à toucher reste confortable au doigt.",
+      "🗺️ Carte bien plus visible sur téléphone : en-tête fin, recherche et Filtres sur une seule rangée, chips de secteurs en une rangée qui défile, liste des établissements repliée en feuille qui se déplie au toucher. La carte prend beaucoup plus de place qu'avant.",
+      "✨ Lia ne recouvre plus rien : son bouton rond reste au-dessus de la navigation du bas, il disparaît pendant que les Filtres sont ouverts (Tri et Mes favoris toujours accessibles), et « Voir la liste des établissements affichés » n'est plus caché dessous. Le bouton « Voir les résultats » reste collé en bas des Filtres.",
+      "🏠 Accueil allégé : les encarts deviennent des tuiles en deux colonnes, titres plus petits, plus de grand vide en bas de l'écran, jour / nuit réduit et bouton Aa qui ne chevauche plus la carte-titre.",
+      "🔳 QR, badge et patch notes dégagés : le QR ouvert s'affiche en fenêtre centrée avec sa croix toujours visible et son texte entier, sans recouvrir la carte Moodle ; la pastille « V.2.35 » est discrète à gauche et ne chevauche plus la liste ; les patch notes s'ouvrent automatiquement à la première ouverture après la mise à jour, quelle que soit la page d'arrivée, en feuille du bas qui ne recouvre pas le jour / nuit.",
+      "🔠 Taille du site en douceur : le bouton Aa (A− / A / A+) agrandit et réduit maintenant par petits pas fluides, sans déformer l'interface, qui se réorganise toute seule. Sur téléphone, la taille par défaut est légèrement réduite, plus agréable à utiliser.",
+      "🔍 Filtres et connexion peaufinés : chips plus petites avec « Protection de l'enfance » et son compteur sans repli bizarre, « Tout réinitialiser » recentre aussi la carte pour de vrai, bouton Google en pilule blanche avec son libellé bien visible, champs et onglets réduits, titre moins énorme.",
+      "👆 Navigation fluide au doigt sur téléphone : défilement doux sans à-coups, gestes naturels, aucun délai au toucher et navigation épurée, aussi maniable que quand on parcourt un fil — sans changer le liquid glass cristal, et la version PC ne bouge pas.",
+      "🎓 Tutoriels à jour pour les nouveaux contrôles compacts de la carte et le bouton Aa. Aucune donnée nouvelle n'est collectée : c'est uniquement une optimisation d'affichage sur téléphone, mêmes fonctions, mêmes comptes privés, même liquid glass. Le badge de l'accueil affiche « Patch notes 2.35 », les autres pages « V.2.35 », et les QR codes pointent automatiquement vers ?v=2.35."
+    ] },
   { date: "2026-12-13", title: "🛠️ Version 2.34 : grand correctif + périodes de stage au calendrier",
     subtitle: "Version 2.34 — fiche qui défile enfin, import Excel nettoyé, recherche par département, carte recentrée, couleurs des événements par module, plannings sans chevauchement, bouton Aa visible partout, QR et badge dégagés, notifications lues, vrai logo GitHub, et périodes de stage repérées dans les PDF du calendrier",
     changes: [
@@ -21747,10 +21951,13 @@ function markPatchSeen() {
   if (badge) badge.hidden = true;
 }
 function maybeShowPatchNote() {
-  /* Uniquement sur l'ecran d'accueil : sur la carte et les autres
-     pages, la bulle Patch notes ne doit pas apparaitre. */
+  /* Premiere ouverture apres une mise a jour : les nouveautes
+     s'affichent automatiquement, quelle que soit la page
+     d'arrivee (accueil, carte via #carte, connexion...), pas
+     seulement dans les Notifications. Sur l'accueil, c'est la
+     bulle Patch notes qui s'ouvre ; ailleurs, la fenetre des
+     nouveautes, une seule fois par version. */
   var landing = $("landingScreen");
-  if (!landing || landing.classList.contains("hidden")) return;
   var ver = siteVersionLabel();
   var acc = me || (typeof sessionAccount === "function" ? sessionAccount() : null);
   var seen = patchSeenVersion() === ver || (acc && acc.lastSeenVersion === ver);
@@ -21762,11 +21969,32 @@ function maybeShowPatchNote() {
       CHANGELOG[0].title.replace(/^[^A-Za-zÀ-ÿ]+/, "") + " — le détail est dans les Patch notes de l'accueil.",
       { key: "maj-" + ver, dedupeDays: 3650 });
   }
-  var box = $("landingPatch"), btn = $("landingPatchBtn"), body = $("landingPatchBody");
-  if (!box || !btn) return;
-  box.classList.add("is-open", "is-auto");
-  btn.setAttribute("aria-expanded", "true");
-  if (body) body.scrollTop = 0;
+  if (landing && !landing.classList.contains("hidden")) {
+    var box = $("landingPatch"), btn = $("landingPatchBtn"), body = $("landingPatchBody");
+    if (!box || !btn) return;
+    box.classList.add("is-open", "is-auto");
+    btn.setAttribute("aria-expanded", "true");
+    if (body) body.scrollTop = 0;
+    return;
+  }
+  var modal = $("patchModal");
+  if (!modal || !modal.classList.contains("hidden")) return;
+  var entry = CHANGELOG[0];
+  var title = $("patchTitle"), date = $("patchDate"),
+      sub = $("patchSubtitle"), list = $("patchList");
+  if (title) { title.textContent = entry.title; title.classList.add("is-latest"); }
+  if (date) date.textContent = (typeof fmtDateFr === "function"
+    ? fmtDateFr(new Date(entry.date + "T12:00:00").getTime()) : entry.date);
+  if (sub) { sub.textContent = entry.subtitle || ""; sub.classList.toggle("hidden", !entry.subtitle); }
+  if (list) {
+    list.textContent = "";
+    (entry.changes || []).forEach(function (c) {
+      var li = document.createElement("li");
+      li.textContent = c;
+      list.appendChild(li);
+    });
+  }
+  modal.classList.remove("hidden");
 }
 function closePatchNote() {
   $("patchModal").classList.add("hidden");
@@ -28460,7 +28688,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Aussi dans les Paramètres", "Le même journal reste dans Paramètres, Mises à jour, en lecture seule.", "settings", "Mises à jour"]
     ]],
     ["Taille du site et couleurs", "#c2185b", [
-    ["Le bouton Aa", "Sur l'accueil, en haut à gauche sous l'engrenage, et aussi dans le bandeau du haut une fois connecté, le bouton Aa se déplie en A− / A / A+ pour réduire ou agrandir tout le site en un toucher, puis se replie tout seul. L'interface se réorganise toute seule.", "settings", "Taille"],
+    ["Le bouton Aa", "Sur l'accueil, en haut à gauche sous l'engrenage, et aussi dans le bandeau du haut une fois connecté, le bouton Aa se déplie en A− / A / A+ pour réduire ou agrandir tout le site en un toucher, par petits pas fluides qui ne déforment rien, puis se replie tout seul. Sur téléphone, la taille par défaut est légèrement réduite et les contrôles de la carte (Plan / Satellite, 2D / 3D, Recentrer, plein écran, Légende) sont compacts pour laisser la carte bien visible.", "settings", "Taille"],
     ["Automatique ou à la main", "Dans Paramètres, Affichage, choisis Petit, Normal, Grand, Très grand, ou Automatique : la taille s'ajuste alors à ton écran, téléphone comme PC.", "devices", "Automatique"],
     ["Tes couleurs, par module", "Toujours dans Affichage, les couleurs sont séparées par module : onglet Carte, onglet Moodle, onglet Planning. Choisis une couleur proposée, ou personnalise à fond avec la palette et la transparence, dans les paramètres du module là où tu modifies son nom. Tous les événements du module suivent sa couleur : cours et périodes de stage pour le Planning, échéances pour Moodle, rendez-vous pour la Carte.", "notes", "Couleurs"],
     ["Gardé pour ton compte", "Taille et couleurs sont enregistrées pour ton compte, comme ton thème jour / nuit, et te suivent sur tes appareils.", "backup", "Ton compte"]
