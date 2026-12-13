@@ -8854,6 +8854,347 @@ html{transition:font-size .25s ease}
   .mobile-bottom-nav button,.btn,.chip{transition:none}
 }
 
+/* ===== Version 2.36 : correctif téléphone (aperçu) =====
+   QR centré dans sa bulle, loupe rentrée dans la barre de
+   recherche, fini les carrés sur les contrôles, zoom +/− retiré
+   sur téléphone (pincement au doigt), légende compacte, Lia
+   centrée, Planning / Calendrier différenciés, cible « ma
+   position », plannings Moodle / APRADIS en pleine largeur,
+   soleil / lune réparés, logo d'accueil animé en douceur.
+   DA liquid glass cristal gardée, PC non dégradé. */
+
+/* --- QR : parfaitement centré dans sa bulle, carré propre --- */
+.mini-qr{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mini-qr-box{margin-inline:auto;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.mini-qr-box canvas{width:100%;height:100%;aspect-ratio:1/1;object-fit:contain}
+.mini-qr-more{width:100%;text-align:center}
+.qr-box{margin-inline:auto;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.qr-box canvas{width:100%;height:100%;aspect-ratio:1/1;object-fit:contain}
+
+/* --- Loupe de recherche : rentrée, centrée, ne dépasse plus --- */
+.filters-bar .search::before,.filters .search::before{
+  left:.8rem;width:1.5rem;text-align:center;line-height:1;z-index:2;
+  top:50%;transform:translateY(-50%)}
+.filters-bar .search input{padding-left:2.75rem}
+
+/* --- Fini les carrés : contrôles ronds / pilules liquid glass --- */
+.leaflet-bar{border:none!important;box-shadow:none!important;background:transparent!important}
+.leaflet-bar a{
+  border-radius:50%!important;border:1px solid var(--glass-border)!important;
+  background:var(--glass-strong)!important;color:var(--text)!important;
+  box-shadow:var(--glass-shadow);margin-bottom:6px}
+.leaflet-bar a:last-child{margin-bottom:0}
+#map3d .maplibregl-ctrl-group{background:transparent!important;box-shadow:none!important;border:none!important}
+#map3d .maplibregl-ctrl-group button{
+  border-radius:50%!important;border:1px solid var(--glass-border)!important;
+  background:var(--glass-strong)!important;box-shadow:var(--glass-shadow);margin-bottom:6px}
+.map-recenter-btn{border-radius:999px}
+.map-fs-btn{
+  width:42px;height:42px;min-width:42px;min-height:42px;padding:0;
+  border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center}
+.map-recenter-btn svg{width:20px;height:20px;flex:none;display:block}
+.settings-btn,.icon-btn,.modal-close,.cal-nav,.landing-settings-btn{border-radius:50%!important}
+.landing-entry-icon{border-radius:50%!important}
+
+/* --- Logo d'accueil animé : flottement doux de l'épingle S --- */
+@keyframes brandPinFloat{
+  0%,100%{transform:translateY(0) rotate(-1.2deg)}
+  50%{transform:translateY(-7px) rotate(1.2deg)}}
+@keyframes brandPinHalo{
+  0%,100%{opacity:.45;transform:scale(.92)}
+  50%{opacity:.8;transform:scale(1.05)}}
+.landing-brand{position:relative}
+.landing-brand-logo{
+  animation:brandPinFloat 4.6s ease-in-out infinite;
+  transform-origin:50% 82%;will-change:transform}
+@media (prefers-reduced-motion:reduce){
+  .landing-brand-logo{animation:none!important}
+}
+
+@media (max-width:720px){
+  /* QR accueil / bandeau : bulle assez large pour son QR,
+     QR centré au pixel, ouvert = fenêtre centrée, croix visible */
+  .landing-qr.mini-qr:not(.is-open){width:60px;padding:7px}
+  .landing-qr.mini-qr:not(.is-open) .mini-qr-box{width:44px;padding:4px}
+  .topbar-qr.mini-qr:not(.is-open){width:44px!important;height:44px!important;padding:5px!important}
+  .topbar-qr.mini-qr:not(.is-open) .mini-qr-box{width:32px!important;padding:3px!important}
+  .mini-qr.is-open{
+    width:min(86vw,330px)!important;max-width:86vw;padding:1rem .95rem .85rem!important;
+    align-items:center;text-align:center}
+  .mini-qr.is-open .mini-qr-box{width:min(204px,60vw)!important;padding:9px!important;margin-inline:auto!important}
+  .mini-qr.is-open .mini-qr-more{max-height:none!important;opacity:1!important}
+  .mini-qr.is-open .mini-qr-close{
+    display:flex!important;width:42px;height:42px;top:.55rem;right:.55rem;
+    align-items:center;justify-content:center}
+
+  /* Recherche : loupe dans la barre, texte décalé à droite */
+  .filters-bar .search input{padding:.45rem .85rem .45rem 2.75rem!important}
+  .filters-bar .search::before{left:.75rem;font-size:.92rem}
+
+  /* Zoom +/− retiré sur téléphone : pincement au doigt.
+     Le zoom PC reste en place, rond liquid glass. */
+  .leaflet-control-zoom{display:none!important}
+  #map3d .maplibregl-ctrl-zoom-in,#map3d .maplibregl-ctrl-zoom-out{display:none!important}
+
+  /* Légende compacte, repliable, prend peu de place */
+  .map-shell .legend{left:8px!important;bottom:8px!important;max-width:min(72vw,248px);border-radius:18px}
+  .legend>summary{min-height:34px;padding:.25rem .75rem;font-size:.83rem}
+  .legend-body{padding:0 .75rem .6rem}
+  .legend ul{gap:.22rem;font-size:.85rem}
+  .legend .hint{font-size:.72rem;margin-top:.35rem}
+  .legend .status-dots{margin-top:.35rem;font-size:.7rem}
+
+  /* Lia : bouton rond bien centré au-dessus de la navigation */
+  #aiFab{
+    left:50%!important;right:auto!important;transform:translateX(-50%);
+    width:56px!important;height:56px!important;min-height:56px!important;
+    border-radius:50%!important;padding:0!important;justify-content:center!important;
+    align-items:center!important}
+  #aiFab:hover,#aiFab:active{transform:translateX(-50%)}
+  #aiFab .ai-fab-open{width:56px;height:56px;min-width:56px;min-height:56px;margin:0 auto}
+
+  /* Planning / Moodle APRADIS : pleine largeur, plus de colonne
+     écrasée ; cours, salle et horaires lisibles sans chevauchement */
+  .landing-entry-planning,.landing-entry-moodle{grid-column:1/-1;min-height:0}
+  .landing-planning-next,.cours-focus{flex-wrap:wrap}
+  .cours-matiere{overflow-wrap:anywhere}
+  #view-calendrier .list-rows,#moodleScreen .list-rows{grid-template-columns:minmax(0,1fr)!important}
+  .cal-entry{flex-wrap:wrap;max-width:100%;min-width:0}
+  .cal-entry .grow{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
+  .cal-entry .date-badge{flex:none}
+
+  /* Jour / nuit réparé : le rond soleil / lune tient entièrement
+     dans la pilule, lune bien sur le côté, rien n'est coupé */
+  .landing-theme-btn{width:74px!important;height:42px!important;--slide:35px;overflow:hidden}
+  .theme-knob{left:3px;width:34px;height:34px}
+  .landing-theme-btn .ico-sun,.landing-theme-btn .ico-moon{width:19px;height:19px}
+}
+
+/* 2.36 (suite, retours téléphone) : bulle deadline Moodle
+   entièrement visible, version plus bas, encart Moodle compact.
+   La bulle du jour Moodle était ancrée dans son encart : sa fin
+   passait sous les encarts suivants. Sur téléphone, elle devient
+   une feuille du bas fixe, au-dessus de tout le reste de la page,
+   contenue dans l'écran, défilante en interne, croix toujours
+   visible. Lia et la pastille version s'effacent pendant qu'elle
+   est ouverte, comme pour les autres fenêtres. */
+@media (max-width:720px){
+  body:has(#moodleDayPopup.is-open) #moodleScreen{z-index:2800}
+  body:has(#moodleDayPopup.is-open) #aiFab,
+  body:has(#moodleDayPopup.is-open) .site-version{display:none!important}
+  #moodleDayPopup{
+    position:fixed!important;left:.55rem!important;right:.55rem!important;
+    top:auto!important;
+    bottom:calc(.55rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;
+    width:auto!important;max-width:none!important;margin:0!important;
+    max-height:min(64dvh,560px);z-index:2900;border-radius:24px;
+    transform-origin:50% 100%;
+    box-shadow:0 0 0 100vmax rgba(10,25,35,.42),0 24px 60px rgba(0,0,0,.35),
+      inset 0 1px 0 var(--glass-highlight)!important}
+  #moodleDayPopup::before,#moodleDayPopup::after{display:none!important}
+  #moodleDayPopup .cal-day-popup-scroll{
+    max-height:min(64dvh,560px);overflow-y:auto;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;padding:.7rem .8rem .85rem;border-radius:24px}
+  #moodleDayPopup .cal-day-popup-head{
+    position:sticky;top:-.7rem;z-index:2;align-items:center;
+    margin:-.7rem -.8rem .55rem;padding:.7rem .8rem .5rem;
+    background:var(--veil-strong);border-radius:24px 24px 0 0}
+  #moodleDayPopup .cal-day-popup-head h3{font-size:1rem}
+  #moodleDayPopup .cal-day-popup-close{
+    width:44px;height:44px;min-width:44px;min-height:44px;flex:none}
+  #moodleDayPopup .cal-entry{flex-wrap:wrap;max-width:100%;min-width:0}
+  #moodleDayPopup .cal-entry .grow{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
+
+  /* Pastille version plus bas et plus discrète : tout en bas sur
+     les pages sans navigation du bas (Moodle…), juste au-dessus
+     de la navigation dans l'application, sans la recouvrir ni
+     gêner Lia centrée. */
+  .site-version{
+    left:.55rem;right:auto;z-index:1500;font-size:.64rem;padding:.16rem .5rem;opacity:.92;
+    bottom:calc(.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body:has(#app:not(.hidden)) .site-version{
+    bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* Masquée seulement quand la Carte est vraiment affichée :
+     l'ancienne règle la cachait aussi sur Moodle et les autres
+     pages, où l'onglet Carte restait « non masqué » en arrière-plan. */
+  body:has(#app:not(.hidden)):has(#view-carte:not(.hidden)) .site-version{display:none!important}
+  body:has(#moodleScreen:not(.hidden)) .site-version,
+  body:has(#privacyScreen:not(.hidden)) .site-version{display:block!important}
+  body:has(#moodleScreen:not(.hidden)):has(#moodleDayPopup.is-open) .site-version{display:none!important}
+
+  /* Encart Moodle APRADIS compact : titre, sous-titre et boutons
+     Connecter / Tutoriel / Ouvrir en plus petit, toujours
+     touchables (44 px), nom personnalisable inchangé. */
+  #moodleScreen .moodle-hero{padding:.65rem .75rem .6rem;border-radius:20px}
+  #moodleScreen .moodle-hero h1{font-size:1.12rem;line-height:1.15;margin:0 0 .1rem}
+  #moodleScreen .moodle-hero p{font-size:.82rem;line-height:1.3;margin:.05rem 0 .5rem}
+  #moodleScreen .moodle-hero .row-btns{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.45rem;margin-top:.45rem}
+  #moodleScreen .moodle-hero .row-btns>*{
+    width:100%;min-height:44px;padding:.45rem .5rem;
+    font-size:.82rem;line-height:1.2;white-space:normal;text-align:center}
+  #moodleScreen #moodleHeroOpenBtn{grid-column:1/-1}
+  #moodleScreen .moodle-stats{margin-top:.5rem;gap:.4rem}
+  #moodlePanel .tut-head h3{font-size:1rem}
+  #moodlePanel .tut-head .tut-link{
+    min-height:44px;padding:.4rem .7rem;font-size:.82rem}
+}
+
+/* ===== Version 2.36 (suite) : logos du haut alignés, Aa à côté
+   des Paramètres, barre de raccourcis toujours visible,
+   transparence appliquée à la palette, QR contenu + partage =====
+   Accueil : Paramètres et Aa sur la même ligne, même taille,
+   centres alignés ; jour/nuit centré sur la même ligne.
+   Bandeau du haut : Accueil, onglets, cloche, QR, Aa et
+   Paramètres alignés, même hauteur de toucher, QR centré
+   comme les autres logos. */
+:root{--top-row-top:calc(.9rem + env(safe-area-inset-top,0px));--top-row-size:54px;
+  --checker-a:#d9e2ea;--checker-b:#ffffff}
+:root[data-theme="dark"]{--checker-a:#2b3a46;--checker-b:#16222c}
+#landingScreen .landing-settings-btn{
+  top:var(--top-row-top);left:.9rem;
+  width:var(--top-row-size);height:var(--top-row-size)}
+#landingScreen .landing-size{
+  top:var(--top-row-top);left:calc(.9rem + var(--top-row-size) + 10px);
+  height:var(--top-row-size);align-items:center;z-index:30}
+#landingScreen .landing-size-toggle{
+  width:var(--top-row-size);height:var(--top-row-size);
+  min-width:var(--top-row-size);min-height:var(--top-row-size)}
+#landingScreen .landing-size-panel{
+  position:absolute;top:calc(100% + 8px);left:0;z-index:31}
+#landingScreen .landing-size.is-open .landing-size-panel{
+  max-width:min(200px,calc(100vw - 2rem))}
+#landingScreen .landing-theme-btn{
+  top:calc(var(--top-row-top) + 4px);right:.9rem;height:46px}
+/* Bandeau du haut (application) : une seule ligne alignée */
+header.topbar .topbar-in{align-items:center;flex-wrap:wrap}
+.topbar-in .home-btn{order:1;align-self:center;height:52px;min-height:52px}
+.topbar-in nav.tabs{order:7;flex:1 1 100%;align-self:center}
+.topbar-in nav.tabs button{min-height:52px}
+.topbar-in .notif-btn{order:2;margin-left:auto;align-self:center;width:52px;height:52px;min-width:52px;min-height:52px}
+.topbar-in .topbar-qr-slot{order:3;align-self:center;margin-left:0;width:52px;height:52px}
+.topbar-in .topbar-size{order:4;align-self:center}
+.topbar-in .topbar-size .landing-size-toggle{width:52px;height:52px;min-width:52px;min-height:52px}
+.topbar-in .settings-btn{order:5;align-self:center;width:52px;height:52px;min-width:52px;min-height:52px}
+.topbar-qr.mini-qr:not(.is-open):not(:hover):not(:focus-visible),
+.topbar-qr.mini-qr.is-closed,.topbar-qr.mini-qr.is-closed:hover,
+.topbar-qr.mini-qr.is-closed:focus-visible{
+  width:52px;height:52px;padding:6px;border-radius:50%}
+.topbar-qr.mini-qr:not(.is-open):not(:hover):not(:focus-visible) .mini-qr-box,
+.topbar-qr.mini-qr.is-closed .mini-qr-box{width:38px;padding:3px;border-radius:10px}
+
+/* --- Transparence appliquée automatiquement aux propositions :
+   couleurs proposées et palette de chaque module (Carte,
+   Moodle, Planning) montrent en direct le niveau de
+   transparence choisi, sur un fond damier discret. --- */
+.ui-swatch i,.ui-palette button{
+  background:
+    radial-gradient(120% 90% at 24% 10%,rgba(255,255,255,.75),transparent 52%),
+    linear-gradient(color-mix(in srgb,var(--sw) calc(var(--palette-alpha,1) * 100%),transparent),
+                    color-mix(in srgb,var(--sw) calc(var(--palette-alpha,1) * 100%),transparent)),
+    repeating-conic-gradient(var(--checker-a) 0 25%,var(--checker-b) 0 50%) 0 0/12px 12px}
+.ui-module:has([data-palette-target="interface"]){--palette-alpha:var(--interface-alpha);--preview-color:var(--btn)}
+.ui-module:has([data-palette-target="moodle"]){--palette-alpha:var(--moodle-alpha);--preview-color:var(--moodle-btn)}
+.ui-module:has([data-palette-target="planning"]){--palette-alpha:var(--planning-alpha);--preview-color:var(--planning-btn)}
+.ui-alpha-preview{
+  margin-top:.7rem;padding:.65rem .9rem;border-radius:16px;font-weight:800;
+  color:var(--text);border:1px solid var(--glass-border);
+  background:
+    var(--crystal-sheen),
+    linear-gradient(color-mix(in srgb,var(--preview-color,#888) calc(var(--palette-alpha,1) * 34%),transparent),
+                    color-mix(in srgb,var(--preview-color,#888) calc(var(--palette-alpha,1) * 34%),transparent)),
+    repeating-conic-gradient(var(--checker-a) 0 25%,var(--checker-b) 0 50%) 0 0/14px 14px}
+.ui-alpha-preview small{display:block;font-weight:700;color:var(--dim)}
+
+/* --- QR ouvert : entièrement dans le site et dans l'écran,
+   centré, croix visible, boutons de partage. Le QR ouvert est
+   déplacé dans <body> par le JS : aucun ancêtre (bandeau flou,
+   écran d'accueil) ne peut le pousser hors de l'écran. --- */
+.mini-qr.is-open{
+  position:fixed!important;left:50%!important;right:auto!important;
+  top:50%!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(86vw,340px)!important;max-width:calc(100vw - 1.6rem)!important;
+  max-height:calc(100dvh - 1.6rem - env(safe-area-inset-top,0px)
+    - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;
+  overflow-y:auto!important;overscroll-behavior:contain;z-index:3200!important;
+  padding:1rem .95rem .9rem!important;align-items:center;text-align:center;
+  border-radius:28px;
+  box-shadow:0 0 0 100vmax rgba(10,25,35,.48),0 24px 60px rgba(0,0,0,.35)}
+.mini-qr.is-open .mini-qr-box{
+  width:min(204px,58vw)!important;padding:9px!important;margin-inline:auto!important}
+.mini-qr.is-open .mini-qr-more{
+  max-height:none!important;opacity:1!important;overflow:visible}
+.mini-qr.is-open .mini-qr-close{
+  display:flex!important;position:absolute;top:.55rem;right:.55rem;
+  width:44px;height:44px;min-width:44px;min-height:44px;
+  align-items:center;justify-content:center;z-index:2}
+body:has(.mini-qr.is-open){overflow:hidden}
+body:has(.mini-qr.is-open) #aiFab,
+body:has(.mini-qr.is-open) .site-version{display:none!important}
+.mini-qr-actions{
+  display:none;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-top:.7rem}
+.mini-qr.is-open .mini-qr-actions{display:flex}
+@media (hover:hover) and (pointer:fine){
+  .mini-qr:hover .mini-qr-actions,.mini-qr:focus-visible .mini-qr-actions{display:flex}}
+.mini-qr-share-btn{
+  min-height:46px;padding:.55rem .85rem;border-radius:999px;cursor:pointer;
+  font:inherit;font-weight:900;font-size:.9rem;color:var(--text);
+  border:1px solid var(--glass-border);
+  background:var(--crystal-sheen),var(--glass-strong);
+  box-shadow:0 8px 20px rgba(38,74,96,.16),var(--crystal-edge)}
+.mini-qr-share-btn:active{transform:scale(.97)}
+.mini-qr-share-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mini-qr-share-main{background:var(--crystal-sheen),var(--btn);color:var(--btn-text,#fff)}
+
+@media (max-width:720px){
+  /* Accueil téléphone : Paramètres, Aa et jour/nuit sur la
+     même ligne du haut, centres alignés, zones tactiles 48 px */
+  :root{--top-row-top:calc(.6rem + env(safe-area-inset-top,0px));--top-row-size:48px}
+  #landingScreen .landing-settings-btn{left:.6rem}
+  #landingScreen .landing-settings-btn svg{width:26px;height:26px}
+  #landingScreen .landing-size{left:calc(.6rem + var(--top-row-size) + 8px)}
+  #landingScreen .landing-theme-btn{
+    right:.6rem;top:calc(var(--top-row-top) + 3px);
+    width:74px!important;height:42px!important}
+  /* Bandeau du haut téléphone : tous les logos même taille
+     (44 px), même ligne, QR centré comme les autres */
+  header.topbar{
+    position:sticky;top:0;z-index:1200;
+    padding-top:env(safe-area-inset-top,0px)}
+  header.topbar .topbar-in{
+    align-items:center;justify-content:space-between;
+    padding:.4rem .5rem;gap:.35rem}
+  .topbar-in .home-btn,.topbar-in .notif-btn,.topbar-in .settings-btn,
+  .topbar-in .topbar-size .landing-size-toggle{
+    width:44px!important;height:44px!important;
+    min-width:44px!important;min-height:44px!important;
+    flex:none;align-self:center;padding:0!important}
+  .topbar-in .notif-btn{margin-left:0}
+  .topbar-in .topbar-qr-slot{width:44px;height:44px;flex:none;align-self:center}
+  .topbar-qr.mini-qr:not(.is-open):not(:hover):not(:focus-visible),
+  .topbar-qr.mini-qr.is-closed,.topbar-qr.mini-qr.is-closed:hover{
+    width:44px!important;height:44px!important;padding:5px!important;border-radius:50%}
+  .topbar-qr.mini-qr:not(.is-open):not(:hover):not(:focus-visible) .mini-qr-box,
+  .topbar-qr.mini-qr.is-closed .mini-qr-box{
+    width:32px!important;padding:3px!important}
+  /* Barre des tâches / raccourcis du bas : toujours visible et
+     utilisable au défilement, jamais cachée derrière les
+     barres du navigateur. Fixe au bas de la zone visible
+     (visualViewport suivi par le JS via --bottom-padding),
+     safe-area respectée, au-dessus du contenu. */
+  .mobile-bottom-nav{
+    position:fixed!important;left:.55rem;right:.55rem;z-index:1250!important;
+    bottom:calc(.55rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;
+    visibility:visible!important;opacity:1!important;
+    transform:translateZ(0);will-change:transform}
+  #app{padding-bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media (prefers-reduced-motion:reduce){
+  .mini-qr-share-btn{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -8916,7 +9257,7 @@ html{transition:font-size .25s ease}
       <ul>
         <li>ton profil : nom, adresse e-mail, numéro de téléphone si tu le renseignes, photo ou avatar ;</li>
         <li>ton suivi de candidatures : statuts, favoris, priorités, notes, rendez-vous, relances, refus, historique des modifications, notifications du site (changements de statut, nouvelles réponses, rappels de relance, mises à jour), établissements ajoutés ou masqués ;</li>
-        <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (ta région choisie dans les Paramètres, thème jour / nuit, y compris choisi depuis le bouton de l'écran d'accueil et gardé dans ton compte quand tu es connecté, taille de l'interface (petit bouton Aa dépliable de l'accueil, qui ouvre A− / A / A+, ou réglage Automatique / Petit / Normal / Grand / Très grand dans les Paramètres) et couleurs choisies par module (Carte, Moodle, Planning), y compris une couleur personnalisée de la palette et la transparence des encarts, rappels, sauvegardes, voix de l'assistant IA (activée ou coupée, voix française choisie parmi celles de ton navigateur, vitesse et hauteur d'élocution), lien de partage du QR code si tu le modifies et affichage ou non de ce QR code sur la page d'accueil (il s'affiche aussi en miniature dans le bandeau du haut, à côté de l'engrenage Paramètres) ; par défaut, ce QR code contient seulement l'adresse du site, suivie du numéro de version automatique pour ouvrir toujours la dernière version sans ancienne page gardée en cache, et sans aucune donnée personnelle) ;</li>
+        <li>tes lieux de départ (nom et adresse), ton calendrier de stages et tes réglages (ta région choisie dans les Paramètres, thème jour / nuit, y compris choisi depuis le bouton de l'écran d'accueil et gardé dans ton compte quand tu es connecté, taille de l'interface (petit bouton Aa dépliable de l'accueil, qui ouvre A− / A / A+, ou réglage Automatique / Petit / Normal / Grand / Très grand dans les Paramètres) et couleurs choisies par module (Carte, Moodle, Planning), y compris une couleur personnalisée de la palette et la transparence des encarts, rappels, sauvegardes, voix de l'assistant IA (activée ou coupée, voix française choisie parmi celles de ton navigateur, vitesse et hauteur d'élocution), lien de partage du QR code si tu le modifies et affichage ou non de ce QR code sur la page d'accueil (il s'affiche aussi en miniature dans le bandeau du haut, à côté de l'engrenage Paramètres) ; par défaut, ce QR code contient seulement l'adresse du site, suivie du numéro de version automatique pour ouvrir toujours la dernière version sans ancienne page gardée en cache, et sans aucune donnée personnelle ; si tu touches « Partager le lien », un texte de présentation et ce lien sont transmis aux outils de partage de ton téléphone ou de ton ordinateur, que tu choisis toi-même, sans envoi à un service du site) ;</li>
         <li>le nom et l'adresse de ton Moodle que tu renseignes dans les Paramètres (par exemple « Moodle de mon école »), et tes devoirs et échéances Moodle récupérés, si tu relies ton Moodle ;</li>
         <li>le nom affiché et l'adresse de ton planning de cours (par défaut « Planning », par exemple « Planning de mon école » si tu le renommes), tes cours et tes périodes de stage importés depuis le PDF de ton planning ou le PDF du calendrier de ton école (analysés sur ton appareil), ou en secours par lien iCal ou fichier .ics, si tu importes ton planning ; les fichiers PDF eux-mêmes restent sur ton appareil et ne sont jamais envoyés dans le cloud ;</li>
         <li>les résultats d'un import Excel ou d'une analyse de mails de stage, si tu utilises ces options.</li>
@@ -8951,6 +9292,8 @@ html{transition:font-size .25s ease}
 
       <h2>9. Aucune donnée vendue ni partagée, pas de publicité</h2>
       <p>Aucune donnée personnelle n'est vendue, louée, partagée ou utilisée pour de la publicité, et il n'y a pas de suivi publicitaire dans Mon Stage en carte. Certains services externes ne reçoivent que le strict nécessaire à ce que tu leur demandes, au moment où tu l'utilises : le fond de carte, l'adresse que tu tapes pour les suggestions d'adresse, les coordonnées de départ et d'arrivée pour calculer un trajet, ton identité Google si tu te connectes avec Google, tes données de compte vers ton espace privé Firebase, tes mails de stage en lecture seule si tu actives toi-même l'analyse Gmail, tes liens iCal vers les adresses Moodle et de planning que tu as renseignées si tu les relies, et les textes à traiter si tu branches ta propre clé d'IA. Ces services appliquent leurs propres règles de confidentialité. Les tutoriels intégrés au site sont de simples guides d’utilisation : ils ne collectent aucune donnée et leurs illustrations ne contiennent aucune information personnelle.</p>
+
+      <p><strong>Ta position sur la carte.</strong> Le bouton cible « Ma position » de la carte ne demande ta localisation qu'au moment où tu le touches, et seulement si tu l'autorises dans ton navigateur : la carte se recentre alors sur ta position actuelle. Cette position n'est <strong>ni enregistrée dans ton compte, ni synchronisée, ni partagée</strong> ; sans autorisation, la carte se recentre simplement sur ta région. Les lieux de départ que tu ajoutes toi-même dans les Paramètres, eux, restent dans ton compte comme expliqué plus haut.</p>
 
       <h2>10. Durée de conservation et suppression</h2>
       <p>Tes données sont conservées tant que tu utilises Mon Stage en carte. <strong>Après trois mois sans connexion, la copie locale de ton compte est supprimée automatiquement de l'appareil</strong> ; un avertissement s'affiche dès 75 jours sans connexion, avec la date prévue, et une simple connexion avant l'échéance annule cette suppression et remet le compteur à zéro. Précision importante : cette suppression automatique concerne la copie locale, sur l'appareil. Si ton compte est synchronisé dans le cloud Google Firebase, ta copie cloud privée n'est pas effacée par ce seul délai local : elle reste dans ton espace privé jusqu'à ce que tu supprimes ton compte ou demandes son effacement, pour que tu puisses retrouver ton suivi en te reconnectant. Les sauvegardes locales gardées sur l'appareil suivent le sort de la copie locale ; les exports que tu as téléchargés restent sous ta responsabilité.</p>
@@ -9065,7 +9408,7 @@ html{transition:font-size .25s ease}
         </div>
         <div class="landing-entry landing-entry-planning" id="landingPlanningEntry">
           <button type="button" class="landing-entry-main" id="landingPlanningBtn">
-            <span class="landing-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+            <span class="landing-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"/><path d="M9 6.2V9l2 1.4M14.5 15.5h6M14.5 19h6M3.5 19h6"/></svg></span>
             <span class="landing-entry-text">
               <strong id="landingPlanningTitle">Accéder au Planning</strong>
               <small>Tes cours, matière et salle en gros</small>
@@ -9095,6 +9438,10 @@ html{transition:font-size .25s ease}
           <p class="landing-qr-label mini-qr-label">Partager le site</p>
           <p class="landing-qr-hint mini-qr-hint">Fais scanner ce QR code pour ouvrir Mon Stage en carte : il contient l'adresse du site avec le numéro de version automatique, sans l'afficher en clair : en le scannant, on arrive toujours sur la dernière version.</p>
           <p class="landing-qr-url mini-qr-url" id="landingQrUrl">Adresse du site · dernière version</p>
+          <div class="mini-qr-actions">
+            <button type="button" class="mini-qr-share-btn mini-qr-share-main" data-qr-share>↗ Partager le lien</button>
+            <button type="button" class="mini-qr-share-btn" data-qr-copy>📋 Copier le texte</button>
+          </div>
         </div>
       </div>
     </div>
@@ -9331,6 +9678,10 @@ html{transition:font-size .25s ease}
             <p class="mini-qr-label">Partager le site</p>
             <p class="mini-qr-hint">Fais scanner ce QR code pour ouvrir Mon Stage en carte : il contient l'adresse du site avec le numéro de version automatique, sans l'afficher en clair : en le scannant, on arrive toujours sur la dernière version.</p>
             <p class="mini-qr-url" id="topbarQrUrl">Adresse du site · dernière version</p>
+            <div class="mini-qr-actions">
+              <button type="button" class="mini-qr-share-btn mini-qr-share-main" data-qr-share>↗ Partager le lien</button>
+              <button type="button" class="mini-qr-share-btn" data-qr-copy>📋 Copier le texte</button>
+            </div>
           </div>
         </div>
       </div>
@@ -9427,7 +9778,7 @@ html{transition:font-size .25s ease}
             <button type="button" id="map2dBtn" aria-pressed="true">2D</button>
             <button type="button" id="map3dBtn" aria-pressed="false">3D</button>
           </div>
-          <button type="button" class="map-recenter-btn" id="mapRecenterBtn" aria-label="Recentrer la carte sur ta région" title="Recentrer la carte sur ta région"><span aria-hidden="true">⌂</span><span class="recenter-label">Recentrer</span></button>
+          <button type="button" class="map-recenter-btn" id="mapRecenterBtn" aria-label="Recentrer la carte sur ma position actuelle" title="Recentrer sur ma position actuelle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3"/></svg><span class="recenter-label">Ma position</span></button>
           <button type="button" class="map-fs-btn" id="mapFsBtn" aria-pressed="false" aria-label="Mettre la carte en plein écran" title="Plein écran">⛶</button>
         </div>
         <details class="legend">
@@ -9797,7 +10148,7 @@ html{transition:font-size .25s ease}
         <p>Tes périodes de stage, reprises dans les mails de candidature. Ajoute les dates à la main ou importe directement le PDF du calendrier de ton école depuis l'onglet Calendrier.</p>
         <div id="calPanelContent"></div>
         <div class="row-btns" style="margin-top:.7rem">
-          <button class="btn" type="button" id="goPlanningBtn">📅 Ouvrir mon planning</button>
+          <button class="btn" type="button" id="goPlanningBtn">🕘 Ouvrir mon planning</button>
           <button class="btn" type="button" id="goCalendarBtn">📅 Ouvrir le Calendrier complet</button>
         </div>
       </div>
@@ -10260,7 +10611,7 @@ service cloud.firestore {
     <button type="button" data-mobile-nav="carte"><span class="mbn-icon" aria-hidden="true">🗺️</span><span>Carte</span></button>
     <button type="button" data-mobile-nav="etablissements"><span class="mbn-icon" aria-hidden="true">🏫</span><span>Établ.</span></button>
     <button type="button" data-mobile-nav="suivi"><span class="mbn-icon" aria-hidden="true">🎯</span><span>Suivi</span></button>
-    <button type="button" data-mobile-nav="planning"><span class="mbn-icon" aria-hidden="true">📅</span><span>Planning</span></button>
+    <button type="button" data-mobile-nav="planning"><span class="mbn-icon" aria-hidden="true">🕘</span><span>Planning</span></button>
     <button type="button" data-mobile-nav="calendrier"><span class="mbn-icon" aria-hidden="true">📅</span><span>Calendrier</span></button>
     <button type="button" data-mobile-nav="blocnotes" id="mobileBlocNotesBtn" class="hidden"><span class="mbn-icon" aria-hidden="true">📝</span><span>Notes</span></button>
   </nav>
@@ -10285,8 +10636,8 @@ service cloud.firestore {
       <label class="check-line"><input type="checkbox" id="landingQrCheckModal"> Afficher aussi ce QR code sur la page d'accueil</label>
     </div>
     <div class="row-btns">
-      <button type="button" class="btn" id="copyLinkBtn">📋 Copier le lien</button>
-      <button type="button" class="btn hidden" id="nativeShareBtn">↗ Partager…</button>
+      <button type="button" class="btn" id="copyLinkBtn">📋 Copier le texte</button>
+      <button type="button" class="btn" id="nativeShareBtn">↗ Partager le lien…</button>
       <button type="button" class="btn" id="dlQrBtn">⬇ Télécharger le QR</button>
       <button type="button" class="tut-link" data-tut-open="8" aria-label="Ouvrir le tutoriel : Partager le site avec le QR code">🎓 Tutoriel</button>
     </div>
@@ -11116,6 +11467,37 @@ function recenterMap() {
       map.setView(region.center, region.zoom);
     }
   }, 750);
+}
+/* Cible « ma position » (2.36) : un seul appui = une seule demande
+   de localisation, jamais en boucle. La position sert uniquement à
+   recentrer la carte à l'instant : elle n'est ni enregistrée, ni
+   synchronisée, ni partagée. Sans autorisation ou sans position,
+   on recentre simplement sur ta région, sans blocage. */
+var locateMeBusy = false;
+function locateMeOnMap() {
+  if (locateMeBusy) return;
+  if (!navigator.geolocation) {
+    toast("Localisation indisponible sur cet appareil : carte recentrée sur ta région 🗺️");
+    recenterMap();
+    return;
+  }
+  locateMeBusy = true;
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    locateMeBusy = false;
+    var lat = pos.coords.latitude, lng = pos.coords.longitude;
+    if (mapMode === "google" && gmap) {
+      gmap.panTo({ lat: lat, lng: lng });
+      if (gmap.getZoom() < 13) gmap.setZoom(13);
+    } else if (map) {
+      map.invalidateSize();
+      map.flyTo([lat, lng], Math.max(map.getZoom(), 13), { duration: 0.7 });
+    }
+    toast("Carte recentrée sur ta position actuelle 📍");
+  }, function () {
+    locateMeBusy = false;
+    toast("Position non autorisée : carte recentrée sur ta région 🗺️");
+    recenterMap();
+  }, { timeout: 8000, maximumAge: 60000 });
 }
 function panMapToEtab(e) {
   if (!map || !window.L) return;
@@ -13083,7 +13465,7 @@ function toggleMapFullscreen() {
   var rec = $("mapRecenterBtn");
   if (rec) rec.addEventListener("click", function () {
     switchView("carte");
-    recenterMap();
+    locateMeOnMap();
   });
   document.addEventListener("fullscreenchange", updateMapFsBtn);
   document.addEventListener("webkitfullscreenchange", updateMapFsBtn);
@@ -14692,7 +15074,7 @@ function renderLandingPlanningSoon(acc) {
     return String(a.date + " " + (a.start || "")) <
       String(b.date + " " + (b.start || "")) ? -1 : 1;
   });
-  var html = "<p class='landing-planning-soon-title'>📅 Ton prochain cours</p>";
+  var html = "<p class='landing-planning-soon-title'>🕘 Ton prochain cours</p>";
   if (!acc) {
     html += "<p class='landing-planning-empty'>Connecte-toi à ton compte pour voir ici ton prochain cours, matière et salle en gros.</p>";
   } else if (!events.length) {
@@ -15072,6 +15454,11 @@ function applyUiAlpha(target, value, save) {
   var varName = target === "moodle" ? "--moodle-alpha"
     : target === "planning" ? "--planning-alpha" : "--interface-alpha";
   document.documentElement.style.setProperty(varName, String(v / 100));
+  /* La transparence choisie s'applique aussitôt, en direct, aux
+     couleurs proposées et à la palette du module : on voit le
+     résultat avant même de choisir une couleur. */
+  document.querySelectorAll("[data-palette-target='" + target + "'],[data-color-target='" + target + "']")
+    .forEach(function (row) { row.style.setProperty("--palette-alpha", String(v / 100)); });
   document.querySelectorAll("[data-alpha-target='" + target + "']").forEach(function (input) {
     if (Number(input.value) !== v) input.value = v;
   });
@@ -15090,6 +15477,19 @@ function applyUiAlpha(target, value, save) {
   }
   return v;
 }
+/* Aperçu en direct dans chaque réglage de module : un encart
+   d'exemple dans la couleur du module, avec la transparence
+   choisie appliquée automatiquement. */
+document.querySelectorAll(".ui-module").forEach(function (mod) {
+  var pal = mod.querySelector("[data-palette-target]");
+  if (!pal || mod.querySelector(".ui-alpha-preview")) return;
+  var prev = document.createElement("div");
+  prev.className = "ui-alpha-preview";
+  prev.setAttribute("aria-hidden", "true");
+  prev.innerHTML = "Aperçu de tes encarts<small>La transparence choisie s'applique automatiquement aux couleurs proposées ci-dessus.</small>";
+  var alphaRow = mod.querySelector(".ui-alpha-row");
+  if (alphaRow) mod.insertBefore(prev, alphaRow); else mod.appendChild(prev);
+});
 document.querySelectorAll("[data-alpha-target]").forEach(function (input) {
   var target = input.getAttribute("data-alpha-target");
   input.addEventListener("input", function () { applyUiAlpha(target, input.value, false); });
@@ -16415,7 +16815,7 @@ function openShare() {
     warn.classList.add("hidden");
   }
   if (!refreshShareQr(url)) toast("Le QR code n'a pas pu être généré, mais le lien ci-dessous fonctionne.");
-  $("nativeShareBtn").classList.toggle("hidden", !navigator.share);
+  $("nativeShareBtn").classList.remove("hidden"); /* partage natif, sinon copie du texte + lien */
   $("shareModal").classList.remove("hidden");
   $("shareClose").focus();
 }
@@ -16430,7 +16830,8 @@ $("shareModal").addEventListener("click", function (ev) {
   if (ev.target === $("shareModal")) closeShare();
 });
 $("copyLinkBtn").addEventListener("click", function () {
-  copyText(shareUrl(), "Adresse copiée 📋 Envoie-la à tes amis !");
+  copyText(shareMessageText() + " " + shareUrl(),
+    "Texte et lien copiés 📋 Colle-les où tu veux !");
 });
 $("shareLinkInput").addEventListener("input", function () {
   var raw = $("shareLinkInput").value.trim();
@@ -16527,14 +16928,41 @@ $("shareResetBtn").addEventListener("click", function () {
   shareHint("Adresse du site remise, avec la version automatique : tous les QR codes pointent sur la dernière version.", false);
   toast("Adresse du site remise dans le QR code ✓");
 });
-$("nativeShareBtn").addEventListener("click", function () {
-  if (!navigator.share) return;
-  navigator.share({
-    title: "Mon Stage en carte — Hauts-de-France",
-    text: "La carte des établissements sociaux et médico-sociaux des Hauts-de-France pour trouver ton stage :",
-    url: shareUrl()
-  }).catch(function () { /* partage annulé */ });
+
+/* Partage avec les outils du téléphone ou de l'ordinateur
+   (Web Share API) : un texte prêt à envoyer, avec le lien du
+   site (?v= version automatique), à n'importe qui. Pas
+   l'image du QR code : le QR reste à scanner sur place, le
+   partage envoie le texte et le lien. Repli propre si le
+   partage natif n'est pas disponible : copie du texte + lien.
+   Aucune donnée personnelle. */
+function shareMessageText() {
+  return "Salut ! Je te partage Mon Stage en carte : la carte des établissements sociaux et médico-sociaux de ta région pour trouver ton stage, avec le suivi de tes candidatures. C'est pour les étudiants en formation dans le secteur social et médico-social. Voici le lien :";
+}
+function shareSiteLink() {
+  var url = shareUrl();
+  var text = shareMessageText();
+  if (navigator.share) {
+    navigator.share({ title: "Mon Stage en carte", text: text, url: url })
+      .catch(function (e) {
+        if (e && e.name === "AbortError") return; /* partage annulé */
+        copyText(text + " " + url, "Texte et lien copiés 📋 Colle-les où tu veux !");
+      });
+  } else {
+    copyText(text + " " + url, "Texte et lien copiés 📋 Colle-les où tu veux !");
+  }
+}
+document.querySelectorAll("[data-qr-share]").forEach(function (b) {
+  b.addEventListener("click", function (ev) { ev.stopPropagation(); shareSiteLink(); });
 });
+document.querySelectorAll("[data-qr-copy]").forEach(function (b) {
+  b.addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    copyText(shareMessageText() + " " + shareUrl(),
+      "Texte et lien copiés 📋 Colle-les où tu veux !");
+  });
+});
+$("nativeShareBtn").addEventListener("click", function () { shareSiteLink(); });
 $("dlQrBtn").addEventListener("click", function () {
   try { drawQr($("qrCanvas"), shareUrl()); } catch (e) { /* QR déjà dessiné */ }
   var a = document.createElement("a");
@@ -21317,6 +21745,30 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-13", title: "🍂 Mise à jour d'automne — Version 2.36 : correctif téléphone",
+    subtitle: "Version 2.36 — logos du haut alignés avec Aa à côté des Paramètres, barre de raccourcis toujours visible sur téléphone, transparence appliquée à la palette, QR ouvert dans l'écran et partage du lien avec les outils du téléphone ou de l'ordinateur, QR centré dans sa bulle, loupe rentrée, fini les carrés, zoom au doigt sans + / − sur téléphone, légende compacte, Lia centrée, Planning et Calendrier différenciés, bouton cible sur ta position actuelle, plannings Moodle / APRADIS en pleine largeur, soleil / lune réparés, logo d'accueil animé, bulle deadline Moodle entièrement visible, version plus bas et encart Moodle compact",
+    changes: [
+      "🔳 QR code bien centré dans sa bulle : forme carrée propre, texte entier et croix toujours visible, sur l'accueil comme dans le bandeau du haut.",
+      "🔍 Loupe de la barre de recherche des établissements rentrée et centrée dans la barre : elle ne dépasse plus, et le texte tapé ne passe plus dessous.",
+      "🫧 Fini les carrés un peu partout sur les contrôles et icônes : formes rondes et pilules liquid glass, sans fond carré qui dépasse — zoom de la carte compris sur PC.",
+      "👆 Sur téléphone, le + / − d'agrandissement de la carte est retiré : on zoome en pinçant avec deux doigts, comme d'habitude. Sur PC, le zoom reste en place, en boutons ronds.",
+      "🗺️ Légende de la carte compacte et repliable : elle prend beaucoup moins de place sur téléphone, tout en gardant les couleurs des secteurs et des statuts.",
+      "✨ Bouton Lia bien centré sur téléphone : un rond liquid glass au centre, au-dessus de la navigation du bas, qui ouvre la discussion.",
+      "🕘 Planning et 📅 Calendrier ne se confondent plus : le Planning prend une horloge (tes cours, matière et salle), le Calendrier garde son calendrier (tes dates du mois) — navigation du bas, accueil et boutons compris.",
+      "🎯 Nouveau bouton cible « Ma position » sur la carte : un appui et, si tu autorises la localisation, la carte se recentre sur ta position actuelle. La position n'est ni enregistrée, ni synchronisée, ni partagée ; sans autorisation, la carte se recentre simplement sur ta région, sans blocage et sans te redemander en boucle.",
+      "📚 Plannings Moodle / APRADIS réparés sur téléphone : les encarts Planning et Moodle de l'accueil repassent en pleine largeur, fini la colonne écrasée — cours lisibles, salle et horaires sans chevauchement, couleurs par module gardées.",
+      "🌙 Bouton jour / nuit réparé : le soleil n'est plus coupé, la lune est bien placée sur le côté, et le slide lune / soleil est propre, sans coupure.",
+      "🤲 Logo du site animé sur l'écran d'accueil : l'épingle S entourée de bras flotte doucement en liquid glass, sans déformer le logo et sans ralentir le téléphone ; si ton appareil demande moins de mouvement, l'animation s'arrête.",
+      "📅 Sur Moodle, la bulle d'un événement du calendrier des deadlines ne tombe plus sous les autres éléments : sur téléphone, elle s'ouvre en feuille du bas entièrement visible, au-dessus du reste, contenue dans l'écran, défilante en interne si elle est longue, avec sa croix toujours visible pour la fermer.",
+      "🔢 Le numéro de version « V.2.36 » est plus bas et plus discret sur téléphone : tout en bas sur Moodle et les pages sans navigation du bas, juste au-dessus de la navigation dans l'application, sans recouvrir le contenu ni Lia.",
+      "🎓 Encart Moodle APRADIS plus compact sur téléphone : titre, sous-titre et boutons « Connecter Moodle APRADIS », « Tutoriel » et « Ouvrir Moodle APRADIS » en plus petit, toujours faciles à toucher, avec le nom personnalisable de ton compte inchangé.",
+      "⚙️ Logos du haut bien centrés et alignés : sur l'accueil, le bouton Aa monte en haut, juste à côté de l'engrenage Paramètres, même taille et même ligne, avec le jour / nuit centré sur la même ligne. Dans le bandeau du haut aussi, Accueil, cloche, QR code, Aa et Paramètres sont alignés, même hauteur de toucher, QR bien centré avec tous les autres logos. Le bouton version reste en bas, comme corrigé.",
+      "📱 Barre des tâches / raccourcis toujours visible sur téléphone : quand tu descends ou remontes dans la page, elle n'est plus cachée derrière les barres et logos du navigateur. Elle reste fixée au bas de la zone vraiment visible de l'écran, safe-area respectée, utilisable au doigt pendant tout le défilement, qui reste fluide.",
+      "🎨 Transparence appliquée automatiquement aux couleurs proposées : dans les réglages de couleurs, quand tu règles le niveau de transparence d'un module (Carte, Moodle, Planning), les couleurs proposées et toute la palette prennent aussitôt cette transparence, en direct, avec un aperçu de tes encarts. Tu vois le résultat avant de choisir, et ton réglage reste gardé par compte.",
+      "🔳 QR code ouvert entièrement dans le site : il s'ouvre maintenant centré dans l'écran, sans déborder ni partir en dehors, texte entier et croix toujours visible. Touche à côté ou la croix pour le refermer.",
+      "↗ Partager le site avec les outils de ton téléphone ou de ton ordinateur : nouveau bouton « Partager le lien » dans le QR ouvert (accueil et bandeau du haut) et dans la fenêtre Partager. Il génère un texte prêt à envoyer, avec le lien du site (?v=2.36), que tu peux envoyer à n'importe qui via le partage natif de ton appareil — pas l'image du QR code, le QR reste à scanner sur place. Si ton appareil ne propose pas le partage natif, repli propre : « Copier le texte » copie le texte et le lien, à coller où tu veux. Aucune donnée personnelle n'est partagée, juste le texte et l'adresse du site.",
+      "🎓 Tutoriel de la carte et règles de confidentialité à jour pour le bouton cible et le zoom au doigt. Aucune donnée nouvelle n'est collectée : mêmes comptes privés, même liquid glass cristal, version PC non dégradée. Le badge de l'accueil affiche « Patch notes 2.36 », les autres pages « V.2.36 », et les QR codes pointent automatiquement vers ?v=2.36."
+    ] },
   { date: "2026-12-13", title: "🍂 Version 2.35 : mise à jour d'automne — optimisation téléphone",
     subtitle: "Version 2.35 — sur téléphone, tout est plus petit et plus agréable : icônes de la carte réduites, carte bien plus visible, en-tête fin, accueil en tuiles, Lia, badge, QR et patch notes qui ne recouvrent plus rien, et taille du site qui ne déforme plus",
     changes: [
@@ -28528,6 +28980,34 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
   if (typeof maybeShowPatchNote === "function") setTimeout(maybeShowPatchNote, 650);
 })();
 
+
+/* Barre des tâches / raccourcis du bas (téléphone) : elle ne
+   doit jamais être cachée derrière les barres / logos du
+   navigateur quand on descend ou remonte dans la page. On suit
+   la zone réellement visible (visualViewport) : l'écart entre
+   le bas de la fenêtre et le bas visible alimente
+   --bottom-padding, déjà utilisé par la barre du bas, Lia, la
+   pastille version et les fenêtres. Clavier ouvert : écart
+   ignoré pour ne pas faire sauter la barre. */
+(function () {
+  var vv = window.visualViewport;
+  if (!vv) return;
+  var raf = 0;
+  function syncBottomPadding() {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () {
+      var gap = Math.max(0, Math.round(window.innerHeight - (vv.height + vv.offsetTop)));
+      /* Écart énorme = clavier : on garde la barre à sa place. */
+      if (gap > 160) gap = 0;
+      document.documentElement.style.setProperty("--bottom-padding", gap + "px");
+    });
+  }
+  vv.addEventListener("resize", syncBottomPadding);
+  vv.addEventListener("scroll", syncBottomPadding);
+  window.addEventListener("orientationchange", syncBottomPadding);
+  syncBottomPadding();
+})();
+
 /* Mini QR codes (accueil et bandeau du haut, à côté de l'engrenage) :
    ils grandissent au survol (CSS), et aussi au toucher ou au
    clavier pour les écrans sans souris. Sur mobile, la petite
@@ -28540,17 +29020,28 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     var qr = document.getElementById(qrId);
     if (!qr) return;
     var close = document.getElementById(closeId);
+    /* QR ouvert déplacé dans <body> : le bandeau du haut (flou
+       liquid glass) et l'écran d'accueil créent un cadre qui
+       poussait le QR ouvert hors du site / de l'écran. Dans
+       <body>, il est centré dans l'écran, entièrement visible,
+       puis remis exactement à sa place à la fermeture. */
+    var home = document.createComment("mini-qr-home");
+    if (qr.parentNode) qr.parentNode.insertBefore(home, qr);
     function setOpen(open) {
+      if (open && qr.parentNode !== document.body) document.body.appendChild(qr);
       qr.classList.toggle("is-open", open);
       if (open) qr.classList.remove("is-closed");
       qr.setAttribute("aria-expanded", open ? "true" : "false");
+      if (!open && home.parentNode && qr.parentNode === document.body) {
+        home.parentNode.insertBefore(qr, home.nextSibling);
+      }
     }
     function toggle() {
       if (qr.classList.contains("is-closed")) { setOpen(true); return; }
       setOpen(!qr.classList.contains("is-open"));
     }
     qr.addEventListener("click", function (ev) {
-      if (ev.target.closest && ev.target.closest(".mini-qr-close")) return;
+      if (ev.target.closest && ev.target.closest(".mini-qr-close,.mini-qr-actions")) return;
       toggle();
     });
     qr.addEventListener("keydown", function (ev) {
@@ -28568,12 +29059,18 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       close.addEventListener("click", function (ev) {
         ev.preventDefault();
         ev.stopPropagation();
-        qr.classList.remove("is-open");
+        setOpen(false);
         qr.classList.add("is-closed");
-        qr.setAttribute("aria-expanded", "false");
         close.blur(); qr.blur();
       });
     }
+    /* Toucher à côté du QR ouvert, ou Échap, le referme. */
+    document.addEventListener("click", function (ev) {
+      if (qr.classList.contains("is-open") && !qr.contains(ev.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && qr.classList.contains("is-open")) setOpen(false);
+    });
   }
   bindMiniQr("landingQr", "landingQrClose");
   bindMiniQr("topbarQr", "topbarQrClose");
@@ -28606,7 +29103,8 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     ["Tour des fonctionnalités de la carte", "#1d7a5f", [
       ["Cherche", "Cherche un établissement, une ville ou un mot-clé dans la barre de recherche de la carte.", "search", "Rechercher"],
       ["Filtre", "Ouvre Filtres pour choisir le secteur, le département, le type ou le statut.", "filter", "Filtres"],
-      ["Plan, Satellite, 2D, 3D", "Bascule entre Plan et Satellite, et entre 2D et 3D, avec les boutons sur la carte.", "layers", "Plan · 3D"],
+      ["Plan, Satellite, 2D, 3D", "Bascule entre Plan et Satellite, et entre 2D et 3D, avec les boutons sur la carte. Sur téléphone, zoome en pinçant avec deux doigts : il n'y a plus de boutons + / −.", "layers", "Plan · 3D"],
+      ["Ma position", "Touche le bouton cible sur la carte : si tu autorises la localisation, la carte se recentre sur ta position actuelle, sans l'enregistrer. Sans autorisation, elle se recentre sur ta région.", "distance", "Ma position"],
       ["Touche un point", "Touche un point : la fiche s’ouvre avec l’adresse, le téléphone, le mail, l’itinéraire et ton suivi.", "fiche", "Fiche"],
       ["Lis les couleurs", "Les couleurs montrent le secteur, et ton statut de candidature se voit directement sur la carte.", "colors", "Statuts"]
     ]],
@@ -28644,7 +29142,8 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Relis toujours", "Relis-le toujours avant de l’envoyer. Ce texte est généré par IA, il peut contenir des erreurs.", "reread", "À relire"]
     ]],
     ["Partager le site avec le QR code", "#334155", [
-      ["Où est le QR code ?", "Le QR code est sur l’accueil et dans le bandeau du haut, juste à côté de l’engrenage Paramètres.", "qr", "QR code"],
+      ["Où est le QR code ?", "Le QR code est sur l’accueil et dans le bandeau du haut, bien aligné avec les autres logos, juste à côté du bouton Aa et de l’engrenage Paramètres. Touche-le : il s’ouvre centré dans l’écran, entièrement visible, avec sa croix pour le refermer.", "qr", "QR code"],
+      ["Partager le lien", "Dans le QR ouvert, touche « Partager le lien » : un texte prêt à envoyer, avec le lien du site, part via les outils de partage de ton téléphone ou de ton ordinateur, à envoyer à n’importe qui. Ce n’est pas l’image du QR code : le QR reste à scanner sur place. Si ton appareil ne propose pas le partage natif, « Copier le texte » copie le texte et le lien, à coller où tu veux. Aucune donnée personnelle n’est partagée.", "share", "Partager"],
       ["Agrandir ou replier", "Sur téléphone, la petite croix le replie. Au clic ou à la souris, il s’agrandit.", "fold", "Agrandir"],
       ["Chacun son compte", "La personne qui le scanne arrive sur la page de connexion, avec son propre compte. Ton suivi n’est pas partagé.", "scan", "Connexion"],
       ["Le lien du QR code", "Par défaut, le QR code contient l’adresse du site affichée juste en dessous. Le réglage du lien à coller à la main est réservé au mode développeur, caché aux utilisateurs normaux.", "link", "Adresse du site"]
@@ -28688,9 +29187,9 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Aussi dans les Paramètres", "Le même journal reste dans Paramètres, Mises à jour, en lecture seule.", "settings", "Mises à jour"]
     ]],
     ["Taille du site et couleurs", "#c2185b", [
-    ["Le bouton Aa", "Sur l'accueil, en haut à gauche sous l'engrenage, et aussi dans le bandeau du haut une fois connecté, le bouton Aa se déplie en A− / A / A+ pour réduire ou agrandir tout le site en un toucher, par petits pas fluides qui ne déforment rien, puis se replie tout seul. Sur téléphone, la taille par défaut est légèrement réduite et les contrôles de la carte (Plan / Satellite, 2D / 3D, Recentrer, plein écran, Légende) sont compacts pour laisser la carte bien visible.", "settings", "Taille"],
+    ["Le bouton Aa", "Sur l'accueil, en haut à gauche juste à côté de l'engrenage Paramètres, et aussi dans le bandeau du haut une fois connecté, le bouton Aa se déplie en A− / A / A+ pour réduire ou agrandir tout le site en un toucher, par petits pas fluides qui ne déforment rien, puis se replie tout seul. Sur téléphone, la taille par défaut est légèrement réduite et les contrôles de la carte (Plan / Satellite, 2D / 3D, Recentrer, plein écran, Légende) sont compacts pour laisser la carte bien visible.", "settings", "Taille"],
     ["Automatique ou à la main", "Dans Paramètres, Affichage, choisis Petit, Normal, Grand, Très grand, ou Automatique : la taille s'ajuste alors à ton écran, téléphone comme PC.", "devices", "Automatique"],
-    ["Tes couleurs, par module", "Toujours dans Affichage, les couleurs sont séparées par module : onglet Carte, onglet Moodle, onglet Planning. Choisis une couleur proposée, ou personnalise à fond avec la palette et la transparence, dans les paramètres du module là où tu modifies son nom. Tous les événements du module suivent sa couleur : cours et périodes de stage pour le Planning, échéances pour Moodle, rendez-vous pour la Carte.", "notes", "Couleurs"],
+    ["Tes couleurs, par module", "Toujours dans Affichage, les couleurs sont séparées par module : onglet Carte, onglet Moodle, onglet Planning. Choisis une couleur proposée, ou personnalise à fond avec la palette et la transparence, dans les paramètres du module là où tu modifies son nom. Le niveau de transparence choisi s’applique automatiquement, en direct, aux couleurs proposées et à la palette, avec un aperçu de tes encarts. Tous les événements du module suivent sa couleur : cours et périodes de stage pour le Planning, échéances pour Moodle, rendez-vous pour la Carte.", "notes", "Couleurs"],
     ["Gardé pour ton compte", "Taille et couleurs sont enregistrées pour ton compte, comme ton thème jour / nuit, et te suivent sur tes appareils.", "backup", "Ton compte"]
   ]],
   ["Mode nuit, jour et saisons", "#334155", [
