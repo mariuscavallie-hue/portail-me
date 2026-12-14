@@ -21484,6 +21484,73 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
   .landing-widget.w-petit .widget-square{width:58px}
   .landing-widget.w-petit .widget-square-day{font-size:1.45rem}
 }
+
+/* ===== Version 2.49 : onglet Lia corrigé, sans chevauchement =====
+   Cause : le micro gardait un minimum de 52 px alors que la barre
+   le plaçait comme un bouton de 44 px en position absolue, donc il
+   recouvrait le bouton d'envoi et dépassait en haut de la pilule
+   (bouton « coupé »), et l'écriture n'était pas centrée. La barre
+   d'écriture passe en rangée flexible : texte, envoi, micro côte
+   à côte (micro tout à droite), chacun dans sa place, centrés
+   verticalement, à toutes les tailles d'écran et de zoom. */
+#asstPanel #asstForm{
+  display:flex!important;align-items:center!important;gap:.45rem;
+  padding:.4rem .45rem .4rem .95rem!important;overflow:visible!important;
+}
+#asstPanel .ai-input-wrap{
+  flex:1 1 auto;min-width:0;display:flex!important;
+  align-items:center;gap:.45rem;
+}
+#asstPanel #aiInput{
+  flex:1 1 auto;min-width:0;width:auto!important;
+  min-height:48px!important;height:auto;max-height:112px!important;
+  padding:.82rem .2rem!important;margin:0!important;
+  font-size:16px!important;line-height:1.35!important;
+  text-align:left;vertical-align:middle;resize:none;
+}
+#asstPanel #aiMicRoundBtn,#asstPanel #aiSendBtn{
+  position:static!important;inset:auto!important;flex:0 0 48px;
+  width:48px!important;height:48px!important;
+  min-width:48px!important;min-height:48px!important;
+  margin:0!important;padding:0!important;border-radius:50%!important;
+  display:grid!important;place-items:center;align-self:center;
+}
+#asstPanel #aiMicRoundBtn::before{display:none!important;content:none!important}
+#asstPanel #aiMicRoundBtn svg,#asstPanel #aiSendBtn svg{
+  display:block;margin:auto;
+}
+@media (max-width:420px){
+  #asstPanel #asstForm{gap:.35rem;padding-left:.8rem!important}
+  #asstPanel .ai-input-wrap{gap:.35rem}
+  #asstPanel #aiMicRoundBtn,#asstPanel #aiSendBtn{
+    flex-basis:46px;width:46px!important;height:46px!important;
+    min-width:46px!important;min-height:46px!important;
+  }
+}
+/* Barre « Demander à Lia » fermée (PC) : écriture centrée
+   verticalement, étincelle, texte et micro chacun dans leur
+   place, sans se recouvrir. Sur téléphone, elle reste le rond
+   Lia seul (texte et micro masqués, comme avant) : rien ne
+   dépasse ni n'est coupé au bord de l'écran. */
+@media (min-width:721px){
+  #aiFab{align-items:center!important;gap:.45rem}
+  #aiFab .ai-fab-open,#aiFab .ai-fab-mic{
+    flex:0 0 auto;margin:0!important;padding:0!important;
+    display:grid!important;place-items:center;align-self:center;
+  }
+  #aiFab .ai-fab-input{
+    flex:1 1 auto;min-width:0;height:48px!important;min-height:48px!important;
+    padding:0 .2rem!important;margin:0!important;
+    line-height:48px!important;vertical-align:middle;
+  }
+}
+@media (max-width:720px){
+  #aiFab .ai-fab-input,#aiFab .ai-fab-mic{display:none!important}
+  #aiFab .ai-fab-open{
+    margin:0 auto!important;padding:0!important;
+    display:grid!important;place-items:center;align-self:center;
+  }
+}
 </style>
 </head>
 <body>
@@ -21492,7 +21559,7 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
      porte déjà le numéro) : numéro automatique
      (siteVersionLabel, depuis le journal des mises à jour),
      mis à jour tout seul à chaque version. -->
-<p class="site-version" id="siteVersion">V.2.48</p>
+<p class="site-version" id="siteVersion">V.2.49</p>
 <div class="sky-day" aria-hidden="true"></div>
 <div class="sky-orb sky-orb-sun" aria-hidden="true"></div>
 <div class="sky-orb sky-orb-moon" aria-hidden="true"></div>
@@ -21588,6 +21655,7 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
 
       <h2>5. Suivi de tes candidatures : manuel, et analyse des mails si tu l'autorises</h2>
       <p><strong>Suivi manuel, toujours disponible.</strong> Sur chaque fiche, le bouton « ✓ J'ai postulé » enregistre la date, tu changes le statut quand tu as une réponse (En attente, Refusé, Entretien, Accepté), et « 🔔 À relancer » apparaît après plus de 10 jours en attente. « Mes candidatures », dans Mon suivi, les liste avec un filtre par statut. Ces données de candidatures (date, statut, relance, historique) restent <strong>uniquement dans ton navigateur, sans serveur</strong> : elles ne sont jamais synchronisées dans le cloud.</p>
+      <p><strong>Démarches en physique et résumé complet par Lia.</strong> Dans la fiche d'un établissement, les boutons « Remis en main propre », « Appel passé » et « Visite » (ou la même phrase dite à Lia) notent tes démarches faites en personne dans le même historique local que tes mails analysés et ton suivi manuel. Quand tu demandes à Lia le « Résumé complet de mes démarches » (ou un compte rendu de tes démarches de stage), elle relit uniquement ces données déjà notées dans ton compte — mails analysés en lecture seule si tu l'as autorisé, suivi manuel, main propre, appels, visites, rendez-vous et relances — et te les présente en un seul bilan, établissement par établissement, traité sur ton appareil : aucune donnée nouvelle n'est collectée et rien de ce résumé n'est envoyé ailleurs.</p>
       <p><strong>Analyse des mails, seulement si tu l'autorises.</strong> Par défaut, Mon Stage en carte ne lit aucun de tes mails. L'analyse automatique ne démarre que si tu l'actives toi-même et que tu autorises, dans la fenêtre Google, un accès à Gmail <strong>en lecture seule</strong> : tes mails récents liés aux stages sont alors analysés pour mettre à jour les mêmes candidatures (statuts, rendez-vous, relances, refus, notes et contacts), sans créer de doublon et sans faire reculer un statut saisi à la main ; ton suivi manuel reste modifiable à la main à tout moment. Le classement suit des consignes fixes, affichées dans le panneau des mails, une par statut : à contacter sans aucun mail, envoyé pour ta demande qui vient de partir, en attente sans réponse après 10 jours sans réponse, contacté pour un accusé de réception, semi-positif si la porte reste ouverte (« peut-être », « on garde votre candidature », « on revient vers vous »…), rendez-vous pour une date ferme de visite ou de rencontre, entretien pour un entretien proposé ou confirmé, refusé si la connotation est négative (« malheureusement », « nous ne pouvons pas vous accueillir »…), accepté si la réponse est positive (« avec plaisir », « nous vous confirmons », « votre candidature est retenue »…). L'objet du mail est lu d'abord et le négatif passe avant le positif. Quand un mail positif ou négatif (refus) est repéré, une notification privée de ton compte détaille ce que l'analyse a engrangé pour l'établissement concerné (statut, rendez-vous, relance, contact, note), avec annulation possible des mises à jour appliquées, et l'historique des lots est dans Mon suivi. Mon Stage en carte <strong>n'envoie, ne supprime et ne modifie jamais aucun mail</strong>. Le jeton d'accès Google reste en mémoire le temps de la session et n'est jamais enregistré ; seuls les résultats de l'analyse sont conservés dans ton compte, sur cet appareil, comme tes candidatures. Tu peux désactiver l'option et révoquer l'accès à tout moment, dans les Paramètres ou dans les autorisations de ton compte Google. Si une réponse arrive en <strong>image en pièce jointe</strong> (courrier scanné, capture, flyer avec les informations de l'établissement), l'image est téléchargée en lecture seule puis <strong>lue sur ton appareil</strong> pour en extraire le texte : adresse, téléphone, e-mail, contact et dates rejoignent la même analyse et complètent la fiche, sans doublon. L'image elle-même n'est <strong>ni envoyée ailleurs, ni conservée</strong> ; la bibliothèque de lecture du texte n'est chargée que lorsqu'une image est présente, et les logos de signature en ligne sont ignorés. En secours, l'import ou le collage manuel d'un mail reste disponible, avec la même analyse, ainsi que le bouton « 🖼️ Analyser une image jointe » pour une image choisie à la main.</p>
 
       <h2>6. Import Excel</h2>
@@ -21805,7 +21873,7 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.48</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.49</span></span>
       <span class="landing-patch-badge" id="landingPatchBadge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -23664,11 +23732,11 @@ service cloud.firestore {
   <form id="asstForm">
     <div class="ai-input-wrap">
       <textarea id="aiInput" rows="1" placeholder="Demander à Lia" aria-label="Demander à Lia, l'assistant IA"></textarea>
+      <button type="submit" id="aiSendBtn" aria-label="Envoyer ma question" title="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
       <button type="button" id="aiMicRoundBtn" aria-pressed="false" aria-describedby="aiMicStatus" aria-label="Parler à Lia au lieu d'écrire" title="Parler à Lia">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="liaMicGradient" x1="7" y1="2" x2="17" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7c5cff"/><stop offset=".55" stop-color="#4267f4"/><stop offset="1" stop-color="#08a9d6"/></linearGradient></defs><rect x="9" y="2.5" width="6" height="11" rx="3" fill="url(#liaMicGradient)" stroke="url(#liaMicGradient)"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0" stroke="url(#liaMicGradient)"/><path d="M12 18v2.2M8.2 21.2h7.6" stroke="#08a9d6"/></svg>
       </button>
     </div>
-    <button type="submit" id="aiSendBtn" aria-label="Envoyer ma question" title="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
   </form>
   <div class="ai-foot">
     <p>Micro seulement au toucher du 🎙 · L'IA peut se tromper : relis avant d'envoyer.</p>
@@ -26295,6 +26363,7 @@ function cloudApplyPayload(payload) {
   var localPlanningError = me.netpareo && me.netpareo.lastError ? me.netpareo.lastError : "";
   var localPlanningPdf = me.netpareo && me.netpareo.pdf ? me.netpareo.pdf : null;
   var localPicture = me.picture || "";
+  var localPictureAt = Number((me.fieldUpdatedAt || {}).picture || 0) || 0;
   var localDocs = {};
   (me.calDocs || []).forEach(function (d) { localDocs[d.id] = d; });
   /* Candidatures 100 % locales : on les garde telles quelles,
@@ -26327,7 +26396,16 @@ function cloudApplyPayload(payload) {
    "cloudTombstones"].forEach(function (field) {
     if (payload[field] !== undefined) me[field] = cloudClone(payload[field]);
   });
-  if (!me.picture && localPicture) me.picture = localPicture;
+  /* Photo de profil : la plus récente gagne, y compris une
+     suppression ou un remplacement fait sur un autre appareil.
+     L'ancienne photo locale ne revient que si elle est au moins
+     aussi récente que la copie appliquée (photo trop lourde pour
+     le cloud, par exemple) : elle ne peut plus écraser la
+     nouvelle photo, ni ressusciter une photo supprimée. */
+  if (!me.picture && localPicture &&
+      localPictureAt >= (Number((payload.fieldUpdatedAt || {}).picture || 0) || 0)) {
+    me.picture = localPicture;
+  }
   /* Défense en profondeur : si la copie appliquée porte
      l'identité d'un autre compte (mail ou googleSub différents
      du compte Google vérifié connecté), on garde le mail, le
@@ -31938,7 +32016,7 @@ function siteVersionLabel() {
       .match(/Version\s+(\d+\.\d+)/);
     if (m) return m[1];
   }
-  return "2.48";
+  return "2.49";
 }
 /* Adresse par défaut des deux QR codes (accueil et bandeau du haut) :
    exactement l'adresse du site, rien après — ni numéro de version,
@@ -32685,7 +32763,7 @@ document.addEventListener("keydown", function (ev) {
    par l'équivalent local : import, saisie manuelle, export. */
 /* Ancienne constante, conservee pour compatibilite : la version
    reelle vient du journal (siteVersionLabel). */
-var PORTAL_VERSION = "2.48";
+var PORTAL_VERSION = "2.49";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "blocnotes", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -34951,7 +35029,21 @@ var avatarGenBusy = false;
 var avatarLocalVariant = 0;
 function setAvatar(dataUrl, note) {
   me.picture = dataUrl || "";
+  /* Horodatage immédiat : la nouvelle photo gagne sur toute copie
+     cloud plus ancienne, elle ne peut plus être remplacée par
+     l'ancienne photo à la synchronisation suivante. */
+  if (!me.fieldUpdatedAt || typeof me.fieldUpdatedAt !== "object") me.fieldUpdatedAt = {};
+  me.fieldUpdatedAt.picture = Date.now();
+  me.updatedAt = Date.now();
   persist(); renderHeader(); renderSettings();
+  /* Photo réaffichée tout de suite partout (compte, accueil),
+     sans attendre une synchronisation : le rond du compte est
+     redessiné directement avec la nouvelle photo. */
+  if (typeof setAccountAvatarDom === "function") {
+    setAccountAvatarDom($("accountAvatar"), me);
+    setAccountAvatarDom($("userAvatar"), me);
+  }
+  if (typeof refreshAccountIdentityDom === "function") refreshAccountIdentityDom();
   if (note) $("avatarNote").textContent = note;
 }
 function localAvatar(desc, variant) {
@@ -35021,20 +35113,21 @@ function applyAvatarPreview() {
     "privée, pour ton compte seulement.");
   toast("Photo de profil appliquée ✓");
 }
-/* Recadre en carré 512 px sur l'appareil (photo nette en
-   rond, fichier léger pour le compte et le cloud privé). */
+/* Recadre en carré 256 px sur l'appareil (photo nette en
+   rond, fichier léger pour le compte et le cloud privé :
+   elle s'enregistre même quand le stockage est presque plein). */
 function avatarSquareDataUrl(src) {
   return new Promise(function (resolve, reject) {
     var img = new Image();
     img.onload = function () {
       try {
         var canvas = document.createElement("canvas");
-        canvas.width = 512; canvas.height = 512;
+        canvas.width = 256; canvas.height = 256;
         var g = canvas.getContext("2d");
         var side = Math.min(img.naturalWidth, img.naturalHeight);
         g.drawImage(img, (img.naturalWidth - side) / 2,
-          (img.naturalHeight - side) / 2, side, side, 0, 0, 512, 512);
-        resolve(canvas.toDataURL("image/jpeg", 0.88));
+          (img.naturalHeight - side) / 2, side, side, 0, 0, 256, 256);
+        resolve(canvas.toDataURL("image/jpeg", 0.85));
       } catch (e) { reject(e); }
     };
     img.onerror = function () { reject(new Error("image illisible")); };
@@ -38709,6 +38802,16 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-14", title: "💬 Version 2.49 : onglet Lia corrigé, résumé complet de tes démarches et photo de profil qui se met à jour",
+    subtitle: "Version 2.49 — L'onglet Lia est réparé : la question, le bouton d'envoi et le micro ne se chevauchent plus et l'écriture est bien centrée. Lia te fait maintenant un résumé complet de toutes tes démarches de stage, mails et démarches en physique réunis. Et ta photo de profil se met à jour tout de suite, partout, sans revenir en arrière à la synchronisation.",
+    changes: [
+      "💬 Onglet Lia corrigé, sans chevauchement : dans la barre d'écriture, ta question, le bouton d'envoi (la flèche) et le micro rond sont côte à côte, chacun dans sa place, le micro tout à droite comme avant. Avant, le micro, plus grand que sa place, recouvrait le bouton d'envoi, dépassait en haut de la pilule (bouton coupé) et l'écriture n'était pas bien centrée. Maintenant le texte « Demander à Lia » et ce que tu écris sont centrés verticalement dans la pilule, sur téléphone comme sur PC, à tous les zooms. Même centrage pour la barre « Demander à Lia » fermée, en bas de l'écran.",
+      "🧾 Résumé complet de tes démarches de stage par Lia : demande-lui « Résumé complet de mes démarches », « Fais-moi un compte rendu de toutes mes démarches de stage », ou touche la suggestion « Résumé complet de mes démarches » au début de la discussion (elle est aussi dans tes raccourcis Lia). Elle réunit en un seul bilan tout ce que tu as fait : les mails analysés en lecture seule si tu l'as autorisé, ton suivi manuel, et tes démarches en physique — candidature remise en main propre, appels passés, visites sur place. Tu y trouves les compteurs par statut, tes démarches par canal (mails, main propre, appels, visites, relances) avec la date du dernier échange, le détail établissement par établissement (statut, date de candidature, dernier échange, rendez-vous, relance, note), les relances à faire, les prochains rendez-vous et la prochaine action conseillée.",
+      "✋📞🚶 Pour que tes démarches en physique comptent dans ce résumé, note-les au fur et à mesure : dans la fiche de l'établissement, « Résumé rapide des échanges » propose « Remis en main propre », « Appel passé » et « Visite », ou dis-le à Lia avec la fiche ouverte (« Remis en main propre », « J'ai appelé », « Je suis passé »). Elles rejoignent le même historique que les mails analysés, privé pour ton compte, sans doublon. Si rien n'est encore noté, Lia t'explique comment remplir ton résumé au lieu d'inventer quoi que ce soit.",
+      "🖼️ Photo de profil qui se met à jour : quand tu génères une photo avec Lia et que tu touches « Utiliser cette photo », quand tu importes une image, ou quand tu changes de compte Google, la nouvelle photo s'affiche tout de suite dans le rond de ton compte (Paramètres) et partout où elle apparaît, sans attendre. Elle est horodatée au moment du changement, donc une ancienne copie synchronisée depuis un autre appareil ne peut plus la remplacer par l'ancienne photo, et une photo supprimée ne réapparaît plus toute seule. Ta photo personnalisée (générée ou importée) reste gardée pour ton compte ; la photo Google prend le relais quand tu n'en as pas personnalisé une, ou quand tu passes sur un autre compte Google.",
+      "🎓 Tutoriel « Parler avec Lia » mis à jour avec le résumé complet des démarches et les boutons main propre / appel / visite, raccourcis Lia décrits avec la nouvelle suggestion, et règles de confidentialité complétées : le résumé relit uniquement tes données déjà notées dans ton compte, traité sur ton appareil, aucune donnée nouvelle collectée, rien envoyé ailleurs.",
+      "🔳 QR codes et partage suivent automatiquement la version (?v=2.49). Le badge de l'accueil affiche « Patch notes 2.49 », les autres pages « V.2.49 »."
+    ] },
   { date: "2026-12-14", title: "🧩 Version 2.48 : widgets des modules en lignes, intervenant du prochain cours et images jointes des mails lues sur l'appareil",
     subtitle: "Version 2.48 — Les widgets des modules marquent leurs infos en lignes lisibles, dans toutes les tailles : « Prochain cours » affiche la salle, l'intervenant et le jour ; « Début de stage » passe en carré calendrier ; « Échéances Moodle » donne le jour, le nom et les jours restants ; « Mes candidatures » détaille les statuts. Et quand la réponse d'un établissement arrive en image en pièce jointe, elle est lue sur ton appareil pour en extraire les infos.",
     changes: [
@@ -44378,7 +44481,7 @@ function openSettingsPanel(id) {
 /* ---------- Assistant IA : état et affichage ---------- */
 var asst = { open: false, busy: false, greeted: false, accountId: null, voiceReply: false,
   history: [], pending: null, lastResults: [], lastEtab: null };
-var ASST_CHIPS = ["Relances ?", "Résume mon suivi",
+var ASST_CHIPS = ["Relances ?", "Résumé complet de mes démarches", "Résume mon suivi",
   "Ajoute un cours", "Analyse un PDF",
   "Prépare ma candidature", "Lettre de motivation",
   "Résume mes mails", "Photo de profil",
@@ -45913,6 +46016,30 @@ function asstRefreshAll(e) {
   if (e && selected && selected.finess === e.finess &&
       !$("fiche").classList.contains("hidden")) openFiche(e, false);
 }
+/* Résumé complet des démarches de stage : un seul bilan qui
+   réunit les mails analysés (lecture seule, sur autorisation),
+   le suivi manuel et les démarches physiques notées dans les
+   fiches ou dites à Lia — candidature remise en main propre,
+   appels passés, visites sur place. Tout vient des données du
+   compte (statuts, historique des échanges, lots de mails,
+   rendez-vous, relances), rien n'est inventé. */
+function asstExchangeKind(h) {
+  var reason = String((h && h.reason) || "");
+  if (h && (h.source === "gmail" || h.source === "mail")) return "mail";
+  if (/main propre/i.test(reason)) return "main_propre";
+  if (/appel/i.test(reason)) return "appel";
+  if (/visite/i.test(reason)) return "visite";
+  if (/relance/i.test(reason)) return "relance";
+  return "manuel";
+}
+var ASST_KIND_LABEL = {
+  mail: "📧 Mail analysé",
+  main_propre: "✋ Remis en main propre",
+  appel: "📞 Appel passé",
+  visite: "🚶 Visite sur place",
+  relance: "🔔 Relance envoyée",
+  manuel: "✏️ Noté à la main"
+};
 function asstSummary() {
   var tracked = trackedEtabs();
   var counts = {};
@@ -45923,32 +46050,128 @@ function asstSummary() {
   });
   var fav = favoriteEtabs().length;
   var relances = relancesList();
+  var relancesPrevues = (typeof upcomingRelances === "function") ? upcomingRelances() : [];
   var upcoming = sortedAppointments().filter(function (r) { return rdvEndTs(r) >= Date.now(); });
-  if (!tracked.length && !upcoming.length) {
-    asstBot("Ton suivi est encore vide. Ouvre la fiche d'un établissement sur la carte et choisis un statut, " +
-      "par exemple « Envoyé » après ta candidature. Je peux aussi te chercher des établissements : " +
-      "« Cherche les IME ».");
+  var history = (me && Array.isArray(me.history)) ? me.history.slice() : [];
+  history.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+  var batches = (me && me.mailUpdates) || [];
+  if (!tracked.length && !upcoming.length && !history.length) {
+    asstBot("**Résumé complet de tes démarches de stage**\n" +
+      "Rien n'est encore noté. Tes démarches se rempliront ici toutes seules :\n" +
+      "- 📧 **Mails** : autorise l'analyse de tes mails de stage (lecture seule) dans Mon suivi, les réponses mettront ton suivi à jour sans doublon.\n" +
+      "- ✋ **Main propre, 📞 appels, 🚶 visites** : dans la fiche d'un établissement, touche « Remis en main propre », « Appel passé » ou « Visite », ou dis-le-moi ici avec la fiche ouverte.\n" +
+      "- ✏️ **À la main** : choisis un statut (Envoyé, Contacté, En attente, Entretien, Refusé, Accepté…) dans chaque fiche.\n" +
+      "Ensuite, demande-moi « Résumé complet de mes démarches » quand tu veux.",
+      [{ label: "Chercher un établissement", primary: true, fn: function () {
+        asstClose(); switchView("etablissements");
+      } },
+       { label: "Ouvrir Mon suivi", fn: function () { asstClose(); switchView("suivi"); } }]);
     return;
   }
   var stageNext = (typeof stageEvents === "function" ? stageEvents() : [])
     .filter(function (ev) { return ev && ev.date && ev.date >= new Date().toISOString().slice(0, 10); })[0];
-  var lines = ["**Ton suivi en résumé**",
-    (me && me.formation ? "🎓 " + me.formation + "\n" : "") +
-    (stageNext ? "🧭 Prochain stage : " + (stageNext.title || "période de stage") +
-      " dès le " + fmtDateFr(stageNext.date) + "\n" : "") +
-    tracked.length + " établissement(s) suivi(s)" +
-    (fav ? ", dont " + fav + " favori(s) ★" : "") + "."];
+  var lines = ["**Résumé complet de tes démarches de stage**"];
+  if (me && me.formation) lines.push("🎓 " + me.formation);
+  if (stageNext) lines.push("🧭 Prochain stage : " + (stageNext.title || "période de stage") +
+    " dès le " + fmtDateFr(stageNext.date));
+  lines.push(tracked.length + " établissement(s) suivi(s)" +
+    (fav ? ", dont " + fav + " favori(s) ★" : "") + ".");
+  var statusParts = [];
   STATUSES.forEach(function (s) {
-    if (counts[s[0]] && s[0] !== "a_contacter") lines.push("- " + s[1] + " : " + counts[s[0]]);
+    if (counts[s[0]]) statusParts.push(s[1] + " : " + counts[s[0]]);
   });
-  if (counts.a_contacter) lines.push("- À contacter : " + counts.a_contacter);
+  if (statusParts.length) lines.push("**Par statut** — " + statusParts.join(" · "));
+
+  /* Canaux : mails + physique (main propre / appels / visites) */
+  var kindCounts = {}, kindLast = {};
+  history.forEach(function (h) {
+    var k = asstExchangeKind(h);
+    kindCounts[k] = (kindCounts[k] || 0) + 1;
+    if (!kindLast[k] || (h.at || 0) > kindLast[k]) kindLast[k] = h.at || 0;
+  });
+  var kindParts = [];
+  ["mail", "main_propre", "appel", "visite", "relance", "manuel"].forEach(function (k) {
+    if (kindCounts[k]) kindParts.push(ASST_KIND_LABEL[k] + " : " + kindCounts[k] +
+      (kindLast[k] ? " (dernier le " + fmtDateFr(kindLast[k]) + ")" : ""));
+  });
+  lines.push("\n**Tes démarches, par canal**");
+  if (kindParts.length) kindParts.forEach(function (p) { lines.push("- " + p); });
+  else lines.push("- Aucun échange noté pour le moment.");
+  if (!kindCounts.main_propre && !kindCounts.appel && !kindCounts.visite) {
+    lines.push("✋📞🚶 Aucune démarche physique notée : quand tu remets un CV en main propre, que tu appelles ou que tu passes sur place, note-le dans la fiche (« Remis en main propre », « Appel passé », « Visite ») ou dis-le-moi, et ça rejoindra ce résumé avec les mails.");
+  }
+  if (batches.length) {
+    var mailChanges = batches.reduce(function (n, b) {
+      return n + ((b && b.changes && !b.undone) ? b.changes.length : 0);
+    }, 0);
+    var lastBatch = batches.slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); })[0];
+    lines.push("📬 Mails analysés : " + batches.length + " analyse(s), " +
+      mailChanges + " mise(s) à jour de suivi" +
+      (lastBatch && lastBatch.at ? ", dernière le " + fmtDateFr(lastBatch.at) : "") + ".");
+  } else {
+    lines.push("📬 Aucun mail analysé pour le moment : l'analyse (lecture seule, sur ton autorisation) se lance depuis Mon suivi ; ton suivi manuel et tes démarches physiques comptent déjà ici.");
+  }
+
+  /* Détail par établissement, les plus avancés d'abord */
+  var order = { confirme: 0, entretien: 1, rendez_vous: 2, semi_positif: 3,
+    en_attente: 4, contacte: 5, envoye: 6, a_contacter: 7, refuse: 8 };
+  var lastByFiness = {};
+  history.forEach(function (h) {
+    if (h.finess && !lastByFiness[h.finess]) lastByFiness[h.finess] = h;
+  });
+  var detail = tracked.slice().sort(function (a, b) {
+    var sa = stateOf(a.finess), sb = stateOf(b.finess);
+    var oa = order[sa.status] != null ? order[sa.status] : 9;
+    var ob = order[sb.status] != null ? order[sb.status] : 9;
+    if (oa !== ob) return oa - ob;
+    var la = lastByFiness[a.finess] ? (lastByFiness[a.finess].at || 0) : (sa.appliedAt || 0);
+    var lb = lastByFiness[b.finess] ? (lastByFiness[b.finess].at || 0) : (sb.appliedAt || 0);
+    return lb - la;
+  });
+  if (detail.length) {
+    lines.push("\n**Établissement par établissement** (" + detail.length + ")");
+    detail.slice(0, 25).forEach(function (e) {
+      var st = stateOf(e.finess);
+      var bits = ["**" + e.name + "**" + (e.commune ? " (" + e.commune + ")" : "") +
+        " — " + (STATUS_META[st.status] ? STATUS_META[st.status].label : st.status)];
+      if (st.appliedAt) bits.push("candidature le " + fmtDateFr(st.appliedAt));
+      var last = lastByFiness[e.finess];
+      if (last) {
+        bits.push("dernier échange : " + ASST_KIND_LABEL[asstExchangeKind(last)] +
+          " le " + fmtDateFr(last.at) +
+          (last.reason && asstExchangeKind(last) === "mail" ? " — " + last.reason : ""));
+      }
+      if (st.appointment) bits.push("📅 RDV le " + fmtDateTimeFr(new Date(st.appointment).getTime()));
+      if (st.relanceAt && st.relanceAt > Date.now()) bits.push("🔔 relance prévue le " + fmtDateFr(st.relanceAt));
+      var rel = (typeof relanceOf === "function") ? relanceOf(e) : null;
+      if (rel) bits.push("🔔 à relancer (sans réponse depuis " + rel.days + " jours)");
+      if (st.note) bits.push("📝 " + String(st.note).slice(0, 90));
+      lines.push("- " + bits.join(" · "));
+    });
+    if (detail.length > 25) lines.push("… et " + (detail.length - 25) +
+      " autre(s) dans Mon suivi.");
+  }
+
   if (relances.length) {
-    lines.push("\n🔔 **" + relances.length + " relance(s) à faire** : " +
-      relances.slice(0, 3).map(function (r) {
-        return r.etab.name + " (sans réponse depuis " + r.days + " jours)";
-      }).join(", ") + (relances.length > 3 ? "…" : "") + ".");
+    lines.push("\n🔔 **" + relances.length + " relance(s) à faire** :");
+    relances.slice(0, 6).forEach(function (r) {
+      lines.push("- " + r.etab.name + (r.etab.commune ? " (" + r.etab.commune + ")" : "") +
+        " — sans réponse depuis " + r.days + " jours");
+    });
+    if (relances.length > 6) lines.push("… et " + (relances.length - 6) + " autre(s).");
   } else {
     lines.push("\n🔔 Aucune relance en retard.");
+  }
+  if (relancesPrevues.length) {
+    lines.push("Relances prévues : " + relancesPrevues.slice(0, 4).map(function (e) {
+      return e.name + " le " + fmtDateFr(stateOf(e.finess).relanceAt);
+    }).join(", ") + ".");
+  }
+  if (upcoming.length) {
+    lines.push("\n📅 **Prochains rendez-vous / entretiens / visites** :");
+    upcoming.slice(0, 5).forEach(function (r) {
+      lines.push("- " + rdvTitleOf(r) + " — " + rdvWhenText(r));
+    });
   }
   var moodleSoon = moodleUpcoming(14);
   if (moodleSoon.length) {
@@ -45956,15 +46179,17 @@ function asstSummary() {
       return ev.title + " (" + moodleDueLabel(ev) + ")";
     }).join(", ") + ".");
   }
-  if (upcoming.length) {
-    lines.push("\n📅 **Prochains rendez-vous** :");
-    upcoming.slice(0, 3).forEach(function (r) {
-      lines.push("- " + rdvTitleOf(r) + " — " + rdvWhenText(r));
-    });
+  if (relances.length) {
+    lines.push("\n👉 Prochaine action : relancer **" + relances[0].etab.name + "**.");
+  } else if (counts.a_contacter) {
+    lines.push("\n👉 Prochaine action : contacter un des " + counts.a_contacter +
+      " établissement(s) « À contacter » (mail, appel ou passage en main propre).");
+  } else if (counts.confirme) {
+    lines.push("\n👉 Un stage est accepté 🎉 Pense à la convention avec ton école.");
   }
   var actions = [{ label: "Ouvrir Mon suivi", fn: function () { asstClose(); switchView("suivi"); } }];
   if (relances.length) {
-    actions.push({ label: "Préparer la 1re relance", primary: true, fn: function () {
+    actions.unshift({ label: "Préparer la 1re relance", primary: true, fn: function () {
       asstRelanceDraft(relances[0].etab);
     } });
   }
@@ -46501,7 +46726,7 @@ function asstHelp(text) {
     "- **Fiche et statut** : « Ouvre la fiche… », « Passe-le en envoyé »\n" +
     "- **Rendez-vous** : « Ajoute un entretien mardi prochain à 10h »\n" +
     "- **Mail ou relance** : « Génère un mail pour cet établissement »\n" +
-    "- **Suivi** : « Résume mon suivi », « Quelles relances ? »\n" +
+    "- **Suivi** : « Résumé complet de mes démarches » (mails + main propre, appels et visites), « Résume mon suivi », « Quelles relances ? »\n" +
     "- **Doublons** : « Cherche les doublons »\n" +
     "Ou pose-moi ta question : " +
     (me.ai && me.ai.key ? "ton modèle " + me.ai.model + " répond."
@@ -46785,6 +47010,15 @@ function asstHandle(text) {
         } },
          { label: "Résume mon suivi", fn: function () { asstSummary(); } }]);
     }
+    return;
+  }
+  /* Résumé complet des démarches : mails + physique
+     (main propre, appels, visites) + suivi, en un seul bilan. */
+  if (/demarche|bilan complet|resume complet|tout mon suivi|toutes mes candidatures|ou en sont mes/.test(t) ||
+      (/compte rendu/.test(t) && /stage|candidature|suivi|mail|appel|visite|main propre/.test(t)) ||
+      (/resume|bilan|synthese|compte rendu/.test(t) && /mail/.test(t) &&
+       /main propre|appel|visite|physique|sur place/.test(t))) {
+    asstSummary();
     return;
   }
   if (/main propre|j ai appele|appel passe|je les ai appeles|visite sur place|je suis passe/.test(t) &&
@@ -48928,6 +49162,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Paramètres → IA, tout au même endroit", "Tout ce qui utilise l'IA est regroupé dans Paramètres → IA : Lia et ses raccourcis personnalisables, voix et micro (réinitialiser / révoquer le micro y est, avec le pas-à-pas Chrome), analyse des mails de stage, mails de candidature par IA, modèle et clé API personnelle optionnelle, avertissements IA. Depuis Lia, le bouton « Réglages IA : Paramètres → IA » y emmène directement. Sans clé, Lia gratuite par défaut gère tout, pour tout le monde. En option, choisis Claude, GPT, Gemini, Mistral ou un autre modèle compatible et colle ta propre clé API personnelle : le modèle choisi gère alors toutes les fonctions IA du site. Ta clé n'est jamais écrite dans le code, jamais affichée, jamais synchronisée : elle reste sur ton appareil. Claude, comme les autres, demande une clé personnelle, il n'est pas intégré gratuitement.", "ai", "Section IA"],
       ["Réinitialiser le micro", "Le bouton « Réinitialiser / révoquer l’accès au micro » est uniquement dans Paramètres → Lia et mails → Voix et micro de Lia, pas dans la fenêtre de Lia. Il coupe complètement le micro dans le site, pour ton compte sur cet appareil. Un site ne peut pas retirer lui-même l’autorisation de ton navigateur : retire-la aussi dans Chrome (cadenas ou réglages du site → Microphone → Bloquer ou Réinitialiser), puis touche « Réactiver le micro » et le micro rond : le navigateur redemandera alors l’autorisation.", "privacy", "Réinitialiser"],
       ["Lia, spécialiste social et médico-social", "Lia connaît le vocabulaire du secteur : ESSMS, IME, MECS, ESAT, protection de l’enfance, handicap, projet personnalisé, conventions et gratification de stage, écrits professionnels. Par défaut, elle répond gratuitement sans clé. N’écris jamais de donnée nominative d’usager, et relis toujours ses réponses.", "ai", "Spécialisée"],
+      ["Résumé complet de tes démarches", "Demande à Lia « Résumé complet de mes démarches » (ou « Fais-moi un compte rendu de toutes mes démarches de stage »), ou touche la suggestion du même nom au début de la discussion : elle te donne un seul bilan de tout ce que tu as fait — les mails analysés en lecture seule si tu l'as autorisé, ton suivi manuel, et tes démarches en physique (candidature remise en main propre, appels passés, visites sur place) — avec les compteurs par statut et par canal, le détail établissement par établissement, les relances à faire et les prochains rendez-vous. Pour que le physique y soit, note-le dans la fiche de l'établissement avec les boutons « Remis en main propre », « Appel passé » et « Visite », ou dis-le à Lia avec la fiche ouverte. Tout vient de tes données déjà notées, rien n'est inventé et rien n'est envoyé ailleurs.", "ai", "Démarches"],
       ["Si le micro ne marche pas", "Si le micro est refusé, bloqué ou non disponible, Lia te le dit clairement dès que tu touches le micro rond, sans faire semblant. Si tu as autorisé le micro mais que le service vocal de ton navigateur ne répond pas, ce n’est pas ton autorisation : Lia réessaie automatiquement deux fois, et si ça persiste, elle garde ta question dans la zone d’écriture et te propose d’écrire. Pour la discussion, le site n’enregistre aucun audio : seul le texte reconnu est traité, comme une question tapée.", "privacy", "Sans micro"]
     ]],
     ["Paramètres refondus et mode développeur", "#334155", [
@@ -48948,7 +49183,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     ["Raccourcis personnalisables", "#0e7a78", [
       ["Widgets de l'accueil", "Sur l'accueil pleine largeur, tes widgets regroupent tes fonctions principales en cartes liquid glass avec icône, titre et info utile en un coup d'œil : Carte, Mes candidatures, À relancer, Début de stage, Prochain cours, Moodle par défaut. À ta première visite après la mise à jour des widgets, la zone démarre vide avec un grand emplacement en pointillés « ＋ Ajouter un widget » : touche-le pour ouvrir le catalogue. Le catalogue, en liquid glass, range les widgets en catégories simples (Mon stage, Cours et planning, Outils) avec l'aperçu réel de chacun : choisis Petit, Moyen ou Grand sous l'aperçu (il montre la vraie taille, à la même largeur relative que sur l'accueil, contenu adapté à la taille, rien de coupé), puis touche l'aperçu, en un toucher c'est sur ton accueil dans la taille choisie, et l'emplacement pointillé reste là pour en ajouter d'autres. Touche « Personnaliser » : chaque widget porte alors une croix ✕ en coin, facile au doigt et à la souris, qui le retire de l'accueil sans supprimer ses données ; tu peux aussi réordonner avec ↑ ↓. Plus rapide encore : appui long sur un widget (clic droit ou appui long sur PC) ouvre son petit menu minimaliste, sans grande fenêtre : redimensionner petit, moyen ou grand, déplacer à gauche ou à droite, supprimer avec la croix, ou ouvrir les réglages des widgets, puis fermer avec la croix du menu ou en touchant à côté. Privés pour ton compte, téléphone comme PC, jour et nuit. Il n'y a pas de barre de recherche sur l'accueil : la recherche reste dans Carte et Établissements, par nom, ville, code postal ou département, par exemple « Oise ». Sur téléphone, l'accueil est compact et pleine largeur : accès directs et widgets dès l'ouverture, sans vide, QR et Aa côte à côte centrés sous les widgets, et la navigation du bas reste toujours visible dans l'application.", "notes", "Widgets"],
       ["Toute la page d'accueil personnalisable", "Le bouton « Personnaliser » (tout en bas de l'accueil, ou Paramètres → Aide et partage → « Personnaliser mon accueil ») règle tous les blocs de l'accueil : en-tête, accès directs, Mon Stage en carte (avec les établissements par champ), Planning, Moodle, Mes widgets, QR et aide. Croix en coin pour retirer un bloc ou un widget sans perdre ses données, glisse un widget au doigt ou à la souris pour le déplacer (emplacement pointillé, ordre enregistré par compte), appui prolongé pour le petit menu (taille petit / moyen / grand, déplacer, retirer), emplacement en pointillés et catalogue pour ajouter : aperçu réel de chaque widget avant l'ajout, nom dessous, forme et taille écrites dessous (Petit · carré, Petit · rond, Moyen · large, Grand · pleine largeur) avec les boutons Petit / Moyen / Grand pour voir l'aperçu à la vraie taille avant de l'ajouter en un toucher, croix en coin du catalogue pour fermer sans ajouter. Police Arial en gras sur tout le site. « ✓ Terminé » enregistre pour ton compte, retrouvé sur PC et téléphone, jour et nuit.", "notes", "Ton accueil"],
-      ["Raccourcis Lia", "Dans Lia, les suggestions au début de la discussion et le tiroir des raccourcis (les deux barres) proposent des questions pré-enregistrées en un toucher : « Cherche les IME », « Relances ? », « Résume mon suivi », « Quand commence mon stage ? », « Aide-moi pour un mail de candidature », « Que peux-tu faire ? ». « Personnaliser mes raccourcis » permet d'ajouter, modifier, supprimer et réordonner les tiens, ou de remettre les pré-enregistrés. Privés pour ton compte.", "ai", "Lia"],
+      ["Raccourcis Lia", "Dans Lia, les suggestions au début de la discussion et le tiroir des raccourcis (les deux barres) proposent des questions pré-enregistrées en un toucher : « Cherche les IME », « Relances ? », « Résumé complet de mes démarches », « Résume mon suivi », « Quand commence mon stage ? », « Aide-moi pour un mail de candidature », « Que peux-tu faire ? ». « Personnaliser mes raccourcis » permet d'ajouter, modifier, supprimer et réordonner les tiens, ou de remettre les pré-enregistrés. Privés pour ton compte.", "ai", "Lia"],
       ["Tes stages en jaune et orange", "Touche le gros bouton jaune « Analyser le PDF du calendrier de stage » dans le Calendrier (encart « Début de mes stages ») ou dans Paramètres → « Mes périodes de stage », et choisis le PDF du calendrier de ton école : même si c'est une image sans texte, la consigne des couleurs est appliquée — jaune = périodes de stage, orange = Stage 2 si présent, bleu = périodes de cours, bleu clair = après-midi fermé, vert = vacances non ajoutées, rouge = intervention transversale, violet = emploi — et tes stages s’affichent en fond rayé jaune ou orange dans la grille du mois. Retrouve-les dans le Calendrier (encart « Début de mes stages ») et dans Paramètres → « Mes périodes de stage » (corrigeables à la main), sans doublon au réimport. Et partout où tu importes un PDF (Moodle, Planning, documents), un bouton « 🔍 Analyser » relance l’analyse manuellement si besoin.", "calendar", "Stage"]
     ]]
   ];
@@ -49936,6 +50171,8 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
   var LIA_DEFAULTS = [
     { id: "lia-relances", label: "Relances ?", text: "Relances ?" },
     { id: "lia-suivi", label: "Résume mon suivi", text: "Résume mon suivi" },
+    { id: "lia-demarches", label: "Résumé complet de mes démarches",
+      text: "Résumé complet de mes démarches de stage : mails, main propre, appels et visites" },
     { id: "lia-stage", label: "Quand commence mon stage ?",
       text: "Quand commence mon prochain stage ?" },
     { id: "lia-mail", label: "Aide-moi pour un mail de candidature",
