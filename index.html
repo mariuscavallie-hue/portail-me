@@ -4261,8 +4261,8 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
 .topbar-qr.mini-qr:focus-visible .mini-qr-more,
 .topbar-qr.mini-qr.is-open .mini-qr-more{max-height:340px;opacity:1}
 @keyframes qrStableIn{
-  from{opacity:.55;transform:scale(.97)}
-  to{opacity:1;transform:scale(1)}
+  from{transform:scale(.97)}
+  to{transform:scale(1)}
 }
 .mini-qr:hover,.mini-qr:focus-visible,.mini-qr.is-open{
   animation:qrStableIn .16s ease-out;
@@ -9431,6 +9431,109 @@ details.legend>summary::before,details.legend[open]>summary::before{content:none
 @media (prefers-reduced-motion:reduce){
   .legend-arrow svg{transition:none}
 }
+
+/* ===== Version 2.40 : défilement réparé partout + « Que puis-je faire ? » =====
+   Cause trouvée : une règle « coins contenus » mettait overflow:hidden
+   sur toutes les fenêtres (.modal-card) pourtant limitées à la hauteur
+   de l'écran : Tutoriels, Partager, Rendez-vous, Avis… ne défilaient
+   plus ni au doigt ni à la molette, le bas restait inatteignable.
+   Les fenêtres défilent maintenant en interne, sans faire bouger la
+   page derrière, et leur croix reste visible pendant le défilement.
+   La légende de la Carte, ouverte, tient dans la carte et défile en
+   interne sur les petits écrans au lieu d'être coupée en haut. */
+.modal-card{
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-gutter:stable;
+}
+.modal-card .modal-close{
+  position:sticky;top:0;float:right;z-index:5;
+  width:46px;height:46px;min-width:46px;min-height:46px;
+}
+.map-shell .legend{
+  max-height:calc(100% - 16px);overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;
+}
+.legend>summary{position:sticky;top:0;z-index:2;background:inherit;border-radius:18px}
+.notif-list{min-height:0;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#aiMessages,#aiChips,#asstPanel .ai-voice-settings{touch-action:pan-y}
+.landing-patch-body,.mini-qr.is-open{touch-action:pan-y}
+
+/* « Que puis-je faire ? » : le tour du site en bulles liquid glass,
+   une ligne = une chose à faire, un toucher y emmène directement. */
+#whatModal{z-index:2650}
+.what-card{max-width:760px;text-align:left;padding:1.4rem 1.4rem 1.25rem}
+.what-card h2{margin:.15rem 3rem .3rem 0;text-align:left}
+.what-intro{margin:0;color:var(--dim);line-height:1.55;max-width:62ch}
+.what-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.05rem}
+.what-item{
+  display:flex;align-items:center;gap:.8rem;min-height:76px;padding:.8rem .9rem;
+  text-align:left;font:inherit;color:var(--text);cursor:pointer;border-radius:24px;
+  border:1px solid var(--glass-line);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 10px 26px rgba(30,60,80,.10);
+  -webkit-backdrop-filter:blur(14px) saturate(165%);backdrop-filter:blur(14px) saturate(165%);
+  transition:transform .16s ease,border-color .16s ease;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.what-item:hover,.what-item:focus-visible{transform:translateY(-2px);border-color:var(--accent)}
+.what-item:active{transform:scale(.98)}
+.what-ico{
+  flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  font-size:1.35rem;border:1px solid var(--glass-line);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 55%),var(--glass-strong);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 6px 16px rgba(30,60,80,.14);
+}
+.what-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
+.what-txt strong{font-weight:900;line-height:1.25;font-size:1.02rem;overflow-wrap:break-word}
+.what-txt small{color:var(--dim);font-weight:650;line-height:1.4;font-size:.88rem;overflow-wrap:break-word}
+.what-chev{flex:none;font-size:1.5rem;font-weight:900;color:var(--dim)}
+.what-foot{margin:1rem 0 0;text-align:center;color:var(--dim);font-weight:700;line-height:1.5}
+.what-open-btn{
+  display:inline-flex;align-items:center;gap:.45rem;min-height:48px;
+  padding:.55rem 1.05rem;border-radius:999px;font:inherit;font-weight:900;cursor:pointer;
+  color:var(--text);border:1px solid var(--glass-line);
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass-strong);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 10px 26px rgba(30,60,80,.12);
+  -webkit-backdrop-filter:blur(14px) saturate(165%);backdrop-filter:blur(14px) saturate(165%);
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.what-open-btn:active{transform:scale(.98)}
+.tutorials-home-what{margin-top:.85rem}
+@media (max-width:720px){
+  .what-card{padding:1rem .85rem .95rem}
+  .what-grid{grid-template-columns:1fr;gap:.6rem}
+  .what-item{min-height:72px;padding:.7rem .8rem;border-radius:22px}
+  .what-ico{width:44px;height:44px;font-size:1.25rem}
+  #landingWhatBtn{grid-column:1/-1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .what-item{transition:none}
+  .what-item:hover,.what-item:focus-visible{transform:none}
+}
+
+/* QR de l'accueil (2.40) : ouvert, il était trop translucide — le
+   texte de la page traversait la bulle et l'explication devenait
+   illisible, téléphone comme PC. Fond presque opaque en gardant le
+   reflet liquid glass, QR centré sur blanc pur, croix bien visible.
+   Fermé, le petit QR de l'accueil est un peu plus grand et porte
+   « Partager » en dessous, pour qu'on comprenne qu'il faut le toucher
+   pour l'agrandir avant de le faire scanner. */
+.mini-qr.is-open{
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 42%),
+    linear-gradient(var(--veil-strong),var(--veil-strong))!important;
+}
+.mini-qr.is-open .mini-qr-hint{color:var(--text);font-weight:650}
+.mini-qr.is-open .mini-qr-box{background:#ffffff!important}
+.mini-qr-closed-label{display:none}
+#landingQr:not(.is-open){width:88px;padding:.55rem .5rem .5rem}
+#landingQr:not(.is-open) .mini-qr-box{width:62px;padding:5px;border-radius:12px}
+#landingQr:not(.is-open) .mini-qr-closed-label{
+  display:block;margin-top:.35rem;font-weight:900;font-size:.78rem;line-height:1.2;
+}
+@media (max-width:720px){
+  #landingQr:not(.is-open){width:84px}
+  #landingQr:not(.is-open) .mini-qr-box{width:58px!important;padding:5px!important}
+}
 </style>
 </head>
 <body>
@@ -9439,7 +9542,7 @@ details.legend>summary::before,details.legend[open]>summary::before{content:none
      porte déjà le numéro) : numéro automatique
      (siteVersionLabel, depuis le journal des mises à jour),
      mis à jour tout seul à chaque version. -->
-<p class="site-version" id="siteVersion">V.2.39</p>
+<p class="site-version" id="siteVersion">V.2.40</p>
 <div class="sky-day" aria-hidden="true"></div>
 <div class="winter-scene winter-scene-global" aria-hidden="true">
   <div class="winter-orb"></div>
@@ -9675,7 +9778,7 @@ details.legend>summary::before,details.legend[open]>summary::before{content:none
         <button type="button" class="landing-qr-close mini-qr-close" id="landingQrClose" aria-label="Replier le QR code" title="Replier le QR code">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
         </button>
-        <div class="landing-qr-box mini-qr-box"><canvas id="landingQrCanvas" width="384" height="384" aria-label="QR code de partage de Mon Stage en carte"></canvas></div>
+        <div class="landing-qr-box mini-qr-box"><canvas id="landingQrCanvas" width="384" height="384" aria-label="QR code de partage de Mon Stage en carte"></canvas></div><span class="mini-qr-closed-label" aria-hidden="true">Partager</span>
         <div class="landing-qr-more mini-qr-more">
           <p class="landing-qr-label mini-qr-label">Partager le site</p>
           <p class="landing-qr-hint mini-qr-hint">Fais scanner ce QR code pour ouvrir Mon Stage en carte : il contient l'adresse du site avec le numéro de version automatique, sans l'afficher en clair : en le scannant, on arrive toujours sur la dernière version.</p>
@@ -9688,11 +9791,11 @@ details.legend>summary::before,details.legend[open]>summary::before{content:none
       </div>
     </div>
 
-    <div class="landing-help-row"><button type="button" class="landing-tutorials-btn" id="landingTutorialsBtn">🎓 Tutoriels</button><button type="button" class="landing-tutorials-btn" id="landingFeedbackBtn">💡 Suggestions &amp; avis</button><p class="landing-privacy"><a href="#confidentialite">Règles de confidentialité de Mon Stage en carte</a></p></div>
+    <div class="landing-help-row"><button type="button" class="landing-tutorials-btn" id="landingWhatBtn">🧭 Que puis-je faire ?</button><button type="button" class="landing-tutorials-btn" id="landingTutorialsBtn">🎓 Tutoriels</button><button type="button" class="landing-tutorials-btn" id="landingFeedbackBtn">💡 Suggestions &amp; avis</button><p class="landing-privacy"><a href="#confidentialite">Règles de confidentialité de Mon Stage en carte</a></p></div>
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.39</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.40</span></span>
       <span class="landing-patch-badge" id="landingPatchBadge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -11160,6 +11263,7 @@ service cloud.firestore {
     <div id="tutorialsHome">
       <h2 class="font-display" id="tutorialsTitle" tabindex="-1">Tutoriels</h2>
       <p class="tutorials-intro">Choisis un tutoriel : chaque étape est montrée en image, avec un texte court à côté. Tu peux aussi ouvrir directement le bon tutoriel avec le petit bouton « Tutoriel » à côté de chaque fonctionnalité, sans chercher dans la liste.</p>
+      <div class="tutorials-home-what"><button type="button" class="what-open-btn" id="tutWhatBtn">🧭 Que puis-je faire ? Le tour du site</button></div>
       <div class="tutorials-grid" id="tutorialsGrid"></div>
     </div>
     <div id="tutorialDetail" class="hidden">
@@ -11174,6 +11278,30 @@ service cloud.firestore {
         <button type="button" class="tut-back" id="tutorialBackBottom">← Revenir aux tutoriels</button>
       </div>
     </div>
+  </div>
+</div>
+
+
+<!-- « Que puis-je faire ? » : le tour du site, en français simple -->
+<div class="modal-back hidden" id="whatModal" role="dialog" aria-modal="true" aria-labelledby="whatTitle">
+  <div class="modal-card what-card" id="whatCard">
+    <button type="button" class="icon-btn modal-close" id="whatClose" aria-label="Fermer « Que puis-je faire ? »">✕</button>
+    <h2 class="font-display" id="whatTitle" tabindex="-1">Que puis-je faire ?</h2>
+    <p class="what-intro">Voici tout ce que tu peux faire avec Mon Stage en carte. Touche une ligne : tu y arrives directement.</p>
+    <div class="what-grid">
+        <button type="button" class="what-item" data-what="carte"><span class="what-ico" aria-hidden="true">🗺️</span><span class="what-txt"><strong>Chercher sur la carte</strong><small>Trouve un établissement près de chez toi, en Plan ou Satellite, 2D ou 3D.</small></span><span class="what-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="what-item" data-what="filtres"><span class="what-ico" aria-hidden="true">🎛️</span><span class="what-txt"><strong>Filtrer par champ</strong><small>Handicap, protection de l'enfance, réinsertion, psychiatrie, personnes âgées : un toucher = un seul champ.</small></span><span class="what-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="what-item" data-what="fiche"><span class="what-ico" aria-hidden="true">📍</span><span class="what-txt"><strong>Ouvrir une fiche</strong><small>Adresse, téléphone, mail, itinéraire et ton suivi, en touchant un point ou une carte de la liste.</small></span><span class="what-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="what-item" data-what="suivi"><span class="what-ico" aria-hidden="true">🎯</span><span class="what-txt"><strong>Suivre tes candidatures</strong><small>Statuts, favoris, notes, rendez-vous et relances, tout est dans Mon suivi.</small></span><span class="what-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="what-item" data-what="calendrier"><span class="what-ico" aria-hidden="true">📅</span><span class="what-txt"><strong>Calendrier complet</strong><small>Tes cours, tes périodes de stage et les dates de ton école, au même endroit.</small></span><span class="what-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="what-item" data-what="moodle"><span class="what-ico" aria-hidden="true">🎓</span><span class="what-txt"><strong>Moodle</strong><small>Tes cours, devoirs et échéances, sans jamais donner ton mot de passe.</small></span><span class="what-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="what-item" data-what="lia"><span class="what-ico" aria-hidden="true">✨</span><span class="what-txt"><strong>Demander à Lia</strong><small>Pose tes questions à voix haute ou par écrit, sur le site ou sur ton stage.</small></span><span class="what-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="what-item" data-what="notif"><span class="what-ico" aria-hidden="true">🔔</span><span class="what-txt"><strong>Notifications et mails de stage</strong><small>La cloche te prévient, et un mail positif ou négatif peut mettre ton suivi à jour.</small></span><span class="what-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="what-item" data-what="couleurs"><span class="what-ico" aria-hidden="true">🎨</span><span class="what-txt"><strong>Tes couleurs</strong><small>Une couleur par module (Carte, Moodle, Planning), taille du site et jour / nuit.</small></span><span class="what-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="what-item" data-what="partage"><span class="what-ico" aria-hidden="true">🔳</span><span class="what-txt"><strong>Partager le site</strong><small>Fais scanner le QR code ou envoie le lien : chacun arrive avec son propre compte.</small></span><span class="what-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="what-item" data-what="avis"><span class="what-ico" aria-hidden="true">💡</span><span class="what-txt"><strong>Donner ton avis</strong><small>Une idée, un avis ou un bug à signaler : ça part en privé au créateur du site.</small></span><span class="what-chev" aria-hidden="true">›</span></button>
+    </div>
+    <p class="what-foot">Un doute sur un geste ? Les 🎓 Tutoriels montrent chaque fonction pas à pas, en images.</p>
   </div>
 </div>
 
@@ -11229,6 +11357,7 @@ service cloud.firestore {
     <div class="ai-shortcuts-actions">
       <button type="button" class="ai-shortcut-row" id="aiVoiceBtn" aria-pressed="true" title="Couper la voix de l'assistant" aria-label="Couper la voix de l'assistant">🔊 Voix activée</button>
       <button type="button" class="ai-shortcut-row" id="aiClearBtn" title="Nouvelle conversation" aria-label="Nouvelle conversation">↺ Nouvelle conversation</button>
+      <button type="button" class="ai-shortcut-row" id="aiWhatBtn" aria-label="Que puis-je faire avec le site ?">🧭 Que puis-je faire ?</button>
       <button type="button" class="ai-shortcut-row" data-tut-open="16" aria-label="Ouvrir le tutoriel : Parler avec Lia, l'assistant IA">🎓 Tutoriel</button>
     </div>
   <details class="ai-voice-details">
@@ -17846,7 +17975,7 @@ document.addEventListener("keydown", function (ev) {
    par l'équivalent local : import, saisie manuelle, export. */
 /* Ancienne constante, conservee pour compatibilite : la version
    reelle vient du journal (siteVersionLabel). */
-var PORTAL_VERSION = "2.39";
+var PORTAL_VERSION = "2.40";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "blocnotes", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -22529,6 +22658,16 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-14", title: "🍂 Mise à jour d'automne — Version 2.40 : défilement réparé partout, et « Que puis-je faire ? »",
+    subtitle: "Version 2.40 — les fenêtres qui ne défilaient plus (Tutoriels, Partager, Rendez-vous, Avis…) glissent à nouveau au doigt et à la molette, et un nouveau bouton « Que puis-je faire ? » explique tout ce qu'on peut faire avec le site.",
+    changes: [
+      "🧭 « Que puis-je faire ? » : nouveau bouton bien visible sur l'accueil, dans les raccourcis de Lia (les deux barres en haut à gauche) et en haut des Tutoriels. Il ouvre le tour du site en français simple, en bulles liquid glass : chercher sur la carte, filtrer par champ, ouvrir une fiche, suivre tes candidatures, rendez-vous et relances, calendrier cours / stage / école, Moodle, demander à Lia, notifications et mails de stage, tes couleurs par module, QR et partage du lien, donner ton avis ou signaler un bug. Touche une ligne : tu y arrives directement, téléphone comme PC.",
+      "👆 Défilement réparé : certaines fenêtres (Tutoriels et chaque tutoriel, Partager, Rendez-vous, Suggestions & avis, fenêtre des nouveautés sur PC…) ne défilaient plus, ni au doigt ni à la molette, et leur bas restait inatteignable. Elles glissent maintenant en interne, sans faire bouger la page derrière, et leur croix reste visible pendant que tu défiles. Vérifié page par page, téléphone et PC : Accueil, Carte et fiche établissement, Établissements, Mon suivi, Calendrier, Moodle, Lia, Paramètres, Notifications, Patch notes, Tutoriels et Confidentialité défilent tous.",
+      "🗺️ Légende de la Carte : ouverte sur un petit écran, elle tient maintenant dans la carte et défile en interne au lieu d'être coupée en haut ; son titre avec la petite flèche reste visible pour la replier en un toucher.",
+      "🔳 QR code de l'accueil réparé : ouvert au toucher ou au survol, il était trop translucide et le texte de la page traversait la bulle, l'explication devenait illisible. Il s'ouvre maintenant sur un fond presque opaque en gardant le reflet liquid glass, QR centré sur blanc pur avec le logo au centre, croix bien visible, boutons « Partager le lien » et « Copier le texte » lisibles, toujours contenu dans l'écran. Fermé, le petit QR de l'accueil est un peu plus grand et porte « Partager » en dessous : touche-le pour l'agrandir avant de le faire scanner. Il contient toujours l'adresse du site avec le numéro de version automatique (?v=2.40).",
+      "🎓 Tutoriels mis à jour sans doublon : nouveau tutoriel « Que puis-je faire ? Le tour du site » en fin de liste. Aucune donnée nouvelle n'est collectée, donc les règles de confidentialité ne changent pas : mêmes comptes privés, mêmes 5 champs et compteurs (4 391 établissements), même liquid glass cristal.",
+      "🔳 QR codes et partage suivent automatiquement la version (?v=2.40), toujours à l'adresse mon-stage-en-carte.github.io/mon-stage-en-carte. Le badge de l'accueil affiche « Patch notes 2.40 », les autres pages « V.2.40 »."
+    ] },
   { date: "2026-12-13", title: "🍂 Mise à jour d'automne — Version 2.39 : la légende de la Carte se replie facilement",
     subtitle: "Version 2.39 — correctif de la Carte : la légende ouverte se replie en un toucher, avec un gros bouton « Replier la légende ».",
     changes: [
@@ -30065,6 +30204,14 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Ton code reste demandé", "La première fois, tu crées ton code spécial sur cet appareil ; ensuite, il est demandé à chaque activation. Ton choix activé / désactivé est enregistré sur cet appareil seulement, jamais synchronisé, et après un rechargement les outils restent cachés tant que le code n’a pas été ressaisi.", "privacy", "Code spécial"],
       ["Couper pour cacher", "Coupe l’interrupteur quand tu as fini, surtout sur un appareil partagé : les outils se cachent tout de suite et le code sera redemandé pour les rouvrir. Le lien des QR codes et l’URL d’IA personnalisée sont aussi réservés à ce mode.", "privacy", "Verrouiller"],
       ["Verrouiller ta session", "Dans Paramètres, Zone sensible, « Verrouiller ma session » masque ton compte tout de suite, sans te déconnecter. Ton mot de passe, ou le même compte Google, rouvre ta session. Après 30 minutes sans activité, elle se verrouille toute seule.", "shield", "Session"]
+    ]],
+    ["Que puis-je faire ? Le tour du site", "#0e7a78", [
+      ["Le bouton « Que puis-je faire ? »", "Sur l'accueil, dans les raccourcis de Lia (les deux barres en haut à gauche) et en haut des Tutoriels, le bouton « 🧭 Que puis-je faire ? » ouvre le tour du site en français simple : une ligne par chose à faire, et un toucher sur la ligne t'y emmène directement.", "notes", "Le tour"],
+      ["Chercher et filtrer", "Sur la Carte, cherche un établissement ou une ville, puis filtre par champ : Handicap, Protection de l'enfance, Réinsertion sociale, Psychiatrie, Personnes âgées. Un toucher sur un champ = ce champ seul, retouche-le pour tout réafficher.", "filter", "5 champs"],
+      ["Fiche et suivi", "Touche un point de la carte ou une carte de la liste : la fiche s'ouvre avec l'adresse, le téléphone, le mail et l'itinéraire. Dans Mon suivi, garde tes statuts, favoris, notes, rendez-vous et relances.", "fiche", "Mon suivi"],
+      ["Calendrier et Moodle", "Le Calendrier réunit tes cours, tes périodes de stage et les dates de ton école. Moodle montre tes cours, devoirs et échéances, sans jamais demander ton mot de passe.", "calendar", "Planning"],
+      ["Lia, notifications, partage", "Demande à Lia à voix haute ou par écrit. La cloche te prévient des nouveautés et des mails de stage repérés. Le QR code partage le site : chacun arrive avec son propre compte, ton suivi n'est jamais partagé.", "bell", "Lia · QR"],
+      ["Couleurs et avis", "Dans Paramètres, Affichage, choisis tes couleurs par module (Carte, Moodle, Planning), la taille du site et le jour / nuit. Et pour une idée, un avis ou un bug, « Suggestions & avis » part en privé au créateur du site.", "colors", "À ton goût"]
     ]]
   ];
 
@@ -30321,6 +30468,84 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
   modal.addEventListener("click", function (ev) { if (ev.target === modal) closeTutorials(); });
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && !modal.classList.contains("hidden")) closeTutorials();
+  });
+})();
+</script>
+
+<script>
+/* « Que puis-je faire ? » (2.40) : une fenêtre simple, ouverte depuis
+   l'accueil, les raccourcis de Lia et les Tutoriels. Chaque ligne
+   emmène directement à la fonction. Aucune donnée nouvelle. */
+(function () {
+  var modal = document.getElementById("whatModal");
+  var card = document.getElementById("whatCard");
+  if (!modal || !card) return;
+  var lastFocus = null;
+  function openWhat() {
+    lastFocus = document.activeElement;
+    modal.classList.remove("hidden");
+    card.scrollTop = 0;
+    var t = document.getElementById("whatTitle");
+    if (t) t.focus();
+  }
+  function closeWhat() {
+    modal.classList.add("hidden");
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  window.openWhatCanIDo = openWhat;
+  ["landingWhatBtn", "aiWhatBtn", "tutWhatBtn"].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", openWhat);
+  });
+  document.getElementById("whatClose").addEventListener("click", closeWhat);
+  modal.addEventListener("click", function (ev) { if (ev.target === modal) closeWhat(); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !modal.classList.contains("hidden")) closeWhat();
+  });
+  function go(action) {
+    closeWhat();
+    if (action === "carte") { if (typeof goToPage === "function") goToPage("carte"); }
+    else if (action === "filtres") {
+      if (typeof goToPage === "function") goToPage("carte");
+      setTimeout(function () {
+        var t = document.querySelector(".filters-toggle");
+        var p = document.getElementById("filtersPanel");
+        if (t && p && p.classList.contains("hidden")) t.click();
+      }, 350);
+    }
+    else if (action === "fiche") { if (typeof goToPage === "function") goToPage("etablissements"); }
+    else if (action === "suivi") { if (typeof goToPage === "function") goToPage("suivi"); }
+    else if (action === "calendrier") { if (typeof openFullCalendar === "function") openFullCalendar(); else if (typeof goToPage === "function") goToPage("calendrier"); }
+    else if (action === "moodle") { if (typeof openMoodlePage === "function") openMoodlePage(); }
+    else if (action === "lia") {
+      var fab = document.getElementById("aiFabOpen");
+      var panel = document.getElementById("asstPanel");
+      if (fab && panel && panel.classList.contains("hidden")) fab.click();
+    }
+    else if (action === "notif") {
+      if (typeof goToPage === "function") goToPage("carte");
+      setTimeout(function () {
+        var app = document.getElementById("app");
+        var nb = document.getElementById("notifBtn");
+        var np = document.getElementById("notifPanel");
+        if (app && !app.classList.contains("hidden") && nb && np && np.classList.contains("hidden")) nb.click();
+      }, 350);
+    }
+    else if (action === "couleurs") {
+      if (typeof goToPage === "function") goToPage("parametres");
+      setTimeout(function () {
+        if (typeof openSettingsPanel === "function") openSettingsPanel("displayPanel");
+      }, 350);
+    }
+    else if (action === "partage") { if (typeof openShare === "function") openShare(); }
+    else if (action === "avis") {
+      if (typeof window.openFeedback === "function") {
+        window.openFeedback({ type: "suggestion", source: "Que puis-je faire ?" });
+      }
+    }
+  }
+  card.querySelectorAll("[data-what]").forEach(function (b) {
+    b.addEventListener("click", function () { go(b.getAttribute("data-what")); });
   });
 })();
 </script>
