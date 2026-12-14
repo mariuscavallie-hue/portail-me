@@ -187,6 +187,52 @@ body:not(.dev-owner) .dev-only,body:not(.dev-owner) .dev-owner-only{display:none
 .dev-warn{background:var(--warn-soft);border:1.5px solid var(--warn);border-radius:12px;padding:.65rem .8rem;line-height:1.5;font-weight:600}
 .dev-card ul{line-height:1.6;color:var(--dim);padding-left:1.2rem;margin:.5rem 0}
 .dev-card .row-btns{justify-content:flex-start}
+/* Petit œil sur TOUS les champs mot de passe/code du site,
+   pour tous les utilisateurs (connexion, création de compte,
+   déverrouillage de session, liens privés Moodle/Planning,
+   clé API, code développeur) : montre la saisie 1,5 seconde,
+   puis la recache automatiquement (voir le JS). */
+.dev-code-wrap,.pw-eye-wrap{position:relative;display:block}
+.dev-code-wrap input,.pw-eye-wrap input{padding-right:3.4rem;width:100%}
+.dev-code-eye,.pw-eye{
+  position:absolute;right:.35rem;top:50%;transform:translateY(-50%);
+  width:2.6rem;height:2.6rem;min-height:2.6rem;border-radius:10px;
+  border:1.5px solid var(--border);background:var(--surface2);
+  font-size:1.15rem;line-height:1;display:flex;align-items:center;justify-content:center;
+}
+.dev-code-eye[aria-pressed="true"],.pw-eye[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.dev-code-eye:focus-visible,.pw-eye:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* Onglet + panneau latéral du mode développeur : classes
+   .dev-only, donc visibles seulement quand le mode est actif
+   pour l'adresse du créateur vérifiée (body.dev-on.dev-owner).
+   Pour tout autre compte et les visiteurs, ils n'existent pas
+   à l'écran. */
+.dev-side-tab{
+  position:fixed;right:0;top:42%;transform:translateY(-50%);z-index:2350;
+  writing-mode:vertical-rl;padding:.9rem .45rem;border-radius:14px 0 0 14px;
+  border:1.5px solid var(--accent);border-right:none;
+  background:var(--surface);color:var(--text);font-weight:800;font-size:.9rem;
+  box-shadow:var(--shadow);min-height:2.75rem;
+}
+.dev-side-tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.dev-side-panel{
+  position:fixed;right:0;top:0;z-index:2360;height:100dvh;
+  width:min(350px,88vw);overflow-y:auto;overscroll-behavior:contain;
+  background:var(--surface);color:var(--text);
+  border-left:2px solid var(--accent);box-shadow:var(--shadow);
+  padding:1.1rem 1.1rem calc(1.2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.dev-side-panel h2{margin:.2rem 2.4rem .4rem 0;font-size:1.35rem;line-height:1.15}
+.dev-side-panel .dev-side-status{color:var(--dim);line-height:1.55;font-weight:600;margin:.3rem 0 .9rem}
+.dev-side-close{position:absolute;top:.8rem;right:.8rem}
+.dev-side-list{display:grid;gap:.55rem}
+.dev-side-list .btn{justify-content:flex-start;text-align:left;width:100%}
+.dev-side-sep{border:none;border-top:1.5px solid var(--border);margin:.9rem 0}
+@media (max-width:720px){
+  /* Au milieu du côté droit : ni la navigation du bas, ni le
+     bouton Lia en bas à droite ne sont recouverts. */
+  .dev-side-tab{top:38%;padding:.7rem .35rem;font-size:.82rem}
+}
 
 /* ---------- Écran de connexion ---------- */
 #authScreen{min-height:100dvh;display:flex;flex-direction:column}
@@ -21031,7 +21077,7 @@ body.home-editing #landingScreen #landingQr:not(.is-open){
         <li>le nom affiché et l'adresse de ton planning de cours (par défaut « Planning », par exemple « Planning de mon école » si tu le renommes), tes cours (importés depuis le PDF de ton planning, ou ajoutés par toi à la main avec le bouton « Ajouter un cours » : nom, date, heures, salle et formateur si tu les renseignes) et tes périodes de stage importées depuis le PDF de ton planning ou le PDF du calendrier de ton école (analysés sur ton appareil, y compris par les couleurs des cases — jaune et orange pour les stages — quand le PDF est une image sans texte ; le fichier PDF et son image ne quittent jamais ton appareil), ou en secours par lien iCal ou fichier .ics, si tu importes ton planning, ainsi que les périodes de stage que tu règles toi-même dans Paramètres → Calendrier / Planning (début et fin) ; les fichiers PDF eux-mêmes restent sur ton appareil et ne sont jamais envoyés dans le cloud ;</li>
         <li>les résultats d'un import Excel, si tu utilises cette option, tes candidatures suivies à la main (date « J'ai postulé », statut, rappel « À relancer ») et, seulement si tu autorises l'analyse de tes mails, les résultats de cette analyse (statuts, rendez-vous, relances, notes, contacts, historique des lots et identifiants des mails déjà traités) ;</li>
       </ul>
-      <p><strong>Affichage, animations et recherche de réglage.</strong> Les Paramètres refondus (recherche d'un réglage, familles en petits widgets à gauche, raccourcis en petits widgets à droite, tuiles de sections) fonctionnent entièrement sur ton appareil : ce que tu tapes dans la recherche de réglage n'est ni enregistré ni envoyé. Les animations décoratives, comme les flocons détaillés qui tombent en averses douces en second plan derrière le contenu, l'ouverture animée du panneau QR et l'aperçu direct des couleurs sur la roue, sont de simples effets visuels locaux : elles ne collectent aucune donnée, n'en envoient aucune et respectent le réglage « réduire les animations » de ton appareil quand il est activé. Seuls les réglages que tu choisis (zoom, couleurs, thème, transparence, régions cochées) sont enregistrés dans ton compte comme expliqué ci-dessus. Le mode développeur, réservé au seul compte créateur vérifié avec un code spécial enregistré haché jamais en clair, permet au créateur d'envoyer des notifications de test dans son seul compte et de voir des diagnostics (version, état des régions, compteurs) sans aucune donnée d'utilisateur.</p>
+      <p><strong>Affichage, animations et recherche de réglage.</strong> Les Paramètres refondus (recherche d'un réglage, familles en petits widgets à gauche, raccourcis en petits widgets à droite, tuiles de sections) fonctionnent entièrement sur ton appareil : ce que tu tapes dans la recherche de réglage n'est ni enregistré ni envoyé. Les animations décoratives, comme les flocons détaillés qui tombent en averses douces en second plan derrière le contenu, l'ouverture animée du panneau QR et l'aperçu direct des couleurs sur la roue, sont de simples effets visuels locaux : elles ne collectent aucune donnée, n'en envoient aucune et respectent le réglage « réduire les animations » de ton appareil quand il est activé. Seuls les réglages que tu choisis (zoom, couleurs, thème, transparence, régions cochées) sont enregistrés dans ton compte comme expliqué ci-dessus. Le mode développeur est réservé à la seule adresse du créateur du site, vérifiée par Firebase à la connexion Google (adresse vérifiée et fournisseur Google) : aucun autre compte ne voit ni le réglage ni les outils. À la première activation, un code spécial est demandé une seule fois pour confirmer que c'est bien la bonne adresse ; seule son empreinte hachée (SHA-256) est dans le code du site, jamais le code en clair, et le code ne se crée ni ne se change dans le site. Cette activation unique est ensuite enregistrée dans le compte privé du créateur (synchronisée dans son espace cloud privé comme ses autres réglages), liée à cette adresse : le mode reste alors activé par défaut à chaque connexion avec cette adresse, sans redemander le code. Si l'activation est perdue (bug, nouveau compte), le même code permet de la refaire, et le créateur peut aussi réinitialiser l'activation pour que le code soit redemandé. Ce mode lui permet d'envoyer des notifications de test dans son seul compte, de voir des diagnostics (version, état des régions, compteurs) et d'exporter le code du site, sans aucune donnée d'utilisateur.</p>
 
       <h2>2. Connexion avec Google</h2>
       <p>Si tu choisis « Se connecter avec Google », Google transmet à Mon Stage en carte, et seulement à lui, les informations de base de ton profil : <strong>ton nom, ton adresse e-mail et ta photo de profil</strong>. Elles servent uniquement à créer ou retrouver ton compte. Mon Stage en carte n'a accès ni à ton mot de passe Google, ni à ton Google Drive, ni à ton calendrier Google, ni à tes contacts. Tu peux aussi créer un compte avec ton adresse e-mail et un mot de passe, sans Google.</p>
@@ -21339,6 +21385,7 @@ body.home-editing #landingScreen #landingQr:not(.is-open){
       </form>
 
       <p class="auth-note" id="authModeNote"></p>
+      <p class="auth-note">👁 Sur chaque champ caché du site (mot de passe, code, code secret, clé), pour tout le monde, le petit œil à droite montre ta saisie 1 à 2 secondes pour la vérifier, puis la recache tout seul.</p>
       <p class="auth-note">🔒 Tes données restent privées. Tu peux les voir, les corriger ou les supprimer dans les Paramètres.</p>
       <p class="auth-note"><a id="authPrivacyLink" href="#confidentialite">Règles de confidentialité de Mon Stage en carte</a></p>
     </div>
@@ -22317,7 +22364,7 @@ body.home-editing #landingScreen #landingQr:not(.is-open){
 
       <div class="panel dev-only" id="devPanel">
         <h3 class="font-display">🛠 Mode développeur actif</h3>
-        <p>Tu es connecté avec le compte Google du créateur du site, vérifié à la connexion, et ton code spécial a été saisi : les outils de publication et de copie du site ci-dessous (code de l'application, publier ce site, carte gratuite et clé Google Maps optionnelle) ne sont visibles que par toi. Coupe l'interrupteur quand tu as fini, surtout sur un appareil partagé : les outils se cachent et ton code spécial sera redemandé pour les rouvrir.</p>
+        <p>Tu es connecté avec <strong>createur.sites.support@gmail.com</strong>, l'adresse du créateur vérifiée par Firebase : le mode développeur est activé par défaut pour cette adresse, sans redemander ton code (saisi une seule fois à la première activation). Les outils ci-dessous (notifications de test, diagnostics, export du code, publication, cloud Google) ne sont visibles que par toi. Coupe l'interrupteur pour cacher les outils : tu pourras les rouvrir d'un toucher, toujours sans code, tant que tu es connecté avec cette adresse. Pour que le code soit redemandé (appareil partagé, doute), réinitialise l'activation ci-dessous.</p>
         <div class="dev-switch-row">
           <div class="dev-switch-txt"><b>Mode développeur</b><span data-dev-switch-status>Activé : les outils développeur sont visibles pour toi seul.</span></div>
           <span class="dev-switch-state" data-dev-switch-state>Activé</span>
@@ -22325,7 +22372,8 @@ body.home-editing #landingScreen #landingQr:not(.is-open){
         </div>
         <div class="row-btns">
           <button class="btn" type="button" id="devOpenFromSettings">Ouvrir le compte développeur</button>
-          <button class="btn btn-danger" type="button" id="devLockFromSettings">🔒 Verrouiller le mode développeur</button>
+          <button class="btn btn-danger" type="button" id="devLockFromSettings">🔒 Désactiver le mode développeur</button>
+          <button class="btn" type="button" data-dev-reset-activation>↺ Réinitialiser l'activation (redemander le code)</button>
         </div>
         <div class="subpanel" id="devTestNotifPanel">
           <h4 class="font-display">🔔 Notifications de test (créateur seul)</h4>
@@ -22555,7 +22603,7 @@ service cloud.firestore {
 
       <div class="panel dev-owner-only" id="devModePanel">
         <div class="tut-head"><h3 class="font-display">🛠 Mode développeur</h3><button type="button" class="tut-link" data-tut-open="17" aria-label="Ouvrir le tutoriel : Paramètres refondus et mode développeur">🎓 Tutoriel</button></div>
-        <p>Réservé à ton compte Google du créateur du site, vérifié à la connexion : cet encart n'apparaît pour aucun autre compte, ni pour les visiteurs. Les outils réservés (code de l'application, publier ce site, cloud Google, carte gratuite) restent cachés tant que le mode développeur est désactivé. Active l'interrupteur pour les ouvrir : ton code développeur reste demandé en plus (il ne se crée ni ne se change dans le site : seule son empreinte hachée est dans le code du site, jamais le code en clair), et ton choix activé / désactivé est enregistré sur cet appareil seulement, jamais synchronisé. Après un rechargement, les outils restent cachés tant que le code n'a pas été ressaisi, et ils se reverrouillent tout seuls si tu te déconnectes ou changes de compte.</p>
+        <p>Réservé à ta seule adresse <strong>createur.sites.support@gmail.com</strong>, vérifiée par Firebase à la connexion Google : cet encart n'apparaît pour aucun autre compte, ni pour les visiteurs. La première fois, ton code spécial est demandé <strong>une seule fois</strong> pour être sûr que c'est la bonne adresse (seule son empreinte hachée SHA-256 est dans le code du site, jamais le code en clair ; il ne se crée ni ne se change dans le site). Ensuite, l'activation est enregistrée dans ton compte, liée à cette adresse : le mode reste activé par défaut à chaque connexion, sans redemander le code. Si un bug te fait perdre l'accès, le même code réactive tout. Tu peux couper l'interrupteur pour cacher les outils, ou réinitialiser l'activation depuis le panneau « Mode développeur actif » pour que le code soit redemandé. Une fois le mode actif, un onglet « 🛠 Développeur » sur le côté de l'écran rassemble toutes les fonctionnalités développeur, visible par toi seul.</p>
         <div class="dev-switch-row">
           <div class="dev-switch-txt"><b>Activer le mode développeur</b><span data-dev-switch-status>Désactivé : les outils développeur sont cachés.</span></div>
           <span class="dev-switch-state" data-dev-switch-state>Désactivé</span>
@@ -22563,7 +22611,7 @@ service cloud.firestore {
         </div>
         <div class="row-btns">
           <button type="button" class="btn js-dev-open" id="devModeOpenBtn">Compte développeur</button>
-          <button type="button" class="btn hidden" id="devModeUnlockBtn">🔐 Entrer mon code spécial</button>
+          <button type="button" class="btn hidden" id="devModeUnlockBtn">🔐 Entrer mon code spécial (une seule fois)</button>
         </div>
       </div>
     </section>
@@ -22618,37 +22666,70 @@ service cloud.firestore {
     <h2 class="font-display" id="devTitle">Compte <span>développeur</span></h2>
 
     <div id="devLoginBox" class="hidden">
-      <p>Tu es connecté avec le compte Google du créateur du site, vérifié à la connexion. Entre ton code développeur, en plus, pour retrouver les outils de publication et de copie du site.</p>
-      <p class="dev-warn">🔐 Ce code ne se crée pas et ne se change pas dans le site : aucun compte ne peut en inventer un. Le site ne contient que son empreinte hachée (SHA-256), jamais le code en clair, et le bouton du mode développeur n'apparaît que pour ton compte Google du créateur.</p>
+      <p>Tu es connecté avec <strong>createur.sites.support@gmail.com</strong>, vérifiée par Firebase. Entre ton code développeur <strong>une seule fois</strong>, pour confirmer que c'est bien la bonne adresse : ensuite, le mode restera activé par défaut pour cette adresse, sans redemander le code.</p>
+      <p class="dev-warn">🔐 Ce code ne se crée pas et ne se change pas dans le site : aucun compte ne peut en inventer un. Le site ne contient que son empreinte hachée (SHA-256), jamais le code en clair, et le bouton du mode développeur n'apparaît que pour cette adresse. Si tu perds l'accès (bug, nouveau compte), ce même code servira à réactiver le mode.</p>
       <form id="devLoginForm" autocomplete="off">
         <div class="field">
           <label for="devLoginCode">Code spécial développeur</label>
-          <input id="devLoginCode" type="password" autocomplete="current-password" required placeholder="Ton code secret">
+          <div class="dev-code-wrap">
+            <input id="devLoginCode" type="password" autocomplete="current-password" required placeholder="Ton code secret" aria-describedby="devCodeEyeHint">
+            <button type="button" class="dev-code-eye" id="devCodeEye" aria-pressed="false" aria-label="Voir le code 1 à 2 secondes, puis le recacher automatiquement" title="Voir le code 1 à 2 secondes">👁</button>
+          </div>
+          <p id="devCodeEyeHint" style="color:var(--dim);font-size:.86rem;line-height:1.45;margin:.4rem 0 0">Petit œil à droite du champ : il montre ton code 1 à 2 secondes pour vérifier ta saisie, puis le recache tout seul.</p>
         </div>
         <div class="auth-error hidden" id="devLoginError" role="alert"></div>
-        <button class="btn btn-primary" type="submit">Se connecter au compte développeur</button>
+        <button class="btn btn-primary" type="submit">Activer le mode développeur pour cette adresse</button>
       </form>
     </div>
 
     <div id="devHomeBox" class="hidden">
-      <p><strong>🛠 Mode développeur actif.</strong> Compte Google du créateur vérifié + code spécial : les outils réservés sont visibles pour toi seul :</p>
+      <p><strong>🛠 Mode développeur actif.</strong> Adresse du créateur vérifiée par Firebase, activation déjà confirmée par ton code (saisi une seule fois) : le mode reste activé par défaut pour cette adresse, et les outils réservés sont visibles pour toi seul :</p>
       <ul>
+        <li>notifications de test, diagnostics (version, état des régions, compteurs) et export du code du site (Paramètres) ;</li>
         <li>téléchargement du site en un seul fichier HTML (ici, sur la page de connexion et dans les Paramètres) ;</li>
         <li>« Code de l'application » fichier par fichier avec les boutons Copier, et le tutoriel pour remettre un fichier corrigé via Claude (Paramètres) ;</li>
         <li>« Publier ce site » et la carte gratuite Plan / Satellite, avec la clé Google Maps optionnelle (Paramètres) ;</li>
         <li>les instructions de configuration de la connexion Google (page de connexion, tant qu'elle n'est pas activée).</li>
       </ul>
-      <p>Les autres comptes et les visiteurs ne voient rien de tout ça : ni bouton, ni encart, ni accès. Pense à verrouiller le mode développeur quand tu as fini, surtout sur un appareil partagé : ton code spécial sera redemandé, et une déconnexion ou un changement de compte reverrouille tout automatiquement.</p>
+      <p>Les autres comptes et les visiteurs ne voient rien de tout ça : ni bouton, ni encart, ni accès. Ton code ne te sera plus demandé tant que tu te connectes avec cette adresse. Désactiver le mode cache les outils (réactivation d'un toucher, sans code) ; réinitialiser l'activation, elle, fera redemander le code à la prochaine activation.</p>
       <div class="row-btns">
         <button class="btn" type="button" data-download-html>⬇ Télécharger ce site en un seul fichier HTML</button>
         <button class="btn" type="button" id="devToolsBtn">Voir les outils</button>
-        <button class="btn btn-danger" type="button" id="devLockBtn">🔒 Verrouiller / se déconnecter</button>
+        <button class="btn btn-danger" type="button" id="devLockBtn">🔒 Désactiver le mode développeur</button>
+        <button class="btn" type="button" data-dev-reset-activation>↺ Réinitialiser l'activation (redemander le code)</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="dev-pill dev-only" id="devPill"><span>🛠 Mode développeur actif</span><button type="button" id="devPillLock">Verrouiller</button></div>
+<div class="dev-pill dev-only" id="devPill"><span>🛠 Mode développeur actif</span><button type="button" id="devPillLock">Désactiver</button></div>
+
+<!-- Onglet et panneau latéral du mode développeur : visibles
+     seulement après activation, pour la seule adresse du
+     créateur vérifiée par Firebase (.dev-only). Toutes les
+     fonctionnalités développeur y sont rassemblées. -->
+<button type="button" class="dev-side-tab dev-only" id="devSideTab" aria-haspopup="true" aria-expanded="false" aria-controls="devSidePanel">🛠 Développeur</button>
+<aside class="dev-side-panel dev-only hidden" id="devSidePanel" role="dialog" aria-label="Panneau du mode développeur">
+  <button type="button" class="icon-btn dev-side-close" id="devSideClose" aria-label="Fermer le panneau développeur">✕</button>
+  <h2 class="font-display">🛠 Mode développeur</h2>
+  <p class="dev-side-status" id="devSideStatus">Activé par défaut pour createur.sites.support@gmail.com, adresse vérifiée par Firebase. Visible par toi seul.</p>
+  <div class="dev-side-list">
+    <button type="button" class="btn" data-dev-go="devPanel:devTestNotifPanel">🔔 Notifications de test</button>
+    <button type="button" class="btn" data-dev-go="devPanel:devDiagPanel">🧪 Diagnostics : version, état des régions, compteurs</button>
+    <button type="button" class="btn" id="devSideExport">⬇ Exporter le code (index.html)</button>
+    <button type="button" class="btn" data-dev-go="codePanel">💻 Code de l'application</button>
+    <button type="button" class="btn" data-dev-go="publishPanel">🚀 Publier ce site</button>
+    <button type="button" class="btn" data-dev-go="firebasePanel">☁️ Cloud Google gratuit (Firebase)</button>
+    <button type="button" class="btn" data-dev-go="gmapsPanel">🗺️ Carte gratuite / clé Google Maps</button>
+    <button type="button" class="btn" id="devSideBlocNotes">📝 Bloc-notes privé (retours des utilisateurs)</button>
+    <button type="button" class="btn" data-dev-go="devPanel">⚙️ Tous les outils dans les Paramètres</button>
+  </div>
+  <hr class="dev-side-sep">
+  <div class="dev-side-list">
+    <button type="button" class="btn btn-danger" id="devSideLock">🔒 Désactiver le mode développeur</button>
+    <button type="button" class="btn" data-dev-reset-activation>↺ Réinitialiser l'activation (redemander le code)</button>
+  </div>
+</aside>
 
 <!-- Import Excel / CSV : analyse, résumé, application, annulation -->
 <div class="modal-back hidden" id="excelModal" role="dialog" aria-modal="true" aria-labelledby="excelTitle">
@@ -24588,7 +24669,7 @@ var CLOUD_SCALARS = ["name", "email", "phone", "formation", "theme", "picture",
   "googleSub", "activeDeparture", "modeDefault", "reminderPos", "remindersOn",
   "gcal", "shareUrl", "landingQr", "region", "regions", "ai", "moodle", "netpareo", "tutorialDone", "whatIntroSeen", "termsAcceptedAt", "termsAcceptedVersion", "lastSeenVersion",
   "aiVoice", "aiVoiceGender", "aiVoiceName", "aiVoiceRate", "aiVoicePitch",
-  "uiScale", "uiColor", "moodleColor", "planningColor", "uiAlpha", "moodleAlpha", "planningAlpha", "uiAlpha", "moodleAlpha", "planningAlpha"];
+  "uiScale", "uiColor", "moodleColor", "planningColor", "uiAlpha", "moodleAlpha", "planningAlpha", "devMode"];
 var cloudState = {
   status: "waiting", message: "", uid: null, revision: "", chunkCount: 0,
   dirty: false, authReady: false, connecting: null, uploading: null,
@@ -24685,6 +24766,12 @@ function cloudPayloadFromAccount(acc) {
     remindersOn: acc.remindersOn !== false,
     gcal: acc.gcal || "",
     shareUrl: acc.shareUrl || "", landingQr: acc.landingQr !== false,
+    devMode: (acc.devMode && Number(acc.devMode.activatedAt) > 0)
+      ? { email: String(acc.devMode.email || ""),
+          activatedAt: Number(acc.devMode.activatedAt),
+          enabled: acc.devMode.enabled !== false,
+          updatedAt: Number(acc.devMode.updatedAt) || Number(acc.devMode.activatedAt) }
+      : null,
     shortcuts: acc.shortcuts || {}, region: accountRegionId(acc), aiVoice: acc.aiVoice !== false, aiVoiceGender: acc.aiVoiceGender === "homme" ? "homme" : "femme", aiVoiceName: typeof acc.aiVoiceName === "string" ? acc.aiVoiceName : "", aiVoiceRate: (Number(acc.aiVoiceRate) >= 0.7 && Number(acc.aiVoiceRate) <= 1.4) ? Number(acc.aiVoiceRate) : 1, aiVoicePitch: (Number(acc.aiVoicePitch) >= 0.7 && Number(acc.aiVoicePitch) <= 1.3) ? Number(acc.aiVoicePitch) : 1,
     
     moodle: { label: moodleLabelFor(acc),
@@ -25317,7 +25404,7 @@ function cloudApplyPayload(payload) {
    "uiScale", "uiColor", "moodleColor", "planningColor",
    "createdAt", "lastLogin", "tutorialDone", "whatIntroSeen", "termsAcceptedAt", "termsAcceptedVersion", "lastSeenVersion", "departures",
    "activeDeparture", "states", "customs", "hidden", "history", "notifications", "calendar",
-   "appointments", "modeDefault", "reminderPos", "remindersOn", "gcal", "shareUrl", "landingQr", "shortcuts", "region", "regions", "moodle", "netpareo", "updatedAt", "fieldUpdatedAt",
+   "appointments", "modeDefault", "reminderPos", "remindersOn", "gcal", "shareUrl", "landingQr", "devMode", "shortcuts", "region", "regions", "moodle", "netpareo", "updatedAt", "fieldUpdatedAt",
    "cloudTombstones"].forEach(function (field) {
     if (payload[field] !== undefined) me[field] = cloudClone(payload[field]);
   });
@@ -25385,6 +25472,7 @@ function cloudApplyPayload(payload) {
     return copy;
   });
   ensureAccount(me);
+  if (typeof applyDevVisibility === "function") applyDevVisibility();
   cloudSaveLocalQuiet();
   cloudRefreshUi();
   refreshAccountIdentityDom();
@@ -27936,8 +28024,14 @@ function rememberPlace(place) {
    ni encart, ni mention dans les Paramètres, les tutoriels ou
    Lia, et les outils (code de l'application, publication,
    Puter, lien QR à la main, IA personnalisée) refusent de
-   fonctionner. Le code développeur reste demandé en plus,
-   comme deuxième verrou : il ne se crée ni ne se change dans
+   fonctionner. Le code développeur est demandé une seule fois,
+   à la première activation, pour confirmer que c'est bien la
+   bonne adresse ; ensuite l'activation, enregistrée dans le
+   compte privé du créateur et liée à cette adresse, reste
+   activée par défaut à chaque connexion vérifiée, sans
+   redemander le code. Si l'activation est perdue (bug, nouveau
+   compte), le même code permet de la refaire. Il ne se crée ni
+   ne se change dans
    le site, seule son empreinte SHA-256 est dans le code du
    site (DEV_CODE_SHA256), jamais le code en clair.
    Limite honnête : le code d'un site public reste lisible par
@@ -31096,6 +31190,23 @@ function ensureAccount(acc) {
   if (acc.shortcuts.homeBlocks !== undefined && !Array.isArray(acc.shortcuts.homeBlocks)) delete acc.shortcuts.homeBlocks;
   if (!acc.cloud || typeof acc.cloud !== "object") {
     acc.cloud = { uid: null, lastSyncAt: null, lastRevision: "" };
+  }
+  /* Activation du mode développeur (créateur seul) : confirmée
+     une fois par le code spécial, liée à l'adresse du créateur,
+     puis activée par défaut pour cette adresse. Elle ne contient
+     jamais le code, et elle est sans effet pour tout autre
+     compte : l'accès exige en plus la preuve Firebase de
+     l'adresse du créateur (isDevOwnerVerified). */
+  if (!acc.devMode || typeof acc.devMode !== "object" ||
+      !(Number(acc.devMode.activatedAt) > 0)) {
+    acc.devMode = null;
+  } else {
+    acc.devMode = {
+      email: String(acc.devMode.email || ""),
+      activatedAt: Number(acc.devMode.activatedAt),
+      enabled: acc.devMode.enabled !== false,
+      updatedAt: Number(acc.devMode.updatedAt) || Number(acc.devMode.activatedAt)
+    };
   }
   return acc;
 }
@@ -36050,7 +36161,7 @@ var CHANGELOG = [
       "🎯 Bouton « Recentrer sur ma position actuelle » agrandi sur la Carte, logo bien centré dans son rond, facile au doigt et à la souris.",
       "⚙️ Paramètres refondus, plus faciles et instinctifs : recherche de réglage, familles en petits widgets à gauche, raccourcis en petits widgets à droite, tuiles fines, aucune fonction supprimée. Palettes de couleur en gros et grosse roue de couleur par module (Carte, Moodle, Planning) avec aperçu direct. Zoom − 100 % + à la place du Aa, 100 % de base sur PC au lieu de 105 %.",
       "🔳 QR « Partager le site » : au survol sur PC, le panneau complet s'ouvre en animation sur place depuis le petit QR (texte, Partager le lien, Copier le texte, Télécharger le QR, Tutoriel, barre Demander à Lia visible), et se referme vite et en douceur dès que la souris sort, sauf si elle est sur le panneau. L'ouverture validée n'a pas été touchée. Le raccourci « Partager le site » des Paramètres ouvre maintenant lui aussi le panneau QR complet, sans se refermer aussitôt.",
-      "🛠 Mode développeur complet, réservé au seul compte créateur vérifié (bouton visible seulement pour lui, code développeur à saisir, vérifié par son empreinte SHA-256 dans le code du site, jamais en clair, impossible à créer ou changer depuis le site) : notifications de test (toutes : statut, réponses mails positive et négative, suivi mis à jour, rappel de relance, devoir bientôt, mise à jour), état des régions, compteurs, version, export du code et diagnostics sans données utilisateurs.",
+      "🛠 Mode développeur complet, réservé à la seule adresse du créateur vérifiée par Firebase (réglage et outils invisibles pour tous les autres comptes) : le code développeur est demandé une seule fois, à la première activation, pour confirmer que c'est la bonne adresse (empreinte SHA-256 dans le code du site, jamais le code en clair, impossible à créer ou changer depuis le site), puis l'activation, enregistrée dans le compte privé du créateur et liée à cette adresse, reste activée par défaut à chaque connexion sans redemander le code ; si l'activation est perdue, le même code la refait, et elle peut être réinitialisée pour que le code soit redemandé. Un petit œil sur tous les champs cachés du site — mot de passe, code, code secret, clé API, liens privés Moodle/Planning (connexion, création de compte, déverrouillage de session, clé IA, code développeur) — pour tout le monde, tous les utilisateurs, dans cette mise à jour : il montre la saisie 1 à 2 secondes puis la recache automatiquement, et un onglet « 🛠 Développeur » sur le côté, visible seulement après activation pour ce compte, rassemble toutes les fonctionnalités développeur. Outils : notifications de test (toutes : statut, réponses mails positive et négative, suivi mis à jour, rappel de relance, devoir bientôt, mise à jour), état des régions, compteurs, version, export du code et diagnostics sans données utilisateurs.",
       "📜 Conditions générales et règles de confidentialité à la première connexion de chaque compte : elles s'ouvrent automatiquement, avec « Lu et approuvé » et « Refuser » tout en bas. « Lu et approuvé » enregistre l'acceptation une seule fois pour le compte ; « Refuser » déconnecte immédiatement, et si le compte se reconnecte sans accepter, les conditions réapparaissent. Elles sont aussi relisibles à tout moment depuis le mini-widget « Conditions générales » tout en bas de l'accueil, à côté de « Règles de confidentialité », dans le même style discret.",
       "🎓 Tutoriels et règles de confidentialité mis à jour : refonte des Paramètres, roue de couleur, zoom − 100 % + à 100 % de base, Île-de-France à générer, cases plusieurs régions, Réinitialiser la carte, conditions à la première connexion et mode développeur.",
       "👆 Survol léger sur tout le site, à la souris seulement : boutons, logos, widgets, onglets et cartes cliquables (accès Carte, Planning, Moodle, Tutoriels, Suggestions, Règles de confidentialité, Conditions générales…) se soulèvent d'un souffle dans la DA cristal, sans lag. En haut de l'accueil, Paramètres, QR code, aide « Que puis-je faire ? » et le bouton mode jour/nuit sont transparents comme le reste du site, avec le même petit effet de survol.",
@@ -36944,6 +37055,11 @@ function devDiagnosticsText() {
   var lines = [];
   lines.push("Mon Stage en carte — diagnostics développeur");
   lines.push("Version : " + (typeof siteVersionLabel === "function" ? siteVersionLabel() : "?"));
+  var devAct = (typeof devActivation === "function") ? devActivation() : null;
+  lines.push("Mode développeur : " + (devAct
+    ? "activé par défaut pour l'adresse créateur vérifiée (code saisi une fois, le " +
+      new Date(devAct.activatedAt).toLocaleDateString("fr-FR") + ")"
+    : "pas encore activé (code à saisir une seule fois)"));
   lines.push("Date : " + new Date().toLocaleString("fr-FR"));
   lines.push("Thème : " + (document.documentElement.getAttribute("data-theme") || "?") +
     " · Zoom : " + (typeof uiZoomPercent === "function"
@@ -37048,37 +37164,56 @@ function devDiagnosticsText() {
 
 /* ================= Mode développeur (créateur seul) =================
    Deux verrous, dans cet ordre :
-   1. le compte Google du créateur du site, réellement connecté
-      et vérifié par Firebase (voir isDevOwnerVerified) — sans
-      lui, rien n'apparaît et rien ne s'ouvre, pour aucun autre
-      compte ni visiteur ;
-   2. le code développeur du créateur, demandé à chaque
-      activation. Ce code ne se crée pas et ne se change pas
-      dans le site : aucun compte ne peut en inventer un, ni
-      sur son appareil ni ailleurs. Le code du site ne contient
-      que son empreinte SHA-256 ci-dessous, jamais le code en
-      clair ; la saisie est hachée dans le navigateur et
-      comparée à cette empreinte. Changer de code demande une
-      nouvelle version du site avec une nouvelle empreinte.
+   1. la seule adresse du créateur (DEV_OWNER_EMAIL), réellement
+      connectée et vérifiée par Firebase (adresse vérifiée +
+      fournisseur Google, voir isDevOwnerVerified) — sans elle,
+      rien n'apparaît et rien ne s'ouvre, pour aucun autre
+      compte ni visiteur, et le réglage lui-même reste caché ;
+   2. le code développeur du créateur, demandé UNE SEULE FOIS,
+      à la première activation, pour être sûr que c'est la
+      bonne adresse. Ce code ne se crée pas et ne se change pas
+      dans le site : aucun compte ne peut en inventer un. Le
+      code du site ne contient que son empreinte SHA-256
+      ci-dessous, jamais le code en clair ; la saisie est hachée
+      dans le navigateur et comparée à cette empreinte. Changer
+      de code demande une nouvelle version du site avec une
+      nouvelle empreinte.
+   Après cette activation unique, elle est enregistrée dans le
+   compte privé du créateur (me.devMode : adresse liée, date,
+   activé/désactivé — jamais le code), synchronisée dans son
+   espace cloud privé comme ses autres réglages : à chaque
+   connexion avec cette adresse vérifiée, le mode est activé
+   par défaut, sans redemander le code (rechargement,
+   reconnexion, autre appareil). Désactiver l'interrupteur
+   cache les outils et se rouvre d'un toucher, sans code ;
+   « Réinitialiser l'activation » efface l'activation et fait
+   redemander le code. Si l'activation est perdue (bug,
+   nouveau compte, données effacées), le même code la refait :
+   c'est le chemin de secours. Se déconnecter, changer de
+   compte ou verrouiller la session cache tout immédiatement,
+   et seule la reconnexion avec l'adresse du créateur
+   réactive le mode.
    L'ancien « compte développeur » créé localement sur
    l'appareil (code choisi sur place, haché salé en
    localStorage) est purgé au chargement : il ne donne plus
-   aucun accès.
-   La session développeur vit uniquement en mémoire : recharger
-   la page, désactiver l'interrupteur, verrouiller la session,
-   se déconnecter ou changer de compte redemande le code (le
-   choix activé / désactivé de l'interrupteur est, lui,
-   enregistré sur cet appareil seulement). Elle seule rend
-   visibles les éléments .dev-only (téléchargement du fichier
-   HTML, code de l'application, publication, configuration
-   Google et Google Maps). */
+   aucun accès. */
 var DEV_CODE_SHA256 = "f872f054b680f3a6ad5768ce0dd33cd733d807867fd554bc9b8575d7ccfe99f7";
 try { localStorage.removeItem("portail-me-compte-developpeur-v1"); } catch (e) {}
 var DEV_MODE_KEY = "portail-me-mode-developpeur-v1";
 var devOn = false;
+/* Activation confirmée une fois par le code, liée à la seule
+   adresse du créateur. Sans cette liaison exacte, elle ne vaut
+   rien ; et même avec elle, l'accès exige toujours la preuve
+   Firebase de cette adresse (isDevOwnerVerified). */
+function devActivation() {
+  if (typeof me === "undefined" || !me || !me.devMode ||
+      !(Number(me.devMode.activatedAt) > 0)) return null;
+  if (String(me.devMode.email || "").trim().toLowerCase() !== DEV_OWNER_EMAIL) return null;
+  return me.devMode;
+}
 function devModePref() {
-  try { return localStorage.getItem(DEV_MODE_KEY) === "on"; }
-  catch (e) { return false; }
+  var act = devActivation();
+  return !!act && act.enabled !== false;
 }
 function saveDevModePref(on) {
   try { localStorage.setItem(DEV_MODE_KEY, on ? "on" : "off"); }
@@ -37086,15 +37221,15 @@ function saveDevModePref(on) {
   renderDevModeSwitch();
 }
 function renderDevModeSwitch() {
-  var pref = devOn || devModePref();
-  var state = devOn ? "Activé" : (pref ? "Activé · code demandé" : "Désactivé");
+  var act = devActivation();
+  var state = devOn ? "Activé" : (act ? "Désactivé" : "À activer");
   var status = devOn
-    ? "Activé : les outils développeur sont visibles pour toi seul."
-    : (pref
-      ? "Activé sur cet appareil, mais verrouillé : entre ton code spécial pour rouvrir les outils."
-      : "Désactivé : les outils développeur sont cachés.");
+    ? "Activé par défaut pour " + DEV_OWNER_EMAIL + " : les outils développeur sont visibles pour toi seul, sans redemander ton code."
+    : (act
+      ? "Désactivé : les outils développeur sont cachés. Réactive d'un toucher, sans code : ton adresse a déjà été confirmée."
+      : "Pas encore activé : entre ton code spécial une seule fois pour confirmer que " + DEV_OWNER_EMAIL + " est bien la bonne adresse. Ensuite, ce sera activé par défaut.");
   document.querySelectorAll("[data-dev-switch]").forEach(function (sw) {
-    sw.setAttribute("aria-checked", pref ? "true" : "false");
+    sw.setAttribute("aria-checked", devOn ? "true" : "false");
   });
   document.querySelectorAll("[data-dev-switch-state]").forEach(function (el) {
     el.textContent = state;
@@ -37103,7 +37238,12 @@ function renderDevModeSwitch() {
     el.textContent = status;
   });
   var unlock = $("devModeUnlockBtn");
-  if (unlock) unlock.classList.toggle("hidden", !(pref && !devOn));
+  if (unlock) {
+    unlock.classList.toggle("hidden", !!devOn);
+    unlock.textContent = act
+      ? "🛠 Réactiver le mode développeur (sans code)"
+      : "🔐 Entrer mon code spécial (une seule fois)";
+  }
 }
 /* Essais ratés seulement (aucun code, aucune empreinte locale) :
    5 codes incorrects bloquent la saisie une minute. */
@@ -37200,9 +37340,15 @@ function devCodeMatches(code) {
   return Promise.resolve(compare(sha256HexSync(String(code))));
 }
 function applyDevVisibility() {
-  /* Sans le compte Google du créateur vérifié, le mode ne peut
-     pas être actif, quoi que dise un réglage local. */
-  if (devOn && !isDevOwnerVerified()) devOn = false;
+  /* Sans l'adresse du créateur vérifiée par Firebase, le mode
+     ne peut pas être actif, quoi que dise un réglage local ou
+     une activation enregistrée. Avec elle, et si l'activation
+     unique par le code a déjà été faite pour cette adresse et
+     n'a pas été désactivée, le mode est activé par défaut,
+     sans redemander le code. */
+  var wasOn = devOn;
+  if (!isDevOwnerVerified()) devOn = false;
+  else if (!devOn && devModePref()) devOn = true;
   document.body.classList.toggle("dev-owner", isDevOwnerVerified());
   document.body.classList.toggle("dev-on", devOn);
   var customOpt = document.querySelector("#aiProvider option[value='custom']");
@@ -37211,10 +37357,26 @@ function applyDevVisibility() {
   if (setup) setup.classList.toggle("hidden", !(devOn && !googleConfigured()));
   if (typeof updateMapNote === "function") updateMapNote();
   if (devOn && typeof renderCodeSection === "function") renderCodeSection();
+  if (!devOn && typeof closeDevSidePanel === "function") closeDevSidePanel();
+  if (devOn && !wasOn && typeof devDiagnosticsText === "function") {
+    var diag = $("devDiagText");
+    if (diag) diag.textContent = devDiagnosticsText();
+  }
   renderDevModeSwitch();
 }
 function setDevOn(on) {
   devOn = !!on && isDevOwnerVerified();
+  /* Le choix activé/désactivé est enregistré dans le compte du
+     créateur (synchronisé dans son espace privé) : il suit
+     l'adresse, pas seulement cet appareil. L'activation
+     elle-même (date + adresse liée) n'est jamais effacée ici :
+     seule « Réinitialiser l'activation » la retire. */
+  var act = devActivation();
+  if (act && (act.enabled !== false) !== devOn) {
+    act.enabled = devOn;
+    act.updatedAt = Date.now();
+    if (typeof persist === "function") persist();
+  }
   saveDevModePref(devOn);
   if (!devOn) {
     var cv = $("codeView"); if (cv) cv.value = "";
@@ -37230,6 +37392,11 @@ function devError(id, msg) {
 }
 function openDevModal() {
   if (!isDevOwnerVerified()) { closeDevModal(); return; }
+  /* Activation déjà confirmée pour cette adresse : ouvrir le
+     compte développeur réactive les outils sans code. Le code
+     n'est demandé qu'à la toute première activation (ou après
+     une réinitialisation / une perte d'activation). */
+  if (!devOn && devActivation()) setDevOn(true);
   $("devLoginBox").classList.toggle("hidden", devOn);
   $("devHomeBox").classList.toggle("hidden", !devOn);
   $("devLoginCode").value = "";
@@ -37238,13 +37405,233 @@ function openDevModal() {
   var first = devOn ? $("devToolsBtn") : $("devLoginCode");
   if (first) first.focus();
 }
-function closeDevModal() { $("devModal").classList.add("hidden"); }
+function closeDevModal() { hideDevCode(); $("devModal").classList.add("hidden"); }
 function lockDev() {
   if (!devOn) { closeDevModal(); return; }
   setDevOn(false);
   closeDevModal();
-  toast("Mode développeur désactivé 🔒 Les outils sont cachés ; ton code spécial sera redemandé pour les rouvrir.");
+  toast("Mode développeur désactivé 🔒 Les outils sont cachés ; tu pourras les rouvrir d'un toucher, sans code, avec cette adresse.");
 }
+/* Réinitialiser l'activation : l'activation unique est
+   effacée du compte, les outils se cachent, et le code spécial
+   sera redemandé à la prochaine activation. C'est aussi le
+   geste à faire sur un appareil partagé. */
+function resetDevActivation() {
+  if (!isDevOwnerVerified()) { devGateRefresh(); return; }
+  if (typeof me !== "undefined" && me) {
+    me.devMode = null;
+    if (typeof persist === "function") persist();
+  }
+  devOn = false;
+  saveDevModePref(false);
+  var cv = $("codeView"); if (cv) cv.value = "";
+  var cf = $("codeFiles"); if (cf) cf.innerHTML = "";
+  applyDevVisibility();
+  closeDevModal();
+  toast("Activation réinitialisée 🔐 Ton code spécial sera redemandé pour réactiver le mode développeur.");
+}
+document.querySelectorAll("[data-dev-reset-activation]").forEach(function (b) {
+  b.addEventListener("click", resetDevActivation);
+});
+/* Petit œil de TOUS les champs mot de passe/code du site,
+   pour tous les utilisateurs : connexion, création de compte,
+   déverrouillage de session, liens privés Moodle/Planning,
+   clé API (le code développeur a le sien, ci-dessous, avec la
+   même durée). Un toucher montre la saisie 1,5 seconde, puis
+   elle se recache automatiquement ; un second toucher, la
+   sortie du champ, l'envoi du formulaire ou le passage de
+   l'onglet en arrière-plan la recachent aussitôt. Rien n'est
+   enregistré. Les champs créés plus tard sont équipés aussi. */
+function enhancePasswordEyes() {
+  /* Tous les champs cachés : mot de passe, code, code secret,
+     clé API, liens privés — repérés par leur type masqué, leur
+     autocomplete de mot de passe ou un marquage data-secret. */
+  document.querySelectorAll(
+    'input[type="password"]:not([data-pw-eye]),' +
+    'input[autocomplete="current-password"]:not([data-pw-eye]),' +
+    'input[autocomplete="new-password"]:not([data-pw-eye]),' +
+    'input[data-secret]:not([data-pw-eye])')
+    .forEach(function (input) {
+      input.setAttribute("data-pw-eye", "1");
+      if (input.id === "devLoginCode") return; /* œil dédié ci-dessous */
+      if (!input.parentNode) return;
+      var wrap = document.createElement("span");
+      wrap.className = "pw-eye-wrap";
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(input);
+      var eye = document.createElement("button");
+      eye.type = "button";
+      eye.className = "pw-eye";
+      eye.textContent = "👁";
+      eye.title = "Voir 1 à 2 secondes";
+      eye.setAttribute("aria-pressed", "false");
+      var labelEl = input.id
+        ? document.querySelector('label[for="' + input.id + '"]') : null;
+      var label = labelEl ? labelEl.textContent.trim()
+        : (input.placeholder || "mot de passe");
+      eye.setAttribute("aria-label", "Voir le champ « " + label +
+        " » 1 à 2 secondes, puis le recacher automatiquement");
+      wrap.appendChild(eye);
+      function hide() {
+        if (input._pwEyeTimer) {
+          clearTimeout(input._pwEyeTimer);
+          input._pwEyeTimer = null;
+        }
+        input.type = "password";
+        eye.setAttribute("aria-pressed", "false");
+        eye.textContent = "👁";
+      }
+      input._pwHide = hide;
+      eye.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+      eye.addEventListener("click", function () {
+        if (input.type === "text") { hide(); return; }
+        input.type = "text";
+        eye.setAttribute("aria-pressed", "true");
+        eye.textContent = "🙈";
+        if (input._pwEyeTimer) clearTimeout(input._pwEyeTimer);
+        input._pwEyeTimer = setTimeout(hide, 1500);
+      });
+      input.addEventListener("blur", hide);
+      var form = input.closest ? input.closest("form") : null;
+      if (form) form.addEventListener("submit", hide);
+    });
+}
+enhancePasswordEyes();
+if (window.MutationObserver && document.body) {
+  var pwEyeObsTimer = null;
+  new MutationObserver(function (mutations) {
+    var interesting = mutations.some(function (m) {
+      return Array.prototype.some.call(m.addedNodes || [], function (node) {
+        return node.nodeType === 1 && (
+          (node.matches && node.matches(
+            'input[type="password"],input[autocomplete="current-password"],' +
+            'input[autocomplete="new-password"],input[data-secret]')) ||
+          (node.querySelector && node.querySelector(
+            'input[type="password"],input[autocomplete="current-password"],' +
+            'input[autocomplete="new-password"],input[data-secret]')));
+      });
+    });
+    if (!interesting || pwEyeObsTimer) return;
+    pwEyeObsTimer = setTimeout(function () {
+      pwEyeObsTimer = null;
+      enhancePasswordEyes();
+    }, 200);
+  }).observe(document.body, { childList: true, subtree: true });
+}
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden) return;
+  document.querySelectorAll("input[data-pw-eye]").forEach(function (input) {
+    if (input._pwHide) input._pwHide();
+  });
+});
+
+/* Petit œil du champ code développeur : montre le code 1,5 seconde pour
+   vérifier la saisie, puis le recache automatiquement. Un
+   second toucher, la fermeture de la fenêtre, l'envoi du
+   formulaire ou le passage de l'onglet en arrière-plan le
+   recachent aussitôt. Le code n'est jamais enregistré. */
+var devCodeEyeTimer = null;
+function hideDevCode() {
+  if (devCodeEyeTimer) { clearTimeout(devCodeEyeTimer); devCodeEyeTimer = null; }
+  var input = $("devLoginCode");
+  if (input) input.type = "password";
+  var eye = $("devCodeEye");
+  if (eye) { eye.setAttribute("aria-pressed", "false"); eye.textContent = "👁"; }
+}
+function toggleDevCodeEye() {
+  if (!isDevOwnerVerified()) { hideDevCode(); closeDevModal(); return; }
+  var input = $("devLoginCode");
+  var eye = $("devCodeEye");
+  if (!input || !eye) return;
+  if (input.type === "text") { hideDevCode(); return; }
+  input.type = "text";
+  eye.setAttribute("aria-pressed", "true");
+  eye.textContent = "🙈";
+  if (devCodeEyeTimer) clearTimeout(devCodeEyeTimer);
+  devCodeEyeTimer = setTimeout(hideDevCode, 1500);
+}
+var devCodeEyeBtn = $("devCodeEye");
+if (devCodeEyeBtn) devCodeEyeBtn.addEventListener("click", toggleDevCodeEye);
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) hideDevCode();
+});
+
+/* Onglet + panneau latéral du mode développeur : visibles
+   seulement quand le mode est actif pour l'adresse du créateur
+   vérifiée (.dev-only, body.dev-on.dev-owner). Le panneau
+   rassemble toutes les fonctionnalités développeur ; chaque
+   bouton revérifie l'autorisation avant d'agir. */
+function closeDevSidePanel() {
+  var panel = $("devSidePanel");
+  if (panel) panel.classList.add("hidden");
+  var tab = $("devSideTab");
+  if (tab) tab.setAttribute("aria-expanded", "false");
+}
+function openDevSidePanel() {
+  if (!devToolsAllowed()) { closeDevSidePanel(); return; }
+  var status = $("devSideStatus");
+  if (status) {
+    status.textContent = "Activé par défaut pour " + DEV_OWNER_EMAIL +
+      ", adresse vérifiée par Firebase · Version " +
+      (typeof siteVersionLabel === "function" ? siteVersionLabel() : "?") +
+      ". Visible par toi seul.";
+  }
+  var panel = $("devSidePanel");
+  if (panel) panel.classList.remove("hidden");
+  var tab = $("devSideTab");
+  if (tab) tab.setAttribute("aria-expanded", "true");
+  var close = $("devSideClose");
+  if (close) close.focus();
+}
+function devGoToPanel(panelId, subId) {
+  if (!devToolsAllowed()) { closeDevSidePanel(); return; }
+  closeDevSidePanel();
+  switchView("parametres");
+  setTimeout(function () {
+    if (typeof openSettingsPanel === "function") openSettingsPanel(panelId);
+    var target = $(subId || panelId);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (subId === "devDiagPanel" && typeof devDiagnosticsText === "function") {
+      var diag = $("devDiagText");
+      if (diag) diag.textContent = devDiagnosticsText();
+    }
+  }, 80);
+}
+var devSideTabBtn = $("devSideTab");
+if (devSideTabBtn) devSideTabBtn.addEventListener("click", function () {
+  var panel = $("devSidePanel");
+  if (panel && !panel.classList.contains("hidden")) closeDevSidePanel();
+  else openDevSidePanel();
+});
+var devSideCloseBtn = $("devSideClose");
+if (devSideCloseBtn) devSideCloseBtn.addEventListener("click", closeDevSidePanel);
+document.querySelectorAll("[data-dev-go]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var parts = String(b.getAttribute("data-dev-go") || "").split(":");
+    devGoToPanel(parts[0], parts[1] || "");
+  });
+});
+var devSideExportBtn = $("devSideExport");
+if (devSideExportBtn) devSideExportBtn.addEventListener("click", function () {
+  if (!devToolsAllowed()) { closeDevSidePanel(); return; }
+  closeDevSidePanel();
+  var exp = $("devCodeExport");
+  if (exp) exp.click();
+});
+var devSideBlocBtn = $("devSideBlocNotes");
+if (devSideBlocBtn) devSideBlocBtn.addEventListener("click", function () {
+  if (!devToolsAllowed() || !isBlocNotesOwner()) { closeDevSidePanel(); return; }
+  closeDevSidePanel();
+  switchView("blocnotes");
+});
+var devSideLockBtn = $("devSideLock");
+if (devSideLockBtn) devSideLockBtn.addEventListener("click", function () {
+  closeDevSidePanel();
+  lockDev();
+});
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "Escape") closeDevSidePanel();
+});
 document.querySelectorAll(".js-dev-open").forEach(function (b) {
   b.addEventListener("click", openDevModal);
 });
@@ -37257,17 +37644,21 @@ document.addEventListener("keydown", function (ev) {
   if (ev.key === "Escape" && !$("devModal").classList.contains("hidden")) closeDevModal();
 });
 /* Interrupteur on / off (Paramètres, tout en bas, et panneau
-   « Mode développeur actif ») : activer ouvre la fenêtre du
-   code développeur (vérifié par son empreinte SHA-256)
-   et n'enregistre « activé » qu'après le bon code ; désactiver
-   verrouille tout de suite et cache les outils. */
+   « Mode développeur actif ») : la première activation ouvre la
+   fenêtre du code développeur (vérifié par son empreinte
+   SHA-256) et n'enregistre l'activation qu'après le bon code ;
+   ensuite, activer/désactiver se fait d'un toucher, sans code,
+   tant que l'adresse du créateur est vérifiée. */
 document.querySelectorAll("[data-dev-switch]").forEach(function (sw) {
   sw.addEventListener("click", function () {
     if (!isDevOwnerVerified()) { devGateRefresh(); return; }
-    if (devOn || devModePref()) {
+    if (devOn) {
       setDevOn(false);
       closeDevModal();
-      toast("Mode développeur désactivé 🔒 Les outils développeur sont cachés.");
+      toast("Mode développeur désactivé 🔒 Les outils sont cachés ; réactivation d'un toucher, sans code.");
+    } else if (devActivation()) {
+      setDevOn(true);
+      toast("Mode développeur réactivé 🛠 Sans code : ton adresse a déjà été confirmée.");
     } else {
       openDevModal();
     }
@@ -37275,7 +37666,15 @@ document.querySelectorAll("[data-dev-switch]").forEach(function (sw) {
   });
 });
 var devUnlockBtn = $("devModeUnlockBtn");
-if (devUnlockBtn) devUnlockBtn.addEventListener("click", openDevModal);
+if (devUnlockBtn) devUnlockBtn.addEventListener("click", function () {
+  if (!isDevOwnerVerified()) { devGateRefresh(); return; }
+  if (devActivation()) {
+    setDevOn(true);
+    toast("Mode développeur réactivé 🛠 Sans code : ton adresse a déjà été confirmée.");
+  } else {
+    openDevModal();
+  }
+});
 $("devLockBtn").addEventListener("click", lockDev);
 $("devPillLock").addEventListener("click", lockDev);
 $("devLockFromSettings").addEventListener("click", lockDev);
@@ -37298,6 +37697,7 @@ $("devToolsBtn").addEventListener("click", function () {
 });
 $("devLoginForm").addEventListener("submit", function (ev) {
   ev.preventDefault();
+  hideDevCode();
   if (!isDevOwnerVerified()) { closeDevModal(); return; }
   var rec = loadDevAttempts();
   var wait = Math.ceil(((rec.lockUntil || 0) - Date.now()) / 1000);
@@ -37320,9 +37720,17 @@ $("devLoginForm").addEventListener("submit", function (ev) {
     }
     saveDevAttempts({ fails: 0, lockUntil: 0 });
     $("devLoginCode").value = "";
+    /* Activation unique : enregistrée dans le compte privé du
+       créateur, liée à cette adresse vérifiée, jamais le code.
+       Elle est synchronisée dans son espace cloud privé, donc
+       le mode restera activé par défaut pour cette adresse,
+       sur tous ses appareils, sans redemander le code. */
+    me.devMode = { email: DEV_OWNER_EMAIL, activatedAt: Date.now(),
+                   enabled: true, updatedAt: Date.now() };
+    if (typeof persist === "function") persist();
     setDevOn(true);
     openDevModal();
-    toast("Bienvenue dans le mode développeur 🛠");
+    toast("Mode développeur activé pour " + DEV_OWNER_EMAIL + " 🛠 Ton code ne sera plus demandé : il restera activé par défaut pour cette adresse.");
   });
 });
 applyDevVisibility();
@@ -39912,7 +40320,7 @@ var SETTINGS_SUBTITLES = {
   profilePanel: "Nom, téléphone, formation, avatar.",
   helpPanel: "Apprendre, donner un retour, partager.",
   dangerPanel: "Déconnexion, suppression du compte.",
-  devModePanel: "Compte Google du créateur vérifié + code spécial."
+  devModePanel: "Adresse créateur vérifiée par Firebase, code spécial une seule fois, puis activé par défaut."
 };
 /* Les réglages les plus importants, dépliés dès l'ouverture des
    Paramètres ; les autres sections restent repliables. */
@@ -44529,10 +44937,10 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     ]],
     ["Paramètres refondus et mode développeur", "#334155", [
       ["Recherche, familles et petits widgets", "Les Paramètres ont été refondus pour être faciles et instinctifs : une recherche de réglage en haut (tape « couleur », « Moodle », « voix »…), les familles en petits widgets à gauche (Mon compte, Apparence, Carte et stage, Calendrier et Moodle, Lia et mails, Données et aide, Avancé), des raccourcis en petits widgets à droite, et des tuiles de sections fines au centre, une seule ouverte à la fois. Aucune fonction n'a été supprimée : tout est rangé, avec de gros boutons faciles à toucher, PC et téléphone, jour et nuit.", "settings", "Refonte"],
-      ["Réservé à ton compte créateur", "Le mode développeur n’apparaît que lorsque tu es connecté avec ton compte Google du créateur du site, vérifié à la connexion. Pour tous les autres comptes et les visiteurs, il n’y a ni bouton, ni encart, ni accès.", "privacy", "Créateur seul"],
-      ["Ton code reste demandé", "En plus de ton compte Google du créateur, ton code développeur reste demandé à chaque activation : il ne se crée ni ne se change dans le site, seule son empreinte hachée (SHA-256) est dans le code du site, jamais le code en clair. Ton choix activé / désactivé est enregistré sur cet appareil seulement, jamais synchronisé, et après un rechargement les outils restent cachés tant que le code n’a pas été ressaisi.", "privacy", "Code spécial"],
-      ["Couper pour cacher", "Coupe l’interrupteur quand tu as fini, surtout sur un appareil partagé : les outils se cachent tout de suite et le code sera redemandé pour les rouvrir. Te déconnecter, changer de compte ou verrouiller ta session reverrouille aussi tout automatiquement. Le lien des QR codes, Puter et l’URL d’IA personnalisée sont aussi réservés à ce mode.", "privacy", "Verrouiller"],
-      ["Verrouiller ta session", "Dans Paramètres, Zone sensible, « Verrouiller ma session » masque ton compte tout de suite, sans te déconnecter. Ton mot de passe, ou le même compte Google, rouvre ta session. Après 30 minutes sans activité, elle se verrouille toute seule.", "shield", "Session"]
+      ["Réservé à ton adresse créateur", "Le mode développeur n’apparaît que lorsque tu es connecté avec createur.sites.support@gmail.com, vérifiée par Firebase à la connexion Google. Pour tous les autres comptes et les visiteurs, il n’y a ni bouton, ni encart, ni accès, et le réglage lui-même reste caché.", "privacy", "Créateur seul"],
+      ["Ton code, une seule fois", "À la première activation, ton code développeur est demandé une seule fois, pour être sûr que createur.sites.support@gmail.com est bien la bonne adresse : il ne se crée ni ne se change dans le site, seule son empreinte hachée (SHA-256) est dans le code du site, jamais le code en clair. Ensuite, l’activation est enregistrée dans ton compte, liée à cette adresse : à chaque connexion avec elle, le mode est activé par défaut, sans redemander le code, même après un rechargement ou sur un autre appareil. Si un bug te fait perdre l’accès, le même code réactive tout. Le petit œil à droite du champ montre ton code 1 à 2 secondes pour vérifier ta saisie, puis le recache tout seul.", "privacy", "Code spécial"],
+      ["Couper pour cacher, réinitialiser pour reverrouiller", "Coupe l’interrupteur pour cacher les outils : tu les rouvres d’un toucher, sans code, tant que tu es connecté avec ton adresse créateur. Pour que le code soit redemandé (appareil partagé, doute), touche « Réinitialiser l’activation » dans le panneau Mode développeur actif. Te déconnecter, changer de compte ou verrouiller ta session cache aussi tout automatiquement, et seule la reconnexion avec ton adresse créateur réactive le mode. Après activation, un onglet « 🛠 Développeur » sur le côté de l’écran rassemble toutes les fonctionnalités : notifications de test, diagnostics (version, état des régions), export du code, code de l’application, publication, cloud Firebase, carte Google Maps, bloc-notes privé, désactivation et réinitialisation. Lien des QR codes, Puter et URL d’IA personnalisée sont aussi réservés à ce mode.", "privacy", "Verrouiller"],
+      ["Verrouiller ta session", "Dans Paramètres, Zone sensible, « Verrouiller ma session » masque ton compte tout de suite, sans te déconnecter. Ton mot de passe, ou le même compte Google, rouvre ta session. Après 30 minutes sans activité, elle se verrouille toute seule. Sur tous les champs cachés du site — mot de passe, code, code secret, clé API, liens privés (connexion, création de compte, déverrouillage, clé IA) — pour tout le monde, le petit œil à droite montre ta saisie 1 à 2 secondes puis la recache tout seul.", "shield", "Session"]
     ]],
     ["Que puis-je faire ? Le tour du site", "#0e7a78", [
       ["Le bouton « Que puis-je faire ? »", "À la première connexion de ton compte, les conditions générales et les règles de confidentialité s'ouvrent d'abord automatiquement : fais défiler jusqu'en bas, puis « Lu et approuvé » (une seule fois pour ton compte) ou « Refuser », qui te déconnecte et les fera réapparaître à la reconnexion tant que tu n'as pas accepté. Ensuite, la fenêtre « Que puis-je faire ? » s'ouvre automatiquement une seule fois : ferme-la avec la croix, ou touche une ligne pour aller directement à la fonction. Elle ne se rouvre plus toute seule ensuite. Tu la retrouves sur l'accueil, dans les raccourcis de Lia (les deux barres en haut à gauche), en haut des Tutoriels et en widget de l'accueil : le tour du site en français simple, une ligne par chose à faire.", "notes", "Le tour"],
