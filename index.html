@@ -21528,7 +21528,7 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
 
       <h2>5. Suivi de tes candidatures : manuel, et analyse des mails si tu l'autorises</h2>
       <p><strong>Suivi manuel, toujours disponible.</strong> Sur chaque fiche, le bouton « ✓ J'ai postulé » enregistre la date, tu changes le statut quand tu as une réponse (En attente, Refusé, Entretien, Accepté), et « 🔔 À relancer » apparaît après plus de 10 jours en attente. « Mes candidatures », dans Mon suivi, les liste avec un filtre par statut. Ces données de candidatures (date, statut, relance, historique) restent <strong>uniquement dans ton navigateur, sans serveur</strong> : elles ne sont jamais synchronisées dans le cloud.</p>
-      <p><strong>Analyse des mails, seulement si tu l'autorises.</strong> Par défaut, Mon Stage en carte ne lit aucun de tes mails. L'analyse automatique ne démarre que si tu l'actives toi-même et que tu autorises, dans la fenêtre Google, un accès à Gmail <strong>en lecture seule</strong> : tes mails récents liés aux stages sont alors analysés pour mettre à jour les mêmes candidatures (statuts, rendez-vous, relances, refus, notes et contacts), sans créer de doublon et sans faire reculer un statut saisi à la main ; ton suivi manuel reste modifiable à la main à tout moment. Quand un mail positif ou négatif (refus) est repéré, une notification privée de ton compte détaille ce que l'analyse a engrangé pour l'établissement concerné (statut, rendez-vous, relance, contact, note), avec annulation possible des mises à jour appliquées, et l'historique des lots est dans Mon suivi. Mon Stage en carte <strong>n'envoie, ne supprime et ne modifie jamais aucun mail</strong>. Le jeton d'accès Google reste en mémoire le temps de la session et n'est jamais enregistré ; seuls les résultats de l'analyse sont conservés dans ton compte, sur cet appareil, comme tes candidatures. Tu peux désactiver l'option et révoquer l'accès à tout moment, dans les Paramètres ou dans les autorisations de ton compte Google. En secours, l'import ou le collage manuel d'un mail reste disponible, avec la même analyse.</p>
+      <p><strong>Analyse des mails, seulement si tu l'autorises.</strong> Par défaut, Mon Stage en carte ne lit aucun de tes mails. L'analyse automatique ne démarre que si tu l'actives toi-même et que tu autorises, dans la fenêtre Google, un accès à Gmail <strong>en lecture seule</strong> : tes mails récents liés aux stages sont alors analysés pour mettre à jour les mêmes candidatures (statuts, rendez-vous, relances, refus, notes et contacts), sans créer de doublon et sans faire reculer un statut saisi à la main ; ton suivi manuel reste modifiable à la main à tout moment. Le classement suit des consignes fixes, affichées dans le panneau des mails, une par statut : à contacter sans aucun mail, envoyé pour ta demande qui vient de partir, en attente sans réponse après 10 jours sans réponse, contacté pour un accusé de réception, semi-positif si la porte reste ouverte (« peut-être », « on garde votre candidature », « on revient vers vous »…), rendez-vous pour une date ferme de visite ou de rencontre, entretien pour un entretien proposé ou confirmé, refusé si la connotation est négative (« malheureusement », « nous ne pouvons pas vous accueillir »…), accepté si la réponse est positive (« avec plaisir », « nous vous confirmons », « votre candidature est retenue »…). L'objet du mail est lu d'abord et le négatif passe avant le positif. Quand un mail positif ou négatif (refus) est repéré, une notification privée de ton compte détaille ce que l'analyse a engrangé pour l'établissement concerné (statut, rendez-vous, relance, contact, note), avec annulation possible des mises à jour appliquées, et l'historique des lots est dans Mon suivi. Mon Stage en carte <strong>n'envoie, ne supprime et ne modifie jamais aucun mail</strong>. Le jeton d'accès Google reste en mémoire le temps de la session et n'est jamais enregistré ; seuls les résultats de l'analyse sont conservés dans ton compte, sur cet appareil, comme tes candidatures. Tu peux désactiver l'option et révoquer l'accès à tout moment, dans les Paramètres ou dans les autorisations de ton compte Google. En secours, l'import ou le collage manuel d'un mail reste disponible, avec la même analyse.</p>
 
       <h2>6. Import Excel</h2>
       <p>Si tu importes ton tableau de suivi (.xlsx ou .csv), le fichier est analysé <strong>sur ton appareil</strong> : un résumé te montre ce qui va être ajouté ou mis à jour avant que quoi que ce soit soit appliqué, et tu peux annuler l'import. Seuls les résultats que tu confirmes entrent dans ton compte. Si tu as renseigné ta propre clé d'IA, elle peut être utilisée pour reconnaître les colonnes, et le contenu du tableau part alors chez ton fournisseur d'IA.</p>
@@ -21745,7 +21745,7 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.46</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.47</span></span>
       <span class="landing-patch-badge" id="landingPatchBadge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -31868,7 +31868,7 @@ function siteVersionLabel() {
       .match(/Version\s+(\d+\.\d+)/);
     if (m) return m[1];
   }
-  return "2.46";
+  return "2.47";
 }
 /* Adresse par défaut des deux QR codes (accueil et bandeau du haut) :
    exactement l'adresse du site, rien après — ni numéro de version,
@@ -32615,7 +32615,7 @@ document.addEventListener("keydown", function (ev) {
    par l'équivalent local : import, saisie manuelle, export. */
 /* Ancienne constante, conservee pour compatibilite : la version
    reelle vient du journal (siteVersionLabel). */
-var PORTAL_VERSION = "2.46";
+var PORTAL_VERSION = "2.47";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "blocnotes", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -35424,24 +35424,72 @@ function matchMailEtab(text) {
 }
 function analyzeMailStatus(mail) {
   mail = (mail && typeof mail === "object") ? mail : {};
-  /* Préréglages d'analyse des mails de stage, dans l'ordre :
-     1. l'OBJET du mail d'abord (refus, entretien, demande de
-        stage, candidature…) ;
-     2. connotation NÉGATIVE = Refusé (« malheureusement »,
-        « nous ne pouvons vous accueillir », « candidature
-        non retenue », « aucune place »…) ;
-     3. connotation POSITIVE forte = Accepté (accord, plaisir
-        de vous accueillir, convention à signer…) ;
-     4. rendez-vous / entretien / visite = Entretien ;
-     5. connotation positive douce = Semi-positif (suite
-        favorable, candidature retenue, profil qui correspond,
-        en cours d'examen, transmis à la direction…) ;
-     6. simple accusé de réception = Contacté.
-     Le négatif passe avant le positif : un mail poli qui
-     commence par « merci » mais dit « malheureusement »
-     reste un refus. Apostrophes typographiques normalisées. */
+  /* ==========================================================
+     CONSIGNES COMPLÈTES D'ANALYSE DES MAILS DE STAGE
+     Une consigne par statut, dans l'ordre du suivi :
+     ----------------------------------------------------------
+     À CONTACTER : aucun mail envoyé, aucun échange avec
+        l'établissement. Un mail ne crée jamais ce statut :
+        sans mail de stage reconnu, la fiche reste
+        « À contacter ».
+     ENVOYÉ : c'est toi qui as envoyé le mail (objet ou texte
+        « demande de stage », « candidature », lettre de
+        motivation, CV, relance…) et l'envoi vient d'être
+        repéré : la date d'envoi est notée sur la fiche.
+     CONTACTÉ : une réponse est arrivée, mais neutre —
+        accusé de réception (« bien reçu votre candidature »),
+        « suite à votre demande… », objet « demande de stage /
+        candidature » sans oui ni non. Pas encore de porte
+        ouverte, pas de refus.
+     SEMI-POSITIF : porte ouverte, ni oui ni non, sans date
+        ferme — « peut-être », « à voir plus tard », « on
+        garde votre candidature », « on revient vers vous »,
+        « suite favorable », « en cours d'examen », « transmis
+        à la direction », gratification / budget en discussion.
+     EN ATTENTE SANS RÉPONSE : candidature envoyée et
+        toujours aucune réponse reçue après 10 jours
+        (même délai que le rappel « À relancer »). Dès qu'une
+        réponse arrive, le statut avance tout seul.
+     RENDEZ-VOUS : date ferme proposée ou confirmée pour se
+        voir — visite de l'établissement, rencontre,
+        rendez-vous avec un jour (et une heure si elle est
+        écrite) : le rendez-vous part au Calendrier.
+     ENTRETIEN : entretien proposé ou confirmé (objet ou
+        texte « entretien », proposition d'entretien,
+        disponibilités demandées pour un entretien), date
+        déjà fixée ou encore à caler. Si la date est dans le
+        mail, elle part aussi au Calendrier. Une proposition
+        d'entretien n'est pas encore un stage accepté.
+     REFUSÉ : connotation négative — « malheureusement »,
+        « nous ne pouvons pas vous accueillir », « candidature
+        non retenue », « aucune place », « à notre grand
+        regret »… Le négatif passe AVANT le positif : un mail
+        poli qui commence par « merci » mais dit
+        « malheureusement » reste un refus.
+     ACCEPTÉ : réponse positive, accord clair d'accueil —
+        « avec plaisir », « nous vous confirmons » (ton stage
+        / ton accueil), « votre candidature est retenue »,
+        « plaisir de vous accueillir », proposition de stage,
+        convention / pré-convention à signer, « vous
+        accueillir à compter du… ».
+     ----------------------------------------------------------
+     Ordre de décision : l'OBJET d'abord (il doit parler du
+     stage : « demande de stage », « candidature », « refus
+     de stage », « entretien »… ; un objet « demande de
+     stage » seul ne dit ni oui ni non, c'est le texte qui
+     décide), puis Refusé, Accepté franc, Entretien /
+     Rendez-vous, Accepté doux (« avec plaisir », « nous
+     vous confirmons », « candidature retenue » sans
+     entretien proposé), Semi-positif, Contacté. Un mail que
+     TU as envoyé donne Envoyé, ou En attente sans réponse
+     s'il date de plus de 10 jours sans réponse.
+     Accents, apostrophes typographiques et tirets sont
+     normalisés avant la lecture (« peut-être » = « peut
+     etre », « rendez-vous » = « rendez vous »).
+     ========================================================== */
   function clean(x) {
-    return norm(x).replace(/[\u2019\u2018]/g, "'");
+    return norm(x).replace(/[\u2019\u2018\u0060\u00b4]/g, "'")
+      .replace(/-/g, " ").replace(/\s+/g, " ");
   }
   var subject = clean(mail.subject || "");
   var t = clean([mail.subject, mail.body].filter(Boolean).join("\n"));
@@ -35451,80 +35499,184 @@ function analyzeMailStatus(mail) {
   }
   var stageContext = has(["stage", "candidature", "demande", "accueillir",
     "accueil", "stagiaire", "convention", "entretien", "moniteur"]);
+  /* Envoyé / En attente sans réponse : c'est MOI qui ai
+     envoyé ce mail (demande, candidature, relance). Envoi
+     récent repéré = Envoyé (date d'envoi notée) ; envoi de
+     plus de 10 jours et toujours pas de réponse = En
+     attente sans réponse (délai du rappel « À relancer »).
+     Une réponse reçue ensuite fait toujours avancer le
+     statut, sans retour en arrière. */
   if (mail.sent) {
-    return has(["demande de stage", "candidature", "stage de moniteur",
+    if (!has(["demande de stage", "candidature", "stage de moniteur",
       "recherche un stage", "recherche de stage", "lettre de motivation",
-      "curriculum", " mon cv", "stage"])
-      ? "envoye" : null;
+      "curriculum", " mon cv", "candidature spontanee", "demande d'accueil",
+      "accueil en stage", "relance", "suite a mon mail",
+      "je me permets de revenir vers vous", "stagiaire", "moniteur",
+      "stage"])) return null;
+    var sentAt = Number(mail.date) || 0;
+    return (sentAt && Date.now() - sentAt >= 10 * 24 * 3600 * 1000)
+      ? "en_attente" : "envoye";
   }
-  /* 1+2. Refus : objet explicite, puis connotation négative. */
+  /* Date ferme écrite dans le mail (jour + mois, ou
+     jj/mm/aaaa) : elle distingue Rendez-vous (date de
+     visite / rencontre) d'un simple échange à caler. */
+  var hasDate = /\b\d{1,2}(?:er)?\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\b/.test(t) ||
+    /\b\d{1,2}\s*\/\s*\d{1,2}(?:\s*\/\s*\d{2,4})?\b/.test(t) ||
+    /\b\d{1,2}\s+\d{1,2}\s+\d{4}\b/.test(t);
+  /* Refusé : objet explicite, puis connotation négative. */
   if (has(["refus", "non retenue", "non retenu", "reponse negative",
-      "reponse defavorable", "sans suite favorable"], subject)) {
+      "reponse defavorable", "suite defavorable", "sans suite favorable",
+      "demande refusee", "candidature refusee", "stage refuse"], subject)) {
     return "refuse";
   }
   if (has(["refus", "ne pouvons pas vous accueillir",
       "ne pouvons vous accueillir", "ne pourrons pas vous accueillir",
       "ne pourrons vous accueillir", "pas en mesure de vous accueillir",
       "ne sommes pas en mesure", "impossible de vous accueillir",
+      "impossible pour nous de vous accueillir",
       "pas possible de vous accueillir", "impossibilite de vous accueillir",
+      "pas vous accueillir", "ne pouvons pas accueillir",
+      "ne pouvons accueillir", "pas en mesure d'accueillir",
+      "ne pouvons pas prendre de stagiaire",
+      "ne pouvons prendre de stagiaire",
       "candidature n'a pas ete retenue", "n'a pas ete retenue",
       "pas ete retenu", "non retenue", "non retenu",
+      "demande refusee", "candidature refusee", "stage refuse",
       "reponse negative", "reponse defavorable", "avis defavorable",
-      "aucune place", "pas de place disponible", "places sont pourvues",
+      "suite defavorable", "reponse est negative",
+      "aucune place", "pas de place", "places sont pourvues",
       "places sont prises", "effectif complet", "complet pour",
+      "sommes complets", "sommes complet",
+      "deja un stagiaire", "stagiaire deja prevu",
       "ne donne pas suite", "ne donnons pas suite",
       "ne retiendrons pas", "ne retenons pas",
-      "pas de possibilite d'accueil", "sans suite favorable",
+      "pas de possibilite d'accueil", "pas de possibilite",
+      "aucune possibilite", "sans suite favorable",
       "ne prenons pas de stagiaire", "pas d'accueil de stagiaire",
       "aucun stagiaire", "profil ne correspond pas",
       "ne correspond pas a nos besoins",
-      "ne pouvons pas donner suite", "ne pouvons donner suite"])) {
+      "ne pouvons pas donner suite", "ne pouvons donner suite",
+      "ne pouvons pas donner une suite favorable",
+      "pas de tuteur", "sans tuteur disponible"])) {
     return "refuse";
   }
   /* Négatif doux : seulement dans un contexte de stage, pour
      ne pas transformer un mail d'organisation en refus. */
   if (stageContext && has(["malheureusement", "a notre grand regret",
-      "nous regrettons", "je regrette", "desole de ne pas",
-      "desoles de ne pas", "navre de ne pas", "navres de ne pas",
+      "au regret de", "nous sommes au regret", "nous regrettons",
+      "je regrette", "desole de ne pas", "desoles de ne pas",
+      "navre de ne pas", "navres de ne pas",
       "ne sera pas possible", "ne sera malheureusement pas"])) {
     return "refuse";
   }
-  /* 3. Accepté : accord clair d'accueil. */
+  /* Objet positif explicite = Accepté. */
+  if (has(["acceptation", "stage accepte", "candidature acceptee",
+      "demande acceptee", "accord de stage", "accord pour votre stage",
+      "confirmation de stage", "confirmation de votre stage",
+      "stage confirme", "proposition de stage"], subject)) {
+    return "confirme";
+  }
+  /* Accepté : accord clair d'accueil. */
   if (has(["stage est confirme", "votre stage est confirme",
-      "nous vous accueillons", "accord pour vous accueillir",
+      "nous vous accueillons", "nous vous accueillerons",
+      "accord pour vous accueillir",
       "accord pour votre stage", "accord de principe pour votre stage",
       "nous acceptons votre candidature", "candidature est acceptee",
       "candidature acceptee", "demande acceptee",
       "plaisir de vous accueillir", "heureux de vous accueillir",
       "heureuse de vous accueillir", "bienvenue dans l'equipe",
-      "bienvenue parmi nous", "pre-convention", "pre convention",
+      "bienvenue parmi nous", "pre convention",
       "convention de stage a signer", "signer la convention",
       "envoyer la convention", "nous vous attendons le",
-      "debut de votre stage le", "votre stage debutera"])) {
+      "debut de votre stage le", "votre stage debutera",
+      "confirmons votre stage", "confirmons votre accueil",
+      "confirmons l'accueil", "confirmation de votre stage",
+      "vous accueillir a compter du", "accueil confirme",
+      "stage valide", "candidature validee", "demande validee",
+      "reponse positive", "proposons un stage",
+      "vous proposer un stage", "proposition de stage",
+      "stage vous est propose", "vous accueillir pour votre stage"])) {
     return "confirme";
   }
-  /* 4. Entretien : objet d'abord, puis corps du mail. */
-  if (has(["entretien", "rendez-vous", "rendez vous", "visite",
-      "rencontre"], subject) ||
-      has(["entretien", "rendez-vous", "rendez vous", "rencontrer",
-      "rencontre", "venir nous voir", "visite de l'etablissement",
-      "visiter l'etablissement", "proposons de vous recevoir",
-      "vous recevoir le", "souhaitons vous rencontrer",
-      "disponible pour un entretien", "disponibilites pour"])) {
+  /* Après un entretien déjà passé, une réponse positive
+     (« suite à notre entretien, votre candidature est
+     retenue ») est un Accepté, pas un nouvel entretien. */
+  if (has(["suite a notre entretien", "suite a l'entretien",
+      "suite a votre entretien", "apres notre entretien",
+      "suite a notre rencontre", "suite a notre visite"]) &&
+      has(["avec plaisir", "nous vous confirmons", "je vous confirme",
+      "candidature retenue", "candidature est retenue",
+      "candidature a ete retenue",
+      "vous etes retenu", "vous etes retenue",
+      "suite favorable", "reponse favorable", "avis favorable"])) {
+    return "confirme";
+  }
+  /* Entretien : le mot « entretien » (objet ou texte),
+     proposition d'entretien, disponibilités demandées pour
+     un entretien — date déjà fixée ou encore à caler.
+     « Confirmation d'entretien » n'est pas un stage accepté. */
+  if (has(["entretien"], subject) ||
+      has(["entretien", "proposition d'entretien",
+      "proposer un entretien", "proposons un entretien",
+      "date d'entretien", "invitation a un entretien",
+      "vous invitons a un entretien",
+      "disponible pour un entretien",
+      "convocation a un entretien"])) {
     return "entretien";
   }
-  /* 5. Semi-positif : connotation positive douce ou dossier
-     en cours d'examen. */
+  /* Rendez-vous : date ferme pour se voir — visite,
+     rencontre ou rendez-vous avec un jour écrit dans le
+     mail (l'heure, si elle y est, part au Calendrier).
+     Sans date écrite, une visite / rencontre proposée
+     reste une étape Entretien, à caler. */
+  if (has(["rendez vous", "visite", "rencontre"], subject) ||
+      has(["rendez vous", "rencontrer", "rencontre",
+      "venir nous voir", "visite de l'etablissement",
+      "visiter l'etablissement", "proposons de vous recevoir",
+      "vous recevoir le", "souhaitons vous rencontrer",
+      "disponibilites pour", "proposer une visite",
+      "proposons une visite", "etes vous disponible",
+      "seriez vous disponible"])) {
+    return hasDate ? "rendez_vous" : "entretien";
+  }
+  /* Accepté (suite). Positif sans entretien proposé : « avec
+     plaisir », « nous vous confirmons », « votre candidature
+     est retenue » = Accepté. Après l'étape Entretien, pour
+     qu'une candidature retenue POUR un entretien reste un
+     entretien, avec sa date. */
+  if (stageContext && has(["avec plaisir", "nous vous confirmons",
+      "je vous confirme", "candidature retenue", "candidature est retenue",
+      "candidature a ete retenue", "vous etes retenu",
+      "vous etes retenue"])) {
+    return "confirme";
+  }
+  /* Semi-positif : porte ouverte, ni oui ni non, pas de
+     date ferme, pas de refus. */
   if (has(["suite favorable", "reponse favorable", "avis favorable",
-      "candidature retenue", "candidature a retenu notre attention",
+      "candidature a retenu notre attention",
       "retenu notre attention", "profil correspond",
       "votre profil nous interesse", "nous sommes interesses",
-      "sommes interesse", "envisageons de vous accueillir",
+      "sommes interesse", "interesse par votre profil",
+      "profil interessant", "candidature interessante",
+      "votre profil nous plait",
+      "envisageons de vous accueillir",
       "possibilite de vous accueillir", "accueil possible",
-      "place disponible", "reviendrons vers vous", "revenir vers vous",
-      "vous recontacterons", "nous vous recontactons",
+      "possibilite d'accueil", "possibilite de stage",
+      "une possibilite", "place disponible",
+      "on garde votre candidature", "gardons votre candidature",
+      "conservons votre candidature", "garder votre candidature",
+      "on revient vers vous", "nous revenons vers vous",
+      "revenons vers vous", "reviendrons vers vous",
+      "revenir vers vous", "vous recontacterons",
+      "nous vous recontactons", "on vous recontacte",
+      "recontactez nous", "n'hesitez pas a nous recontacter",
+      "reprendre contact", "porte ouverte",
       "en cours d'examen", "examinons votre candidature",
       "nous etudions", "a l'etude", "en attente de",
+      "en attente de validation", "soumis a la direction",
+      "presente a la direction", "en discussion",
+      "nous reflechissons", "pas encore decide",
+      "decision en cours", "en cours de decision",
       "transmis a la direction", "transmise a la direction",
       "transmis a la cheffe", "transmis au chef",
       "avis de la direction", "decision prochainement",
@@ -35532,13 +35684,24 @@ function analyzeMailStatus(mail) {
       "gratification", "budget",
       "nous vous tiendrons informe", "vous tenir informe",
       "reponse prochainement", "dans les prochains jours",
-      "semaine prochaine"])) {
+      "semaine prochaine", "prochaine periode",
+      "rentree prochaine", "a la rentree"])) {
     return "semi_positif";
   }
-  /* 6. Contacté : accusé de réception, ou objet qui parle de
+  /* Porte ouverte en formules faibles : seulement dans un
+     contexte de stage (« peut-être », « à voir plus tard »…). */
+  if (stageContext && has(["peut etre", "a voir plus tard",
+      "voir plus tard", "a revoir", "plus tard dans l'annee",
+      "pour le moment", "pas pour le moment"])) {
+    return "semi_positif";
+  }
+  /* Contacté : accusé de réception, ou objet qui parle de
      la demande / candidature / stage (réponse reçue). */
   if (has(["bien recu votre candidature", "bien recu votre demande",
-      "accuse de reception", "nous avons bien recu",
+      "bien recu votre cv", "recu votre lettre",
+      "accuse de reception", "accusons reception",
+      "nous avons bien recu", "votre mail a bien ete recu",
+      "message bien recu",
       "merci pour votre candidature", "merci pour votre demande",
       "suite a votre candidature", "suite a votre demande",
       "suite a votre mail", "suite a votre courrier",
@@ -35682,13 +35845,32 @@ function mailAiEnrich(analyses) {
   var prompt = "Tu analyses des mails liés à une recherche de stage dans le social et le médico-social. " +
     "Pour chaque mail, réponds UNIQUEMENT avec un tableau JSON, sans texte autour, au format " +
     "[{\"id\":\"...\",\"etabFiness\":\"numéro FINESS choisi parmi les candidats fournis, ou null\"," +
-    "\"status\":\"envoye|contacte|semi_positif|entretien|refuse|confirme|null\"," +
+    "\"status\":\"envoye|en_attente|contacte|semi_positif|rendez_vous|entretien|refuse|confirme|null\"," +
     "\"rdvDate\":\"AAAA-MM-JJ ou null\",\"rdvStart\":\"HH:MM ou null\",\"rdvEnd\":\"HH:MM ou null\"," +
     "\"relanceDays\":nombre ou null,\"summary\":\"résumé en une phrase courte\"}]. " +
     "Les candidats sont les établissements déjà présents sur la carte qui peuvent correspondre au mail : " +
     "choisis-en un uniquement si le mail parle clairement de cet établissement (nom, ville, adresse, téléphone, " +
     "association gestionnaire ou type), sinon mets null. Ne crée jamais d'établissement et n'invente aucun numéro. " +
-    "N'invente rien d'autre : si une information n'est pas dans le mail, mets null.\n\n" +
+    "N'invente rien d'autre : si une information n'est pas dans le mail, mets null. " +
+    "CONSIGNES DE CLASSEMENT, une par statut. L'objet d'abord : il doit parler du stage " +
+    "(demande de stage, candidature, refus de stage, entretien) ; un objet « demande de stage / " +
+    "candidature » seul ne dit ni oui ni non, c'est le texte qui décide. " +
+    "À CONTACTER : aucun mail envoyé ni reçu, un mail ne crée jamais ce statut (mets null). " +
+    "ENVOYÉ (envoye) : mail envoyé par l'étudiant (envoyéParMoi=oui, demande de stage, candidature, " +
+    "relance), envoi récent. EN ATTENTE SANS RÉPONSE (en_attente) : mail envoyé par l'étudiant il y a " +
+    "plus de 10 jours et toujours aucune réponse. CONTACTÉ (contacte) : réponse neutre reçue, accusé de " +
+    "réception (« bien reçu votre candidature »), sans oui ni non. SEMI-POSITIF (semi_positif) : porte " +
+    "ouverte, ni oui ni non, sans date ferme (« peut-être », « à voir plus tard », « on garde votre " +
+    "candidature », « on revient vers vous », suite favorable, en cours d'examen, transmis à la " +
+    "direction, gratification ou budget en discussion). RENDEZ-VOUS (rendez_vous) : date ferme proposée " +
+    "ou confirmée pour une visite, une rencontre ou un rendez-vous. ENTRETIEN (entretien) : entretien " +
+    "proposé ou confirmé, date fixée ou encore à caler, disponibilités demandées pour un entretien ; " +
+    "une proposition d'entretien n'est pas encore un stage accepté. REFUSÉ (refuse) : connotation " +
+    "négative (« malheureusement », « nous ne pouvons pas vous accueillir », « candidature non retenue », " +
+    "« aucune place », « à notre grand regret ») ; le négatif passe avant le positif, un mail poli qui " +
+    "dit « malheureusement » reste un refus. ACCEPTÉ (confirme) : réponse positive, accord clair " +
+    "d'accueil (« avec plaisir », « nous vous confirmons » le stage ou l'accueil, « votre candidature " +
+    "est retenue », « plaisir de vous accueillir », proposition de stage, convention à signer).\n\n" +
     batch.map(function (a) {
       var cands = (a.candidates || []).map(function (c) {
         return c.etab.finess + " = " + c.etab.name +
@@ -35707,7 +35889,8 @@ function mailAiEnrich(analyses) {
     if (start === -1 || end <= start) throw new Error("format IA");
     var rows = JSON.parse(text.slice(start, end + 1));
     if (!Array.isArray(rows)) throw new Error("format IA");
-    var allowed = ["envoye", "contacte", "semi_positif", "entretien", "refuse", "confirme"];
+    var allowed = ["envoye", "en_attente", "contacte", "semi_positif",
+        "rendez_vous", "entretien", "refuse", "confirme"];
     rows.forEach(function (row) {
       if (!row || typeof row !== "object") return;
       var a = batch.filter(function (x) {
@@ -35729,7 +35912,13 @@ function mailAiEnrich(analyses) {
           if (!a.rdv) a.rdv = mailExtractRdv(a.mail, a.status);
         }
       }
-      if (allowed.indexOf(row.status) !== -1) a.status = row.status;
+      if (allowed.indexOf(row.status) !== -1 &&
+          !(a.status === "refuse" && row.status !== "confirme") &&
+          !(a.status === "confirme" && row.status !== "refuse") &&
+          !(a.mail && a.mail.sent &&
+            (a.status === "envoye" || a.status === "en_attente"))) {
+        a.status = row.status;
+      }
       if (a.etab && !a.rdv) a.rdv = mailExtractRdv(a.mail, a.status);
       if (row.summary) a.summary = String(row.summary).slice(0, 240);
       if (/^\d{4}-\d{2}-\d{2}$/.test(row.rdvDate || "") &&
@@ -35750,8 +35939,15 @@ function mailAiEnrich(analyses) {
     return true;
   });
 }
-var MAIL_STATUS_RANK = { a_contacter: 0, envoye: 1, contacte: 2, semi_positif: 3,
-  en_attente: 3, rendez_vous: 4, entretien: 5, refuse: 6, confirme: 7 };
+/* Rangs des consignes d'analyse, un par statut : À contacter,
+   Envoyé, En attente sans réponse, Contacté, Semi-positif,
+   Rendez-vous, Entretien, Refusé, Accepté. En attente sans
+   réponse passe après Envoyé (envoi de plus de 10 jours sans
+   réponse) mais avant Contacté : la première réponse reçue
+   fait toujours avancer le statut, et un ancien mail envoyé
+   ne fait jamais reculer un suivi déjà plus avancé. */
+var MAIL_STATUS_RANK = { a_contacter: 0, envoye: 1, en_attente: 2, contacte: 3,
+  semi_positif: 4, rendez_vous: 5, entretien: 6, refuse: 7, confirme: 8 };
 function mailStatusLabel(status) {
   return (STATUS_META[status] && STATUS_META[status].label) ||
     status || "À contacter";
@@ -36331,7 +36527,8 @@ function gmailMessageToMail(msg) {
 }
 function gmailSearchQuery() {
   var terms = ["stage", "candidature", "entretien", "convention", "gratification",
-    "\"demande de stage\"", "\"moniteur-éducateur\"", "\"moniteur educateur\""];
+    "stagiaire", "\"demande de stage\"", "\"refus de stage\"",
+    "\"moniteur-éducateur\"", "\"moniteur educateur\""];
   var domains = {};
   (trackedEtabs() || []).forEach(function (e) {
     if (!e) return;
@@ -36693,6 +36890,20 @@ function mailAutoPanelHtml(context) {
       "<p>Si Google refuse l'accès (API Gmail à activer dans Google Cloud, ou application à vérifier par Google pour cet accès en lecture), l'import manuel ci-dessous reste disponible avec exactement la même analyse.</p>" +
       "</div></details>";
   }
+  html += "<details class='more'><summary>Consignes d'analyse des mails de stage, statut par statut</summary>" +
+    "<div class='more-body'>" +
+    "<p><strong>L'objet d'abord</strong> : il doit parler du stage (« demande de stage », « candidature », « refus de stage », « entretien »…). Un objet « demande de stage » seul ne dit ni oui ni non : c'est le texte du mail qui décide.</p>" +
+    "<p>⚪ <strong>À contacter</strong> : aucun mail envoyé, aucun échange. Sans mail de stage reconnu, la fiche reste « À contacter ».</p>" +
+    "<p>✉️ <strong>Envoyé</strong> : tu as envoyé ta demande de stage / ta candidature et l'envoi vient d'être repéré, avec sa date d'envoi notée sur la fiche.</p>" +
+    "<p>📩 <strong>Contacté</strong> : une réponse est arrivée, mais neutre — accusé de réception (« bien reçu votre candidature »), « suite à votre demande… », sans oui ni non.</p>" +
+    "<p>🟡 <strong>Semi-positif</strong> : porte ouverte, ni oui ni non, sans date ferme — « peut-être », « à voir plus tard », « on garde votre candidature », « on revient vers vous », suite favorable, en cours d'examen, transmis à la direction, gratification ou budget en discussion.</p>" +
+    "<p>⏳ <strong>En attente sans réponse</strong> : candidature envoyée et toujours aucune réponse après 10 jours, avec le rappel « À relancer ». Dès qu'une réponse arrive, le statut avance tout seul.</p>" +
+    "<p>📅 <strong>Rendez-vous</strong> : date ferme proposée ou confirmée pour une visite, une rencontre ou un rendez-vous — le rendez-vous part au Calendrier, avec l'heure si elle est écrite.</p>" +
+    "<p>🤝 <strong>Entretien</strong> : entretien proposé ou confirmé, date déjà fixée ou encore à caler, disponibilités demandées. Pas encore un stage accepté.</p>" +
+    "<p>✕ <strong>Refusé</strong> : connotation négative — « malheureusement », « nous ne pouvons pas vous accueillir », « candidature non retenue », « aucune place », « à notre grand regret ». Le négatif passe avant le positif : un mail poli qui dit « malheureusement » reste un refus.</p>" +
+    "<p>✅ <strong>Accepté</strong> : réponse positive, accord clair d'accueil — « avec plaisir », « nous vous confirmons » ton stage ou ton accueil, « votre candidature est retenue », « plaisir de vous accueillir », proposition de stage, convention à signer.</p>" +
+    "<p>Ton statut saisi à la main n'est jamais écrasé par un retour en arrière, et aucun doublon d'établissement n'est créé.</p>" +
+    "</div></details>";
   html += "<details class='more'" + (!auto.enabled || auto.lastError ? " open" : "") + ">" +
     "<summary>Importer ou coller un mail à la main (secours)</summary><div class='more-body'>" +
     "<p>Colle le texte d'un mail reçu (ou importe un fichier .eml / .txt) : le portail reconnaît l'établissement, le type de réponse, la date de rendez-vous, la relance et le contact, te montre un résumé, puis applique les mêmes mises à jour automatiques.</p>" +
@@ -38095,6 +38306,24 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-14", title: "📧 Version 2.47 : consignes complètes d'analyse des mails, statut par statut",
+    subtitle: "Version 2.47 — L'analyse de tes mails de stage suit maintenant des consignes complètes, affichées dans le panneau des mails, une par statut : À contacter, Envoyé, Contacté, Semi-positif, En attente sans réponse, Rendez-vous, Entretien, Refusé, Accepté. L'objet du mail compte d'abord, et le négatif passe toujours avant le positif.",
+    changes: [
+      "📧 Consignes complètes d'analyse des mails, dans Mon suivi → Mes mails de stage et dans les Paramètres (encart « Consignes d'analyse des mails de stage, statut par statut ») : l'objet d'abord — il doit parler du stage (« demande de stage », « candidature », « refus de stage », « entretien ») ; un objet « demande de stage » seul ne dit ni oui ni non, c'est le texte qui décide.",
+      "⚪ À contacter : aucun mail envoyé, aucun échange avec l'établissement. Sans mail de stage reconnu, la fiche reste « À contacter », aucun statut n'est inventé.",
+      "✉️ Envoyé : tu as envoyé ta demande de stage / ta candidature (objet ou texte « demande de stage », candidature, lettre de motivation, CV, relance) et l'envoi vient d'être repéré, avec sa date d'envoi notée sur la fiche.",
+      "📩 Contacté : une réponse est arrivée, mais neutre — accusé de réception (« bien reçu votre candidature », « nous accusons réception »), « suite à votre demande… », sans oui ni non, pas encore de porte ouverte.",
+      "🟡 Semi-positif = porte ouverte, ni oui ni non, sans date ferme : « peut-être », « à voir plus tard », « on garde votre candidature », « on revient vers vous », suite favorable, en cours d'examen, transmis à la direction, gratification ou budget en discussion.",
+      "⏳ En attente sans réponse : candidature envoyée et toujours aucune réponse reçue après 10 jours, avec le rappel « À relancer ». Dès qu'une réponse arrive, le statut avance tout seul (Contacté, Semi-positif, Rendez-vous, Entretien, Refusé ou Accepté), sans jamais reculer.",
+      "📅 Rendez-vous : date ferme proposée ou confirmée pour une visite de l'établissement, une rencontre ou un rendez-vous — le rendez-vous part au Calendrier, avec l'heure si elle est écrite dans le mail.",
+      "🤝 Entretien : entretien proposé ou confirmé (objet ou texte « entretien », proposition d'entretien, disponibilités demandées), date déjà fixée ou encore à caler ; si la date est dans le mail, elle part aussi au Calendrier. Une proposition d'entretien n'est pas encore un stage accepté, et une candidature retenue pour un entretien reste un Entretien, avec sa date.",
+      "✕ Refusé = connotation négative : « malheureusement », « nous ne pouvons pas vous accueillir », « candidature non retenue », « aucune place », « pas de place », « à notre grand regret »… Le négatif passe avant le positif : un mail poli qui commence par « merci » mais dit « malheureusement » reste un refus.",
+      "✅ Accepté = réponse positive, accord clair d'accueil : « avec plaisir », « nous vous confirmons » ton stage ou ton accueil, « votre candidature est retenue », « plaisir de vous accueillir », proposition de stage, convention ou pré-convention à signer. Après un entretien déjà passé, « suite à notre entretien, votre candidature est retenue » compte bien comme Accepté.",
+      "🧠 Mêmes consignes, statut par statut, pour ton IA personnelle si tu as renseigné ta clé : elle reçoit les règles complètes, et elle ne peut plus dégrader un refus ou un accepté repéré par les consignes du site, ni changer un mail envoyé « Envoyé / En attente sans réponse ».",
+      "🔎 Recherche Gmail élargie aux mails « stagiaire » et « refus de stage », en plus de stage, candidature, entretien, convention et gratification : aucun mail de stage oublié à cause de l'objet.",
+      "🎓 Tutoriel « Analyser ses mails de stage » et règles de confidentialité mis à jour avec les consignes des 9 statuts ; mêmes données, lecture seule, aucun envoi nouveau.",
+      "🔳 QR codes et partage suivent automatiquement la version (?v=2.47). Le badge de l'accueil affiche « Patch notes 2.47 », les autres pages « V.2.47 »."
+    ] },
   { date: "2026-12-14", title: "✉️ Version 2.46 : bouton « Se connecter avec Gmail » toujours visible",
     subtitle: "Version 2.46 — « Début de stage » passe en format calendrier, pas en liste, et le bouton « Se connecter avec Gmail », avec le logo Gmail en couleurs, est toujours visible sur l'accueil quand tu es déconnecté, et aussi sur la page de connexion : il ne peut plus disparaître. Connecté, il devient « Changer de compte Gmail » pour repasser sur ton autre compte (perso / pro) en un toucher.",
     changes: [
@@ -47964,7 +48193,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["À relancer après 10 jours", "Si une candidature reste « En attente » plus de 10 jours, le rappel « 🔔 À relancer » apparaît sur sa carte, sa fiche et dans Mes candidatures.", "bell", "À relancer"],
       ["Mes candidatures", "Dans Mon suivi, « Mes candidatures » liste tout avec un filtre par statut : En attente, Refusé, Entretien, Accepté, À relancer. Tes candidatures sont enregistrées dans ton navigateur, pour ton compte, sans serveur.", "bell", "Filtre"],
       ["Active l’analyse des mails", "En plus du manuel, tu peux activer « Analyser mes mails de stage automatiquement » dans Mon suivi ou les Paramètres : rien n'est lu avant ton autorisation explicite dans la fenêtre Google.", "mail", "Automatique"],
-      ["Préréglages des mails de stage", "L'analyse lit d'abord l'objet du mail (refus, entretien, demande de stage, candidature), puis sa connotation : négative (« malheureusement », « nous ne pouvons vous accueillir », « candidature non retenue ») = Refusé ; positive forte (accord, plaisir de vous accueillir, convention) = Accepté ; positive douce (suite favorable, candidature retenue, en cours d'examen) = Semi-positif ; accusé de réception = Contacté. Ton statut manuel n'est jamais écrasé par un retour en arrière.", "mail", "Préréglages"],
+      ["Préréglages des mails de stage", "Consignes complètes, statut par statut. L'objet d'abord : il doit parler du stage (demande de stage, candidature, refus de stage, entretien) ; un objet « demande de stage » seul ne dit ni oui ni non. À contacter = aucun mail, aucun échange. Envoyé = ta demande vient de partir, date d'envoi notée. Contacté = réponse neutre, accusé de réception. Semi-positif = porte ouverte (« peut-être », « à voir plus tard », « on garde votre candidature », « on revient vers vous », en cours d'examen). En attente sans réponse = envoyé et toujours rien après 10 jours, rappel « À relancer ». Rendez-vous = date ferme de visite, de rencontre ou de rendez-vous, au Calendrier. Entretien = entretien proposé ou confirmé, date fixée ou à caler. Refusé = connotation négative (« malheureusement », « nous ne pouvons pas vous accueillir », « candidature non retenue »), et le négatif passe avant le positif. Accepté = réponse positive (« avec plaisir », « nous vous confirmons » ton stage, « votre candidature est retenue », convention à signer). Ton statut manuel n'est jamais écrasé par un retour en arrière.", "mail", "Préréglages"],
       ["Lecture seule", "Autorise l’accès Gmail en lecture seule. Le site ne peut ni envoyer, ni supprimer, ni modifier aucun mail. Un mail analysé met à jour la candidature déjà présente, sans doublon et sans faire reculer un statut saisi à la main.", "shield", "Lecture seule"],
       ["Mail positif ou négatif = notification détaillée", "Dès qu’un mail positif ou négatif (refus) est repéré dans Gmail, une notification arrive avec un badge non lu : établissement concerné et tout ce que ça a engrangé (statut mis à jour, rendez-vous créé, relance posée ou retirée, contact, note). Tu peux ouvrir la fiche ou annuler ces mises à jour directement depuis la notification, et l'historique des lots est dans Mon suivi.", "bell", "Notification"],
       ["Début de mes stages", "Dans le Calendrier, l'encart « Début de mes stages » affiche tes périodes en format calendrier (grille du mois, jours de stage rayés jaune ou orange, début marqué 🧭), pas en liste, avec la fin si elle est connue. Le bouton « ＋ Ajouter une période de stage », bien visible dans Début de mes stages (Calendrier) et dans Paramètres → Dates de stage, déplie le formulaire début / fin sur place, enregistré sur ton compte seulement. Dans les Paramètres, juste en dessous, « Ajouter une période de stage avec PDF » lance l'analyse automatique dès le choix du PDF, avec les consignes de couleurs ; si elle échoue, « 🔍 Analyser à nouveau le PDF » la relance manuellement. C'est synchronisé avec le fond rayé du Calendrier, sans doublon, privé pour ton compte.", "calendar", "Mes stages"]
