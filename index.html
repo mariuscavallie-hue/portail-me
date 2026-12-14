@@ -22555,7 +22555,7 @@ service cloud.firestore {
 
       <div class="panel dev-owner-only" id="devModePanel">
         <div class="tut-head"><h3 class="font-display">🛠 Mode développeur</h3><button type="button" class="tut-link" data-tut-open="17" aria-label="Ouvrir le tutoriel : Paramètres refondus et mode développeur">🎓 Tutoriel</button></div>
-        <p>Réservé à ton compte Google du créateur du site, vérifié à la connexion : cet encart n'apparaît pour aucun autre compte, ni pour les visiteurs. Les outils réservés (code de l'application, publier ce site, cloud Google, carte gratuite) restent cachés tant que le mode développeur est désactivé. Active l'interrupteur pour les ouvrir : ton code spécial, propre à cet appareil, reste demandé en plus, et ton choix activé / désactivé est enregistré sur cet appareil seulement, jamais synchronisé. Après un rechargement, les outils restent cachés tant que le code n'a pas été ressaisi, et ils se reverrouillent tout seuls si tu te déconnectes ou changes de compte.</p>
+        <p>Réservé à ton compte Google du créateur du site, vérifié à la connexion : cet encart n'apparaît pour aucun autre compte, ni pour les visiteurs. Les outils réservés (code de l'application, publier ce site, cloud Google, carte gratuite) restent cachés tant que le mode développeur est désactivé. Active l'interrupteur pour les ouvrir : ton code développeur reste demandé en plus (il ne se crée ni ne se change dans le site : seule son empreinte hachée est dans le code du site, jamais le code en clair), et ton choix activé / désactivé est enregistré sur cet appareil seulement, jamais synchronisé. Après un rechargement, les outils restent cachés tant que le code n'a pas été ressaisi, et ils se reverrouillent tout seuls si tu te déconnectes ou changes de compte.</p>
         <div class="dev-switch-row">
           <div class="dev-switch-txt"><b>Activer le mode développeur</b><span data-dev-switch-status>Désactivé : les outils développeur sont cachés.</span></div>
           <span class="dev-switch-state" data-dev-switch-state>Désactivé</span>
@@ -22617,25 +22617,9 @@ service cloud.firestore {
     <button type="button" class="icon-btn modal-close" id="devClose" aria-label="Fermer">✕</button>
     <h2 class="font-display" id="devTitle">Compte <span>développeur</span></h2>
 
-    <div id="devCreateBox" class="hidden">
-      <p><strong>Première fois sur cet appareil :</strong> tu es connecté avec le compte Google du créateur du site, vérifié à la connexion. Crée ton code spécial : il s'ajoute à cette vérification et donne accès aux outils de publication et de copie du site : téléchargement du fichier HTML, code de l'application avec les boutons Copier, et instructions de configuration Google et de la carte gratuite. Sans ton compte Google du créateur, cette fenêtre n'apparaît pour personne.</p>
-      <p class="dev-warn">🔐 Un seul compte développeur possible sur cet appareil : une fois créé, il est verrouillé et on ne pourra plus en créer un autre ici, seulement s'y connecter avec ton code spécial. Ce code est <strong>propre à cet appareil et à ce navigateur</strong> : ne le partage avec personne, il sera demandé à chaque connexion au compte développeur, et il est enregistré haché, jamais en clair. Si tu l'oublies, il n'y a pas de récupération possible sur cet appareil : choisis un code que tu retiendras, et note-le dans un endroit privé et sûr. Sur un autre appareil ou un autre navigateur, tu devras créer le compte développeur là aussi la première fois.</p>
-      <form id="devCreateForm" autocomplete="off">
-        <div class="field">
-          <label for="devCreateCode">Ton code spécial (8 caractères minimum)</label>
-          <input id="devCreateCode" type="password" autocomplete="new-password" required minlength="8" placeholder="Ton code secret de développeur">
-        </div>
-        <div class="field">
-          <label for="devCreateCode2">Confirme ton code spécial</label>
-          <input id="devCreateCode2" type="password" autocomplete="new-password" required minlength="8" placeholder="Le même code, encore une fois">
-        </div>
-        <div class="auth-error hidden" id="devCreateError" role="alert"></div>
-        <button class="btn btn-primary" type="submit">Créer mon compte développeur</button>
-      </form>
-    </div>
-
     <div id="devLoginBox" class="hidden">
-      <p>Tu es connecté avec le compte Google du créateur du site, vérifié à la connexion. Entre ton code spécial, en plus, pour retrouver les outils de publication et de copie du site.</p>
+      <p>Tu es connecté avec le compte Google du créateur du site, vérifié à la connexion. Entre ton code développeur, en plus, pour retrouver les outils de publication et de copie du site.</p>
+      <p class="dev-warn">🔐 Ce code ne se crée pas et ne se change pas dans le site : aucun compte ne peut en inventer un. Le site ne contient que son empreinte hachée (SHA-256), jamais le code en clair, et le bouton du mode développeur n'apparaît que pour ton compte Google du créateur.</p>
       <form id="devLoginForm" autocomplete="off">
         <div class="field">
           <label for="devLoginCode">Code spécial développeur</label>
@@ -22658,25 +22642,8 @@ service cloud.firestore {
       <div class="row-btns">
         <button class="btn" type="button" data-download-html>⬇ Télécharger ce site en un seul fichier HTML</button>
         <button class="btn" type="button" id="devToolsBtn">Voir les outils</button>
-        <button class="btn" type="button" id="devChangeToggle">Changer mon code spécial</button>
         <button class="btn btn-danger" type="button" id="devLockBtn">🔒 Verrouiller / se déconnecter</button>
       </div>
-      <form id="devChangeForm" class="hidden" autocomplete="off" style="margin-top:1rem">
-        <div class="field">
-          <label for="devChangeCurrent">Code spécial actuel</label>
-          <input id="devChangeCurrent" type="password" autocomplete="current-password" required placeholder="Ton code actuel">
-        </div>
-        <div class="field">
-          <label for="devChangeNew">Nouveau code spécial (8 caractères minimum)</label>
-          <input id="devChangeNew" type="password" autocomplete="new-password" required minlength="8" placeholder="Ton nouveau code secret">
-        </div>
-        <div class="field">
-          <label for="devChangeNew2">Confirme le nouveau code</label>
-          <input id="devChangeNew2" type="password" autocomplete="new-password" required minlength="8" placeholder="Le nouveau code, encore une fois">
-        </div>
-        <div class="auth-error hidden" id="devChangeError" role="alert"></div>
-        <button class="btn btn-primary" type="submit">Enregistrer le nouveau code</button>
-      </form>
     </div>
   </div>
 </div>
@@ -24474,7 +24441,7 @@ function buildSiteSource() {
    "#cloudStatus", "#cloudLastSync", "#firebaseDevStatus", "#landingMoodleSoon", "#landingPlanningSoon",
    "#moodleStatus", "#moodleCourses", "#moodleHomework", "#moodleDeadlines",
    "#moodleStats", "#moodleSettingsStatus", "#moodleSettingsError",
-   "#devCreateError", "#devLoginError", "#devChangeError"].forEach(function (sel) {
+   "#devLoginError"].forEach(function (sel) {
     var el = q(sel); if (el) el.innerHTML = "";
   });
   var typeSel = q("#typeSelect");
@@ -24535,7 +24502,7 @@ function buildSiteSource() {
     });
   });
   var bodyEl = q("body"); if (bodyEl) { bodyEl.classList.remove("dev-on"); bodyEl.classList.remove("dev-owner"); }
-  ["#devCreateBox", "#devLoginBox", "#devHomeBox", "#devChangeForm"].forEach(function (sel) {
+  ["#devLoginBox", "#devHomeBox"].forEach(function (sel) {
     var el = q(sel); if (el) el.classList.add("hidden");
   });
   return "<!doctype html>\n" + root.outerHTML;
@@ -24988,13 +24955,157 @@ function cloudEmailMatches(user, acc) {
   return !!user && !!user.email && !!acc &&
     String(user.email).trim().toLowerCase() === String(acc.email || "").trim().toLowerCase();
 }
+/* ============================================================
+   Identité du compte réellement connecté (correctif affichage)
+   ------------------------------------------------------------
+   Le mail, le nom et la photo affichés viennent toujours du
+   compte Google réellement connecté et vérifié (jeton Google
+   + Firebase), jamais d'un ancien compte resté en cache :
+   - à chaque connexion Google, l'identité vérifiée écrase
+     mail / nom / photo du compte local retrouvé (une photo
+     personnalisée générée/importée, en data:, est conservée) ;
+   - la fusion cloud ne peut pas réintroduire l'identité d'un
+     autre compte (voir cloudMergePayloads / cloudApplyPayload) ;
+   - déconnexion et changement de compte purgent l'affichage
+     de l'ancien compte (clearAccountIdentityDom).
+   ============================================================ */
+var verifiedGoogleIdentity = null; /* mémoire seulement, jamais enregistré */
+function stampIdentityFields(acc) {
+  if (!acc) return;
+  if (!acc.fieldUpdatedAt || typeof acc.fieldUpdatedAt !== "object") acc.fieldUpdatedAt = {};
+  var now = Date.now();
+  ["name", "email", "picture", "googleSub"].forEach(function (f) {
+    acc.fieldUpdatedAt[f] = now;
+  });
+  acc.updatedAt = now;
+}
+function applyVerifiedGoogleIdentity(acc, identity) {
+  if (!acc || !identity || !identity.email) return false;
+  var email = String(identity.email).trim().toLowerCase();
+  if (!email) return false;
+  var identityChanged =
+    String(acc.email || "").trim().toLowerCase() !== email ||
+    !!(acc.googleSub && identity.sub && String(acc.googleSub) !== String(identity.sub));
+  acc.email = email;
+  if (identity.sub) acc.googleSub = identity.sub;
+  if (identity.name) acc.name = identity.name;
+  else if (identityChanged) acc.name = email.split("@")[0];
+  var customPicture = !!(acc.picture && String(acc.picture).indexOf("data:") === 0);
+  if (identity.picture && !customPicture) acc.picture = identity.picture;
+  else if (!identity.picture && identityChanged && !customPicture) acc.picture = "";
+  if (identityChanged && acc.cloud) {
+    acc.cloud = { uid: null, lastSyncAt: null, lastRevision: "" };
+  }
+  stampIdentityFields(acc);
+  verifiedGoogleIdentity = {
+    accountId: acc.id, email: email, name: acc.name || "",
+    picture: acc.picture || "", googleSub: acc.googleSub || null
+  };
+  return true;
+}
+function googleIdentityFromFirebaseUser(user) {
+  if (!user) return null;
+  var provider = (user.providerData || []).filter(function (pr) {
+    return pr && pr.providerId === "google.com";
+  })[0] || null;
+  var email = String((provider && provider.email) || user.email || "").trim().toLowerCase();
+  if (!email) return null;
+  return {
+    email: email,
+    name: (provider && provider.displayName) || user.displayName || "",
+    picture: (provider && provider.photoURL) || user.photoURL || "",
+    sub: provider ? provider.uid : null,
+    isGoogle: !!provider
+  };
+}
+/* Vrai seulement si l'utilisateur Firebase est bien ce compte :
+   même mail, ou même identifiant Google (googleSub) quand le
+   mail local est périmé — dans ce cas l'identité locale est
+   corrigée depuis le compte réellement connecté. Un autre
+   compte Google ne correspond jamais et ne touche à rien. */
+function syncIdentityFromFirebaseUser(user, acc) {
+  var identity = googleIdentityFromFirebaseUser(user);
+  if (!identity || !acc) return false;
+  var emailMatches = String(acc.email || "").trim().toLowerCase() === identity.email;
+  var subMatches = !!(identity.sub && acc.googleSub &&
+    String(acc.googleSub) === String(identity.sub));
+  if (!emailMatches && !subMatches) return false;
+  if (identity.isGoogle) {
+    applyVerifiedGoogleIdentity(acc, identity);
+  } else {
+    acc.email = identity.email;
+    stampIdentityFields(acc);
+  }
+  return true;
+}
+function setAccountAvatarDom(av, acc) {
+  if (!av) return;
+  if (acc && acc.picture) {
+    av.innerHTML = "<img src='" + esc(acc.picture) + "' alt='' referrerpolicy='no-referrer'>";
+    var img = av.querySelector("img");
+    if (img) img.onerror = function () {
+      av.textContent = ((acc.name || acc.email || "?").trim().charAt(0) || "?").toUpperCase();
+    };
+  } else {
+    av.textContent = acc
+      ? (((acc.name || acc.email || "?").trim().charAt(0)) || "?").toUpperCase()
+      : "?";
+  }
+}
+/* Réaffiche tout de suite le compte connecté (panneau Compte des
+   Paramètres + accueil), sans attendre une fusion cloud. */
+function refreshAccountIdentityDom() {
+  if (typeof me === "undefined" || !me) { clearAccountIdentityDom(); return; }
+  var nameEl = $("accountName"); if (nameEl) nameEl.textContent = me.name || "";
+  var emailEl = $("accountEmail"); if (emailEl) emailEl.textContent = me.email || "";
+  setAccountAvatarDom($("accountAvatar"), me);
+  var profName = $("profName"); if (profName) profName.value = me.name || "";
+  var profEmail = $("profEmail"); if (profEmail) profEmail.value = me.email || "";
+  var userName = $("userName"); if (userName) userName.textContent = me.name || "";
+  var userEmail = $("userEmail"); if (userEmail) userEmail.textContent = me.email || "";
+  setAccountAvatarDom($("userAvatar"), me);
+}
+/* Purge de l'affichage de l'ancien compte : déconnexion et
+   changement de compte ne laissent ni mail, ni nom, ni photo
+   de l'ancien compte à l'écran ou dans les champs. */
+function clearAccountIdentityDom() {
+  verifiedGoogleIdentity = null;
+  ["accountName", "accountEmail", "accountPhone", "accountSince",
+   "userName", "userEmail", "userPhone", "lastLoginText"].forEach(function (id) {
+    var el = $(id); if (el) el.textContent = "";
+  });
+  setAccountAvatarDom($("accountAvatar"), null);
+  setAccountAvatarDom($("userAvatar"), null);
+  ["profName", "profEmail", "profPhone", "profFormation",
+   "loginEmail", "loginPass", "regName", "regEmail", "regPass", "regPass2"].forEach(function (id) {
+    var el = $(id); if (el) el.value = "";
+  });
+  var hello = $("landingHello");
+  if (hello) { hello.textContent = ""; hello.classList.add("hidden"); }
+  var preview = $("avatarPreview");
+  if (preview) preview.classList.add("hidden");
+  var previewImg = $("avatarPreviewImg");
+  if (previewImg) previewImg.removeAttribute("src");
+  if (typeof avatarPreviewData !== "undefined") {
+    avatarPreviewData = "";
+    avatarPreviewAccountId = null;
+  }
+}
 async function cloudEnsureAuth(acc) {
   var fb = cloudInitFirebase();
   try {
     await fb.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
   } catch (e) { /* persistance par défaut du navigateur */ }
   var user = fb.auth.currentUser || await cloudWaitForAuthUser(fb.auth);
-  if (cloudEmailMatches(user, acc)) return { fb: fb, user: user };
+  if (cloudEmailMatches(user, acc)) {
+    syncIdentityFromFirebaseUser(user, acc);
+    return { fb: fb, user: user };
+  }
+  /* Même compte Google (googleSub identique) mais mail local
+     périmé : on corrige l'identité locale depuis le compte
+     réellement connecté au lieu de le déconnecter. Un autre
+     compte Google ne correspond pas et passe par la suite. */
+  if (user && syncIdentityFromFirebaseUser(user, acc)) return { fb: fb, user: user };
   if (cloudPendingGoogleIdToken) {
     var credential = firebase.auth.GoogleAuthProvider.credential(cloudPendingGoogleIdToken);
     cloudPendingGoogleIdToken = null;
@@ -25018,10 +25129,11 @@ async function cloudEnsureAuth(acc) {
     if (user) { try { await fb.auth.signOut(); } catch (e) {} }
     return { fb: fb, user: null };
   }
-  if (!cloudEmailMatches(user, acc)) {
+  if (!cloudEmailMatches(user, acc) && !syncIdentityFromFirebaseUser(user, acc)) {
     try { await fb.auth.signOut(); } catch (e) {}
     throw new Error("cloud-email-mismatch");
   }
+  syncIdentityFromFirebaseUser(user, acc);
   return { fb: fb, user: user };
 }
 function cloudMergeTombstones(a, b) {
@@ -25055,7 +25167,17 @@ function cloudMergePayloads(local, remote) {
   CLOUD_SCALARS.forEach(function (field) {
     var lt = cloudFieldTime(local, field), rt = cloudFieldTime(remote, field);
     var winner;
-    if (lt !== rt) winner = lt > rt ? local : remote;
+    /* Identité du compte connecté : le mail et l'identifiant
+       Google locaux (vérifiés à la connexion) gagnent toujours.
+       Une copie cloud périmée ou polluée par un ancien compte
+       ne peut donc pas réafficher son mail à la place du compte
+       réellement connecté ; la copie fusionnée réparera le cloud.
+       Nom et photo suivent l'horodatage : la connexion Google
+       les horodate à l'instant, donc ils gagnent aussi sur une
+       ancienne copie, tout en laissant une personnalisation
+       plus récente faite sur un autre appareil gagner ensuite. */
+    if ((field === "email" || field === "googleSub") && local[field]) winner = local;
+    else if (lt !== rt) winner = lt > rt ? local : remote;
     else if (cloudStable(local[field]) === cloudStable(remote[field])) winner = local;
     else if (local[field] === "" || local[field] === null || local[field] === undefined) winner = remote;
     else if (remote[field] === "" || remote[field] === null || remote[field] === undefined) winner = local;
@@ -25200,6 +25322,26 @@ function cloudApplyPayload(payload) {
     if (payload[field] !== undefined) me[field] = cloudClone(payload[field]);
   });
   if (!me.picture && localPicture) me.picture = localPicture;
+  /* Défense en profondeur : si la copie appliquée porte
+     l'identité d'un autre compte (mail ou googleSub différents
+     du compte Google vérifié connecté), on garde le mail, le
+     nom et la photo du compte réellement connecté. */
+  if (verifiedGoogleIdentity && verifiedGoogleIdentity.accountId === me.id) {
+    var pollutedIdentity =
+      (payload.email && String(payload.email).trim().toLowerCase() !== verifiedGoogleIdentity.email) ||
+      (payload.googleSub && verifiedGoogleIdentity.googleSub &&
+        String(payload.googleSub) !== String(verifiedGoogleIdentity.googleSub));
+    me.email = verifiedGoogleIdentity.email;
+    if (verifiedGoogleIdentity.googleSub) me.googleSub = verifiedGoogleIdentity.googleSub;
+    if (pollutedIdentity) {
+      if (verifiedGoogleIdentity.name) me.name = verifiedGoogleIdentity.name;
+      if (verifiedGoogleIdentity.picture &&
+          !(me.picture && String(me.picture).indexOf("data:") === 0)) {
+        me.picture = verifiedGoogleIdentity.picture;
+      }
+      stampIdentityFields(me);
+    }
+  }
   /* Une acceptation déjà donnée sur cet appareil ne doit jamais
      être effacée par une copie cloud plus ancienne. */
   if (localTerms.at && (!me.termsAcceptedAt || localTerms.at < me.termsAcceptedAt)) {
@@ -25245,6 +25387,7 @@ function cloudApplyPayload(payload) {
   ensureAccount(me);
   cloudSaveLocalQuiet();
   cloudRefreshUi();
+  refreshAccountIdentityDom();
 }
 function cloudDocRef(fb, uid) {
   return fb.db.collection("users").doc(uid);
@@ -25258,22 +25401,30 @@ async function cloudReadRemote(fb, uid, meta) {
   return JSON.parse(parts.join(""));
 }
 function cloudMarkSynced(acc, uid, revision, chunkCount, hash) {
-  cloudState.uid = uid;
-  cloudState.revision = revision || cloudState.revision;
-  cloudState.chunkCount = chunkCount || 0;
-  cloudState.lastHash = hash || cloudState.lastHash;
-  cloudState.dirty = false;
-  cloudState.authReady = true;
+  var stillCurrent = !acc || (typeof me !== "undefined" && me === acc);
+  if (stillCurrent) {
+    cloudState.uid = uid;
+    cloudState.revision = revision || cloudState.revision;
+    cloudState.chunkCount = chunkCount || 0;
+    cloudState.lastHash = hash || cloudState.lastHash;
+    cloudState.dirty = false;
+    cloudState.authReady = true;
+  }
   if (acc) {
     ensureAccount(acc);
     acc.cloud.uid = uid;
-    acc.cloud.lastRevision = cloudState.revision;
+    acc.cloud.lastRevision = revision || acc.cloud.lastRevision || "";
     acc.cloud.lastSyncAt = Date.now();
   }
-  cloudSaveLocalQuiet();
-  cloudSetStatus("synced", "");
+  if (stillCurrent) {
+    cloudSaveLocalQuiet();
+    cloudSetStatus("synced", "");
+  } else if (acc) {
+    saveStore();
+  }
 }
 async function cloudUploadPayload(payload, fb, user, acc) {
+  if (!cloudEmailMatches(user, acc)) return;
   if (cloudState.uploading) {
     cloudState.queuedRemote = true;
     return cloudState.uploading;
@@ -25331,6 +25482,10 @@ function cloudUploadCurrent() {
     .then(function () { return true; });
 }
 async function cloudInitialSync(fb, user, acc) {
+  /* Le document cloud lu/écrit doit être celui du compte
+     réellement connecté : mail identique, ou même googleSub
+     (identité locale alors corrigée). Sinon, aucune fusion. */
+  if (!syncIdentityFromFirebaseUser(user, acc)) return;
   var ref = cloudDocRef(fb, user.uid);
   var snap = await ref.get();
   if (me !== acc) return;
@@ -25405,8 +25560,14 @@ async function cloudConnectAfterLogin() {
     cloudSetStatus("waiting", "");
     return false;
   }
-  if (cloudState.connecting) return cloudState.connecting;
+  if (cloudState.connecting) {
+    if (cloudState.connectingAccountId === me.id) return cloudState.connecting;
+    var pendingConnection = cloudState.connecting;
+    return pendingConnection.catch(function () { return false; })
+      .then(function () { return me ? cloudConnectAfterLogin() : false; });
+  }
   var acc = me;
+  cloudState.connectingAccountId = acc.id;
   cloudSetStatus("connecting", "");
   cloudState.connecting = (async function () {
     await cloudLoadSdk();
@@ -25417,6 +25578,11 @@ async function cloudConnectAfterLogin() {
       cloudSetStatus("auth",
         "Reconnecte-toi avec Google, ou avec ton mot de passe, pour relancer la synchronisation cloud. Tes données locales sont intactes et rien n'est perdu.");
       return false;
+    }
+    /* Identité affichée = compte Firebase réellement connecté. */
+    if (syncIdentityFromFirebaseUser(auth.user, acc)) {
+      persist();
+      refreshAccountIdentityDom();
     }
     cloudState.fb = auth.fb;
     cloudState.user = auth.user;
@@ -25436,9 +25602,16 @@ async function cloudConnectAfterLogin() {
     cloudSetStatus(navigator.onLine ? "error" : "offline", cloudErrorMessage(err));
     return false;
   } finally {
-    cloudState.connecting = null;
-    cloudPendingPassword = null;
-    cloudPendingGoogleIdToken = null;
+    if (cloudState.connectingAccountId === acc.id) {
+      cloudState.connecting = null;
+      cloudState.connectingAccountId = null;
+    }
+    /* Ne pas effacer le jeton/mot de passe en attente du nouveau
+       compte si la connexion de l'ancien se termine après lui. */
+    if (me === acc) {
+      cloudPendingPassword = null;
+      cloudPendingGoogleIdToken = null;
+    }
     renderCloudStatus();
   }
 }
@@ -25519,6 +25692,9 @@ function cloudDisconnectBeforeLogout() {
     cloudState.unsubscribe = null;
   }
   clearTimeout(cloudState.timer);
+  var logoutUid = cloudState.uid ||
+    (window.firebase && firebase.auth && firebase.auth().currentUser
+      ? firebase.auth().currentUser.uid : null);
   var flush = cloudState.dirty && cloudState.authReady && me
     ? cloudUploadCurrent().catch(function () { return false; })
     : Promise.resolve(false);
@@ -25534,7 +25710,13 @@ function cloudDisconnectBeforeLogout() {
   flush.then(async function () {
     try {
       if (cloudConfigured() && window.firebase && firebase.auth) {
-        await firebase.auth().signOut();
+        var current = firebase.auth().currentUser;
+        /* Seulement si c'est encore l'ancien compte : si un
+           nouveau compte s'est connecté entre-temps, on ne le
+           déconnecte surtout pas. */
+        if (current && logoutUid && current.uid === logoutUid) {
+          await firebase.auth().signOut();
+        }
       }
     } catch (e) {}
   });
@@ -27754,8 +27936,10 @@ function rememberPlace(place) {
    ni encart, ni mention dans les Paramètres, les tutoriels ou
    Lia, et les outils (code de l'application, publication,
    Puter, lien QR à la main, IA personnalisée) refusent de
-   fonctionner. Le code spécial reste demandé en plus, comme
-   deuxième verrou, sur l'appareil du créateur.
+   fonctionner. Le code développeur reste demandé en plus,
+   comme deuxième verrou : il ne se crée ni ne se change dans
+   le site, seule son empreinte SHA-256 est dans le code du
+   site (DEV_CODE_SHA256), jamais le code en clair.
    Limite honnête : le code d'un site public reste lisible par
    un utilisateur technique dans son navigateur ; ce verrou
    ferme l'accès par l'interface, et les données sensibles
@@ -27808,6 +27992,14 @@ function devGateRefresh() {
    adresse du créateur, e-mail vérifié, fournisseur Google. */
 function noteDevOwnerFromFirebaseUser(user, acc) {
   var a = acc || (typeof me !== "undefined" ? me : null);
+  if (a && user &&
+      String(user.email || "").trim().toLowerCase() === DEV_OWNER_EMAIL &&
+      typeof syncIdentityFromFirebaseUser === "function" &&
+      syncIdentityFromFirebaseUser(user, a) &&
+      typeof me !== "undefined" && me === a) {
+    persist();
+    refreshAccountIdentityDom();
+  }
   var providers = (user && user.providerData) || [];
   var google = providers.some(function (pr) {
     return pr && pr.providerId === "google.com" &&
@@ -27827,7 +28019,9 @@ function watchDevOwnerAuth(fb) {
   devOwnerAuthWatched = true;
   fb.auth.onAuthStateChanged(function (user) {
     if (typeof me === "undefined" || !me) { devOwnerProof = null; devGateRefresh(); return; }
-    if (devOwnerAccountMatches(me)) noteDevOwnerFromFirebaseUser(user, me);
+    if (devOwnerAccountMatches(me) || (me.googleSub && !me.previewGuest)) {
+      noteDevOwnerFromFirebaseUser(user, me);
+    }
     else if (devOwnerProof) { devOwnerProof = null; devGateRefresh(); }
   });
 }
@@ -27835,7 +28029,8 @@ function watchDevOwnerAuth(fb) {
    on redemande la preuve à Firebase (session Google persistée),
    jamais au stockage local. Sans preuve, tout reste caché. */
 function verifyDevOwnerWithFirebase(force) {
-  if (typeof me === "undefined" || !me || !devOwnerAccountMatches(me) ||
+  if (typeof me === "undefined" || !me ||
+      !(devOwnerAccountMatches(me) || (me.googleSub && !me.previewGuest)) ||
       (typeof sessionLocked !== "undefined" && sessionLocked)) {
     devGateRefresh();
     return Promise.resolve(false);
@@ -28882,9 +29077,7 @@ function renderSettings() {
   $("accountPhone").textContent = me.phone ? "📞 " + me.phone : "Téléphone non renseigné";
   $("accountSince").textContent = "Compte créé le " + fmtDateFr(me.createdAt) +
     (cloudConfigured() ? " · sauvegarde locale + cloud Google" : " · sauvegarde locale, cloud en attente");
-  var av = $("accountAvatar");
-  if (me.picture) av.innerHTML = "<img src='" + esc(me.picture) + "' alt='' referrerpolicy='no-referrer'>";
-  else av.textContent = (me.name || "?").trim().charAt(0).toUpperCase();
+  setAccountAvatarDom($("accountAvatar"), me);
   $("lastLoginText").textContent = retentionWarning();
   $("privacyDates").textContent = retentionWarning();
   renderTerms();
@@ -29213,6 +29406,16 @@ function doLogout() {
     gmailAccessToken = null; gmailTokenExpiresAt = 0;
   }
   cloudDisconnectBeforeLogout();
+  /* Plus aucune trace affichée de l'ancien compte, et Google
+     redemandera quel compte utiliser à la prochaine connexion
+     au lieu de resélectionner l'ancien tout seul. */
+  clearAccountIdentityDom();
+  try {
+    if (window.google && google.accounts && google.accounts.id) {
+      if (google.accounts.id.disableAutoSelect) google.accounts.id.disableAutoSelect();
+      if (google.accounts.id.cancel) google.accounts.id.cancel();
+    }
+  } catch (e) {}
   clearCurrentPositionPoint(true);
   hideMailUpdatePopup();
   me = null;
@@ -29559,6 +29762,7 @@ function enterApp() {
     $("landingScreen").classList.remove("hidden");
   }
   renderHeader();
+  refreshAccountIdentityDom();
   applyTheme(me.theme || "light");
   if (typeof applyUiPrefs === "function") applyUiPrefs(me);
   refreshRegionUi();
@@ -29671,10 +29875,16 @@ $("loginForm").addEventListener("submit", async function (ev) {
   } else if (localOk) {
     upgradePassHash(acc, pass);
   }
-  devOwnerProof = null;
+  if (me && me.id !== acc.id) {
+    cloudDisconnectBeforeLogout();
+    clearAccountIdentityDom();
+  }
+  clearDevOwnerProof();
+  verifiedGoogleIdentity = null;
   me = acc;
   cloudPendingPassword = pass;
   store.session = acc.id; saveStore();
+  refreshAccountIdentityDom();
   authError(null);
   toast("Bon retour" + (me.name ? ", " + me.name : "") + " 👋" +
     (cloudConfigured() && !cloudOk
@@ -29726,9 +29936,15 @@ $("registerForm").addEventListener("submit", async function (ev) {
   }
   var acc = newAccount(name, email, pass);
   store.accounts.push(acc);
+  if (me && me.id !== acc.id) {
+    cloudDisconnectBeforeLogout();
+    clearAccountIdentityDom();
+  }
   store.session = acc.id; saveStore();
-  devOwnerProof = null;
+  clearDevOwnerProof();
+  verifiedGoogleIdentity = null;
   me = acc;
+  refreshAccountIdentityDom();
   cloudPendingPassword = pass;
   authError(null);
   toast("Compte créé, bienvenue " + name + " 🎉" +
@@ -29824,7 +30040,17 @@ async function handleGoogleCredential(response) {
       }
     }
     cloudPendingGoogleIdToken = response.credential;
+    var unlockIdentity = unlockFbUser
+      ? googleIdentityFromFirebaseUser(unlockFbUser) : null;
+    applyVerifiedGoogleIdentity(me, {
+      email: email,
+      name: payload.name || (unlockIdentity && unlockIdentity.name) || "",
+      picture: payload.picture || (unlockIdentity && unlockIdentity.picture) || "",
+      sub: payload.sub
+    });
+    saveStore();
     unlockSession();
+    refreshAccountIdentityDom();
     if (unlockFbUser && typeof noteDevOwnerFromFirebaseUser === "function") {
       noteDevOwnerFromFirebaseUser(unlockFbUser, me);
     }
@@ -29845,7 +30071,9 @@ async function handleGoogleCredential(response) {
     }
   }
   var acc = store.accounts.filter(function (a) { return a.googleSub === payload.sub; })[0] ||
-            store.accounts.filter(function (a) { return a.email === email; })[0];
+            store.accounts.filter(function (a) {
+              return String(a.email || "").trim().toLowerCase() === email;
+            })[0];
   var isNew = false;
   if (!acc) {
     acc = newAccount(payload.name || email.split("@")[0], email, uid());
@@ -29853,12 +30081,30 @@ async function handleGoogleCredential(response) {
     store.accounts.push(acc);
     isNew = true;
   }
+  /* Changement de compte : on coupe la synchro et on purge
+     l'affichage de l'ancien compte avant d'ouvrir le nouveau,
+     pour ne jamais montrer son mail ou sa photo. */
+  var previousAccountId = me ? me.id : (store.session || null);
+  if (previousAccountId && previousAccountId !== acc.id) {
+    cloudDisconnectBeforeLogout();
+    clearAccountIdentityDom();
+    clearDevOwnerProof();
+  }
   cloudPendingGoogleIdToken = response.credential;
-  acc.googleSub = payload.sub;
-  if (payload.name) acc.name = payload.name;
-  if (payload.picture) acc.picture = payload.picture;
+  /* Mail, nom et photo = compte Google réellement choisi et
+     vérifié (jeton Google, complété par le profil Firebase),
+     même si le compte local retrouvé portait encore l'identité
+     d'un ancien compte. */
+  var fbIdentity = googleFbUser ? googleIdentityFromFirebaseUser(googleFbUser) : null;
+  applyVerifiedGoogleIdentity(acc, {
+    email: email,
+    name: payload.name || (fbIdentity && fbIdentity.name) || "",
+    picture: payload.picture || (fbIdentity && fbIdentity.picture) || "",
+    sub: payload.sub
+  });
   me = acc;
   store.session = acc.id; saveStore();
+  refreshAccountIdentityDom();
   /* Mode développeur : preuve uniquement si Firebase a vérifié le
      compte Google du créateur ; sinon aucune preuve n'est gardée. */
   devOwnerProof = null;
@@ -35804,7 +36050,7 @@ var CHANGELOG = [
       "🎯 Bouton « Recentrer sur ma position actuelle » agrandi sur la Carte, logo bien centré dans son rond, facile au doigt et à la souris.",
       "⚙️ Paramètres refondus, plus faciles et instinctifs : recherche de réglage, familles en petits widgets à gauche, raccourcis en petits widgets à droite, tuiles fines, aucune fonction supprimée. Palettes de couleur en gros et grosse roue de couleur par module (Carte, Moodle, Planning) avec aperçu direct. Zoom − 100 % + à la place du Aa, 100 % de base sur PC au lieu de 105 %.",
       "🔳 QR « Partager le site » : au survol sur PC, le panneau complet s'ouvre en animation sur place depuis le petit QR (texte, Partager le lien, Copier le texte, Télécharger le QR, Tutoriel, barre Demander à Lia visible), et se referme vite et en douceur dès que la souris sort, sauf si elle est sur le panneau. L'ouverture validée n'a pas été touchée. Le raccourci « Partager le site » des Paramètres ouvre maintenant lui aussi le panneau QR complet, sans se refermer aussitôt.",
-      "🛠 Mode développeur complet, réservé au seul compte créateur vérifié (bouton visible seulement pour lui, code spécial à saisir, enregistré haché jamais en clair) : notifications de test (toutes : statut, réponses mails positive et négative, suivi mis à jour, rappel de relance, devoir bientôt, mise à jour), état des régions, compteurs, version, export du code et diagnostics sans données utilisateurs.",
+      "🛠 Mode développeur complet, réservé au seul compte créateur vérifié (bouton visible seulement pour lui, code développeur à saisir, vérifié par son empreinte SHA-256 dans le code du site, jamais en clair, impossible à créer ou changer depuis le site) : notifications de test (toutes : statut, réponses mails positive et négative, suivi mis à jour, rappel de relance, devoir bientôt, mise à jour), état des régions, compteurs, version, export du code et diagnostics sans données utilisateurs.",
       "📜 Conditions générales et règles de confidentialité à la première connexion de chaque compte : elles s'ouvrent automatiquement, avec « Lu et approuvé » et « Refuser » tout en bas. « Lu et approuvé » enregistre l'acceptation une seule fois pour le compte ; « Refuser » déconnecte immédiatement, et si le compte se reconnecte sans accepter, les conditions réapparaissent. Elles sont aussi relisibles à tout moment depuis le mini-widget « Conditions générales » tout en bas de l'accueil, à côté de « Règles de confidentialité », dans le même style discret.",
       "🎓 Tutoriels et règles de confidentialité mis à jour : refonte des Paramètres, roue de couleur, zoom − 100 % + à 100 % de base, Île-de-France à générer, cases plusieurs régions, Réinitialiser la carte, conditions à la première connexion et mode développeur.",
       "👆 Survol léger sur tout le site, à la souris seulement : boutons, logos, widgets, onglets et cartes cliquables (accès Carte, Planning, Moodle, Tutoriels, Suggestions, Règles de confidentialité, Conditions générales…) se soulèvent d'un souffle dans la DA cristal, sans lag. En haut de l'accueil, Paramètres, QR code, aide « Que puis-je faire ? » et le bouton mode jour/nuit sont transparents comme le reste du site, avec le même petit effet de survol.",
@@ -36806,10 +37052,18 @@ function devDiagnosticsText() {
       et vérifié par Firebase (voir isDevOwnerVerified) — sans
       lui, rien n'apparaît et rien ne s'ouvre, pour aucun autre
       compte ni visiteur ;
-   2. le code spécial du créateur, propre à cet appareil, créé
-      la première fois puis demandé à chaque activation. Le
-      code est stocké haché (SHA-256 salé quand le navigateur
-      le permet), jamais en clair.
+   2. le code développeur du créateur, demandé à chaque
+      activation. Ce code ne se crée pas et ne se change pas
+      dans le site : aucun compte ne peut en inventer un, ni
+      sur son appareil ni ailleurs. Le code du site ne contient
+      que son empreinte SHA-256 ci-dessous, jamais le code en
+      clair ; la saisie est hachée dans le navigateur et
+      comparée à cette empreinte. Changer de code demande une
+      nouvelle version du site avec une nouvelle empreinte.
+   L'ancien « compte développeur » créé localement sur
+   l'appareil (code choisi sur place, haché salé en
+   localStorage) est purgé au chargement : il ne donne plus
+   aucun accès.
    La session développeur vit uniquement en mémoire : recharger
    la page, désactiver l'interrupteur, verrouiller la session,
    se déconnecter ou changer de compte redemande le code (le
@@ -36818,12 +37072,8 @@ function devDiagnosticsText() {
    visibles les éléments .dev-only (téléchargement du fichier
    HTML, code de l'application, publication, configuration
    Google et Google Maps). */
-var DEV_KEY = "portail-me-compte-developpeur-v1";
-/* Interrupteur du mode développeur : le choix activé / désactivé
-   est enregistré sur cet appareil seulement (jamais synchronisé).
-   Il ne remplace pas le code spécial : après un rechargement,
-   les outils restent cachés tant que le code n'a pas été
-   ressaisi, même si l'interrupteur est resté sur « activé ». */
+var DEV_CODE_SHA256 = "f872f054b680f3a6ad5768ce0dd33cd733d807867fd554bc9b8575d7ccfe99f7";
+try { localStorage.removeItem("portail-me-compte-developpeur-v1"); } catch (e) {}
 var DEV_MODE_KEY = "portail-me-mode-developpeur-v1";
 var devOn = false;
 function devModePref() {
@@ -36855,35 +37105,99 @@ function renderDevModeSwitch() {
   var unlock = $("devModeUnlockBtn");
   if (unlock) unlock.classList.toggle("hidden", !(pref && !devOn));
 }
-function loadDevAccount() {
+/* Essais ratés seulement (aucun code, aucune empreinte locale) :
+   5 codes incorrects bloquent la saisie une minute. */
+var DEV_ATTEMPTS_KEY = "portail-me-mode-developpeur-essais-v1";
+function loadDevAttempts() {
   try {
-    var r = JSON.parse(localStorage.getItem(DEV_KEY) || "null");
-    if (r && r.salt && r.hash) return r;
+    var r = JSON.parse(localStorage.getItem(DEV_ATTEMPTS_KEY) || "null");
+    if (r && typeof r === "object") {
+      return { fails: Number(r.fails) || 0, lockUntil: Number(r.lockUntil) || 0 };
+    }
   } catch (e) { /* stockage illisible */ }
-  return null;
+  return { fails: 0, lockUntil: 0 };
 }
-function saveDevAccount(rec) {
-  try { localStorage.setItem(DEV_KEY, JSON.stringify(rec)); return true; }
-  catch (e) { toast("Impossible d'enregistrer sur cet appareil (stockage plein ou bloqué)."); return false; }
+function saveDevAttempts(rec) {
+  try { localStorage.setItem(DEV_ATTEMPTS_KEY, JSON.stringify(rec)); }
+  catch (e) { /* stockage bloqué */ }
 }
-function hashDevCode(code, salt) {
-  var str = salt + "·" + code;
-  if (window.crypto && crypto.subtle && crypto.subtle.digest && window.TextEncoder) {
-    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) {
-      var hex = "";
-      new Uint8Array(buf).forEach(function (b) { hex += ("00" + b.toString(16)).slice(-2); });
-      return "sha256:" + hex;
-    }).catch(function () { return "local:" + hashPass(code, salt); });
+/* SHA-256 en JavaScript pur, en secours quand crypto.subtle
+   n'est pas disponible (fichier ouvert hors contexte sécurisé) :
+   la vérification donne exactement la même empreinte. */
+function sha256HexSync(str) {
+  var bytes;
+  if (window.TextEncoder) bytes = Array.prototype.slice.call(new TextEncoder().encode(str));
+  else {
+    var utf8 = unescape(encodeURIComponent(str));
+    bytes = [];
+    for (var i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i) & 0xff);
   }
-  return Promise.resolve("local:" + hashPass(code, salt));
+  var K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+  var bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  for (var j = 7; j >= 0; j--) bytes.push(Math.floor(bitLen / Math.pow(2, j * 8)) & 0xff);
+  var w = new Array(64);
+  for (var block = 0; block < bytes.length; block += 64) {
+    var t;
+    for (t = 0; t < 16; t++) {
+      w[t] = (bytes[block + t * 4] << 24) | (bytes[block + t * 4 + 1] << 16) |
+             (bytes[block + t * 4 + 2] << 8) | bytes[block + t * 4 + 3];
+    }
+    for (t = 16; t < 64; t++) {
+      var s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+      var s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+    }
+    var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (t = 0; t < 64; t++) {
+      var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      var ch = (e & f) ^ (~e & g);
+      var temp1 = (h + S1 + ch + K[t] + w[t]) | 0;
+      var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      var maj = (a & b) ^ (a & c) ^ (b & c);
+      var temp2 = (S0 + maj) | 0;
+      h = g; g = f; f = e; e = (d + temp1) | 0;
+      d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  return H.map(function (x) {
+    return ("00000000" + (x >>> 0).toString(16)).slice(-8);
+  }).join("");
 }
-function devCodeMatches(code, rec) {
-  return hashDevCode(code, rec.salt).then(function (h) {
-    if (h.length !== rec.hash.length) return false;
+function devCodeMatches(code) {
+  function compare(hex) {
+    if (!hex || hex.length !== DEV_CODE_SHA256.length) return false;
     var diff = 0;
-    for (var i = 0; i < h.length; i++) diff |= h.charCodeAt(i) ^ rec.hash.charCodeAt(i);
+    for (var i = 0; i < hex.length; i++) {
+      diff |= hex.charCodeAt(i) ^ DEV_CODE_SHA256.charCodeAt(i);
+    }
     return diff === 0;
-  });
+  }
+  if (window.crypto && crypto.subtle && crypto.subtle.digest && window.TextEncoder) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(code)))
+      .then(function (buf) {
+        var hex = "";
+        new Uint8Array(buf).forEach(function (b) {
+          hex += ("00" + b.toString(16)).slice(-2);
+        });
+        return compare(hex);
+      })
+      .catch(function () { return compare(sha256HexSync(String(code))); });
+  }
+  return Promise.resolve(compare(sha256HexSync(String(code))));
 }
 function applyDevVisibility() {
   /* Sans le compte Google du créateur vérifié, le mode ne peut
@@ -36916,18 +37230,12 @@ function devError(id, msg) {
 }
 function openDevModal() {
   if (!isDevOwnerVerified()) { closeDevModal(); return; }
-  var rec = loadDevAccount();
-  $("devCreateBox").classList.toggle("hidden", !!rec || devOn);
-  $("devLoginBox").classList.toggle("hidden", !rec || devOn);
+  $("devLoginBox").classList.toggle("hidden", devOn);
   $("devHomeBox").classList.toggle("hidden", !devOn);
-  $("devChangeForm").classList.add("hidden");
-  ["devCreateCode", "devCreateCode2", "devLoginCode",
-   "devChangeCurrent", "devChangeNew", "devChangeNew2"].forEach(function (id) { $(id).value = ""; });
-  devError("devCreateError", null);
+  $("devLoginCode").value = "";
   devError("devLoginError", null);
-  devError("devChangeError", null);
   $("devModal").classList.remove("hidden");
-  var first = devOn ? $("devToolsBtn") : (rec ? $("devLoginCode") : $("devCreateCode"));
+  var first = devOn ? $("devToolsBtn") : $("devLoginCode");
   if (first) first.focus();
 }
 function closeDevModal() { $("devModal").classList.add("hidden"); }
@@ -36950,7 +37258,7 @@ document.addEventListener("keydown", function (ev) {
 });
 /* Interrupteur on / off (Paramètres, tout en bas, et panneau
    « Mode développeur actif ») : activer ouvre la fenêtre du
-   code spécial (création la première fois, connexion ensuite)
+   code développeur (vérifié par son empreinte SHA-256)
    et n'enregistre « activé » qu'après le bon code ; désactiver
    verrouille tout de suite et cache les outils. */
 document.querySelectorAll("[data-dev-switch]").forEach(function (sw) {
@@ -36988,81 +37296,33 @@ $("devToolsBtn").addEventListener("click", function () {
     }
   }
 });
-$("devCreateForm").addEventListener("submit", function (ev) {
-  ev.preventDefault();
-  if (!isDevOwnerVerified()) { closeDevModal(); return; }
-  if (loadDevAccount()) {
-    devError("devCreateError", "Le compte développeur de cet appareil est déjà créé et verrouillé : connecte-toi avec ton code spécial.");
-    openDevModal();
-    return;
-  }
-  var code = $("devCreateCode").value, code2 = $("devCreateCode2").value;
-  if (code.length < 8) { devError("devCreateError", "Ton code spécial doit faire au moins 8 caractères."); return; }
-  if (code !== code2) { devError("devCreateError", "Les deux codes ne sont pas identiques : recommence doucement."); return; }
-  var salt = uid() + uid();
-  hashDevCode(code, salt).then(function (hash) {
-    if (loadDevAccount()) { openDevModal(); return; }
-    var rec = { salt: salt, hash: hash, createdAt: Date.now(), lastLogin: Date.now(), fails: 0, lockUntil: 0 };
-    if (!saveDevAccount(rec)) return;
-    setDevOn(true);
-    openDevModal();
-    toast("Compte développeur créé et verrouillé sur cet appareil 🛠 Garde ton code spécial pour toi seul.");
-  });
-});
 $("devLoginForm").addEventListener("submit", function (ev) {
   ev.preventDefault();
   if (!isDevOwnerVerified()) { closeDevModal(); return; }
-  var rec = loadDevAccount();
-  if (!rec) { openDevModal(); return; }
+  var rec = loadDevAttempts();
   var wait = Math.ceil(((rec.lockUntil || 0) - Date.now()) / 1000);
   if (wait > 0) {
     devError("devLoginError", "Trop de codes incorrects : réessaie dans " + wait + " seconde" + (wait > 1 ? "s" : "") + ".");
     return;
   }
-  devCodeMatches($("devLoginCode").value, rec).then(function (ok) {
+  devCodeMatches($("devLoginCode").value).then(function (ok) {
+    if (!isDevOwnerVerified()) { closeDevModal(); return; }
     if (!ok) {
       rec.fails = (rec.fails || 0) + 1;
       if (rec.fails >= 5) { rec.lockUntil = Date.now() + 60000; rec.fails = 0; }
-      saveDevAccount(rec);
+      saveDevAttempts(rec);
       devError("devLoginError", rec.lockUntil > Date.now()
-        ? "Code spécial incorrect. Trop d'essais : le compte développeur est bloqué une minute."
-        : "Code spécial incorrect. Réessaie doucement.");
+        ? "Code développeur incorrect. Trop d'essais : la saisie est bloquée une minute."
+        : "Code développeur incorrect. Réessaie doucement.");
       $("devLoginCode").value = "";
       $("devLoginCode").focus();
       return;
     }
-    rec.fails = 0; rec.lockUntil = 0; rec.lastLogin = Date.now();
-    saveDevAccount(rec);
+    saveDevAttempts({ fails: 0, lockUntil: 0 });
+    $("devLoginCode").value = "";
     setDevOn(true);
     openDevModal();
     toast("Bienvenue dans le mode développeur 🛠");
-  });
-});
-$("devChangeToggle").addEventListener("click", function () {
-  var form = $("devChangeForm");
-  form.classList.toggle("hidden");
-  if (!form.classList.contains("hidden")) $("devChangeCurrent").focus();
-});
-$("devChangeForm").addEventListener("submit", function (ev) {
-  ev.preventDefault();
-  if (!devToolsAuthorized()) { closeDevModal(); return; }
-  var rec = loadDevAccount();
-  if (!rec) { closeDevModal(); return; }
-  var current = $("devChangeCurrent").value;
-  var next = $("devChangeNew").value, next2 = $("devChangeNew2").value;
-  if (next.length < 8) { devError("devChangeError", "Le nouveau code doit faire au moins 8 caractères."); return; }
-  if (next !== next2) { devError("devChangeError", "Les deux nouveaux codes ne sont pas identiques."); return; }
-  devCodeMatches(current, rec).then(function (ok) {
-    if (!ok) { devError("devChangeError", "Le code spécial actuel est incorrect : rien n'a été changé."); return; }
-    var salt = uid() + uid();
-    hashDevCode(next, salt).then(function (hash) {
-      rec.salt = salt; rec.hash = hash;
-      if (!saveDevAccount(rec)) return;
-      ["devChangeCurrent", "devChangeNew", "devChangeNew2"].forEach(function (id) { $(id).value = ""; });
-      devError("devChangeError", null);
-      $("devChangeForm").classList.add("hidden");
-      toast("Code spécial développeur changé ✓ Il sera demandé à la prochaine connexion.");
-    });
   });
 });
 applyDevVisibility();
@@ -44270,7 +44530,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     ["Paramètres refondus et mode développeur", "#334155", [
       ["Recherche, familles et petits widgets", "Les Paramètres ont été refondus pour être faciles et instinctifs : une recherche de réglage en haut (tape « couleur », « Moodle », « voix »…), les familles en petits widgets à gauche (Mon compte, Apparence, Carte et stage, Calendrier et Moodle, Lia et mails, Données et aide, Avancé), des raccourcis en petits widgets à droite, et des tuiles de sections fines au centre, une seule ouverte à la fois. Aucune fonction n'a été supprimée : tout est rangé, avec de gros boutons faciles à toucher, PC et téléphone, jour et nuit.", "settings", "Refonte"],
       ["Réservé à ton compte créateur", "Le mode développeur n’apparaît que lorsque tu es connecté avec ton compte Google du créateur du site, vérifié à la connexion. Pour tous les autres comptes et les visiteurs, il n’y a ni bouton, ni encart, ni accès.", "privacy", "Créateur seul"],
-      ["Ton code reste demandé", "En plus de ton compte Google du créateur, ton code spécial reste demandé à chaque activation : la première fois sur un appareil, tu le crées ; ensuite, il est redemandé. Ton choix activé / désactivé est enregistré sur cet appareil seulement, jamais synchronisé, et après un rechargement les outils restent cachés tant que le code n’a pas été ressaisi.", "privacy", "Code spécial"],
+      ["Ton code reste demandé", "En plus de ton compte Google du créateur, ton code développeur reste demandé à chaque activation : il ne se crée ni ne se change dans le site, seule son empreinte hachée (SHA-256) est dans le code du site, jamais le code en clair. Ton choix activé / désactivé est enregistré sur cet appareil seulement, jamais synchronisé, et après un rechargement les outils restent cachés tant que le code n’a pas été ressaisi.", "privacy", "Code spécial"],
       ["Couper pour cacher", "Coupe l’interrupteur quand tu as fini, surtout sur un appareil partagé : les outils se cachent tout de suite et le code sera redemandé pour les rouvrir. Te déconnecter, changer de compte ou verrouiller ta session reverrouille aussi tout automatiquement. Le lien des QR codes, Puter et l’URL d’IA personnalisée sont aussi réservés à ce mode.", "privacy", "Verrouiller"],
       ["Verrouiller ta session", "Dans Paramètres, Zone sensible, « Verrouiller ma session » masque ton compte tout de suite, sans te déconnecter. Ton mot de passe, ou le même compte Google, rouvre ta session. Après 30 minutes sans activité, elle se verrouille toute seule.", "shield", "Session"]
     ]],
