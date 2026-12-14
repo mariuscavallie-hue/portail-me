@@ -21352,6 +21352,78 @@ body:has(.mini-qr.is-open) #aiFab{z-index:3400!important}
   bottom:auto!important}
 .toast.pos-bas{top:auto!important;
   bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+
+/* ===== Version 2.46 : bouton « Se connecter avec Gmail » toujours
+   visible quand on est déconnecté (logo Gmail en couleurs, pilule
+   blanche lisible jour et nuit, PC et téléphone). Le bouton maison
+   n'est plus jamais remplacé ni masqué par le cadre Google : si
+   Google ne s'affiche pas, le bouton reste là et reste cliquable.
+   Connecté avec un vrai compte, il devient « Changer de compte
+   Gmail » pour pouvoir repasser sur l'autre compte sans chercher
+   la déconnexion. Seul l'aperçu (compte d'essai) le masque. ===== */
+html[data-boot-connected="1"] .landing-google{display:block!important}
+html[data-boot-connected="preview"] .landing-google{display:none!important}
+.landing-google{min-height:52px}
+#landingGoogleBtn,#googleBtn{display:flex!important;align-items:center;justify-content:center;gap:.65rem;width:100%;min-height:52px}
+#landingGoogleBtn.hidden,#googleBtn.hidden{display:none!important}
+#landingGoogleBtn .gmail-logo,#googleBtn .gmail-logo{width:26px;height:26px;flex:none;display:block}
+#landingGoogleBtn[disabled],#googleBtn[disabled]{opacity:.65;cursor:wait}
+#landingGoogleBtnBox,#googleBtnBox{margin-top:.55rem}
+#landingGoogleBtnBox.hidden,#googleBtnBox.hidden{display:none!important}
+.landing-google.is-connected #landingGoogleBtn{min-height:48px;font-size:.97rem}
+@media (max-width:720px){
+  #landingGoogleBtn,#googleBtn{min-height:54px;font-size:1rem}
+}
+
+/* ===== Version 2.46 (suite) : « Début de stage » en format
+   calendrier, pas en liste. Grille du mois (lundi → dimanche),
+   jours de stage en fond rayé jaune (Stage 1) / orange
+   (Stage 2) comme le PDF de l'école, début entouré avec 🧭,
+   aujourd'hui cerclé. Même grille dans Mon suivi, dans
+   l'encart Dates de stage du Calendrier, dans les Paramètres
+   et en petit dans le widget « Début de stage ». ===== */
+.stage-cal-wrap{margin:.7rem 0 .4rem}
+.stage-cal-months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:.8rem}
+.stage-cal-month{border:1px solid var(--glass-border);border-radius:20px;padding:.75rem .8rem .85rem;
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass-strong);
+  box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-highlight)}
+.stage-cal-title{font-weight:900;font-size:1.02rem;text-transform:capitalize;margin:0 0 .5rem;text-align:center}
+.stage-cal-dow,.stage-cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.28rem}
+.stage-cal-dow span{text-align:center;font-size:.72rem;font-weight:900;color:var(--dim);padding:.1rem 0}
+.stage-cal-day{position:relative;display:grid;place-items:center;min-height:38px;border-radius:11px;
+  font-weight:750;font-size:.92rem;color:var(--text)}
+.stage-cal-day.is-empty{visibility:hidden}
+.stage-cal-day.is-weekend{opacity:.55}
+.stage-cal-day.is-stage{opacity:1;font-weight:900;color:#042f2e;
+  background:repeating-linear-gradient(45deg,rgba(45,212,191,.75) 0 6px,rgba(153,246,228,.75) 6px 12px)}
+.stage-cal-day.is-stage.stage-jaune{color:#422006;
+  background:repeating-linear-gradient(45deg,rgba(250,204,21,.9) 0 6px,rgba(254,240,138,.9) 6px 12px)}
+.stage-cal-day.is-stage.stage-orange{color:#431407;
+  background:repeating-linear-gradient(45deg,rgba(251,146,60,.9) 0 6px,rgba(254,215,170,.9) 6px 12px)}
+.stage-cal-day.is-start{outline:3px solid var(--accent,#0e7490);outline-offset:-3px}
+.stage-cal-day.is-start::after{content:"🧭";position:absolute;top:-.45rem;right:-.2rem;font-size:.72rem;line-height:1}
+.stage-cal-day.is-end{outline:3px dashed rgba(15,23,42,.45);outline-offset:-3px}
+.stage-cal-day.is-start.is-end{outline:3px solid var(--accent,#0e7490);outline-offset:-3px}
+.stage-cal-day.is-today{box-shadow:inset 0 0 0 2.5px #2563eb}
+.stage-cal-legend{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.6rem 0 0;font-size:.85rem;font-weight:700;color:var(--dim)}
+.stage-cal-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.65rem 0 0}
+.stage-cal-chip{display:inline-flex;align-items:center;gap:.4rem;flex-wrap:wrap;
+  border:1px solid var(--glass-border);border-radius:999px;padding:.42rem .75rem;font-weight:800;font-size:.9rem;
+  background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass-strong)}
+.stage-cal-chip .stage-start-badge{margin:0}
+.stage-cal-compact{margin:.45rem 0 0}
+.stage-cal-compact .stage-cal-months{grid-template-columns:minmax(0,1fr);gap:0}
+.stage-cal-compact .stage-cal-month{padding:.5rem .55rem .6rem;border-radius:16px}
+.stage-cal-compact .stage-cal-title{font-size:.85rem;margin-bottom:.3rem}
+.stage-cal-compact .stage-cal-dow span{font-size:.62rem}
+.stage-cal-compact .stage-cal-days{gap:.18rem}
+.stage-cal-compact .stage-cal-day{min-height:23px;border-radius:7px;font-size:.72rem}
+.stage-cal-compact .stage-cal-day.is-start::after{font-size:.55rem;top:-.35rem;right:-.15rem}
+.landing-widget .stage-cal-wrap{width:100%}
+@media (max-width:720px){
+  .stage-cal-day{min-height:36px;font-size:.9rem}
+  .stage-cal-chip{font-size:.86rem}
+}
 </style>
 </head>
 <body>
@@ -21446,7 +21518,7 @@ body:has(.mini-qr.is-open) #aiFab{z-index:3400!important}
       <p><strong>Affichage, animations et recherche de réglage.</strong> Les Paramètres refondus (recherche d'un réglage, familles en petits widgets à gauche, raccourcis en petits widgets à droite, tuiles de sections) fonctionnent entièrement sur ton appareil : ce que tu tapes dans la recherche de réglage n'est ni enregistré ni envoyé. Les animations décoratives, comme les flocons détaillés qui tombent en averses douces en second plan derrière le contenu, l'ouverture animée du panneau QR et l'aperçu direct des couleurs sur la roue, sont de simples effets visuels locaux : elles ne collectent aucune donnée, n'en envoient aucune et respectent le réglage « réduire les animations » de ton appareil quand il est activé. Seuls les réglages que tu choisis (zoom, couleurs, thème, transparence, régions cochées) sont enregistrés dans ton compte comme expliqué ci-dessus. Le mode développeur est réservé à la seule adresse du créateur du site, vérifiée par Firebase à la connexion Google (adresse vérifiée et fournisseur Google) : aucun autre compte ne voit ni le réglage ni les outils. À la première activation, un code spécial est demandé une seule fois pour confirmer que c'est bien la bonne adresse ; seule son empreinte hachée (SHA-256) est dans le code du site, jamais le code en clair, et le code ne se crée ni ne se change dans le site. Cette activation unique est ensuite enregistrée dans le compte privé du créateur (synchronisée dans son espace cloud privé comme ses autres réglages), liée à cette adresse : le mode reste alors activé par défaut à chaque connexion avec cette adresse, sans redemander le code. Si l'activation est perdue (bug, nouveau compte), le même code permet de la refaire, et le créateur peut aussi réinitialiser l'activation pour que le code soit redemandé. Ce mode lui permet d'envoyer des notifications de test dans son seul compte, de voir des diagnostics (version, état des régions, compteurs) et d'exporter le code du site, sans aucune donnée d'utilisateur.</p>
 
       <h2>2. Connexion avec Google</h2>
-      <p>Si tu choisis « Se connecter avec Google », Google transmet à Mon Stage en carte, et seulement à lui, les informations de base de ton profil : <strong>ton nom, ton adresse e-mail et ta photo de profil</strong>. Elles servent uniquement à créer ou retrouver ton compte. Mon Stage en carte n'a accès ni à ton mot de passe Google, ni à ton Google Drive, ni à ton calendrier Google, ni à tes contacts. Tu peux aussi créer un compte avec ton adresse e-mail et un mot de passe, sans Google.</p>
+      <p>Si tu choisis « Se connecter avec Gmail » (ton compte Google), Google transmet à Mon Stage en carte, et seulement à lui, les informations de base de ton profil : <strong>ton nom, ton adresse e-mail et ta photo de profil</strong>. Elles servent uniquement à créer ou retrouver ton compte. Mon Stage en carte n'a accès ni à ton mot de passe Google, ni à ton Google Drive, ni à ton calendrier Google, ni à tes contacts. Tu peux aussi créer un compte avec ton adresse e-mail et un mot de passe, sans Google.</p>
 
       <h2>3. Cloud Google / Firebase gratuit</h2>
       <p>Ton compte est toujours sauvegardé <strong>sur ton appareil</strong>, dans ton navigateur, en secours et pour fonctionner sans réseau. Si tu te connectes, tes données sont aussi synchronisées dans le cloud gratuit Google Firebase, dans un espace privé réservé à ton compte : tu retrouves ainsi tes favoris, tes notes, tes rendez-vous, tes échéances Moodle, tes cours de planning et tes réglages sur ton téléphone et ton PC (sauf tes candidatures — date, statut et relance — qui restent uniquement dans ton navigateur, sans serveur). <strong>Chaque compte ne voit que ses propres données</strong> : aucun autre utilisateur ne voit ton compte ni ton suivi. Ta clé API d'IA personnelle, tes liens iCal privés (Moodle et planning de cours) et le fichier PDF de ton planning restent sur ton appareil et ne partent jamais dans le cloud.</p>
@@ -21576,10 +21648,7 @@ body:has(.mini-qr.is-open) #aiFab{z-index:3400!important}
           <div class="landing-entry-extra">
             <div class="landing-actions">
               <div class="landing-google">
-                <button type="button" class="g-btn" id="landingGoogleBtn">
-                  <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
-                  Se connecter avec Google
-                </button>
+                <button type="button" class="g-btn" id="landingGoogleBtn" aria-label="Se connecter avec Gmail, avec ton compte Google"><svg class="gmail-logo" width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M5 40V15l7 5.5V40a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 5 40Z"/><path fill="#34A853" d="M43 40V15l-7 5.5V40a1.5 1.5 0 0 0 1.5 1.5h4A1.5 1.5 0 0 0 43 40Z"/><path fill="#EA4335" d="M5 15.2 24 29.5v-8.6L12.4 10.2A2.6 2.6 0 0 0 8.2 12L5 15.2Z"/><path fill="#FBBC04" d="M43 15.2 24 29.5v-8.6l11.6-10.7A2.6 2.6 0 0 1 39.8 12L43 15.2Z"/><path fill="#C5221F" d="M12.4 10.2 24 20.9v8.6L5 15.2l3.2-3.2a2.6 2.6 0 0 1 4.2-1.8Z" opacity=".18"/></svg><span id="landingGoogleBtnLabel">Se connecter avec Gmail</span></button>
                 <div id="landingGoogleBtnBox" class="hidden"></div>
               </div>
             </div>
@@ -21676,7 +21745,7 @@ body:has(.mini-qr.is-open) #aiFab{z-index:3400!important}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.44</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.46</span></span>
       <span class="landing-patch-badge" id="landingPatchBadge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -21703,10 +21772,7 @@ body:has(.mini-qr.is-open) #aiFab{z-index:3400!important}
       <div class="auth-back-row"><button type="button" class="linklike" id="authBackHome">← Retour à l'accueil</button></div>
       <p class="auth-note hidden" id="authPendingNote" style="margin:0 0 .8rem;font-weight:800"></p>
       <div class="google-zone">
-        <button type="button" class="g-btn" id="googleBtn">
-          <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
-          Se connecter avec Google
-        </button>
+        <button type="button" class="g-btn" id="googleBtn" aria-label="Se connecter avec Gmail, avec ton compte Google"><svg class="gmail-logo" width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M5 40V15l7 5.5V40a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 5 40Z"/><path fill="#34A853" d="M43 40V15l-7 5.5V40a1.5 1.5 0 0 0 1.5 1.5h4A1.5 1.5 0 0 0 43 40Z"/><path fill="#EA4335" d="M5 15.2 24 29.5v-8.6L12.4 10.2A2.6 2.6 0 0 0 8.2 12L5 15.2Z"/><path fill="#FBBC04" d="M43 15.2 24 29.5v-8.6l11.6-10.7A2.6 2.6 0 0 1 39.8 12L43 15.2Z"/><path fill="#C5221F" d="M12.4 10.2 24 20.9v8.6L5 15.2l3.2-3.2a2.6 2.6 0 0 1 4.2-1.8Z" opacity=".18"/></svg><span>Se connecter avec Gmail</span></button>
         <div id="googleBtnBox" class="hidden"></div>
         <div class="google-msg hidden" id="googleMsg" role="alert"></div>
       </div>
@@ -22068,7 +22134,6 @@ body:has(.mini-qr.is-open) #aiFab{z-index:3400!important}
       <h2 class="section font-display">Mes candidatures</h2>
       <p class="section-sub">Deux suivis qui cohabitent, privés pour ton compte et enregistrés dans ton navigateur : le suivi manuel — « ✓ J'ai postulé » sur chaque fiche enregistre la date, tu changes le statut quand tu as une réponse, « 🔔 À relancer » après 10 jours en attente — et, seulement si tu l'autorises, l'analyse automatique de tes mails de stage en lecture seule, qui met à jour les mêmes candidatures sans doublon. Le manuel reste modifiable à la main à tout moment.</p>
       <div id="suiviWidgets"></div>
-      <div id="suiviStageStarts"></div>
       <div class="subpanel mail-auto-panel" id="mailAutoSuivi"></div>
       <div class="row-btns" style="margin:.2rem 0 1rem">
         <button type="button" class="btn rdv-add-btn" data-add-rdv>📅 ＋ Ajouter un rendez-vous</button>
@@ -22375,7 +22440,7 @@ body:has(.mini-qr.is-open) #aiFab{z-index:3400!important}
           <div id="netpareoStatus" class="netpareo-status" role="status" aria-live="polite"></div>
           <div class="netpareo-pdf-box" id="netpareoPdfBox">
             <h5>📄 Ton planning est en PDF ? C'est le plus simple</h5>
-            <p>Si NetParéo (ou ton autre outil de planning) ne te donne qu'un <strong>PDF</strong>, ajoute-le ici : le site l'analyse <strong>sur ton appareil</strong>, en extrait tes cours (dates, horaires, intitulés et salles quand elles sont écrites) et les affiche dans la couleur de ton module Planning, dans l'onglet Calendrier. <strong>PDF du calendrier de ton école</strong> (grille annuelle en image, sans texte) : la consigne des couleurs est appliquée : <strong>jaune = Stage 1, orange = Stage 2</strong> (repérés comme périodes de stage avec leurs vraies dates), <strong>bleu = périodes de cours, bleu clair = après-midi fermé, vert = vacances (non ajoutées au calendrier), rouge = intervention transversale, violet = emploi</strong> — seuls le jaune et l'orange deviennent des stages — puis les périodes sont affichées en fond rayé jaune / orange dans le Calendrier, dans « Mes périodes de stage » ci-dessous et en haut de Mon suivi, sans doublon au réimport. Si une date lue te semble fausse, corrige-la à la main ci-dessous. <strong>Aucun mot de passe NetParéo n'est demandé ni stocké.</strong> Le fichier PDF reste sur cet appareil ; seuls les cours et périodes reconnus sont enregistrés dans ton compte.</p>
+            <p>Si NetParéo (ou ton autre outil de planning) ne te donne qu'un <strong>PDF</strong>, ajoute-le ici : le site l'analyse <strong>sur ton appareil</strong>, en extrait tes cours (dates, horaires, intitulés et salles quand elles sont écrites) et les affiche dans la couleur de ton module Planning, dans l'onglet Calendrier. <strong>PDF du calendrier de ton école</strong> (grille annuelle en image, sans texte) : la consigne des couleurs est appliquée : <strong>jaune = Stage 1, orange = Stage 2</strong> (repérés comme périodes de stage avec leurs vraies dates), <strong>bleu = périodes de cours, bleu clair = après-midi fermé, vert = vacances (non ajoutées au calendrier), rouge = intervention transversale, violet = emploi</strong> — seuls le jaune et l'orange deviennent des stages — puis les périodes sont affichées en fond rayé jaune / orange dans le Calendrier (encart « Début de mes stages ») et dans « Mes périodes de stage » ci-dessous, sans doublon au réimport. Si une date lue te semble fausse, corrige-la à la main ci-dessous. <strong>Aucun mot de passe NetParéo n'est demandé ni stocké.</strong> Le fichier PDF reste sur cet appareil ; seuls les cours et périodes reconnus sont enregistrés dans ton compte.</p>
             <div class="row-btns">
               <label class="btn btn-primary" for="netpareoPdfFile" id="netpareoPdfLabel" style="cursor:pointer">🔍 Analyser un PDF — mon planning et mes stages</label>
               <input id="netpareoPdfFile" type="file" accept="application/pdf,.pdf" class="hidden">
@@ -24806,10 +24871,26 @@ function newAccount(name, email, pass) {
   };
 }
 function stateOf(finess) {
-  return (me && me.states[finess]) || { status: "a_contacter", fav: false, note: "" };
+  var st = (me && me.states && typeof me.states === "object")
+    ? me.states[finess] : null;
+  if (!st || typeof st !== "object") {
+    return { status: "a_contacter", fav: false, note: "" };
+  }
+  /* Statut inconnu (ancien compte, import, fusion cloud) :
+     on repart sur « À contacter » au lieu de planter sur
+     STATUS_META[statut].label (« Cannot read properties »). */
+  if (!STATUS_META[st.status]) {
+    var fixed = {};
+    Object.keys(st).forEach(function (k) { fixed[k] = st[k]; });
+    fixed.status = "a_contacter";
+    return fixed;
+  }
+  return st;
 }
 function setState(finess, patch, source, reason) {
-  if (!me) return;
+  if (!me || !finess) return;
+  if (!me.states || typeof me.states !== "object") me.states = {};
+  patch = (patch && typeof patch === "object") ? patch : {};
   var cur = stateOf(finess);
   var next = {
     status: cur.status, fav: !!cur.fav, note: cur.note || "",
@@ -24823,7 +24904,7 @@ function setState(finess, patch, source, reason) {
     next.statusSince = Date.now();
     var e = byId(finess);
     if (e && typeof recordHistory === "function") {
-      recordHistory(e, cur.status === "a_contacter" && !me.states[finess] ? null : cur.status,
+      recordHistory(e, cur.status === "a_contacter" && !(me.states && me.states[finess]) ? null : cur.status,
         patch.status, source || "manuel", reason || "");
     }
   }
@@ -24985,6 +25066,10 @@ function buildSiteSource() {
   });
   var lgbox = q("#landingGoogleBtnBox"); if (lgbox) { lgbox.innerHTML = ""; lgbox.classList.add("hidden"); }
   var lgbtn = q("#landingGoogleBtn"); if (lgbtn) lgbtn.classList.remove("hidden");
+  var lglabel = q("#landingGoogleBtnLabel");
+  if (lglabel) lglabel.textContent = "Se connecter avec Gmail";
+  var lgzone = q(".landing-google");
+  if (lgzone) { lgzone.classList.remove("hidden"); lgzone.classList.remove("is-connected"); }
   var lgmsg = q("#landingGoogleMsg"); if (lgmsg) { lgmsg.classList.add("hidden"); lgmsg.textContent = ""; }
   var lqr = q("#landingQr"); if (lqr) { lqr.classList.remove("is-open"); lqr.classList.remove("is-closed"); lqr.setAttribute("aria-expanded", "false"); }
   var lpatch = q("#landingPatch"); if (lpatch) lpatch.classList.remove("is-open");
@@ -28778,13 +28863,16 @@ function parasiticCustoms(acc) {
 function visibleCustoms(acc) {
   var a = acc || me;
   if (!a || !Array.isArray(a.customs)) return [];
-  return a.customs.filter(function (e) { return !isParasiticEtabName(e.name); })
+  return a.customs.filter(function (e) {
+      return e && typeof e === "object" && !isParasiticEtabName(e.name);
+    })
     .map(normalizeEtabSector);
 }
 function trackedEtabs() {
   if (!me) return [];
   var seen = {}, out = [];
-  Object.keys(me.states).map(function (f) { return byId(f); }).filter(Boolean)
+  Object.keys(me.states && typeof me.states === "object" ? me.states : {})
+    .map(function (f) { return byId(f); }).filter(Boolean)
     .filter(function (e) { return !isHidden(e); })
     .filter(function (e) { return !(e.custom && isParasiticEtabName(e.name)); })
     .forEach(function (e) {
@@ -29526,14 +29614,33 @@ function renderLanding() {
     hello.classList.add("hidden");
     $("landingLoginSub").textContent = "Connecte-toi pour retrouver ton suivi partout";
   }
-  /* Déjà connecté (compte réel ou Aperçu) : le bouton
-     « Se connecter avec Google » de l'accueil est masqué,
-     il ne sert plus à rien. Il réapparaît à la déconnexion. */
+  /* Bouton Gmail de l'accueil : TOUJOURS visible quand on est
+     déconnecté (« Se connecter avec Gmail », logo Gmail), et
+     visible aussi connecté avec un vrai compte, en
+     « Changer de compte Gmail », pour repasser sur l'autre
+     compte (perso / pro) sans chercher la déconnexion.
+     Seul le compte Aperçu le masque : aucune connexion
+     n'est demandée dans l'aperçu. */
   var landingGoogle = document.querySelector(".landing-google");
   if (landingGoogle) {
-    landingGoogle.classList.toggle("hidden", !!acc);
+    var previewAcc = !!(acc && acc.previewGuest);
+    landingGoogle.classList.toggle("hidden", previewAcc);
+    landingGoogle.classList.toggle("is-connected", !!acc && !previewAcc);
+    var lgBtn = $("landingGoogleBtn");
+    if (lgBtn) {
+      lgBtn.classList.remove("hidden");
+      lgBtn.setAttribute("aria-label", acc && !previewAcc
+        ? "Changer de compte Gmail : choisir un autre compte Google"
+        : "Se connecter avec Gmail, avec ton compte Google");
+    }
+    var lgLabel = $("landingGoogleBtnLabel");
+    if (lgLabel) lgLabel.textContent = acc && !previewAcc
+      ? "Changer de compte Gmail" : "Se connecter avec Gmail";
+    if (!previewAcc && typeof preloadGmailSignIn === "function") {
+      preloadGmailSignIn();
+    }
   }
-  if (acc) landingGoogleMessage(null);
+  if (acc && acc.previewGuest) landingGoogleMessage(null);
   applyMoodleLabel();
   if (typeof applyPlanningLabel === "function") applyPlanningLabel();
   if (typeof renderLandingCalendarTab === "function") renderLandingCalendarTab(acc);
@@ -31214,7 +31321,7 @@ $("loginForm").addEventListener("submit", async function (ev) {
       return;
     }
   }
-  if (!acc.passHash) { authError("Ce compte se connecte avec Google : utilise le bouton « Se connecter avec Google » ci-dessus."); return; }
+  if (!acc.passHash) { authError("Ce compte se connecte avec Gmail : utilise le bouton « Se connecter avec Gmail » ci-dessus."); return; }
   /* Auth appuyée sur Firebase vérifié (audit 2.30) : quand le cloud
      est configuré, Firebase vérifie d'abord le mot de passe. Le
      contrôle local ne sert que de secours hors ligne / migration
@@ -31512,12 +31619,13 @@ function googleButtonWidth() {
   if (!w) w = Math.min(340, window.innerWidth - 96);
   return Math.max(200, Math.min(400, Math.round(w)));
 }
-function initGoogle() {
+function initGoogle(showFallback) {
   /* Aperçu : aucune demande de connexion Google tant que le
      compte Aperçu par défaut est connecté. */
-  if (typeof me !== "undefined" && me && me.previewGuest) return;
-  if (!googleConfigured()) return;
-  if (!(window.google && google.accounts && google.accounts.id)) return;
+  if (typeof me !== "undefined" && me && me.previewGuest) return false;
+  if (!googleConfigured()) return false;
+  if (!(window.google && google.accounts && google.accounts.id)) return false;
+  try {
   google.accounts.id.initialize({
     client_id: GOOGLE_CLIENT_ID.trim(),
     callback: handleGoogleCredential,
@@ -31539,8 +31647,14 @@ function initGoogle() {
     text: "signin_with", shape: "pill", logo_alignment: "left",
     width: btnWidth, locale: "fr"
   });
-  box.classList.remove("hidden");
-  $("googleBtn").classList.add("hidden");
+  /* Le bouton maison « Se connecter avec Gmail » reste TOUJOURS
+     visible : le cadre Google officiel ne s'affiche qu'en
+     secours, juste en dessous, si la fenêtre de choix du
+     compte n'a pas pu s'ouvrir. Avant, le cadre remplaçait le
+     bouton maison : cadre vide ou bloqué = plus aucun bouton,
+     plus de logo, impossible de se reconnecter. */
+  box.classList.toggle("hidden", !showFallback);
+  $("googleBtn").classList.remove("hidden");
   $("googleSetup").classList.add("hidden");
   var lbox = $("landingGoogleBtnBox");
   lbox.innerHTML = "";
@@ -31549,9 +31663,17 @@ function initGoogle() {
     text: "signin_with", shape: "pill", logo_alignment: "left",
     width: btnWidth, locale: "fr"
   });
-  lbox.classList.remove("hidden");
-  $("landingGoogleBtn").classList.add("hidden");
+  lbox.classList.toggle("hidden", !showFallback);
+  $("landingGoogleBtn").classList.remove("hidden");
   googleButtonsStale = false;
+  return true;
+  } catch (e) {
+    /* Google a refusé de dessiner son cadre : le bouton maison
+       reste visible et cliquable, rien ne disparaît. */
+    var lb = $("landingGoogleBtn"); if (lb) lb.classList.remove("hidden");
+    var gb = $("googleBtn"); if (gb) gb.classList.remove("hidden");
+    return false;
+  }
 }
 /* Rotation / redimensionnement : le bouton Google est redessiné
    à la bonne largeur, toujours en pilule blanche découpée. */
@@ -31570,37 +31692,149 @@ function landingGoogleMessage(msg) {
   box.textContent = msg;
   box.classList.remove("hidden");
 }
-$("landingGoogleBtn").addEventListener("click", function () {
-  if (me || sessionAccount()) { goToPage("carte"); return; }
-  if (!googleConfigured()) {
-    landingGoogleMessage("La connexion Google n'est pas encore activée sur ce site. En attendant, connecte-toi ou crée ton compte sur cet appareil avec le bouton « Se connecter ».");
-    return;
-  }
+/* ===== Connexion Gmail : le bouton maison ouvre pour de vrai
+   la fenêtre Google de choix du compte (Firebase Authentication,
+   compte toujours redemandé : perso ou pro, jamais resélectionné
+   tout seul). Le jeton Google obtenu suit exactement le même
+   chemin vérifié qu'avant (handleGoogleCredential : contrôles du
+   jeton + vérification Firebase avant ouverture de la session).
+   Si la fenêtre ne peut pas s'ouvrir (bloquée, adresse pas encore
+   autorisée côté Firebase, réseau), le bouton Google officiel
+   s'affiche en secours juste en dessous : il y a toujours un
+   moyen visible de se connecter, jamais un bouton disparu. */
+var gmailSignInBusy = false;
+var gmailSdkPreloadTimer = null;
+function preloadGmailSignIn() {
+  /* Le module Firebase est chargé d'avance, en douceur, pour que
+     le toucher sur le bouton ouvre la fenêtre Google tout de
+     suite (sinon certains navigateurs bloquent la fenêtre). */
+  if (typeof me !== "undefined" && me && me.previewGuest) return;
+  if (typeof cloudConfigured !== "function" || !cloudConfigured()) return;
+  if (window.firebase && firebase.auth) return;
+  if (gmailSdkPreloadTimer) return;
+  gmailSdkPreloadTimer = setTimeout(function () {
+    gmailSdkPreloadTimer = null;
+    try { cloudLoadSdk().catch(function () {}); } catch (e) {}
+  }, 500);
+}
+function gmailSignInMessage(source, msg) {
+  if (source === "auth") googleMessage(msg);
+  else landingGoogleMessage(msg);
+}
+function setGmailButtonsBusy(busy) {
+  ["landingGoogleBtn", "googleBtn"].forEach(function (id) {
+    var b = $(id);
+    if (!b) return;
+    b.disabled = !!busy;
+    b.setAttribute("aria-busy", busy ? "true" : "false");
+    b.classList.remove("hidden");
+  });
+}
+function showGoogleFallbackButton(source) {
+  /* Secours : bouton Google officiel affiché sous le bouton
+     maison, qui reste visible au-dessus. */
   if (window.google && google.accounts && google.accounts.id) {
-    initGoogle();
-    landingGoogleMessage("Choisis ton compte Google avec le bouton ci-dessus.");
-  } else {
-    landingGoogleMessage("Le service Google n'a pas pu se charger (réseau ?). Réessaie dans un instant, ou connecte-toi avec le bouton « Se connecter ».");
+    return initGoogle(true);
   }
-});
-window.__initGoogle = initGoogle;
-$("googleBtn").addEventListener("click", function () {
-  if (!googleConfigured()) {
-    if (devToolsAuthorized()) {
-      googleMessage("La connexion Google n'est pas encore activée sur ce site : il reste à créer l'identifiant client Google gratuit pour l'adresse du site publié, puis à le donner à Muse pour l'insérer dans le fichier. Les étapes sont juste en dessous 👇");
+  /* Bibliothèque Google pas encore chargée (ou bloquée) :
+     on la recharge une fois, puis on affiche le secours. */
+  var existing = document.querySelector(
+    "script[src='https://accounts.google.com/gsi/client']");
+  if (!existing || existing.getAttribute("data-gmail-retry")) return false;
+  existing.setAttribute("data-gmail-retry", "1");
+  var script = document.createElement("script");
+  script.src = "https://accounts.google.com/gsi/client";
+  script.async = true;
+  script.onload = function () {
+    window.__gisLoaded = true;
+    if (initGoogle(true)) {
+      gmailSignInMessage(source,
+        "Choisis ton compte avec le bouton Google juste en dessous du bouton Gmail.");
+    }
+  };
+  document.head.appendChild(script);
+  return true;
+}
+async function startGmailSignIn(source) {
+  if (gmailSignInBusy) return;
+  if (typeof me !== "undefined" && me && me.previewGuest) return;
+  if (!googleConfigured() && !cloudConfigured()) {
+    if (source === "auth" && typeof devToolsAuthorized === "function" &&
+        devToolsAuthorized()) {
+      googleMessage("La connexion Gmail n'est pas encore activée sur ce site : il reste à créer l'identifiant client Google gratuit pour l'adresse du site publié, puis à le donner à Muse pour l'insérer dans le fichier. Les étapes sont juste en dessous 👇");
       var setup = $("googleSetup");
       if (setup) setup.scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
-      googleMessage("La connexion Google n'est pas encore activée sur ce site. En attendant, connecte-toi ou crée ton compte sur cet appareil avec les onglets ci-dessous.");
+      gmailSignInMessage(source,
+        "La connexion Gmail n'est pas encore activée sur ce site. En attendant, connecte-toi ou crée ton compte avec ton adresse mail ci-dessous.");
     }
     return;
   }
-  if (window.google && google.accounts && google.accounts.id) {
-    initGoogle();
-    googleMessage("Choisis ton compte Google avec le bouton ci-dessus.");
-  } else {
-    googleMessage("Le service Google n'a pas pu se charger (réseau ?). Réessaie dans un instant, ou connecte-toi avec un compte sur cet appareil.");
+  gmailSignInBusy = true;
+  setGmailButtonsBusy(true);
+  gmailSignInMessage(source, "Ouverture du choix du compte Gmail…");
+  try {
+    if (!cloudConfigured()) throw { code: "gmail/no-cloud" };
+    await cloudLoadSdk();
+    var fb = cloudInitFirebase();
+    try {
+      await fb.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+    } catch (e) {}
+    var provider = new firebase.auth.GoogleAuthProvider();
+    /* Toujours redemander quel compte : perso ou pro. */
+    provider.setCustomParameters({ prompt: "select_account" });
+    var result = await fb.auth.signInWithPopup(provider);
+    var idToken = result && result.credential &&
+      result.credential.idToken;
+    gmailSignInMessage(source, null);
+    if (idToken) {
+      /* Même chemin vérifié que le bouton Google officiel. */
+      await handleGoogleCredential({ credential: idToken });
+      return;
+    }
+    var identity = googleIdentityFromFirebaseUser(result && result.user);
+    if (identity && identity.isGoogle &&
+        switchToVerifiedGoogleAccount(identity, result.user)) {
+      if (typeof renderLanding === "function") renderLanding();
+      return;
+    }
+    throw { code: "gmail/no-identity" };
+  } catch (err) {
+    var code = err && err.code ? String(err.code) : "";
+    if (code === "auth/popup-closed-by-user" ||
+        code === "auth/cancelled-popup-request" ||
+        code === "auth/user-cancelled") {
+      gmailSignInMessage(source,
+        "Connexion annulée : touche « Se connecter avec Gmail » quand tu veux réessayer.");
+      return;
+    }
+    /* Fenêtre bloquée, adresse pas encore autorisée côté
+       Firebase ou réseau : secours visible, pas d'impasse. */
+    if (showGoogleFallbackButton(source)) {
+      gmailSignInMessage(source,
+        "La fenêtre Gmail n'a pas pu s'ouvrir : choisis ton compte avec le bouton Google juste en dessous du bouton Gmail.");
+    } else {
+      gmailSignInMessage(source,
+        "Le service Google n'a pas pu se charger (réseau ?). Vérifie ta connexion, puis retouche « Se connecter avec Gmail », ou connecte-toi avec ton adresse mail.");
+    }
+  } finally {
+    gmailSignInBusy = false;
+    setGmailButtonsBusy(false);
+    /* Le bouton maison ne disparaît jamais, quoi qu'il arrive. */
+    var lg = $("landingGoogleBtn"); if (lg) lg.classList.remove("hidden");
+    var gb2 = $("googleBtn"); if (gb2) gb2.classList.remove("hidden");
+    if (typeof renderLanding === "function" &&
+        !$("landingScreen").classList.contains("hidden")) {
+      renderLanding();
+    }
   }
+}
+$("landingGoogleBtn").addEventListener("click", function () {
+  startGmailSignIn("landing");
+});
+window.__initGoogle = initGoogle;
+$("googleBtn").addEventListener("click", function () {
+  startGmailSignIn("auth");
 });
 if (window.__gisLoaded) initGoogle();
 
@@ -31634,7 +31868,7 @@ function siteVersionLabel() {
       .match(/Version\s+(\d+\.\d+)/);
     if (m) return m[1];
   }
-  return "2.45";
+  return "2.46";
 }
 /* Adresse par défaut des deux QR codes (accueil et bandeau du haut) :
    exactement l'adresse du site, rien après — ni numéro de version,
@@ -32381,7 +32615,7 @@ document.addEventListener("keydown", function (ev) {
    par l'équivalent local : import, saisie manuelle, export. */
 /* Ancienne constante, conservee pour compatibilite : la version
    reelle vient du journal (siteVersionLabel). */
-var PORTAL_VERSION = "2.45";
+var PORTAL_VERSION = "2.46";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "blocnotes", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -32509,19 +32743,27 @@ function allEtabs() {
 function byId(id) {
   if (BY_FINESS[id]) return BY_FINESS[id];
   if (me) {
-    var c = me.customs.filter(function (x) { return x.finess === id; })[0];
+    var c = (Array.isArray(me.customs) ? me.customs : [])
+      .filter(function (x) { return x && x.finess === id; })[0];
     if (c) return normalizeEtabSector(c);
   }
   return null;
 }
-function isHidden(e) { return !!(me && me.hidden && me.hidden[e.finess]); }
-function corrOf(e) {
-  var st = me && me.states[e.finess];
-  return (st && st.corrections) || {};
+function isHidden(e) {
+  return !!(e && me && me.hidden && typeof me.hidden === "object" &&
+    me.hidden[e.finess]);
 }
-function effPhone(e) { return corrOf(e).phone || e.phone || ""; }
-function effEmail(e) { return corrOf(e).email || e.email || ""; }
-function effGestionnaire(e) { return corrOf(e).gestionnaire || e.gestionnaire || ""; }
+function corrOf(e) {
+  var st = (e && me && me.states && typeof me.states === "object")
+    ? me.states[e.finess] : null;
+  return (st && st.corrections && typeof st.corrections === "object")
+    ? st.corrections : {};
+}
+function effPhone(e) { return e ? (corrOf(e).phone || e.phone || "") : ""; }
+function effEmail(e) { return e ? (corrOf(e).email || e.email || "") : ""; }
+function effGestionnaire(e) {
+  return e ? (corrOf(e).gestionnaire || e.gestionnaire || "") : "";
+}
 function fmtDateFr(ts) {
   return new Date(ts).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 }
@@ -34125,15 +34367,26 @@ function calendarHtml(compact) {
     /* Dates de stage et de ton école : un vrai encart avec fond
        (couleur Planning), périodes de stage du PDF comprises,
        au lieu de titres posés sans fond sous les rendez-vous. */
-    html += "<div class='subpanel' id='calendarStageEcolePanel'>" +
-      "<h3 class='font-display' style='font-size:1.25rem;margin:.2rem 0 .5rem'>🧭 Dates de stage et de ton école</h3>" +
-      "<p>Tes périodes de stage ont un fond rayé dans la grille du mois ci-dessus, les dates de ton école un fond plein : la légende complète est sous la grille, une seule fois.</p>" +
-      (typeof stagePeriodAddHtml === "function" ? stagePeriodAddHtml("calendrier") : "") +
-      (typeof stagePdfBoxHtml === "function" ? stagePdfBoxHtml() : "");
+    /* « Début de mes stages » vit ici, dans le Calendrier
+       (plus dans Mon suivi) : format calendrier, pas liste,
+       avec l'ajout de période et le bouton « Analyser le PDF
+       du calendrier de stage » juste en dessous. */
     var stageList = (typeof stageEvents === "function" ? stageEvents() : []);
+    html += "<div class='subpanel' id='calendarStageEcolePanel'>" +
+      "<h3 class='font-display' style='font-size:1.25rem;margin:.2rem 0 .5rem'>🧭 Début de mes stages</h3>" +
+      "<p>Tes périodes de stage en format calendrier : jours de stage rayés jaune (Stage 1) ou orange (Stage 2), début marqué 🧭, et fond rayé aussi dans la grille du mois ci-dessus. Les dates de ton école ont un fond plein : la légende complète est sous la grille, une seule fois.</p>";
     if (stageList.length) {
-      html += "<div class='list-rows'>" + stageList.map(stageEventHtml).join("") + "</div>";
+      html += (typeof stageCalendarHtml === "function"
+        ? stageCalendarHtml(stageList)
+        : "<div class='list-rows'>" + stageList.map(stageEventHtml).join("") + "</div>");
+    } else {
+      html += "<p>Aucune période de stage renseignée pour le moment. " +
+        "Ajoute-la avec le bouton ci-dessous (début, et fin si tu la connais), " +
+        "ou avec le PDF du calendrier de ton école : le début de chaque stage " +
+        "s'affichera ici, en format calendrier.</p>";
     }
+    html += (typeof stagePeriodAddHtml === "function" ? stagePeriodAddHtml("calendrier") : "") +
+      (typeof stagePdfBoxHtml === "function" ? stagePdfBoxHtml() : "");
   }
   if (!entries.length) html += "<p>Aucune date de ton école renseignée pour le moment : ajoute-la ci-dessous, ou importe le PDF du calendrier de ton école, ses périodes de stage s'afficheront ici et dans la grille du mois, avec leur fond rayé.</p>";
   else {
@@ -35077,6 +35330,7 @@ var MAIL_GENERIC_DOMAINS = { "gmail.com": 1, "googlemail.com": 1, "orange.fr": 1
   "sfr.fr": 1, "laposte.net": 1, "hotmail.fr": 1, "hotmail.com": 1, "outlook.fr": 1,
   "outlook.com": 1, "yahoo.fr": 1, "yahoo.com": 1, "wanadoo.fr": 1, "bbox.fr": 1 };
 function matchMailEtabDetailed(mail) {
+  mail = (mail && typeof mail === "object") ? mail : {};
   var text = [mail.subject, mail.from, mail.to, mail.body].filter(Boolean).join("\n");
   var t = norm(text), words = mailWords(text);
   var canon = " " + mailCanonText(text) + " ";
@@ -35090,10 +35344,10 @@ function matchMailEtabDetailed(mail) {
   var tracked = {};
   trackedEtabs().forEach(function (e) { tracked[e.finess] = true; });
   var scored = [];
-  allEtabs().forEach(function (e) {
-    if (isHidden(e)) return;
+  (allEtabs() || []).forEach(function (e) {
+    if (!e || typeof e !== "object" || !e.finess || isHidden(e)) return;
     var score = 0;
-    var email = effEmail(e).toLowerCase();
+    var email = String(effEmail(e) || "").toLowerCase();
     if (email && otherEmail && email === otherEmail) score += 120;
     else if (email && t.indexOf(norm(email)) !== -1) score += 80;
     /* Téléphone de la fiche présent dans le mail (signature) : indice fort,
@@ -35169,37 +35423,129 @@ function matchMailEtab(text) {
   return r.etab;
 }
 function analyzeMailStatus(mail) {
-  var t = norm([mail.subject, mail.body].filter(Boolean).join("\n"));
-  function has(list) {
-    return list.some(function (p) { return t.indexOf(p) !== -1; });
+  mail = (mail && typeof mail === "object") ? mail : {};
+  /* Préréglages d'analyse des mails de stage, dans l'ordre :
+     1. l'OBJET du mail d'abord (refus, entretien, demande de
+        stage, candidature…) ;
+     2. connotation NÉGATIVE = Refusé (« malheureusement »,
+        « nous ne pouvons vous accueillir », « candidature
+        non retenue », « aucune place »…) ;
+     3. connotation POSITIVE forte = Accepté (accord, plaisir
+        de vous accueillir, convention à signer…) ;
+     4. rendez-vous / entretien / visite = Entretien ;
+     5. connotation positive douce = Semi-positif (suite
+        favorable, candidature retenue, profil qui correspond,
+        en cours d'examen, transmis à la direction…) ;
+     6. simple accusé de réception = Contacté.
+     Le négatif passe avant le positif : un mail poli qui
+     commence par « merci » mais dit « malheureusement »
+     reste un refus. Apostrophes typographiques normalisées. */
+  function clean(x) {
+    return norm(x).replace(/[\u2019\u2018]/g, "'");
   }
+  var subject = clean(mail.subject || "");
+  var t = clean([mail.subject, mail.body].filter(Boolean).join("\n"));
+  function has(list, text) {
+    var hay = text === undefined ? t : text;
+    return list.some(function (p) { return hay.indexOf(p) !== -1; });
+  }
+  var stageContext = has(["stage", "candidature", "demande", "accueillir",
+    "accueil", "stagiaire", "convention", "entretien", "moniteur"]);
   if (mail.sent) {
-    return has(["demande de stage", "candidature", "stage de moniteur", "recherche un stage",
-      "recherche de stage", "lettre de motivation", "curriculum", " mon cv"])
+    return has(["demande de stage", "candidature", "stage de moniteur",
+      "recherche un stage", "recherche de stage", "lettre de motivation",
+      "curriculum", " mon cv", "stage"])
       ? "envoye" : null;
   }
-  if (has(["refus", "ne pouvons pas vous accueillir", "ne pourrons pas vous accueillir",
-      "pas en mesure de vous accueillir", "impossible de vous accueillir",
-      "candidature n'a pas ete retenue", "n'a pas ete retenue", "pas ete retenu",
-      "reponse negative", "aucune place", "pas de place disponible", "complet pour",
-      "ne donne pas suite", "ne donnons pas suite", "ne retiendrons pas", "ne retenons pas",
-      "pas de possibilite d'accueil", "sans suite favorable"])) return "refuse";
-  if (has(["stage est confirme", "votre stage est confirme", "nous vous accueillons",
-      "accord pour vous accueillir", "accord pour votre stage", "nous acceptons votre candidature",
-      "candidature est acceptee", "plaisir de vous accueillir", "bienvenue dans l'equipe",
-      "pre-convention", "pre convention", "convention de stage a signer",
-      "signer la convention", "envoyer la convention"])) return "confirme";
-  if (has(["entretien", "rendez-vous", "rendez vous", "rencontrer", "rencontre",
-      "venir nous voir", "visite de l'etablissement", "visiter l'etablissement",
-      "disponible pour", "proposons de vous recevoir", "vous recevoir le"])) return "entretien";
-  if (has(["reviendrons vers vous", "revenir vers vous", "en attente de",
-      "nous etudions", "a l'etude", "transmis a", "transmise a", "cheffe de service",
-      "chef de service", "direction", "gratification", "budget", "nous vous tiendrons informe",
-      "vous tenir informe", "reponse prochainement", "dans les prochains jours",
-      "semaine prochaine"])) return "semi_positif";
-  if (has(["bien recu votre candidature", "bien recu votre demande", "accuse de reception",
-      "nous avons bien recu", "votre candidature", "votre demande de stage",
-      "suite a votre candidature", "suite a votre demande"])) return "contacte";
+  /* 1+2. Refus : objet explicite, puis connotation négative. */
+  if (has(["refus", "non retenue", "non retenu", "reponse negative",
+      "reponse defavorable", "sans suite favorable"], subject)) {
+    return "refuse";
+  }
+  if (has(["refus", "ne pouvons pas vous accueillir",
+      "ne pouvons vous accueillir", "ne pourrons pas vous accueillir",
+      "ne pourrons vous accueillir", "pas en mesure de vous accueillir",
+      "ne sommes pas en mesure", "impossible de vous accueillir",
+      "pas possible de vous accueillir", "impossibilite de vous accueillir",
+      "candidature n'a pas ete retenue", "n'a pas ete retenue",
+      "pas ete retenu", "non retenue", "non retenu",
+      "reponse negative", "reponse defavorable", "avis defavorable",
+      "aucune place", "pas de place disponible", "places sont pourvues",
+      "places sont prises", "effectif complet", "complet pour",
+      "ne donne pas suite", "ne donnons pas suite",
+      "ne retiendrons pas", "ne retenons pas",
+      "pas de possibilite d'accueil", "sans suite favorable",
+      "ne prenons pas de stagiaire", "pas d'accueil de stagiaire",
+      "aucun stagiaire", "profil ne correspond pas",
+      "ne correspond pas a nos besoins",
+      "ne pouvons pas donner suite", "ne pouvons donner suite"])) {
+    return "refuse";
+  }
+  /* Négatif doux : seulement dans un contexte de stage, pour
+     ne pas transformer un mail d'organisation en refus. */
+  if (stageContext && has(["malheureusement", "a notre grand regret",
+      "nous regrettons", "je regrette", "desole de ne pas",
+      "desoles de ne pas", "navre de ne pas", "navres de ne pas",
+      "ne sera pas possible", "ne sera malheureusement pas"])) {
+    return "refuse";
+  }
+  /* 3. Accepté : accord clair d'accueil. */
+  if (has(["stage est confirme", "votre stage est confirme",
+      "nous vous accueillons", "accord pour vous accueillir",
+      "accord pour votre stage", "accord de principe pour votre stage",
+      "nous acceptons votre candidature", "candidature est acceptee",
+      "candidature acceptee", "demande acceptee",
+      "plaisir de vous accueillir", "heureux de vous accueillir",
+      "heureuse de vous accueillir", "bienvenue dans l'equipe",
+      "bienvenue parmi nous", "pre-convention", "pre convention",
+      "convention de stage a signer", "signer la convention",
+      "envoyer la convention", "nous vous attendons le",
+      "debut de votre stage le", "votre stage debutera"])) {
+    return "confirme";
+  }
+  /* 4. Entretien : objet d'abord, puis corps du mail. */
+  if (has(["entretien", "rendez-vous", "rendez vous", "visite",
+      "rencontre"], subject) ||
+      has(["entretien", "rendez-vous", "rendez vous", "rencontrer",
+      "rencontre", "venir nous voir", "visite de l'etablissement",
+      "visiter l'etablissement", "proposons de vous recevoir",
+      "vous recevoir le", "souhaitons vous rencontrer",
+      "disponible pour un entretien", "disponibilites pour"])) {
+    return "entretien";
+  }
+  /* 5. Semi-positif : connotation positive douce ou dossier
+     en cours d'examen. */
+  if (has(["suite favorable", "reponse favorable", "avis favorable",
+      "candidature retenue", "candidature a retenu notre attention",
+      "retenu notre attention", "profil correspond",
+      "votre profil nous interesse", "nous sommes interesses",
+      "sommes interesse", "envisageons de vous accueillir",
+      "possibilite de vous accueillir", "accueil possible",
+      "place disponible", "reviendrons vers vous", "revenir vers vous",
+      "vous recontacterons", "nous vous recontactons",
+      "en cours d'examen", "examinons votre candidature",
+      "nous etudions", "a l'etude", "en attente de",
+      "transmis a la direction", "transmise a la direction",
+      "transmis a la cheffe", "transmis au chef",
+      "avis de la direction", "decision prochainement",
+      "cheffe de service", "chef de service",
+      "gratification", "budget",
+      "nous vous tiendrons informe", "vous tenir informe",
+      "reponse prochainement", "dans les prochains jours",
+      "semaine prochaine"])) {
+    return "semi_positif";
+  }
+  /* 6. Contacté : accusé de réception, ou objet qui parle de
+     la demande / candidature / stage (réponse reçue). */
+  if (has(["bien recu votre candidature", "bien recu votre demande",
+      "accuse de reception", "nous avons bien recu",
+      "merci pour votre candidature", "merci pour votre demande",
+      "suite a votre candidature", "suite a votre demande",
+      "suite a votre mail", "suite a votre courrier",
+      "votre candidature", "votre demande de stage"]) ||
+      has(["demande de stage", "candidature", "stage"], subject)) {
+    return "contacte";
+  }
   return null;
 }
 function analyzeMailText(text) {
@@ -35208,6 +35554,7 @@ function analyzeMailText(text) {
 var MAIL_MONTHS = { janvier: 0, fevrier: 1, mars: 2, avril: 3, mai: 4, juin: 5, juillet: 6,
   aout: 7, septembre: 8, octobre: 9, novembre: 10, decembre: 11 };
 function mailExtractRdv(mail, status) {
+  mail = (mail && typeof mail === "object") ? mail : {};
   var text = norm([mail.subject, mail.body].filter(Boolean).join("\n"));
   var explicit = /entretien|rendez[- ]vous|rencontre|visite|vous recevoir|disponible/.test(text);
   if (status !== "entretien" && status !== "rendez_vous" && !explicit) return null;
@@ -35273,6 +35620,7 @@ function mailExtractRdv(mail, status) {
   };
 }
 function mailExtractRelance(mail, status) {
+  mail = (mail && typeof mail === "object") ? mail : {};
   if (["envoye", "contacte", "semi_positif", "en_attente"].indexOf(status) === -1) return null;
   var base = mail.date || Date.now();
   var t = norm(mail.body || "");
@@ -35286,6 +35634,7 @@ function mailExtractRelance(mail, status) {
   return base + 14 * 24 * 3600 * 1000;
 }
 function mailExtractContact(mail) {
+  mail = (mail && typeof mail === "object") ? mail : {};
   var header = mail.sent ? mail.to : mail.from;
   var email = (String(header || "").match(/[\w.+-]+@[\w.-]+/) || [""])[0];
   var name = String(header || "").replace(/<[^>]*>/, "").replace(/["']/g, "").trim();
@@ -35303,12 +35652,15 @@ function mailExtractContact(mail) {
   return { name: name, email: email, phone: phone, role: role };
 }
 function mailIsRelevant(mail, status, match) {
+  mail = (mail && typeof mail === "object") ? mail : {};
   var t = norm([mail.subject, mail.body].filter(Boolean).join("\n"));
   if (status) return true;
   if (/stage|candidature|entretien|convention|moniteur|gratification|relance/.test(t)) return true;
   return !!(match && match.etab && stateOf(match.etab.finess).status !== "a_contacter");
 }
 function analyzeMailLocal(mail) {
+  mail = (mail && typeof mail === "object") ? mail
+    : { id: null, subject: "", from: "", to: "", body: "", date: Date.now(), sent: false };
   var match = matchMailEtabDetailed(mail);
   var status = analyzeMailStatus(mail);
   var relevant = mailIsRelevant(mail, status, match);
@@ -35357,14 +35709,17 @@ function mailAiEnrich(analyses) {
     if (!Array.isArray(rows)) throw new Error("format IA");
     var allowed = ["envoye", "contacte", "semi_positif", "entretien", "refuse", "confirme"];
     rows.forEach(function (row) {
-      var a = batch.filter(function (x) { return String(x.mail.id) === String(row.id); })[0];
+      if (!row || typeof row !== "object") return;
+      var a = batch.filter(function (x) {
+        return x && x.mail && String(x.mail.id) === String(row.id);
+      })[0];
       if (!a) return;
       /* Anti-doublon : l'IA ne peut que désigner une fiche déjà sur la
          carte, parmi les candidats fournis, et seulement quand la
          reconnaissance automatique n'était pas sûre d'elle. */
       if (row.etabFiness && (!a.etab || a.ambiguous)) {
         var chosen = (a.candidates || []).filter(function (c) {
-          return String(c.etab.finess) === String(row.etabFiness);
+          return c && c.etab && String(c.etab.finess) === String(row.etabFiness);
         })[0];
         if (chosen) {
           a.etab = chosen.etab;
@@ -35397,6 +35752,10 @@ function mailAiEnrich(analyses) {
 }
 var MAIL_STATUS_RANK = { a_contacter: 0, envoye: 1, contacte: 2, semi_positif: 3,
   en_attente: 3, rendez_vous: 4, entretien: 5, refuse: 6, confirme: 7 };
+function mailStatusLabel(status) {
+  return (STATUS_META[status] && STATUS_META[status].label) ||
+    status || "À contacter";
+}
 function mailStatusCanApply(cur, proposed) {
   if (!proposed || proposed === cur) return false;
   if (cur === "confirme") return proposed === "refuse";
@@ -35417,9 +35776,9 @@ function mailDescribeAnalysis(a) {
     " (sa fiche sera mise à jour, aucun doublon)"];
   if (a.status) {
     parts.push(mailStatusCanApply(cur.status, a.status)
-      ? "statut « " + STATUS_META[cur.status].label + " » → « " + STATUS_META[a.status].label + " »"
-      : "statut repéré « " + STATUS_META[a.status].label + " » (actuel « " +
-        STATUS_META[cur.status].label + " » conservé, pas de retour en arrière)");
+      ? "statut « " + mailStatusLabel(cur.status) + " » → « " + mailStatusLabel(a.status) + " »"
+      : "statut repéré « " + mailStatusLabel(a.status) + " » (actuel « " +
+        mailStatusLabel(cur.status) + " » conservé, pas de retour en arrière)");
   }
   if (a.rdv) parts.push("rendez-vous le " + fmtDateFr(new Date(a.rdv.date + "T12:00:00").getTime()) +
     " à " + a.rdv.start.replace(":", " h ") + " au Calendrier");
@@ -35436,13 +35795,25 @@ function mailDescribeAnalysis(a) {
   return parts.join(" · ") + ".";
 }
 function applyMailAnalyses(analyses, source) {
-  if (!me || !analyses.length) return null;
+  if (!me || !Array.isArray(analyses) || !analyses.length) return null;
   mailAutoState();
-  var sorted = analyses.slice().sort(function (a, b) { return (a.mail.date || 0) - (b.mail.date || 0); });
+  /* Listes du compte parfois absentes (ancien compte, fusion
+     cloud) : on les recrée au lieu de planter sur .push/.filter. */
+  if (!me.states || typeof me.states !== "object") me.states = {};
+  if (!Array.isArray(me.history)) me.history = [];
+  if (!Array.isArray(me.appointments)) me.appointments = [];
+  if (!Array.isArray(me.mailUpdates)) me.mailUpdates = [];
+  if (!Array.isArray(me.notifications)) me.notifications = [];
+  var sorted = analyses.filter(function (a) {
+      return a && typeof a === "object" && a.mail && typeof a.mail === "object";
+    }).slice().sort(function (a, b) {
+      return (a.mail.date || 0) - (b.mail.date || 0);
+    });
+  if (!sorted.length) return null;
   var prevStates = {}, addedRdvIds = [], changes = [], mailIds = [], skipped = [];
   var mailOutcomeEvents = [];
   var historyBefore = {};
-  me.history.forEach(function (h) { historyBefore[h.id] = true; });
+  me.history.forEach(function (h) { if (h && h.id) historyBefore[h.id] = true; });
   sorted.forEach(function (a) {
     if (a.mail.id) mailIds.push(a.mail.id);
     if (!a.relevant || !a.etab) {
@@ -35461,8 +35832,8 @@ function applyMailAnalyses(analyses, source) {
     var statusApplied = mailStatusCanApply(cur.status, a.status);
     if (statusApplied) {
       patch.status = a.status;
-      myChanges.push(e.name + " : statut « " + STATUS_META[cur.status].label +
-        " » → « " + STATUS_META[a.status].label + " »");
+      myChanges.push(e.name + " : statut « " + mailStatusLabel(cur.status) +
+        " » → « " + mailStatusLabel(a.status) + " »");
     }
     var effectiveStatus = statusApplied ? a.status : cur.status;
     if (effectiveStatus === "entretien" || effectiveStatus === "rendez_vous" ||
@@ -35498,7 +35869,7 @@ function applyMailAnalyses(analyses, source) {
     }
     var noteLine = "📧 Mail du " + fmtDateFr(a.mail.date || Date.now()) +
       (a.mail.subject ? " — Objet : " + a.mail.subject : "") +
-      (a.status ? " — Réponse repérée : " + STATUS_META[a.status].label + "." : ".") +
+      (a.status ? " — Réponse repérée : " + mailStatusLabel(a.status) + "." : ".") +
       (a.summary ? " " + a.summary : "") +
       (contact.name || contact.email
         ? " Contact : " + [contact.name, contact.email, contact.phone, contact.role]
@@ -35523,7 +35894,8 @@ function applyMailAnalyses(analyses, source) {
     var rdvAlreadyThere = false;
     if (a.rdv) {
       var exists = (me.appointments || []).some(function (r) {
-        return r.finess === e.finess && r.date === a.rdv.date && r.start === a.rdv.start;
+        return r && r.finess === e.finess && r.date === a.rdv.date &&
+          r.start === a.rdv.start;
       });
       rdvAlreadyThere = exists;
       if (!exists) {
@@ -35560,7 +35932,7 @@ function applyMailAnalyses(analyses, source) {
         return c.indexOf(prefix) === 0 ? c.slice(prefix.length) : c;
       });
       if (!statusApplied) {
-        details.unshift("Statut déjà « " + STATUS_META[cur.status].label +
+        details.unshift("Statut déjà « " + mailStatusLabel(cur.status) +
           " » : conservé, pas de retour en arrière");
       }
       if (rdvAlreadyThere) {
@@ -35591,8 +35963,9 @@ function applyMailAnalyses(analyses, source) {
     return { changes: [], skipped: skipped, mailIds: mailIds,
       mailOutcomeEvents: mailOutcomeEvents };
   }
-  var historyAdded = me.history.filter(function (h) { return !historyBefore[h.id]; })
-    .map(function (h) { return h.id; });
+  var historyAdded = me.history.filter(function (h) {
+      return h && h.id && !historyBefore[h.id];
+    }).map(function (h) { return h.id; });
   var batch = {
     id: uid(), at: Date.now(), source: source, changes: changes, skipped: skipped,
     mailIds: mailIds, prevStates: prevStates, addedRdvIds: addedRdvIds,
@@ -35929,7 +36302,7 @@ function gmailPayloadText(payload) {
     } else if (part.mimeType === "text/html" && part.body && part.body.data) {
       html += gmailDecodeBase64Url(part.body.data) + "\n";
     }
-    (part.parts || []).forEach(walk);
+    (Array.isArray(part.parts) ? part.parts : []).forEach(walk);
   }
   walk(payload);
   if (plain.trim()) return plain;
@@ -35938,12 +36311,16 @@ function gmailPayloadText(payload) {
     .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/[ \t]+/g, " ");
 }
 function gmailMessageToMail(msg) {
+  msg = (msg && typeof msg === "object") ? msg : {};
   var headers = {};
-  ((msg.payload && msg.payload.headers) || []).forEach(function (h) {
-    headers[String(h.name || "").toLowerCase()] = h.value || "";
+  ((msg.payload && Array.isArray(msg.payload.headers))
+    ? msg.payload.headers : []).forEach(function (h) {
+    if (h && typeof h === "object") {
+      headers[String(h.name || "").toLowerCase()] = h.value || "";
+    }
   });
   var from = headers.from || "", to = headers.to || "";
-  var sent = (msg.labelIds || []).indexOf("SENT") !== -1 ||
+  var sent = (Array.isArray(msg.labelIds) ? msg.labelIds : []).indexOf("SENT") !== -1 ||
     (me && from.toLowerCase().indexOf(String(me.email || "").toLowerCase()) !== -1 && me.email);
   return {
     id: msg.id, from: from, to: to, subject: headers.subject || "",
@@ -35956,7 +36333,8 @@ function gmailSearchQuery() {
   var terms = ["stage", "candidature", "entretien", "convention", "gratification",
     "\"demande de stage\"", "\"moniteur-éducateur\"", "\"moniteur educateur\""];
   var domains = {};
-  trackedEtabs().forEach(function (e) {
+  (trackedEtabs() || []).forEach(function (e) {
+    if (!e) return;
     var d = mailDomainOf(effEmail(e));
     if (d && !MAIL_GENERIC_DOMAINS[d]) domains[d] = true;
   });
@@ -35969,8 +36347,9 @@ function fetchGmailStageMails(token) {
   var q = encodeURIComponent(gmailSearchQuery());
   return gmailApi(token, "messages?maxResults=50&q=" + q).then(function (list) {
     var auto = mailAutoState();
-    var ids = (list.messages || []).map(function (m) { return m.id; })
-      .filter(function (id) { return !auto.processed[id]; });
+    var ids = ((list && Array.isArray(list.messages)) ? list.messages : [])
+      .map(function (m) { return m && m.id; })
+      .filter(function (id) { return id && !auto.processed[id]; });
     var mails = [];
     var chain = Promise.resolve();
     for (var i = 0; i < ids.length; i += 5) {
@@ -35991,6 +36370,12 @@ function fetchGmailStageMails(token) {
 }
 function mailFriendlyError(err) {
   var msg = err && err.message ? err.message : String(err || "");
+  /* Jamais de message technique brut à l'écran. */
+  if (/cannot read propert|is not a function|is not defined|undefined is not|null is not/i.test(msg)) {
+    return "Un mail ou une fiche incomplète a empêché l'analyse de se terminer. " +
+      "Rien n'a été cassé dans ton suivi : retouche « Analyser maintenant », " +
+      "et si ça recommence, importe le mail à la main ci-dessous (même analyse).";
+  }
   var code = err && err.code ? String(err.code) : "";
   if (code === "access_denied") {
     return "Google a bloqué l'autorisation Gmail (access_denied). Deux cas : " +
@@ -36046,7 +36431,17 @@ function runMailAutoCheck(opts) {
       if (opts.interactive) toast("Aucun nouveau mail de stage à analyser ✓");
       return null;
     }
-    var analyses = mails.map(analyzeMailLocal);
+    /* Un mail incomplet ou une fiche abîmée ne doit plus
+       planter toute l'analyse (« Cannot read properties… ») :
+       ce mail-là est ignoré, les autres sont analysés. */
+    var analyses = [];
+    (Array.isArray(mails) ? mails : []).forEach(function (mail) {
+      try {
+        if (mail && typeof mail === "object") {
+          analyses.push(analyzeMailLocal(mail));
+        }
+      } catch (e) { /* mail ignoré, analyse des autres continue */ }
+    });
     var aiPromise = (me.ai && me.ai.key)
       ? mailAiEnrich(analyses).catch(function () { return false; })
       : Promise.resolve(false);
@@ -36369,7 +36764,8 @@ function renderMailPanels() {
     bindMailAutoPanel(suiviBox, "suivi");
   }
   var settingsBox = $("mailSyncContent");
-  if (settingsBox && !$("view-parametres").classList.contains("hidden")) {
+  var paramsView = $("view-parametres");
+  if (settingsBox && paramsView && !paramsView.classList.contains("hidden")) {
     settingsBox.innerHTML = mailAutoPanelHtml("parametres");
     bindMailAutoPanel(settingsBox, "parametres");
   }
@@ -37699,6 +38095,20 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-14", title: "✉️ Version 2.46 : bouton « Se connecter avec Gmail » toujours visible",
+    subtitle: "Version 2.46 — « Début de stage » passe en format calendrier, pas en liste, et le bouton « Se connecter avec Gmail », avec le logo Gmail en couleurs, est toujours visible sur l'accueil quand tu es déconnecté, et aussi sur la page de connexion : il ne peut plus disparaître. Connecté, il devient « Changer de compte Gmail » pour repasser sur ton autre compte (perso / pro) en un toucher.",
+    changes: [
+      "🧭 « Début de mes stages » et le bouton « Analyser le PDF du calendrier de stage » sont maintenant dans le Calendrier, plus dans Mon suivi : l'accès direct « Début de stage » de l'accueil et le widget du même nom t'emmènent directement à l'encart du Calendrier. Mon suivi ne garde que tes candidatures, relances et rendez-vous.",
+      "🗓️ « Début de stage » en format calendrier, pas en liste : dans l'encart « Début de mes stages » du Calendrier (plus dans Mon suivi), dans les Paramètres et en mini-grille dans le widget « Début de stage », tes périodes s'affichent en grille du mois (lundi → dimanche) : jours de stage en fond rayé jaune (Stage 1) ou orange (Stage 2) comme le PDF de ton école, début entouré avec 🧭, fin en pointillés, aujourd'hui cerclé en bleu, et les dates écrites en pastilles sous la grille. PC et téléphone, jour et nuit.",
+      "📧 Préréglages d'analyse des mails de stage : l'objet du mail compte d'abord (objet avec « refus » = Refusé, « entretien / rendez-vous » = Entretien, « demande de stage / candidature » = réponse reçue), puis la connotation : négative (« malheureusement », « nous ne pouvons vous accueillir », « candidature non retenue », « aucune place »…) = Refusé ; positive forte (accord, plaisir de vous accueillir, convention à signer) = Accepté ; positive douce (suite favorable, candidature retenue, profil qui correspond, en cours d'examen) = Semi-positif ; simple accusé de réception = Contacté. Le négatif passe avant le positif : un mail poli qui dit « malheureusement » reste un refus.",
+      "📧 Bug « Analyser maintenant » corrigé : l'analyse des mails de stage ne plante plus sur « Cannot read properties… » quand un mail est incomplet, qu'un statut ancien est inconnu ou qu'une liste du compte est absente (ancien compte, fusion cloud). Le mail concerné est ignoré proprement, les autres sont analysés, et aucun message technique brut ne s'affiche plus.",
+      "✉️ Bouton Gmail revenu et toujours visible : logo Gmail en couleurs et texte « Se connecter avec Gmail » sur l'accueil quand tu es déconnecté, et sur la page de connexion. Avant, le cadre Google remplaçait le bouton : cadre vide ou bloqué, et il ne restait plus ni logo ni bouton pour se reconnecter.",
+      "👆 Le bouton ouvre pour de vrai la fenêtre Google de choix du compte, qui redemande toujours quel compte utiliser (perso ou pro, jamais resélectionné tout seul). La vérification du compte reste exactement la même qu'avant, par Firebase, avant l'ouverture de la session.",
+      "🔁 Connecté avec le mauvais compte ? Le bouton reste sur l'accueil en « Changer de compte Gmail » : un toucher, tu choisis l'autre compte, et le site bascule dessus avec sa bonne adresse, son nom et sa photo.",
+      "🛟 Secours automatique : si la fenêtre Gmail ne peut pas s'ouvrir (bloquée par le navigateur, réseau…), le bouton Google officiel s'affiche juste en dessous du bouton Gmail, qui reste visible au-dessus. Jamais d'impasse, jamais de bouton disparu, PC et téléphone, jour et nuit.",
+      "🎓 Tutoriels et règles de confidentialité suivent le nouveau nom du bouton ; mêmes données, même connexion Google vérifiée, aucun envoi nouveau.",
+      "🔳 QR codes et partage suivent automatiquement la version (?v=2.46). Le badge de l'accueil affiche « Patch notes 2.46 », les autres pages « V.2.46 »."
+    ] },
   { date: "2026-12-14", title: "✉️ Version 2.45 : compte Google à jour partout, ouverture sans flash",
     subtitle: "Version 2.45 — Après un changement de compte Google, la nouvelle adresse mail, le nom et la photo s'affichent tout de suite partout (accueil, Paramètres, Services connectés Gmail et Google Agenda, panneau mails, bouton Google), l'ancien compte est purgé de l'interface, et l'ouverture sur téléphone ne flashe plus : plus de saut de mise en page la première seconde.",
     changes: [
@@ -41232,7 +41642,7 @@ function stagePdfBoxHtml() {
     "les <strong>cases jaunes (Stage 1)</strong> et les <strong>cases orange (Stage 2)</strong> " +
     "sont repérées automatiquement avec leurs vraies dates, même si le PDF est une image sans texte. " +
     "Elles s'affichent en fond rayé jaune / orange dans le Calendrier, dans Paramètres → " +
-    "« Mes périodes de stage » et en haut de Mon suivi, sans doublon si tu réimportes le même PDF. " +
+    "« Mes périodes de stage » et dans l'encart « Début de mes stages » du Calendrier, sans doublon si tu réimportes le même PDF. " +
     "Consigne des couleurs : <strong>bleu = cours / formation théorique, vert = vacances / fermeture, " +
     "rouge = intervention transversale, violet = emploi</strong> — seuls le jaune et l'orange sont des stages. " +
     "Dès que tu choisis le fichier, l'analyse automatique démarre " +
@@ -41352,7 +41762,7 @@ function stagePdfImport(file) {
       : "";
     toast((added
       ? added + " période" + (added > 1 ? "s" : "") + " de stage ajoutée" +
-        (added > 1 ? "s" : "") + detail + " 🧭 Fond rayé jaune / orange dans le Calendrier, reprise dans Paramètres et en haut de Mon suivi, corrigeable à la main."
+        (added > 1 ? "s" : "") + detail + " 🧭 Fond rayé jaune / orange dans le Calendrier (encart « Début de mes stages »), reprise dans Paramètres, corrigeable à la main."
       : "Périodes de stage déjà répertoriées" + detail + " : aucun doublon ajouté. Elles sont dans le Calendrier, les Paramètres et Mon suivi.") + pdfColorStatsText());
     return added;
   }).catch(function () {
@@ -41475,7 +41885,7 @@ function netpareoImportPdf(file) {
           (stageCount ? " et " + stageCount + " période" + (stageCount > 1 ? "s" : "") +
             " de stage répertoriée" + (stageCount > 1 ? "s" : "") +
             (result.colorStages.length
-              ? " par les cases jaunes et orange, visibles en fond rayé dans le Calendrier, dans Paramètres et en haut de Mon suivi"
+              ? " par les cases jaunes et orange, visibles en fond rayé dans le Calendrier (encart « Début de mes stages ») et dans Paramètres"
               : " au calendrier") : "") +
           ", sans doublon. Vérifie-les dans l'onglet Calendrier, encart Planning." + pdfColorStatsText());
       } else {
@@ -44540,8 +44950,8 @@ function asstFindEtabs(text, limit) {
   if (!tokens.length) return [];
   var phrase = tokens.join(" ");
   var scored = [];
-  allEtabs().forEach(function (e) {
-    if (isHidden(e)) return;
+  (allEtabs() || []).forEach(function (e) {
+    if (!e || typeof e !== "object" || !e.finess || isHidden(e)) return;
     var hay = asstHay(e);
     var name = e.custom ? norm(e.name) : hay.name;
     var commune = e.custom ? norm(e.commune) : hay.commune;
@@ -45691,7 +46101,7 @@ function asstHandle(text) {
     var periods = (typeof stageEvents === "function" ? stageEvents() : [])
       .filter(function (ev) { return ev && ev.date; });
     if (!periods.length) {
-      asstBot("Je ne connais pas encore tes dates de stage. Touche le gros bouton jaune « Analyser le PDF du calendrier de stage » dans le Calendrier (encart Dates de stage), dans Paramètres → « Mes périodes de stage » ou en haut de Mon suivi : les cases jaunes (Stage 1) et orange (Stage 2) seront repérées toutes seules. Ou règle-les à la main dans Paramètres → Calendrier / Planning → « Mes périodes de stage ».",
+      asstBot("Je ne connais pas encore tes dates de stage. Touche le gros bouton jaune « Analyser le PDF du calendrier de stage » dans le Calendrier (encart « Début de mes stages ») ou dans Paramètres → « Mes périodes de stage » : les cases jaunes (Stage 1) et orange (Stage 2) seront repérées toutes seules. Ou règle-les à la main dans Paramètres → Calendrier / Planning → « Mes périodes de stage ».",
         [{ label: "Ouvrir le Calendrier", primary: true, fn: function () { asstClose(); switchView("calendrier"); } }]);
     } else {
       var todayS = (typeof rdvLocalDateStr === "function")
@@ -47554,9 +47964,10 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["À relancer après 10 jours", "Si une candidature reste « En attente » plus de 10 jours, le rappel « 🔔 À relancer » apparaît sur sa carte, sa fiche et dans Mes candidatures.", "bell", "À relancer"],
       ["Mes candidatures", "Dans Mon suivi, « Mes candidatures » liste tout avec un filtre par statut : En attente, Refusé, Entretien, Accepté, À relancer. Tes candidatures sont enregistrées dans ton navigateur, pour ton compte, sans serveur.", "bell", "Filtre"],
       ["Active l’analyse des mails", "En plus du manuel, tu peux activer « Analyser mes mails de stage automatiquement » dans Mon suivi ou les Paramètres : rien n'est lu avant ton autorisation explicite dans la fenêtre Google.", "mail", "Automatique"],
+      ["Préréglages des mails de stage", "L'analyse lit d'abord l'objet du mail (refus, entretien, demande de stage, candidature), puis sa connotation : négative (« malheureusement », « nous ne pouvons vous accueillir », « candidature non retenue ») = Refusé ; positive forte (accord, plaisir de vous accueillir, convention) = Accepté ; positive douce (suite favorable, candidature retenue, en cours d'examen) = Semi-positif ; accusé de réception = Contacté. Ton statut manuel n'est jamais écrasé par un retour en arrière.", "mail", "Préréglages"],
       ["Lecture seule", "Autorise l’accès Gmail en lecture seule. Le site ne peut ni envoyer, ni supprimer, ni modifier aucun mail. Un mail analysé met à jour la candidature déjà présente, sans doublon et sans faire reculer un statut saisi à la main.", "shield", "Lecture seule"],
       ["Mail positif ou négatif = notification détaillée", "Dès qu’un mail positif ou négatif (refus) est repéré dans Gmail, une notification arrive avec un badge non lu : établissement concerné et tout ce que ça a engrangé (statut mis à jour, rendez-vous créé, relance posée ou retirée, contact, note). Tu peux ouvrir la fiche ou annuler ces mises à jour directement depuis la notification, et l'historique des lots est dans Mon suivi.", "bell", "Notification"],
-      ["Début de mes stages", "En haut de Mon suivi, l'encart « Début de mes stages » affiche le début de chaque période de stage, avec la fin si elle est connue. Le bouton « ＋ Ajouter une période de stage », bien visible dans Début de mes stages, dans Dates de stage (Calendrier) et dans Paramètres → Dates de stage, déplie le formulaire début / fin sur place, enregistré sur ton compte seulement. Dans les Paramètres, juste en dessous, « Ajouter une période de stage avec PDF » lance l'analyse automatique dès le choix du PDF, avec les consignes de couleurs ; si elle échoue, « 🔍 Analyser à nouveau le PDF » la relance manuellement. C'est synchronisé avec le fond rayé du Calendrier, sans doublon, privé pour ton compte.", "calendar", "Mes stages"]
+      ["Début de mes stages", "Dans le Calendrier, l'encart « Début de mes stages » affiche tes périodes en format calendrier (grille du mois, jours de stage rayés jaune ou orange, début marqué 🧭), pas en liste, avec la fin si elle est connue. Le bouton « ＋ Ajouter une période de stage », bien visible dans Début de mes stages (Calendrier) et dans Paramètres → Dates de stage, déplie le formulaire début / fin sur place, enregistré sur ton compte seulement. Dans les Paramètres, juste en dessous, « Ajouter une période de stage avec PDF » lance l'analyse automatique dès le choix du PDF, avec les consignes de couleurs ; si elle échoue, « 🔍 Analyser à nouveau le PDF » la relance manuellement. C'est synchronisé avec le fond rayé du Calendrier, sans doublon, privé pour ton compte.", "calendar", "Mes stages"]
     ]],
     ["Rendez-vous et relances", "#c2410c", [
       ["Ajoute un rendez-vous", "Dans Calendrier ou Mon suivi, touche « Ajouter un rendez-vous ».", "rdv", "Rendez-vous"],
@@ -47591,9 +48002,9 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Exporte ton PDF", "Dans NetParéo (ou ton autre outil de planning), exporte ton planning en PDF, par exemple le planning détaillé du mois.", "pdf", "PDF"],
       ["Analyse-le ici", "Dans l’onglet Calendrier, encart Planning, ou dans Paramètres, Calendrier / Planning, touche « 🔍 Analyser un PDF » et choisis ton fichier. Il est vraiment analysé sur ton appareil : aucun mot de passe n’est demandé ni gardé, et le fichier ne part nulle part. Si l’analyse automatique ne reconnaît rien, touche « 🔍 Analyser » sur le PDF déjà ajouté pour la relancer manuellement, sans réimporter.", "import", "Analyser un PDF"],
       ["Matière et salle en gros", "Tes cours apparaissent dans le Calendrier (encart Planning, fond léger les jours de cours) et l’encart Planning de l’accueil, dans la couleur de ton module Planning : le nom du cours en très gros, la salle en gros et en blanc bien lisible quand elle est écrite dans le PDF. Tous les cours du jour sont visibles dans la case du mois. Touche un jour du calendrier : sa bulle s’ouvre depuis la case du jour, reliée à elle par une flèche et un trait, avec la case choisie entourée nettement.", "summary", "Cours + salle"],
-      ["Analyser le PDF du calendrier de stage", "Le gros bouton jaune « 🟡 Analyser le PDF du calendrier de stage » est dans l'onglet Calendrier, encart « Dates de stage et de ton école », dans Paramètres → Calendrier / Planning → « Mes périodes de stage », et en haut de Mon suivi. Touche-le et choisis le PDF du calendrier de ton école (par exemple APRADIS) : les cases jaunes (Stage 1) et orange (Stage 2) sont repérées automatiquement avec leurs vraies dates, même si le PDF est une image sans texte. Réimporter le même PDF ne crée aucun doublon, tes cours déjà importés ne sont pas touchés, et chaque période reste corrigeable à la main dans les Paramètres.", "calendar", "Stage jaune"],
+      ["Analyser le PDF du calendrier de stage", "Le gros bouton jaune « 🟡 Analyser le PDF du calendrier de stage » est dans l'onglet Calendrier, encart « Début de mes stages », et dans Paramètres → Calendrier / Planning → « Mes périodes de stage ». Touche-le et choisis le PDF du calendrier de ton école (par exemple APRADIS) : les cases jaunes (Stage 1) et orange (Stage 2) sont repérées automatiquement avec leurs vraies dates, même si le PDF est une image sans texte. Réimporter le même PDF ne crée aucun doublon, tes cours déjà importés ne sont pas touchés, et chaque période reste corrigeable à la main dans les Paramètres.", "calendar", "Stage jaune"],
       ["Bouton Analyser partout", "Partout où tu importes un PDF, il y a un bouton « 🔍 Analyser » : Planning et Paramètres, Dates de stage (gros bouton jaune), Moodle (page Moodle, encart Moodle du Calendrier, Paramètres → Moodle) et chaque document de « Mes documents PDF du calendrier ». L’analyse lit vraiment le contenu, sur ton appareil. Un PDF déjà ajouté garde son bouton « 🔍 Analyser » : si l’analyse automatique ne reconnaît rien, relance-la manuellement en un toucher, sans réimporter le fichier.", "pdf", "Analyser partout"],
-      ["Tes périodes de stage", "Les périodes de stage de ton PDF sont repérées automatiquement : écrites dans le planning, ou par les couleurs du calendrier de ton école même quand le PDF est une image sans texte, selon la consigne affichée à côté du bouton : jaune = périodes de stage, orange = Stage 2 si présent, bleu = périodes de cours, bleu clair = après-midi fermé, vert = vacances (non ajoutées au calendrier), rouge = intervention transversale, violet = emploi. Seuls le jaune et l’orange deviennent des stages, avec leurs vraies dates. Elles sont répertoriées au calendrier en fond rayé jaune ou orange, dans Paramètres → « Mes périodes de stage » et en haut de Mon suivi. Si une date lue te semble fausse, corrige-la à la main dans les Paramètres. Chacun voit ses propres dates, en privé, aux vraies dates du document : rien n’est créé le jour de l’import et le réimport ne crée aucun doublon. Tu peux aussi régler tes périodes à la main dans Paramètres → Calendrier / Planning → « Mes périodes de stage » (début, fin, modification, suppression) : le début de chaque stage s'affiche alors en haut de Mon suivi.", "calendar", "Périodes de stage"],
+      ["Tes périodes de stage", "Les périodes de stage de ton PDF sont repérées automatiquement : écrites dans le planning, ou par les couleurs du calendrier de ton école même quand le PDF est une image sans texte, selon la consigne affichée à côté du bouton : jaune = périodes de stage, orange = Stage 2 si présent, bleu = périodes de cours, bleu clair = après-midi fermé, vert = vacances (non ajoutées au calendrier), rouge = intervention transversale, violet = emploi. Seuls le jaune et l’orange deviennent des stages, avec leurs vraies dates. Elles sont répertoriées au calendrier en fond rayé jaune ou orange (encart « Début de mes stages ») et dans Paramètres → « Mes périodes de stage ». Si une date lue te semble fausse, corrige-la à la main dans les Paramètres. Chacun voit ses propres dates, en privé, aux vraies dates du document : rien n’est créé le jour de l’import et le réimport ne crée aucun doublon. Tu peux aussi régler tes périodes à la main dans Paramètres → Calendrier / Planning → « Mes périodes de stage » (début, fin, modification, suppression) : le début de chaque stage s'affiche alors dans le Calendrier, en format calendrier.", "calendar", "Périodes de stage"],
       ["Ajouter un cours à la main", "Pas de PDF sous la main, ou un cours en plus ? Dans l’onglet Calendrier, touche « ＋ Ajouter un cours » (encart Planning, fenêtre du jour touché ou jour choisi) : nom du cours en gros, date, heures, salle et formateur si tu veux. Il apparaît dans la grille, au toucher du jour et dans la liste, dans la couleur de ton Planning, modifiable et supprimable, privé pour ton compte.", "import", "À la main"],
       ["Réimporter sans doublon", "Planning modifié ? Réimporte le nouveau PDF : il remplace l’ancien en entier, cours et périodes de stage, sans doublon ni ancien cours fantôme, et aucun événement n’est créé le jour de l’import. Tes cours ajoutés à la main, eux, sont toujours gardés.", "merge", "Sans doublon"],
       ["En secours : iCal", "Si ton outil propose un lien iCal ou un fichier .ics, tu peux aussi l’importer en secours, toujours sans mot de passe.", "calendar", "iCal / .ics"]
@@ -47665,7 +48076,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Widgets de l'accueil", "Sur l'accueil pleine largeur, tes widgets regroupent tes fonctions principales en cartes liquid glass avec icône, titre et info utile en un coup d'œil : Carte, Mes candidatures, À relancer, Début de stage, Prochain cours, Moodle par défaut. À ta première visite après la mise à jour des widgets, la zone démarre vide avec un grand emplacement en pointillés « ＋ Ajouter un widget » : touche-le pour ouvrir le catalogue. Le catalogue, en liquid glass, range les widgets en catégories simples (Mon stage, Cours et planning, Outils) avec l'aperçu réel de chacun : choisis Petit, Moyen ou Grand sous l'aperçu (il montre la vraie taille, à la même largeur relative que sur l'accueil, contenu adapté à la taille, rien de coupé), puis touche l'aperçu, en un toucher c'est sur ton accueil dans la taille choisie, et l'emplacement pointillé reste là pour en ajouter d'autres. Touche « Personnaliser » : chaque widget porte alors une croix ✕ en coin, facile au doigt et à la souris, qui le retire de l'accueil sans supprimer ses données ; tu peux aussi réordonner avec ↑ ↓. Plus rapide encore : appui long sur un widget (clic droit ou appui long sur PC) ouvre son petit menu minimaliste, sans grande fenêtre : redimensionner petit, moyen ou grand, déplacer à gauche ou à droite, supprimer avec la croix, ou ouvrir les réglages des widgets, puis fermer avec la croix du menu ou en touchant à côté. Privés pour ton compte, téléphone comme PC, jour et nuit. Il n'y a pas de barre de recherche sur l'accueil : la recherche reste dans Carte et Établissements, par nom, ville, code postal ou département, par exemple « Oise ». Sur téléphone, l'accueil est compact et pleine largeur : accès directs et widgets dès l'ouverture, sans vide, QR et Aa côte à côte centrés sous les widgets, et la navigation du bas reste toujours visible dans l'application.", "notes", "Widgets"],
       ["Toute la page d'accueil personnalisable", "Le bouton « Personnaliser » (tout en bas de l'accueil, ou Paramètres → Aide et partage → « Personnaliser mon accueil ») règle tous les blocs de l'accueil : en-tête, accès directs, Mon Stage en carte (avec les établissements par champ), Planning, Moodle, Mes widgets, QR et aide. Croix en coin pour retirer un bloc ou un widget sans perdre ses données, glisse un widget au doigt ou à la souris pour le déplacer (emplacement pointillé, ordre enregistré par compte), appui prolongé pour le petit menu (taille petit / moyen / grand, déplacer, retirer), emplacement en pointillés et catalogue pour ajouter : aperçu réel de chaque widget avant l'ajout, nom dessous, forme et taille écrites dessous (Petit · carré, Petit · rond, Moyen · large, Grand · pleine largeur) avec les boutons Petit / Moyen / Grand pour voir l'aperçu à la vraie taille avant de l'ajouter en un toucher, croix en coin du catalogue pour fermer sans ajouter. Police Arial en gras sur tout le site. « ✓ Terminé » enregistre pour ton compte, retrouvé sur PC et téléphone, jour et nuit.", "notes", "Ton accueil"],
       ["Raccourcis Lia", "Dans Lia, les suggestions au début de la discussion et le tiroir des raccourcis (les deux barres) proposent des questions pré-enregistrées en un toucher : « Cherche les IME », « Relances ? », « Résume mon suivi », « Quand commence mon stage ? », « Aide-moi pour un mail de candidature », « Que peux-tu faire ? ». « Personnaliser mes raccourcis » permet d'ajouter, modifier, supprimer et réordonner les tiens, ou de remettre les pré-enregistrés. Privés pour ton compte.", "ai", "Lia"],
-      ["Tes stages en jaune et orange", "Touche le gros bouton jaune « Analyser le PDF du calendrier de stage » dans le Calendrier (encart Dates de stage), dans Paramètres → « Mes périodes de stage » ou en haut de Mon suivi, et choisis le PDF du calendrier de ton école : même si c'est une image sans texte, la consigne des couleurs est appliquée — jaune = périodes de stage, orange = Stage 2 si présent, bleu = périodes de cours, bleu clair = après-midi fermé, vert = vacances non ajoutées, rouge = intervention transversale, violet = emploi — et tes stages s’affichent en fond rayé jaune ou orange dans la grille du mois. Retrouve-les dans Paramètres → « Mes périodes de stage » (corrigeables à la main) et en haut de Mon suivi, sans doublon au réimport. Et partout où tu importes un PDF (Moodle, Planning, documents), un bouton « 🔍 Analyser » relance l’analyse manuellement si besoin.", "calendar", "Stage"]
+      ["Tes stages en jaune et orange", "Touche le gros bouton jaune « Analyser le PDF du calendrier de stage » dans le Calendrier (encart « Début de mes stages ») ou dans Paramètres → « Mes périodes de stage », et choisis le PDF du calendrier de ton école : même si c'est une image sans texte, la consigne des couleurs est appliquée — jaune = périodes de stage, orange = Stage 2 si présent, bleu = périodes de cours, bleu clair = après-midi fermé, vert = vacances non ajoutées, rouge = intervention transversale, violet = emploi — et tes stages s’affichent en fond rayé jaune ou orange dans la grille du mois. Retrouve-les dans le Calendrier (encart « Début de mes stages ») et dans Paramètres → « Mes périodes de stage » (corrigeables à la main), sans doublon au réimport. Et partout où tu importes un PDF (Moodle, Planning, documents), un bouton « 🔍 Analyser » relance l’analyse manuellement si besoin.", "calendar", "Stage"]
     ]]
   ];
 
@@ -48183,7 +48594,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
    sont les mêmes partout, sans doublon : réglage début / fin,
    ajout, modification et suppression dans Paramètres →
    Calendrier / Planning ; affichage du début (et de la fin si
-   elle est connue) en haut de Mon suivi ; fond rayé dans le
+   elle est connue) dans le Calendrier (encart « Début de mes stages ») ; fond rayé dans le
    Calendrier. Privé par compte, sauvegardé et synchronisé
    comme les cours. Une période importée modifiée ou supprimée
    à la main n'est pas recréée par un réimport PDF / iCal
@@ -48216,6 +48627,149 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     if (today && ev.date <= today && (!end || end >= today)) return "En cours";
     return "";
   }
+
+  /* « Début de stage » en format calendrier, pas en liste :
+     grille du mois (lundi → dimanche), jours de stage en fond
+     rayé (jaune Stage 1, orange Stage 2, turquoise sinon),
+     début entouré avec 🧭, fin en pointillés, aujourd'hui
+     cerclé en bleu. Les dates restent écrites en pastilles
+     sous la grille : rien n'est seulement visuel. */
+  function calDateStr(d) {
+    return d.getFullYear() + "-" +
+      String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
+  }
+  function stageCalendarHtml(list, opts) {
+    opts = opts || {};
+    var periods = (Array.isArray(list) ? list : []).filter(function (ev) {
+      return ev && /^\d{4}-\d{2}-\d{2}$/.test(ev.date || "");
+    }).slice().sort(function (a, b) {
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+    });
+    if (!periods.length) return "";
+    var today = (typeof rdvLocalDateStr === "function")
+      ? rdvLocalDateStr(new Date()) : calDateStr(new Date());
+    /* Mois à montrer : en compact (widget), le mois du début
+       (ou le mois en cours si le stage a commencé) ; sinon
+       tous les mois touchés par les périodes, bornés. */
+    var monthKeys = [], seenMonth = {};
+    function addMonth(y, m) {
+      var key = y + "-" + m;
+      if (!seenMonth[key]) { seenMonth[key] = true; monthKeys.push([y, m]); }
+    }
+    if (opts.compact) {
+      var focus = periods[0];
+      var focusDate = (focus.date <= today &&
+        (!focus.endDate || focus.endDate >= today)) ? today : focus.date;
+      var fd = new Date(focusDate + "T12:00:00");
+      addMonth(fd.getFullYear(), fd.getMonth());
+    } else {
+      periods.forEach(function (ev) {
+        var cur = new Date(ev.date + "T12:00:00");
+        var last = new Date((ev.endDate || ev.date) + "T12:00:00");
+        if (last < cur) last = cur;
+        var guard = 0;
+        while ((cur.getFullYear() < last.getFullYear() ||
+            (cur.getFullYear() === last.getFullYear() &&
+             cur.getMonth() <= last.getMonth())) && guard++ < 36) {
+          addMonth(cur.getFullYear(), cur.getMonth());
+          cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1, 12);
+        }
+      });
+      monthKeys.sort(function (a, b) {
+        return a[0] !== b[0] ? a[0] - b[0] : a[1] - b[1];
+      });
+      if (monthKeys.length > 12) {
+        /* Très longue période : on garde les mois de début
+           et de fin de chaque période, pas un mur de grilles. */
+        var keep = {};
+        periods.forEach(function (ev) {
+          [ev.date, ev.endDate || ev.date].forEach(function (ds) {
+            var d = new Date(ds + "T12:00:00");
+            keep[d.getFullYear() + "-" + d.getMonth()] = true;
+          });
+        });
+        monthKeys = monthKeys.filter(function (ym) {
+          return keep[ym[0] + "-" + ym[1]];
+        });
+      }
+    }
+    function periodOn(ds) {
+      for (var i = 0; i < periods.length; i++) {
+        var ev = periods[i];
+        if (ds >= ev.date && ds <= (ev.endDate || ev.date)) return ev;
+      }
+      return null;
+    }
+    var dow = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+    var html = "<div class='stage-cal-wrap" +
+      (opts.compact ? " stage-cal-compact" : "") + "'>" +
+      "<div class='stage-cal-months'>";
+    monthKeys.forEach(function (ym) {
+      var y = ym[0], m = ym[1];
+      var first = new Date(y, m, 1, 12);
+      var title = first.toLocaleDateString("fr-FR",
+        { month: "long", year: "numeric" });
+      var offset = (first.getDay() + 6) % 7; /* lundi = 0 */
+      var nbDays = new Date(y, m + 1, 0).getDate();
+      html += "<div class='stage-cal-month' role='img' aria-label='" +
+        esc("Calendrier de stage : " + title) + "'>" +
+        "<p class='stage-cal-title'>" + esc(title) + "</p>" +
+        "<div class='stage-cal-dow' aria-hidden='true'>" +
+        dow.map(function (d) { return "<span>" + d + "</span>"; }).join("") +
+        "</div><div class='stage-cal-days' aria-hidden='true'>";
+      for (var i = 0; i < offset; i++) {
+        html += "<span class='stage-cal-day is-empty'></span>";
+      }
+      for (var day = 1; day <= nbDays; day++) {
+        var ds = calDateStr(new Date(y, m, day, 12));
+        var ev = periodOn(ds);
+        var cls = "stage-cal-day";
+        var col = (offset + day - 1) % 7;
+        if (col >= 5) cls += " is-weekend";
+        if (ev) {
+          cls += " is-stage";
+          if (ev.color === "jaune" || ev.color === "orange") {
+            cls += " stage-" + ev.color;
+          }
+          if (ds === ev.date) cls += " is-start";
+          if (ev.endDate && ds === ev.endDate && ds !== ev.date) {
+            cls += " is-end";
+          }
+        }
+        if (ds === today) cls += " is-today";
+        html += "<span class='" + cls + "'>" + day + "</span>";
+      }
+      html += "</div></div>";
+    });
+    html += "</div>";
+    if (!opts.compact) {
+      html += "<p class='stage-cal-legend'>" +
+        "<span>🧭 Début du stage (entouré)</span>" +
+        "<span>Rayé = jours de stage</span>" +
+        "<span>Pointillés = fin</span>" +
+        "<span>Cercle bleu = aujourd'hui</span></p>" +
+        "<div class='stage-cal-chips'>" +
+        periods.map(function (ev) {
+          var b = badge(ev);
+          return "<span class='stage-cal-chip'>" +
+            (ev.color === "jaune" || ev.color === "orange"
+              ? "<i class='stage-color-dot stage-color-" + ev.color +
+                "' aria-hidden='true'></i>" : "") +
+            "<span>🧭 " + esc(ev.title || "Période de stage") +
+            " · début : " + esc(fmtLong(ev.date)) +
+            (ev.endDate ? " · fin : " + esc(fmtLong(ev.endDate))
+              : " · fin non renseignée") +
+            (typeof stageWeeksLabel === "function" && stageWeeksLabel(ev)
+              ? " · 🗓 " + esc(stageWeeksLabel(ev)) : "") +
+            "</span>" +
+            (b ? "<span class='stage-start-badge'>" + esc(b) + "</span>" : "") +
+            "</span>";
+        }).join("") + "</div>";
+    }
+    return html + "</div>";
+  }
+  window.stageCalendarHtml = stageCalendarHtml;
   function rowHtml(ev, withActions) {
     var b = badge(ev);
     var html = "<div class='list-row stage-start-row'><div class='grow'>" +
@@ -48300,27 +48854,13 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     } else renderStagePeriodsSettings();
   }
   window.renderStageStarts = function () {
+    /* « Début de mes stages » et « Analyser le PDF du
+       calendrier de stage » sont dans le Calendrier
+       (encart #calendarStageEcolePanel), plus dans Mon
+       suivi : rien à afficher ici. Fonction gardée pour
+       les appels existants après chaque changement. */
     var box = $("suiviStageStarts");
-    if (!box) return;
-    if (typeof me === "undefined" || !me) { box.innerHTML = ""; return; }
-    var list = periods();
-    var html = "<div class='subpanel stage-starts'><h3 class='font-display'>🧭 Début de mes stages</h3>" +
-      "<div class='stage-add-actions'>" + addButtonHtml("suivi") + "</div>" +
-      addFormHtml("suivi", null);
-    if (!list.length) {
-      html += "<p>Aucune période de stage renseignée pour le moment. " +
-        "Touche « ＋ Ajouter une période de stage » ci-dessus (début, et fin si tu la connais, " +
-        "enregistrés sur ton compte), ou ajoute-la avec le PDF du calendrier de ton école " +
-        "juste en dessous : le début de chaque stage s'affichera ici.</p>";
-    } else {
-      html += "<div class='list-rows'>" +
-        list.map(function (ev) { return rowHtml(ev, false); }).join("") + "</div>";
-    }
-    html += (typeof stagePdfBoxHtml === "function" ? stagePdfBoxHtml() : "") +
-      "<div class='row-btns' style='margin-top:.6rem'>" +
-      "<button type='button' class='btn' data-stage-go-settings>" +
-      "⚙️ Régler mes dates de stage</button></div>";
-    box.innerHTML = html + "</div>";
+    if (box) box.innerHTML = "";
   };
   window.renderStagePeriodsSettings = function () {
     var box = $("stagePeriodsSettings");
@@ -48334,7 +48874,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     if (editing) addOpen.parametres = true;
     var html = "<h4 class='font-display'>🧭 Mes périodes de stage</h4>" +
       "<p>Règle le <strong>début</strong> et la <strong>fin</strong> de tes stages : " +
-      "ils s'affichent en haut de <strong>Mon suivi</strong> (« Début de mes stages ») " +
+      "ils s'affichent dans le <strong>Calendrier</strong> (« Début de mes stages », format calendrier) " +
       "et en fond rayé dans le <strong>Calendrier</strong>, pour ton compte seulement. " +
       "Les périodes venues du PDF du calendrier de ton école " +
       "(cases jaunes et orange repérées automatiquement, même si le PDF est une image) " +
@@ -48355,7 +48895,8 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       "apparaît pour la relancer manuellement, sans réimporter le fichier.</p>" +
       (typeof pdfConsigneLegendHtml === "function" ? pdfConsigneLegendHtml() : "");
     html += list.length
-      ? "<div class='list-rows'>" +
+      ? stageCalendarHtml(list) +
+        "<div class='list-rows'>" +
         list.map(function (ev) { return rowHtml(ev, true); }).join("") + "</div>"
       : "<p>Aucune période de stage pour le moment : touche « ＋ Ajouter une période de stage » ci-dessus pour ajouter la première.</p>";
     box.innerHTML = html;
@@ -48854,8 +49395,15 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       if (typeof goToPage === "function") goToPage(view);
       if (after) setTimeout(after, 400);
     }
-    if (id === "candidatures" || id === "relancer" ||
-        id === "mes-stages" || id === "favoris" ||
+    if (id === "mes-stages") {
+      /* Début de stage : dans le Calendrier, pas Mon suivi. */
+      go("calendrier", function () {
+        var target = $("calendarStageEcolePanel") ||
+          $("calendarContent");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    } else if (id === "candidatures" || id === "relancer" ||
+        id === "favoris" ||
         id === "entretiens" || id === "accepte") {
       go("suivi", function () {
         var filter = id === "relancer" ? "grp:relancer"
@@ -48869,8 +49417,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
             sel.dispatchEvent(new Event("change", { bubbles: true }));
           }
         }
-        var target = id === "mes-stages" ? $("suiviStageStarts")
-          : $("suiviExtra") || $("view-suivi");
+        var target = $("suiviExtra") || $("view-suivi");
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     } else if (id === "calendrier" || id === "rendez-vous" ||
@@ -49143,11 +49690,20 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
        en moyen et en grand, le petit texte s'ajoute. Rien
        n'est coupé : une info longue passe à la ligne avec
        une police un peu plus petite (is-long / is-xlong). */
+    /* Widget « Début de stage » en format calendrier : mini
+       grille du mois du début, jours de stage rayés, sous le
+       texte (taille moyen / grand seulement). */
+    var stageCal = "";
+    if ((item.id === "mes-stages" || item.id === "debut-stage") &&
+        size !== "petit" && ctx.nextStage &&
+        typeof stageCalendarHtml === "function") {
+      stageCal = stageCalendarHtml([ctx.nextStage], { compact: true });
+    }
     return "<span class='landing-widget-ico' aria-hidden='true'>" + item.icon +
       "</span><span class='landing-widget-txt'>" +
       "<strong>" + escHtml(item.title) + "</strong>" +
       "<span class='" + mainCls + "'>" + escHtml(info.main) + "</span>" +
-      "<small>" + escHtml(info.sub) + "</small></span>" +
+      "<small>" + escHtml(info.sub) + "</small>" + stageCal + "</span>" +
       "<span class='landing-widget-chev' aria-hidden='true'>›</span>";
   }
 /* ===== Toute la page d'accueil personnalisable =====
@@ -50808,18 +51364,23 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       var action = b.getAttribute("data-quick");
       if (action === "carte") {
         if (typeof goToPage === "function") goToPage("carte");
-      } else if (action === "relancer" || action === "stage") {
+      } else if (action === "stage") {
+        /* Début de stage : encart du Calendrier, pas Mon suivi. */
+        if (typeof goToPage === "function") goToPage("calendrier");
+        setTimeout(function () {
+          var target = $("calendarStageEcolePanel") ||
+            $("calendarContent");
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 400);
+      } else if (action === "relancer") {
         if (typeof goToPage === "function") goToPage("suivi");
         setTimeout(function () {
-          if (action === "relancer") {
-            var sel = $("suiviFilter");
-            if (sel) {
-              sel.value = "grp:relancer";
-              sel.dispatchEvent(new Event("change", { bubbles: true }));
-            }
+          var sel = $("suiviFilter");
+          if (sel) {
+            sel.value = "grp:relancer";
+            sel.dispatchEvent(new Event("change", { bubbles: true }));
           }
-          var target = action === "stage" ? $("suiviStageStarts")
-            : $("suiviExtra") || $("view-suivi");
+          var target = $("suiviExtra") || $("view-suivi");
           if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 400);
       } else if (action === "notifications") {
@@ -51173,12 +51734,18 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     var len = String(info.main || "").length;
     var mainCls = "landing-widget-main" +
       (len > 34 ? " is-xlong" : len > 22 ? " is-long" : "");
+    var stageCal = "";
+    if ((item.id === "mes-stages" || item.id === "debut-stage") &&
+        size !== "petit" && ctx.nextStage &&
+        typeof stageCalendarHtml === "function") {
+      stageCal = stageCalendarHtml([ctx.nextStage], { compact: true });
+    }
     return "<span class='landing-widget-ico' aria-hidden='true'>" +
       item.icon + "</span><span class='landing-widget-txt'>" +
       "<strong>" + esc(item.title) + "</strong>" +
       "<span class='" + mainCls + "'>" + esc(info.main) + "</span>" +
       (size === "petit" ? ""
-        : "<small>" + esc(info.sub) + "</small>") + "</span>" +
+        : "<small>" + esc(info.sub) + "</small>") + stageCal + "</span>" +
       "<span class='landing-widget-chev' aria-hidden='true'>›</span>";
   }
   function scrollToEl(el) {
@@ -51204,7 +51771,12 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       scrollToEl($("calendarStageEcolePanel") ||
         $("calendarPlanningPanel") || $("calendarContent"));
     } else if (id === "debut-stage") {
-      scrollToEl($("suiviStageStarts"));
+      /* Début de stage : dans le Calendrier, pas Mon suivi. */
+      if (typeof goToPage === "function") goToPage("calendrier");
+      setTimeout(function () {
+        scrollToEl($("calendarStageEcolePanel") ||
+          $("calendarContent"));
+      }, 400);
     } else if (id === "rendez-vous") {
       scrollToEl(zone === "suivi" ? $("suiviExtra")
         : $("calendarContent"));
