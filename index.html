@@ -10,7 +10,7 @@
      aucun objet embarqué, aucune base détournée, formulaires internes.
      Les scripts du fichier restent en ligne (fichier unique) ; les
      bibliothèques externes épinglées portent en plus une empreinte SRI. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.puter.com https://accounts.google.com https://unpkg.com https://www.gstatic.com https://cdnjs.cloudflare.com https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://accounts.google.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https: wss:; frame-src https://puter.com https://*.puter.com https://accounts.google.com https://*.firebaseapp.com https://www.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; child-src blob: https://accounts.google.com; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://js.puter.com https://accounts.google.com https://unpkg.com https://www.gstatic.com https://cdnjs.cloudflare.com https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://accounts.google.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https: wss:; frame-src https://puter.com https://*.puter.com https://accounts.google.com https://*.firebaseapp.com https://www.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com https://unpkg.com; child-src blob: https://accounts.google.com; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#79bdf0">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#102f3d">
 <meta name="application-name" content="Mon Stage en carte">
@@ -21424,6 +21424,66 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
   .stage-cal-day{min-height:36px;font-size:.9rem}
   .stage-cal-chip{font-size:.86rem}
 }
+
+/* ===== Version 2.48 : widgets des modules en lignes lisibles.
+   « Prochain cours » marque toujours, dans toutes les tailles
+   (petit compris, plus seulement en petit texte caché) :
+   la salle, l'intervenant et le jour avec les horaires, une
+   info par ligne. Même présentation pour Début de stage,
+   Échéances Moodle, Rendez-vous et Calendrier. ===== */
+.landing-widget-lines{display:flex;flex-direction:column;gap:.18rem;
+  margin-top:.38rem;min-width:0}
+.landing-widget-line{display:block;font-size:.88rem;font-weight:750;
+  line-height:1.35;overflow-wrap:anywhere}
+.landing-widget.w-petit .landing-widget-line{font-size:.8rem}
+.landing-widget.w-grand .landing-widget-line{font-size:.95rem}
+.landing-widget.has-lines,.landing-widget:has(.landing-widget-lines){min-height:104px}
+.landing-widget.has-lines.shape-petit,
+.landing-widget.has-lines.shape-rond,
+.landing-widget.shape-petit:has(.landing-widget-lines),
+.landing-widget.shape-rond:has(.landing-widget-lines){aspect-ratio:auto;
+  border-radius:28px;min-height:104px}
+.landing-widget.shape-rond:has(.landing-widget-lines) .landing-widget-txt{
+  align-items:stretch;text-align:left}
+@media (max-width:720px){
+  .landing-widget-line{font-size:.85rem}
+  .landing-widget.w-petit .landing-widget-line{font-size:.78rem}
+}
+/* « Début de stage » en carré calendrier : jour en gros dans
+   un carré rayé jaune (Stage 1) ou orange (Stage 2), comme
+   les cases du PDF de l'école, à droite du widget. */
+.widget-square{flex:none;width:78px;aspect-ratio:1;border-radius:24px;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:.05rem;text-align:center;
+  color:#042f2e;padding:.35rem;
+  background:repeating-linear-gradient(45deg,
+    rgba(45,212,191,.85) 0 7px,rgba(153,246,228,.85) 7px 14px);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 10px 24px rgba(15,23,42,.22),
+    inset 0 1px 0 rgba(255,255,255,.8)}
+.widget-square.stage-jaune{color:#422006;
+  background:repeating-linear-gradient(45deg,
+    rgba(250,204,21,.95) 0 7px,rgba(254,240,138,.95) 7px 14px)}
+.widget-square.stage-orange{color:#431407;
+  background:repeating-linear-gradient(45deg,
+    rgba(251,146,60,.95) 0 7px,rgba(254,215,170,.95) 7px 14px)}
+.widget-square-dow{font-size:.68rem;font-weight:900;
+  letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.widget-square-day{font-size:2rem;font-weight:900;line-height:1}
+.widget-square-month{font-size:.8rem;font-weight:850;
+  text-transform:capitalize}
+.landing-widget.w-petit .widget-square{width:64px;border-radius:20px}
+.landing-widget.w-petit .widget-square-day{font-size:1.6rem}
+.landing-widget.w-grand .widget-square{width:92px;border-radius:28px}
+.landing-widget.w-grand .widget-square-day{font-size:2.4rem}
+.landing-widget:has(.widget-square) .landing-widget-chev{display:none}
+.landing-widget.w-petit:has(.widget-square) .landing-widget-ico{display:none}
+@media (max-width:720px){
+  .widget-square{width:68px;border-radius:21px}
+  .widget-square-day{font-size:1.7rem}
+  .landing-widget.w-petit .widget-square{width:58px}
+  .landing-widget.w-petit .widget-square-day{font-size:1.45rem}
+}
 </style>
 </head>
 <body>
@@ -21432,7 +21492,7 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
      porte déjà le numéro) : numéro automatique
      (siteVersionLabel, depuis le journal des mises à jour),
      mis à jour tout seul à chaque version. -->
-<p class="site-version" id="siteVersion">V.2.44</p>
+<p class="site-version" id="siteVersion">V.2.48</p>
 <div class="sky-day" aria-hidden="true"></div>
 <div class="sky-orb sky-orb-sun" aria-hidden="true"></div>
 <div class="sky-orb sky-orb-moon" aria-hidden="true"></div>
@@ -21528,7 +21588,7 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
 
       <h2>5. Suivi de tes candidatures : manuel, et analyse des mails si tu l'autorises</h2>
       <p><strong>Suivi manuel, toujours disponible.</strong> Sur chaque fiche, le bouton « ✓ J'ai postulé » enregistre la date, tu changes le statut quand tu as une réponse (En attente, Refusé, Entretien, Accepté), et « 🔔 À relancer » apparaît après plus de 10 jours en attente. « Mes candidatures », dans Mon suivi, les liste avec un filtre par statut. Ces données de candidatures (date, statut, relance, historique) restent <strong>uniquement dans ton navigateur, sans serveur</strong> : elles ne sont jamais synchronisées dans le cloud.</p>
-      <p><strong>Analyse des mails, seulement si tu l'autorises.</strong> Par défaut, Mon Stage en carte ne lit aucun de tes mails. L'analyse automatique ne démarre que si tu l'actives toi-même et que tu autorises, dans la fenêtre Google, un accès à Gmail <strong>en lecture seule</strong> : tes mails récents liés aux stages sont alors analysés pour mettre à jour les mêmes candidatures (statuts, rendez-vous, relances, refus, notes et contacts), sans créer de doublon et sans faire reculer un statut saisi à la main ; ton suivi manuel reste modifiable à la main à tout moment. Le classement suit des consignes fixes, affichées dans le panneau des mails, une par statut : à contacter sans aucun mail, envoyé pour ta demande qui vient de partir, en attente sans réponse après 10 jours sans réponse, contacté pour un accusé de réception, semi-positif si la porte reste ouverte (« peut-être », « on garde votre candidature », « on revient vers vous »…), rendez-vous pour une date ferme de visite ou de rencontre, entretien pour un entretien proposé ou confirmé, refusé si la connotation est négative (« malheureusement », « nous ne pouvons pas vous accueillir »…), accepté si la réponse est positive (« avec plaisir », « nous vous confirmons », « votre candidature est retenue »…). L'objet du mail est lu d'abord et le négatif passe avant le positif. Quand un mail positif ou négatif (refus) est repéré, une notification privée de ton compte détaille ce que l'analyse a engrangé pour l'établissement concerné (statut, rendez-vous, relance, contact, note), avec annulation possible des mises à jour appliquées, et l'historique des lots est dans Mon suivi. Mon Stage en carte <strong>n'envoie, ne supprime et ne modifie jamais aucun mail</strong>. Le jeton d'accès Google reste en mémoire le temps de la session et n'est jamais enregistré ; seuls les résultats de l'analyse sont conservés dans ton compte, sur cet appareil, comme tes candidatures. Tu peux désactiver l'option et révoquer l'accès à tout moment, dans les Paramètres ou dans les autorisations de ton compte Google. En secours, l'import ou le collage manuel d'un mail reste disponible, avec la même analyse.</p>
+      <p><strong>Analyse des mails, seulement si tu l'autorises.</strong> Par défaut, Mon Stage en carte ne lit aucun de tes mails. L'analyse automatique ne démarre que si tu l'actives toi-même et que tu autorises, dans la fenêtre Google, un accès à Gmail <strong>en lecture seule</strong> : tes mails récents liés aux stages sont alors analysés pour mettre à jour les mêmes candidatures (statuts, rendez-vous, relances, refus, notes et contacts), sans créer de doublon et sans faire reculer un statut saisi à la main ; ton suivi manuel reste modifiable à la main à tout moment. Le classement suit des consignes fixes, affichées dans le panneau des mails, une par statut : à contacter sans aucun mail, envoyé pour ta demande qui vient de partir, en attente sans réponse après 10 jours sans réponse, contacté pour un accusé de réception, semi-positif si la porte reste ouverte (« peut-être », « on garde votre candidature », « on revient vers vous »…), rendez-vous pour une date ferme de visite ou de rencontre, entretien pour un entretien proposé ou confirmé, refusé si la connotation est négative (« malheureusement », « nous ne pouvons pas vous accueillir »…), accepté si la réponse est positive (« avec plaisir », « nous vous confirmons », « votre candidature est retenue »…). L'objet du mail est lu d'abord et le négatif passe avant le positif. Quand un mail positif ou négatif (refus) est repéré, une notification privée de ton compte détaille ce que l'analyse a engrangé pour l'établissement concerné (statut, rendez-vous, relance, contact, note), avec annulation possible des mises à jour appliquées, et l'historique des lots est dans Mon suivi. Mon Stage en carte <strong>n'envoie, ne supprime et ne modifie jamais aucun mail</strong>. Le jeton d'accès Google reste en mémoire le temps de la session et n'est jamais enregistré ; seuls les résultats de l'analyse sont conservés dans ton compte, sur cet appareil, comme tes candidatures. Tu peux désactiver l'option et révoquer l'accès à tout moment, dans les Paramètres ou dans les autorisations de ton compte Google. Si une réponse arrive en <strong>image en pièce jointe</strong> (courrier scanné, capture, flyer avec les informations de l'établissement), l'image est téléchargée en lecture seule puis <strong>lue sur ton appareil</strong> pour en extraire le texte : adresse, téléphone, e-mail, contact et dates rejoignent la même analyse et complètent la fiche, sans doublon. L'image elle-même n'est <strong>ni envoyée ailleurs, ni conservée</strong> ; la bibliothèque de lecture du texte n'est chargée que lorsqu'une image est présente, et les logos de signature en ligne sont ignorés. En secours, l'import ou le collage manuel d'un mail reste disponible, avec la même analyse, ainsi que le bouton « 🖼️ Analyser une image jointe » pour une image choisie à la main.</p>
 
       <h2>6. Import Excel</h2>
       <p>Si tu importes ton tableau de suivi (.xlsx ou .csv), le fichier est analysé <strong>sur ton appareil</strong> : un résumé te montre ce qui va être ajouté ou mis à jour avant que quoi que ce soit soit appliqué, et tu peux annuler l'import. Seuls les résultats que tu confirmes entrent dans ton compte. Si tu as renseigné ta propre clé d'IA, elle peut être utilisée pour reconnaître les colonnes, et le contenu du tableau part alors chez ton fournisseur d'IA.</p>
@@ -21745,7 +21805,7 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
   </div>
   <div class="landing-patch" id="landingPatch">
     <button type="button" class="landing-patch-btn" id="landingPatchBtn" aria-expanded="false" aria-controls="landingPatchBody">
-      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.47</span></span>
+      <span aria-hidden="true">✨</span><span class="landing-patch-label">Patch notes <span id="landingPatchVersion">2.48</span></span>
       <span class="landing-patch-badge" id="landingPatchBadge">Nouveau</span>
       <span class="landing-patch-chev" aria-hidden="true">▾</span>
     </button>
@@ -22321,7 +22381,17 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
         </form>
         <p id="accountModeText"></p>
         <h4 style="margin:1.1rem 0 .5rem;font-size:.95rem">Ma photo de profil</h4>
-        <p><strong>Lia génère une vraie image</strong> pour ta photo de profil, gratuitement et sans clé : décris-la en quelques mots (ou laisse vide, elle invente), touche « Générer avec Lia », regarde l'aperçu, puis choisis « Utiliser cette photo » seulement si elle te plaît. Rien n'est enregistré avant ton choix, et la photo appliquée reste privée, pour ton compte seulement. Seule ta description part chez le service d'image gratuit (Pollinations), sans ton nom ni ton e-mail : n'y écris rien de personnel. Tu peux aussi importer une image depuis ton téléphone ou ton PC.</p>
+        <p><strong>Lia IA image est spécialisée photo de profil</strong> : elle génère une vraie image pensée pour le rond de ton compte (sujet unique bien centré, visage ou personnage entièrement visible dans le cercle, fond simple qui contraste, aucun texte ni logo), gratuitement et sans clé. Choisis un style, décris-la en quelques mots (ou laisse vide, elle invente), touche « Générer avec Lia », regarde l'aperçu en rond, puis choisis « Utiliser cette photo » seulement si elle te plaît. Rien n'est enregistré avant ton choix, et la photo appliquée reste privée, pour ton compte seulement. Seuls ta description et le style choisi partent chez le service d'image gratuit (Pollinations), sans ton nom ni ton e-mail : n'y écris rien de personnel. Tu peux aussi importer une image depuis ton téléphone ou ton PC.</p>
+        <div class="field"><label for="avatarStyle">Style de la photo de profil (Lia IA image)</label>
+          <select id="avatarStyle">
+            <option value="dessin-doux" selected>🎨 Dessin doux — illustration chaleureuse</option>
+            <option value="portrait-photo">📷 Portrait photo — réaliste, lumière douce</option>
+            <option value="mascotte">🦊 Mascotte — personnage mignon et expressif</option>
+            <option value="metier">🧭 Métier du social — en situation d'accompagnement</option>
+            <option value="minimaliste">◐ Minimaliste — formes simples, deux couleurs</option>
+            <option value="nature">🌿 Nature — fond végétal apaisant</option>
+          </select>
+        </div>
         <div class="field"><label for="avatarDesc">Description de la photo à générer par Lia (optionnel)</label>
           <input id="avatarDesc" type="text" maxlength="180" placeholder="Ex. : un renard dessiné souriant, fond bleu ciel…">
         </div>
@@ -23288,7 +23358,7 @@ service cloud.firestore {
         <input id="coursRoom" type="text" placeholder="Ex. : Salle 12, Amphi, Bâtiment A…">
       </div>
       <div class="field">
-        <label for="coursTeacher">Formateur / matière (facultatif)</label>
+        <label for="coursTeacher">Intervenant / formateur (facultatif)</label>
         <input id="coursTeacher" type="text" placeholder="Ex. : Mme Dupont, module DC2…">
       </div>
       <div class="rdv-error hidden" id="coursError" role="alert"></div>
@@ -29715,8 +29785,8 @@ function renderLandingPlanningSoon(acc) {
       "<span class='cours-quand'><strong>🕘 " + esc(horaires) + "</strong> · " +
       esc(jour) + "</span>" +
       "<span class='cours-teacher'>" +
-      (ev.teacher ? "👤 Formateur : " + esc(ev.teacher)
-        : "👤 Formateur non indiqué dans ton planning") +
+      (coursTeacherOf(ev) ? "👤 Intervenant : " + esc(coursTeacherOf(ev))
+        : "👤 Intervenant non indiqué dans ton planning") +
       "</span></div>";
     if (sous7j > 1) {
       html += "<p class='landing-planning-more'>" + sous7j +
@@ -31868,7 +31938,7 @@ function siteVersionLabel() {
       .match(/Version\s+(\d+\.\d+)/);
     if (m) return m[1];
   }
-  return "2.47";
+  return "2.48";
 }
 /* Adresse par défaut des deux QR codes (accueil et bandeau du haut) :
    exactement l'adresse du site, rien après — ni numéro de version,
@@ -32615,7 +32685,7 @@ document.addEventListener("keydown", function (ev) {
    par l'équivalent local : import, saisie manuelle, export. */
 /* Ancienne constante, conservee pour compatibilite : la version
    reelle vient du journal (siteVersionLabel). */
-var PORTAL_VERSION = "2.47";
+var PORTAL_VERSION = "2.48";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "blocnotes", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -34252,7 +34322,7 @@ function calMonthHtml() {
             "<span class='cours-matiere'>" + esc(ms.matiere) + "</span>" +
             (ms.detail ? "<span class='cours-detail'>" + esc(ms.detail) + "</span>" : "") +
             netpareoSalleHtml(ms) +
-            (ev.teacher ? "<span class='cours-teacher'>👤 " + esc(ev.teacher) + "</span>" : "") +
+            (coursTeacherOf(ev) ? "<span class='cours-teacher'>👤 Intervenant : " + esc(coursTeacherOf(ev)) + "</span>" : "") +
             "<span class='cours-quand'>🕘 " + esc(netpareoWhenText(ev)) +
             (ev.manual ? " · ajouté à la main" : "") + "</span>" +
             (ev.manual
@@ -34971,23 +35041,57 @@ function avatarSquareDataUrl(src) {
     img.src = src;
   });
 }
-function avatarPrompt(desc) {
-  return "Square profile picture avatar, friendly drawn " +
-    "illustration, one centered subject, head and shoulders " +
-    "or single character, simple soft background, warm " +
-    "colors, clean shapes, no text, no letters, no watermark. " +
-    (desc || "A kind smiling character from the social and " +
-      "medico-social sector, holding a small map pin, " +
-      "soft blue and mint background.");
+/* Lia IA image, spécialisée photo de profil : chaque style a
+   sa consigne, et toutes partagent les règles du rond —
+   sujet unique centré, entièrement visible dans le cercle,
+   fond simple, aucun texte. */
+var AVATAR_STYLES = {
+  "dessin-doux": "warm friendly drawn illustration, soft " +
+    "rounded shapes, gentle smile, cozy colors",
+  "portrait-photo": "realistic portrait photograph, natural " +
+    "skin, soft window light, shallow depth of field, " +
+    "genuine relaxed smile, professional headshot",
+  "mascotte": "cute expressive mascot character, big friendly " +
+    "eyes, rounded plush-like shapes, cheerful pose",
+  "metier": "kind professional from the social and " +
+    "medico-social sector, welcoming posture, holding a " +
+    "small map pin, warm trustworthy mood",
+  "minimaliste": "minimalist flat design, simple geometric " +
+    "shapes, only two harmonious colors, lots of empty space",
+  "nature": "calm nature mood, soft green leaves and gentle " +
+    "daylight in the background, peaceful expression"
+};
+function avatarStyle() {
+  var sel = $("avatarStyle");
+  var v = sel ? sel.value : "dessin-doux";
+  return AVATAR_STYLES[v] ? v : "dessin-doux";
+}
+function avatarPrompt(desc, style) {
+  var styleText = AVATAR_STYLES[style] || AVATAR_STYLES["dessin-doux"];
+  return "Profile picture specialized generation, square 1:1 " +
+    "avatar designed for a circular crop: exactly one subject, " +
+    "perfectly centered, head and shoulders, whole face or " +
+    "whole character fully visible inside the central circle " +
+    "with comfortable margins on every side, looking at the " +
+    "viewer, eye-level view, simple uncluttered background " +
+    "with clear contrast against the subject, soft even " +
+    "lighting, sharp focus on the subject, high quality, " +
+    styleText + ". Strictly no text, no letters, no numbers, " +
+    "no logo, no watermark, no border, no frame, no extra " +
+    "people, no extra limbs, nothing cropped at the edges. " +
+    "Subject: " +
+    (desc || "a kind smiling character holding a small map " +
+      "pin, soft blue and mint background") + ".";
 }
 /* Lia gratuite, sans clé : image Pollinations. Une seule
    demande à la fois, délai large (la génération prend
    quelques secondes), erreurs expliquées simplement. */
-function liaFreeAvatarImage(desc) {
+function liaFreeAvatarImage(desc, style) {
   var seed = Math.floor(Math.random() * 1000000000);
   var url = "https://image.pollinations.ai/prompt/" +
-    encodeURIComponent(avatarPrompt(desc)) +
-    "?width=512&height=512&seed=" + seed + "&safe=true";
+    encodeURIComponent(avatarPrompt(desc, style)) +
+    "?width=1024&height=1024&seed=" + seed +
+    "&model=flux&nologo=true&safe=true";
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
   var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 90000) : null;
   return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
@@ -35015,6 +35119,7 @@ function liaFreeAvatarImage(desc) {
 function generateAvatar() {
   if (!me || avatarGenBusy) return;
   var desc = $("avatarDesc").value.trim().slice(0, 180);
+  var style = avatarStyle();
   var btn = $("avatarGenBtn"), retry = $("avatarRetryBtn");
   var accountId = me.id;
   avatarGenBusy = true;
@@ -35056,7 +35161,7 @@ function generateAvatar() {
         "Authorization": "Bearer " + me.ai.key },
       body: JSON.stringify({
         model: "gpt-image-1", size: "1024x1024",
-        prompt: avatarPrompt(desc)
+        prompt: avatarPrompt(desc, style)
       })
     }).then(function (r) {
       if (!r.ok) throw new Error("erreur " + r.status);
@@ -35070,17 +35175,18 @@ function generateAvatar() {
         "Si elle te plaît, touche « Utiliser cette photo ».");
     }).catch(function () {
       /* Repli Lia gratuite, sans clé, avant le secours local. */
-      liaFreeAvatarImage(desc).then(function (data) {
-        preview(data, "Photo générée par Lia, gratuitement " +
-          "et sans clé. Si elle te plaît, touche " +
-          "« Utiliser cette photo ».");
+      liaFreeAvatarImage(desc, style).then(function (data) {
+        preview(data, "Photo générée par Lia IA image, " +
+          "spécialisée photo de profil, gratuitement et sans " +
+          "clé. Si elle te plaît, touche « Utiliser cette photo ».");
       }).catch(secours);
     });
     return;
   }
-  liaFreeAvatarImage(desc).then(function (data) {
-    preview(data, "Photo générée par Lia, gratuitement et " +
-      "sans clé" + (desc ? ", d'après « " + desc + " »" : "") +
+  liaFreeAvatarImage(desc, style).then(function (data) {
+    preview(data, "Photo générée par Lia IA image, " +
+      "spécialisée photo de profil, gratuitement et sans clé" +
+      (desc ? ", d'après « " + desc + " »" : "") +
       ". Si elle te plaît, touche « Utiliser cette photo » ; " +
       "sinon génères-en une autre.");
   }).catch(secours);
@@ -35827,6 +35933,9 @@ function analyzeMailLocal(mail) {
   var match = matchMailEtabDetailed(mail);
   var status = analyzeMailStatus(mail);
   var relevant = mailIsRelevant(mail, status, match);
+  /* Image jointe lue et établissement reconnu dedans : le mail
+     compte, même si le texte du mail seul ne disait rien. */
+  if (!relevant && mail.imageText && match.etab) relevant = true;
   if (relevant && !status && !mail.sent && match.etab &&
       stateOf(match.etab.finess).status !== "a_contacter") status = "contacte";
   return {
@@ -35836,7 +35945,11 @@ function analyzeMailLocal(mail) {
     status: status, relevant: relevant,
     rdv: match.etab ? mailExtractRdv(mail, status) : null,
     relanceAt: mailExtractRelance(mail, status),
-    contact: mailExtractContact(mail), summary: ""
+    contact: mailExtractContact(mail), summary: "",
+    imageNames: mail.imageNames || [],
+    imageUnread: mail.imageUnread || [],
+    imageInfos: mail.imageInfos ||
+      (mail.imageText ? mailImageInfos(mail.imageText) : null)
   };
 }
 function mailAiEnrich(analyses) {
@@ -35851,6 +35964,7 @@ function mailAiEnrich(analyses) {
     "Les candidats sont les établissements déjà présents sur la carte qui peuvent correspondre au mail : " +
     "choisis-en un uniquement si le mail parle clairement de cet établissement (nom, ville, adresse, téléphone, " +
     "association gestionnaire ou type), sinon mets null. Ne crée jamais d'établissement et n'invente aucun numéro. " +
+    "Le texte lu dans une image en pièce jointe (courrier scanné, capture) est inclus dans le mail après « [Texte lu dans l'image jointe] » : il compte autant que le texte du mail, y compris pour les infos de l'établissement (adresse, téléphone, contact, dates). " +
     "N'invente rien d'autre : si une information n'est pas dans le mail, mets null. " +
     "CONSIGNES DE CLASSEMENT, une par statut. L'objet d'abord : il doit parler du stage " +
     "(demande de stage, candidature, refus de stage, entretien) ; un objet « demande de stage / " +
@@ -35987,6 +36101,17 @@ function mailDescribeAnalysis(a) {
       (a.contact.name ? " : " + a.contact.name : "") +
       (a.contact.email ? " <" + a.contact.email + ">" : ""));
   }
+  if (a.imageNames && a.imageNames.length) {
+    parts.push("image jointe lue sur ton appareil (« " +
+      a.imageNames.join(" », « ") + " »)" +
+      (a.imageInfos && a.imageInfos.summary
+        ? " : infos établissement " + a.imageInfos.summary : ""));
+  }
+  if (a.imageUnread && a.imageUnread.length) {
+    parts.push("image jointe non lue (« " +
+      a.imageUnread.join(" », « ") +
+      " » : texte illisible ou lecture impossible, vérifie-la dans Gmail)");
+  }
   parts.push("note ajoutée sur la fiche");
   return parts.join(" · ") + ".";
 }
@@ -36063,13 +36188,51 @@ function applyMailAnalyses(analyses, source) {
       if (contact.phone && !effPhone(e)) { corrections.phone = contact.phone; corrChanged = true; }
       if (corrChanged) patch.corrections = corrections;
     }
+    /* Infos de l'établissement lues dans l'image jointe :
+       téléphone / e-mail complètent la fiche s'ils manquaient,
+       le reste part dans la note ci-dessous. */
+    if (a.imageInfos && (a.imageInfos.phones.length ||
+        a.imageInfos.emails.length)) {
+      var imgCorrections = {};
+      Object.keys((patch.corrections || cur.corrections) || {})
+        .forEach(function (k) {
+          imgCorrections[k] = (patch.corrections || cur.corrections)[k];
+        });
+      var imgChanged = false;
+      if (a.imageInfos.emails[0] && !effEmail(e) &&
+          !imgCorrections.email) {
+        imgCorrections.email = a.imageInfos.emails[0];
+        imgChanged = true;
+      }
+      if (a.imageInfos.phones[0] && !effPhone(e) &&
+          !imgCorrections.phone) {
+        imgCorrections.phone = a.imageInfos.phones[0];
+        imgChanged = true;
+      }
+      if (imgChanged) {
+        patch.corrections = imgCorrections;
+        myChanges.push(e.name +
+          " : coordonnées complétées depuis l'image jointe");
+      }
+    }
     var noteLine = "📧 Mail du " + fmtDateFr(a.mail.date || Date.now()) +
       (a.mail.subject ? " — Objet : " + a.mail.subject : "") +
       (a.status ? " — Réponse repérée : " + mailStatusLabel(a.status) + "." : ".") +
       (a.summary ? " " + a.summary : "") +
       (contact.name || contact.email
         ? " Contact : " + [contact.name, contact.email, contact.phone, contact.role]
-            .filter(Boolean).join(" · ") + "." : "");
+            .filter(Boolean).join(" · ") + "." : "") +
+      (a.imageNames && a.imageNames.length
+        ? " 🖼️ Image jointe lue sur ton appareil (« " +
+          a.imageNames.join(" », « ") + " »)" +
+          (a.imageInfos && a.imageInfos.summary
+            ? " — infos établissement : " + a.imageInfos.summary + "."
+            : ".")
+        : "") +
+      (a.imageUnread && a.imageUnread.length
+        ? " 🖼️ Image jointe non lue (« " +
+          a.imageUnread.join(" », « ") + " »), à vérifier dans Gmail."
+        : "");
     if (!cur.note || cur.note.indexOf(noteLine) === -1) {
       patch.note = cur.note ? cur.note + "\n" + noteLine : noteLine;
       myChanges.push(e.name + " : note du mail ajoutée sur la fiche");
@@ -36506,6 +36669,42 @@ function gmailPayloadText(payload) {
     .replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/[ \t]+/g, " ");
 }
+/* Images en pièce jointe d'un mail Gmail : souvent la réponse
+   de l'établissement arrive en image (courrier scanné, capture,
+   flyer avec adresse, téléphone, contact…). On repère les
+   vraies pièces jointes image (pas les logos de signature en
+   ligne, souvent minuscules), pour les lire ensuite sur
+   l'appareil et en extraire les infos de l'établissement. */
+function gmailPayloadImages(payload) {
+  var out = [];
+  function walk(part) {
+    if (!part || out.length >= 3) return;
+    var mime = String(part.mimeType || "").toLowerCase();
+    var attId = part.body && part.body.attachmentId;
+    if (attId && /^image\/(png|jpe?g|webp|gif|bmp)$/.test(mime)) {
+      var headers = {};
+      (Array.isArray(part.headers) ? part.headers : []).forEach(function (h) {
+        if (h && h.name) headers[String(h.name).toLowerCase()] = h.value || "";
+      });
+      var disposition = String(headers["content-disposition"] || "")
+        .toLowerCase();
+      var size = Number(part.body.size) || 0;
+      var inline = disposition.indexOf("inline") !== -1 ||
+        !!headers["content-id"];
+      /* Signature / logo : en ligne ou minuscule, on l'ignore.
+         Un courrier scanné ou une capture pèse bien plus. */
+      if (!inline && (size === 0 || size >= 20000) && size <= 12 * 1024 * 1024) {
+        out.push({
+          filename: part.filename || "image jointe",
+          mimeType: mime, attachmentId: attId, size: size
+        });
+      }
+    }
+    (Array.isArray(part.parts) ? part.parts : []).forEach(walk);
+  }
+  walk(payload);
+  return out;
+}
 function gmailMessageToMail(msg) {
   msg = (msg && typeof msg === "object") ? msg : {};
   var headers = {};
@@ -36522,8 +36721,165 @@ function gmailMessageToMail(msg) {
     id: msg.id, from: from, to: to, subject: headers.subject || "",
     date: Number(msg.internalDate) || Date.parse(headers.date || "") || Date.now(),
     body: gmailPayloadText(msg.payload) || msg.snippet || "",
-    sent: !!sent
+    sent: !!sent,
+    attachments: gmailPayloadImages(msg.payload)
   };
+}
+/* Lecture du texte d'une image jointe, sur l'appareil
+   (Tesseract, chargé seulement quand une image est là, comme
+   pdf.js pour les PDF) : l'image ne part nulle part, seul le
+   texte lu rejoint l'analyse du mail, avec les mêmes
+   consignes par statut. */
+var mailOcrWorkerPromise = null;
+function mailLoadOcr() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  if (mailOcrWorkerPromise) return mailOcrWorkerPromise;
+  mailOcrWorkerPromise = new Promise(function (resolve, reject) {
+    var sc = document.createElement("script");
+    sc.src = "https://unpkg.com/tesseract.js@5.1.0/dist/tesseract.min.js";
+    sc.onload = function () {
+      if (window.Tesseract) resolve(window.Tesseract);
+      else { mailOcrWorkerPromise = null; reject(new Error("ocr")); }
+    };
+    sc.onerror = function () {
+      mailOcrWorkerPromise = null;
+      reject(new Error("ocr"));
+    };
+    document.head.appendChild(sc);
+  });
+  return mailOcrWorkerPromise;
+}
+var mailOcrEnginePromise = null;
+function mailOcrImage(blob) {
+  return mailLoadOcr().then(function (Tesseract) {
+    if (!mailOcrEnginePromise) {
+      mailOcrEnginePromise = Tesseract.createWorker("fra", 1, {
+        workerPath: "https://unpkg.com/tesseract.js@5.1.0/dist/worker.min.js",
+        corePath: "https://unpkg.com/tesseract.js-core@5.1.0",
+        langPath: "https://tessdata.projectnaptha.com/4.0.0"
+      }).catch(function (e) {
+        mailOcrEnginePromise = null;
+        throw e;
+      });
+    }
+    return mailOcrEnginePromise;
+  }).then(function (worker) {
+    var timeout = new Promise(function (resolve, reject) {
+      setTimeout(function () { reject(new Error("ocr-timeout")); }, 120000);
+    });
+    return Promise.race([worker.recognize(blob), timeout]);
+  }).then(function (result) {
+    var text = result && result.data && result.data.text
+      ? String(result.data.text) : "";
+    return text.replace(/[ \t]+/g, " ")
+      .replace(/\n{3,}/g, "\n\n").trim().slice(0, 6000);
+  });
+}
+function mailOcrStop() {
+  if (!mailOcrEnginePromise) return;
+  var p = mailOcrEnginePromise;
+  mailOcrEnginePromise = null;
+  p.then(function (worker) {
+    if (worker && worker.terminate) worker.terminate();
+  }).catch(function () {});
+}
+/* Infos de l'établissement lues dans le texte d'une image
+   jointe : téléphones, e-mails, adresse, code postal et
+   commune. Rien n'est inventé : seuls les motifs présents
+   dans l'image sont gardés. */
+function mailImageInfos(text) {
+  var src = String(text || "");
+  function uniq(list) {
+    var seen = {}, out = [];
+    list.forEach(function (x) {
+      var k = String(x).toLowerCase().replace(/[^a-z0-9@.]/g, "");
+      if (x && !seen[k]) { seen[k] = true; out.push(x); }
+    });
+    return out;
+  }
+  var phones = uniq(src.match(/\b0[1-9](?:[ .-]?\d{2}){4}\b/g) || []);
+  var emails = uniq(src.match(/[\w.+-]+@[\w-]+\.[\w.-]+/g) || []);
+  var addrM = src.match(/\b\d{1,4}\s+(?:rue|avenue|boulevard|impasse|chemin|place|allée|allee|route|quai|cours)\b[^\n,;]{2,60}/i);
+  var cpM = src.match(/\b(\d{5})\s+([A-ZÀ-Þ][A-Za-zÀ-ÿ'’-]*(?:[ -][A-Za-zÀ-ÿ'’-]+){0,3})/);
+  var infos = {
+    phones: phones.slice(0, 3), emails: emails.slice(0, 3),
+    address: addrM ? addrM[0].replace(/\s+/g, " ").trim() : "",
+    postal: cpM ? cpM[1] : "",
+    commune: cpM ? cpM[2].replace(/\s+/g, " ").trim() : ""
+  };
+  var parts = [];
+  if (infos.address) parts.push("adresse : " + infos.address +
+    (infos.postal ? ", " + infos.postal + " " + infos.commune : ""));
+  else if (infos.postal) parts.push(infos.postal + " " + infos.commune);
+  if (infos.phones.length) parts.push("tél. " + infos.phones.join(", "));
+  if (infos.emails.length) parts.push(infos.emails.join(", "));
+  infos.summary = parts.join(" · ");
+  return infos;
+}
+function mailAttachImageText(mail, filename, text) {
+  if (!text) return false;
+  mail.imageText = ((mail.imageText || "") + "\n" + text).trim();
+  mail.imageNames = (mail.imageNames || []).concat([filename]);
+  mail.imageInfos = mailImageInfos(mail.imageText);
+  mail.body = String(mail.body || "") +
+    "\n\n[Texte lu dans l'image jointe « " + filename +
+    " », sur ton appareil]\n" + text;
+  return true;
+}
+/* Télécharge (lecture seule) et lit les images jointes des
+   mails repérés, 6 images maximum par analyse, une par une,
+   avec l'avancement affiché. Une image illisible n'empêche
+   jamais l'analyse des autres mails. */
+function enrichMailImages(token, mails) {
+  var jobs = [];
+  (Array.isArray(mails) ? mails : []).forEach(function (mail) {
+    (mail.attachments || []).forEach(function (att) {
+      if (jobs.length < 6) jobs.push({ mail: mail, att: att });
+    });
+  });
+  if (!jobs.length) return Promise.resolve(mails);
+  var done = 0;
+  var chain = Promise.resolve();
+  jobs.forEach(function (job) {
+    chain = chain.then(function () {
+      done++;
+      mailAutoStatusMsg = "Lecture de l'image jointe (" + done + "/" +
+        jobs.length + ") sur ton appareil : « " +
+        job.att.filename + " »…";
+      renderMailPanels();
+      return gmailApi(token, "messages/" +
+        encodeURIComponent(job.mail.id) + "/attachments/" +
+        encodeURIComponent(job.att.attachmentId))
+        .then(function (res) {
+          var data = String((res && res.data) || "")
+            .replace(/-/g, "+").replace(/_/g, "/");
+          while (data.length % 4) data += "=";
+          var bin = atob(data);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) {
+            bytes[i] = bin.charCodeAt(i);
+          }
+          return mailOcrImage(new Blob([bytes],
+            { type: job.att.mimeType }));
+        })
+        .then(function (text) {
+          if (!mailAttachImageText(job.mail, job.att.filename, text)) {
+            job.mail.imageUnread = (job.mail.imageUnread || [])
+              .concat([job.att.filename]);
+          }
+        })
+        .catch(function () {
+          job.mail.imageUnread = (job.mail.imageUnread || [])
+            .concat([job.att.filename]);
+        });
+    });
+  });
+  return chain.then(function () {
+    mailOcrStop();
+    mailAutoStatusMsg = "Analyse de tes mails de stage en cours…";
+    renderMailPanels();
+    return mails;
+  });
 }
 function gmailSearchQuery() {
   var terms = ["stage", "candidature", "entretien", "convention", "gratification",
@@ -36605,10 +36961,16 @@ function runMailAutoCheck(opts) {
   mailCheckRunning = true;
   mailAutoStatusMsg = "Analyse de tes mails de stage en cours…";
   renderMailPanels();
+  var gmailToken = null;
   return requestGmailToken(opts.prompt || "").then(function (token) {
+    gmailToken = token;
     return verifyGmailAccount(token).then(function () {
       return fetchGmailStageMails(token);
     });
+  }).then(function (mails) {
+    /* Images en pièce jointe : lues sur l'appareil, leur texte
+       rejoint le mail avant l'analyse (mêmes consignes). */
+    return enrichMailImages(gmailToken, mails);
   }).then(function (mails) {
     /* L'option ne passe « activée » qu'après une première lecture
        Gmail réellement réussie : avant, un refus de Google (403,
@@ -36709,7 +37071,7 @@ function enableMailAuto(skipConfirm) {
   if (skipConfirm) { go(); return; }
   confirmAction("Analyser mes mails de stage automatiquement ?",
     "Google va te demander d'autoriser Mon Stage en carte à LIRE tes mails Gmail (lecture seule) : le portail ne pourra ni envoyer, ni supprimer, ni modifier aucun mail.\n\n" +
-    "Seuls les mails récents liés aux stages (6 derniers mois) seront analysés, sur cet appareil, pour mettre à jour automatiquement ton suivi : statuts, rendez-vous, relances, refus, notes et contacts. Rien n'est lu avant ton autorisation, et tu pourras désactiver et révoquer cet accès à tout moment dans les Paramètres.\n\n" +
+    "Seuls les mails récents liés aux stages (6 derniers mois) seront analysés, sur cet appareil, pour mettre à jour automatiquement ton suivi : statuts, rendez-vous, relances, refus, notes et contacts. Si une réponse arrive en image en pièce jointe (courrier scanné…), l'image est lue sur ton appareil, jamais envoyée ni conservée, pour en extraire les infos de l'établissement. Rien n'est lu avant ton autorisation, et tu pourras désactiver et révoquer cet accès à tout moment dans les Paramètres.\n\n" +
     "Google va d'abord te faire CHOISIR le compte Gmail" +
     (gmailExpectedEmail() ? " : choisis " + gmailExpectedEmail() + " (ton compte pro si c'est celui noté dans Services connectés), pas un autre compte déjà ouvert dans ton navigateur" : "") +
     ". Le site vérifiera ensuite l'adresse réellement autorisée et ne lira aucun mail si ce n'est pas la bonne.\n\n" +
@@ -36762,8 +37124,12 @@ function parseManualMail(raw) {
   return { id: mailHash(subject + "|" + from + "|" + body.slice(0, 2000)),
     from: from, to: to, subject: subject, date: date, body: body, sent: sent };
 }
-function analyzeManualMail(context, raw) {
+function analyzeManualMail(context, raw, imageMeta) {
   var mail = parseManualMail(raw);
+  if (imageMeta && imageMeta.text) {
+    mailAttachImageText(mail, imageMeta.filename || "image jointe",
+      imageMeta.text);
+  }
   var analysis = analyzeMailLocal(mail);
   var aiPromise = (me.ai && me.ai.key)
     ? mailAiEnrich([analysis]).catch(function () { return false; })
@@ -36885,6 +37251,7 @@ function mailAutoPanelHtml(context) {
       "<div class='more-body'>" +
       "<p><strong>Rien n'est lu sans ton autorisation explicite.</strong> En cochant la case, Google t'affiche sa fenêtre d'autorisation pour ton compte : tu peux refuser, et dans ce cas aucun mail n'est lu.</p>" +
       "<p><strong>Lecture seule.</strong> L'accès demandé à Google (gmail.readonly) permet uniquement de lire les mails récents liés aux stages (6 derniers mois, 50 plus récents) pour les analyser. Le portail ne peut ni envoyer, ni supprimer, ni modifier, ni marquer tes mails. L'analyse se fait gratuitement sur cet appareil, sans clé et sans envoi extérieur ; si tu as renseigné ta propre clé IA, c'est ton IA personnelle qui analyse et le texte des mails analysés part alors chez ton fournisseur d'IA, comme pour les brouillons de mail.</p>" +
+      "<p><strong>Images en pièce jointe lues sur l'appareil.</strong> Quand un mail de stage contient une image en pièce jointe (courrier scanné, capture…), elle est téléchargée en lecture seule puis lue sur ton appareil pour en extraire le texte et les infos de l'établissement : l'image n'est ni envoyée ailleurs, ni conservée, seuls le texte lu et les infos utiles rejoignent l'analyse et la note de la fiche. La bibliothèque de lecture n'est chargée que si une image est présente.</p>" +
       "<p><strong>Tes données restent sur l'appareil.</strong> Le jeton d'accès Google reste en mémoire le temps de la session et n'est jamais enregistré. Seuls les résultats (statuts, rendez-vous, relances, notes, contacts, historique et identifiants des mails déjà traités) sont conservés dans ton compte, sur cet appareil.</p>" +
       "<p><strong>Révocable à tout moment.</strong> Décoche la case ou clique sur « Révoquer l'accès Gmail » ci-dessus ; tu peux aussi retirer l'accès depuis ton compte Google, dans <a href='https://myaccount.google.com/permissions' target='_blank' rel='noopener'>les autorisations de ton compte Google</a>. L'analyse ne tourne que lorsque le site est ouvert : à l'ouverture et avec « Analyser maintenant ».</p>" +
       "<p>Si Google refuse l'accès (API Gmail à activer dans Google Cloud, ou application à vérifier par Google pour cet accès en lecture), l'import manuel ci-dessous reste disponible avec exactement la même analyse.</p>" +
@@ -36902,6 +37269,7 @@ function mailAutoPanelHtml(context) {
     "<p>🤝 <strong>Entretien</strong> : entretien proposé ou confirmé, date déjà fixée ou encore à caler, disponibilités demandées. Pas encore un stage accepté.</p>" +
     "<p>✕ <strong>Refusé</strong> : connotation négative — « malheureusement », « nous ne pouvons pas vous accueillir », « candidature non retenue », « aucune place », « à notre grand regret ». Le négatif passe avant le positif : un mail poli qui dit « malheureusement » reste un refus.</p>" +
     "<p>✅ <strong>Accepté</strong> : réponse positive, accord clair d'accueil — « avec plaisir », « nous vous confirmons » ton stage ou ton accueil, « votre candidature est retenue », « plaisir de vous accueillir », proposition de stage, convention à signer.</p>" +
+    "<p>🖼️ <strong>Image en pièce jointe</strong> : si la réponse arrive en image (courrier scanné, capture, flyer), elle est lue sur ton appareil et son texte compte comme le texte du mail, avec les mêmes consignes ci-dessus ; les infos de l'établissement lues dedans (adresse, téléphone, e-mail, contact, dates) complètent la fiche et la note. Les logos de signature en ligne sont ignorés, et une image illisible est signalée sans bloquer l'analyse.</p>" +
     "<p>Ton statut saisi à la main n'est jamais écrasé par un retour en arrière, et aucun doublon d'établissement n'est créé.</p>" +
     "</div></details>";
   html += "<details class='more'" + (!auto.enabled || auto.lastError ? " open" : "") + ">" +
@@ -36915,7 +37283,11 @@ function mailAutoPanelHtml(context) {
     "<button type='button' class='btn' data-mail-manual-analyze='" + context + "'>Analyser ce mail</button>" +
     "<label class='btn' for='mailFile-" + context + "' style='cursor:pointer'>⬆ Importer un mail (.eml, .txt)</label>" +
     "<input id='mailFile-" + context + "' type='file' accept='.eml,.txt,message/rfc822,text/plain' class='hidden'>" +
-    "</div><div data-mail-manual-result='" + context + "'>" +
+    "<label class='btn' for='mailImage-" + context + "' style='cursor:pointer'>🖼️ Analyser une image jointe</label>" +
+    "<input id='mailImage-" + context + "' type='file' accept='image/png,image/jpeg,image/webp,image/gif,image/bmp' class='hidden'>" +
+    "</div>" +
+    "<p>🖼️ <strong>Réponse reçue en image ?</strong> Courrier scanné, capture ou flyer en pièce jointe : choisis l'image, elle est lue <strong>sur ton appareil</strong> (jamais envoyée, jamais conservée) et ses infos d'établissement (nom, adresse, téléphone, contact, dates) rejoignent la même analyse, avec les mêmes consignes par statut. Si tu as aussi collé le texte du mail ci-dessus, les deux sont analysés ensemble. Avec Gmail autorisé, les images en pièce jointe sont lues automatiquement, sans rien faire.</p>" +
+    "<div data-mail-manual-result='" + context + "'>" +
     (mailManualResult[context] || "") + "</div></div></details>";
   return html;
 }
@@ -36954,6 +37326,37 @@ function bindMailAutoPanel(box, context) {
     if (!text) { toast("Colle d'abord le texte du mail reçu."); return; }
     mailManualDraft = text;
     analyzeManualMail(context, text);
+  });
+  var imageFile = box.querySelector("#mailImage-" + context);
+  if (imageFile) imageFile.addEventListener("change", function (ev) {
+    var f = ev.target.files[0];
+    ev.target.value = "";
+    if (!f) return;
+    if (f.size > 12 * 1024 * 1024) {
+      toast("Cette image est trop lourde (12 Mo maximum).");
+      return;
+    }
+    mailManualResult[context] =
+      "<div class='mail-import-result'>🖼️ Lecture de l'image « " +
+      esc(f.name) + " » sur ton appareil…</div>";
+    renderMailPanels();
+    mailOcrImage(f).then(function (text) {
+      mailOcrStop();
+      if (!text) {
+        mailManualResult[context] =
+          "<div class='mail-import-result'>⚠ Aucun texte lisible dans cette image : essaie une image plus nette, ou colle le texte du mail ci-dessus.</div>";
+        renderMailPanels();
+        return;
+      }
+      var draft = area ? area.value.trim() : "";
+      mailManualDraft = draft;
+      analyzeManualMail(context, draft, { filename: f.name, text: text });
+    }).catch(function () {
+      mailOcrStop();
+      mailManualResult[context] =
+        "<div class='mail-import-result'>⚠ La lecture de l'image n'a pas pu se faire sur cet appareil (bibliothèque de lecture injoignable ou image illisible). Colle le texte du mail ci-dessus : même analyse.</div>";
+      renderMailPanels();
+    });
   });
   var file = box.querySelector("#mailFile-" + context);
   if (file) file.addEventListener("change", function (ev) {
@@ -38306,6 +38709,22 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-14", title: "🧩 Version 2.48 : widgets des modules en lignes, intervenant du prochain cours et images jointes des mails lues sur l'appareil",
+    subtitle: "Version 2.48 — Les widgets des modules marquent leurs infos en lignes lisibles, dans toutes les tailles : « Prochain cours » affiche la salle, l'intervenant et le jour ; « Début de stage » passe en carré calendrier ; « Échéances Moodle » donne le jour, le nom et les jours restants ; « Mes candidatures » détaille les statuts. Et quand la réponse d'un établissement arrive en image en pièce jointe, elle est lue sur ton appareil pour en extraire les infos.",
+    changes: [
+      "🕘 Widget « Prochain cours » amélioré, sur l'accueil et dans le Calendrier, en petit, moyen et grand : la matière en titre, puis une info par ligne — 📍 Salle, 👤 Intervenant, 📅 le jour en toutes lettres avec les horaires. Avant, ces infos étaient en petit texte, caché en taille petit. Une info absente du planning est dite « non indiquée », jamais inventée.",
+      "👤 L'intervenant est enfin récupéré de ton planning : « Formateur : … », « Intervenant : … » ou « Enseignant : … » dans le PDF NetYParéo (ligne seule, dans l'intitulé ou en grille par jour), dans la description ou l'organisateur d'un iCal, et même dans un ancien import sans réimporter. Avant, ce nom était effacé de l'intitulé du cours. L'encart Planning de l'accueil et la liste des cours marquent aussi « Intervenant : … ».",
+      "🧭 « Début de stage » en carré calendrier plus beau : le jour de début en gros dans un carré rayé jaune (Stage 1) ou orange (Stage 2), comme les cases du PDF de ton école, avec le jour de semaine et le mois, à droite du widget dans toutes les tailles. Les lignes donnent le début, la fin et le compte à rebours avec les semaines du mois. La grille du mois reste dans le Calendrier et les Paramètres.",
+      "🎓 « Échéances Moodle » : le nom du devoir en titre, puis 📅 le jour en toutes lettres avec l'heure, 📚 la matière et ⏳ les jours restants en toutes lettres (« Plus que 3 jours », « Plus que 1 jour (demain) »), avec le nombre d'échéances en tout.",
+      "📨 « Mes candidatures » plus détaillées : le total en titre, puis le détail par statut en lignes — en attente et à relancer, semi-positifs et entretiens, acceptés, refusés et favoris — seulement les statuts présents, sur l'accueil et dans Mon suivi.",
+      "📅 Même présentation en lignes pour « Calendrier », « Aujourd'hui » (salle, intervenant et jour du prochain cours) et « Rendez-vous » (jour, horaires et lieu).",
+      "🖼️ Analyse des images en pièce jointe des mails de stage : souvent, la réponse de l'établissement arrive en image avec toutes les informations dedans (courrier scanné, capture, flyer). Avec Gmail autorisé en lecture seule, l'image est lue sur ton appareil, son texte rejoint le mail et compte avec les mêmes consignes par statut (positif, semi-positif, en attente, refus, rendez-vous…), et les infos de l'établissement lues dedans — adresse, code postal et commune, téléphone, e-mail, contact, dates — complètent la fiche déjà sur la carte, sans doublon, et sont écrites dans la note du mail.",
+      "🛡️ L'image n'est ni envoyée ailleurs, ni conservée : seule la lecture du texte se fait sur ton appareil, la bibliothèque de lecture n'est chargée que si une image est présente, les logos de signature en ligne sont ignorés, 6 images maximum par analyse, et une image illisible est signalée dans le résumé sans bloquer les autres mails. Ton IA personnelle, si tu as renseigné ta clé, reçoit aussi le texte lu dans l'image, comme le reste du mail.",
+      "🖼️ Sans Gmail, nouveau bouton « 🖼️ Analyser une image jointe » dans l'import manuel d'un mail (Mon suivi et Paramètres) : choisis l'image, elle est lue sur ton appareil et analysée avec le texte du mail collé au-dessus si tu l'as mis, même analyse et même résumé avant d'appliquer.",
+      "🖼️ Lia IA image spécialisée photo de profil : dans Paramètres → Compte, choisis le style (🎨 dessin doux, 📷 portrait photo, 🦊 mascotte, 🧭 métier du social, ◐ minimaliste, 🌿 nature), décris ta photo, et Lia la génère pensée pour le rond de ton compte — sujet unique bien centré, entièrement visible dans le cercle, fond simple qui contraste, aucun texte ni logo, en plus grande qualité. Demande-la aussi à Lia dans la discussion (« Photo de profil avec un renard souriant, style mascotte ») : ta description et ton style sont repris prêts à générer. Aperçu en rond avant d'appliquer, rien n'est enregistré sans ton choix, seuls la description et le style partent chez le service d'image gratuit, sans ton nom ni ton e-mail.",
+      "🎓 Tutoriel « Analyser ses mails de stage », consignes du panneau des mails et règles de confidentialité mis à jour avec les images jointes ; mêmes données, lecture seule, aucun envoi nouveau.",
+      "🔳 QR codes et partage suivent automatiquement la version (?v=2.48). Le badge de l'accueil affiche « Patch notes 2.48 », les autres pages « V.2.48 »."
+    ] },
   { date: "2026-12-14", title: "📧 Version 2.47 : consignes complètes d'analyse des mails, statut par statut",
     subtitle: "Version 2.47 — L'analyse de tes mails de stage suit maintenant des consignes complètes, affichées dans le panneau des mails, une par statut : À contacter, Envoyé, Contacté, Semi-positif, En attente sans réponse, Rendez-vous, Entretien, Refusé, Accepté. L'objet du mail compte d'abord, et le négatif passe toujours avant le positif.",
     changes: [
@@ -40331,6 +40750,13 @@ function moodleParseIcs(text, opts) {
     }
     desc = desc.replace(/<[^>]*>/g, " ").replace(/&nbsp;/gi, " ")
       .replace(/&amp;/gi, "&").replace(/[ \t]+/g, " ").trim();
+    var teacher = "";
+    var tm = desc.match(/(?:Formateurs?|Formatrices?|Intervenants?|Intervenantes?|Enseignants?|Enseignantes?)\s*(?:\(s\))?\s*[:\-]\s*([^\n<;]+)/i);
+    if (tm) teacher = tm[1].replace(/\s+/g, " ").trim().slice(0, 60);
+    if (!teacher) {
+      var cn = block.match(/^ORGANIZER;[^:\n]*CN=([^;:\n]+)/im);
+      if (cn) teacher = clean(cn[1]).replace(/^"|"$/g, "").trim().slice(0, 60);
+    }
     var location = clean(field(block, "LOCATION"));
     if (!location) {
       /* Salle écrite dans la description plutôt que dans LOCATION. */
@@ -40366,7 +40792,7 @@ function moodleParseIcs(text, opts) {
           events.push({
             id: prefix + "-" + cloudHash(uidv + "|" + dayDate + "||" + location),
             title: title, course: course, date: dayDate, start: "", end: "",
-            allDay: true, location: location,
+            allDay: true, location: location, teacher: teacher,
             description: desc.slice(0, 500), url: url, updatedAt: Date.now()
           });
         }
@@ -40379,7 +40805,7 @@ function moodleParseIcs(text, opts) {
           title: title, course: course, date: occDate, start: occStart,
           end: duration > 0 ? timeOf(endTs) : "",
           endDate: duration > 0 ? rdvLocalDateStr(new Date(endTs)) : occDate,
-          allDay: false, location: location,
+          allDay: false, location: location, teacher: teacher,
           description: desc.slice(0, 500), url: url, updatedAt: Date.now()
         });
       }
@@ -40661,7 +41087,7 @@ function netpareoEventHtml(ev) {
     "<span class='cours-matiere'>" + esc(ms.matiere) + "</span>" +
     (ms.detail ? "<span class='cours-detail'>" + esc(ms.detail) + "</span>" : "") +
     "</span>" + netpareoSalleHtml(ms) + "</div>" +
-    (ev.teacher ? "<span class='cours-teacher'>👤 " + esc(ev.teacher) + "</span>" : "") +
+    (coursTeacherOf(ev) ? "<span class='cours-teacher'>👤 Intervenant : " + esc(coursTeacherOf(ev)) + "</span>" : "") +
     "<span class='cours-quand'><strong>🕘 " + esc(horaires) + "</strong> · " +
     esc(jour) + " <span class='cal-src-tag'>" + esc(planningLabel()) +
     (ev.manual ? " · ajouté à la main" : "") + "</span></span>" +
@@ -40837,7 +41263,7 @@ function netpareoPdfIsGeneric(t) {
   if (n.length < 3) return true;
   if (/^(planning|emploi du temps|semaine( \d+)?|horaires?|cours|date|jour|heure|matiere|salle|enseignant|groupe|classe|page \d+|netpareo)$/.test(n)) return true;
   if (/^(semaine du|imprime|edite le|genere le|du \d|au \d)/.test(n)) return true;
-  if (/^(formateurs?\b|edite le|sous reserve|planning detaille|netypareo|ypareo|netpareo)/.test(n)) return true;
+  if (/^(formateurs?\b|formatrices?\b|intervenants?\b|intervenantes?\b|enseignants?\b|enseignantes?\b|edite le|sous reserve|planning detaille|netypareo|ypareo|netpareo)/.test(n)) return true;
   if (/sous reserve de modification/.test(n)) return true;
   /* En-tête de page « NOM Prénom » (étudiant) : jamais un cours. */
   if (/^[A-ZÀ-Þ][A-ZÀ-Þ'’-]{1,}\s+[A-ZÀ-Þ][a-zà-ÿ'’-]+$/.test(String(t).trim())) return true;
@@ -40918,6 +41344,41 @@ function netpareoPdfFindRooms(text) {
   }
   return out.sort(function (a, b) { return a.index - b.index; });
 }
+/* Intervenant d'un cours, cherché dans le bloc du planning :
+   « Formateur : NOM Prénom », « Intervenant : … »,
+   « Enseignant : … », « avec Mme … ». Avant la 2.48, ce nom
+   était simplement effacé de l'intitulé : le widget
+   « Prochain cours » ne pouvait donc jamais le marquer.
+   Aucun nom inventé : sans motif clair, rien n'est renvoyé. */
+function netpareoPdfFindTeacher(text) {
+  var src = String(text || "");
+  var m = src.match(/\b(?:formateurs?|formatrices?|intervenants?|intervenantes?|enseignants?|enseignantes?|professeurs?)\s*(?:\(s\))?\s*[:\-–—]\s*([^\n|;]+)/i) ||
+    src.match(/\bavec\s+((?:Mme|M\.|Monsieur|Madame|Dr)\s+[^\n|,;]+)/i);
+  if (!m) return null;
+  var name = String(m[1] || "").replace(/\s+/g, " ").trim();
+  /* Couper ce qui suit le nom : salle, horaires, groupe. */
+  name = name.split(/\s+(?:salle|amphi|bâtiment|batiment)\b/i)[0]
+    .split(/\s+de\s+\d{1,2}\s*h/i)[0]
+    .replace(/[\s\-–—:;|•·.,()\[\]]+$/, "").trim();
+  var rooms = netpareoPdfFindRooms(name);
+  if (rooms.length) {
+    name = netpareoPdfCleanTitle(netpareoPdfRemoveRooms(name, rooms));
+  }
+  if (name.length < 3 || name.length > 60) return null;
+  if (name.split(" ").length > 6) return null;
+  if (/\d{1,2}\s*h\s*\d{2}/.test(name)) return null;
+  /* Pas netpareoPdfIsGeneric ici : « DUPONT Marie » est un nom
+     d'intervenant, pas un en-tête de page. */
+  if (/^(planning|emploi du temps|semaine|cours|date|jour|heure|matiere|salle|groupe|classe)$/i
+      .test(netpareoPdfNorm(name))) return null;
+  return { name: name, raw: m[0], index: m.index };
+}
+function netpareoPdfRemoveTeacher(text, teacher) {
+  if (!teacher) return String(text || "");
+  var out = String(text || "");
+  return out.slice(0, teacher.index) + " " +
+    out.slice(teacher.index + teacher.raw.length);
+}
 function netpareoPdfRemoveRooms(text, rooms) {
   var out = String(text || "");
   (rooms || []).slice().sort(function (a, b) { return b.index - a.index; })
@@ -40930,7 +41391,7 @@ function netpareoPdfRemoveRooms(text, rooms) {
    sans « Formateur(s) : … », sans salle (déjà extraite). */
 function netpareoPdfCleanCourseTitle(raw) {
   var t = String(raw || "").replace(/\|/g, " ").replace(/\s+/g, " ").trim();
-  t = t.replace(/\bFormateurs?\s*(?:\(s\))?\s*:.*$/i, " ").trim();
+  t = t.replace(/\b(?:Formateurs?|Formatrices?|Intervenants?|Intervenantes?|Enseignants?|Enseignantes?)\s*(?:\(s\))?\s*:.*$/i, " ").trim();
   /* Fragments du pied de page mélangés au titre par l'extraction. */
   t = t.replace(/\bEdité le\b.*$/i, " ")
     .replace(/sous réserve de modification/gi, " ")
@@ -41039,12 +41500,15 @@ function netpareoParsePdfLines(pages) {
     events.push(ev);
     return ev;
   }
-  function addEvent(date, times, rawTitle, extraRooms) {
+  function addEvent(date, times, rawTitle, extraRooms, teacherName) {
     /* Un cours n'existe qu'avec une vraie date, une matière et
        des horaires complets « de HHhMM à HHhMM » : un pied de
        page « Edité le 12/12/2026 à 19h38 » ne crée rien. */
     if (!date || !times || !times.start || !times.end) return null;
-    var room = netpareoPdfExtractRoom(netpareoPdfCleanTitle(rawTitle));
+    var teacherFound = netpareoPdfFindTeacher(rawTitle);
+    var teacher = teacherName || (teacherFound ? teacherFound.name : "");
+    var room = netpareoPdfExtractRoom(netpareoPdfCleanTitle(
+      netpareoPdfRemoveTeacher(rawTitle, teacherFound)));
     var title = netpareoPdfCleanCourseTitle(room.title);
     if (netpareoPdfIsGeneric(title) || title.length < 3) return null;
     var ts = new Date(date + "T" + ((times && times.start) || "12:00") + ":00").getTime();
@@ -41057,6 +41521,7 @@ function netpareoParsePdfLines(pages) {
     })[0];
     if (existing) {
       attachRooms(existing, room.rooms.concat(extraRooms || []));
+      if (teacher && !existing.teacher) existing.teacher = teacher;
       return existing;
     }
     var key = netpareoPdfNorm(title) + "|" + date + "|" +
@@ -41065,7 +41530,7 @@ function netpareoParsePdfLines(pages) {
       id: "netpareo-pdf-" + cloudHash(key),
       title: title, course: "", date: date,
       start: times ? times.start : "", end: times ? times.end : "",
-      endDate: date, allDay: !times, location: "",
+      endDate: date, allDay: !times, location: "", teacher: teacher,
       description: "Cours extrait du PDF de planning importé. Vérifie-le dans ton planning d'origine en cas de doute.",
       url: "", updatedAt: Date.now()
     };
@@ -41076,6 +41541,7 @@ function netpareoParsePdfLines(pages) {
   (pages || []).forEach(function (lines) {
     var currentDate = "", weekMonday = "", columnDates = [];
     var pendingTitle = "", pendingRooms = [], pendingEvent = null;
+    var pendingTeacher = "";
     var lastEvent = null, lastByDate = {}, detailSinceEvent = 99;
     function remember(ev) {
       if (!ev) return null;
@@ -41087,13 +41553,15 @@ function netpareoParsePdfLines(pages) {
     function flushPending() {
       if (pendingEvent && pendingTitle) {
         remember(addEvent(pendingEvent.date, pendingEvent.times,
-          pendingTitle, pendingRooms));
+          pendingTitle, pendingRooms, pendingTeacher));
       }
       /* Titre sans horaires complets : aucun événement créé. */
       pendingEvent = null; pendingTitle = ""; pendingRooms = [];
+      pendingTeacher = "";
     }
     function resetBlock() {
       pendingEvent = null; pendingTitle = ""; pendingRooms = [];
+      pendingTeacher = "";
       lastEvent = null; detailSinceEvent = 99;
     }
     function handleRoomsOnly(displays) {
@@ -41108,6 +41576,26 @@ function netpareoParsePdfLines(pages) {
       detailSinceEvent++;
     }
     function handleTextLine(rest) {
+      /* Ligne « Formateur : … » / « Intervenant : … » seule :
+         elle appartient au cours qui vient d'être créé, ou au
+         prochain si le titre est encore en attente. */
+      var teacherFound = netpareoPdfFindTeacher(rest);
+      if (teacherFound) {
+        var sansTeacher = netpareoPdfCleanCourseTitle(
+          netpareoPdfRemoveTeacher(rest, teacherFound));
+        if (netpareoPdfIsGeneric(sansTeacher) || sansTeacher.length < 3) {
+          if (lastEvent && detailSinceEvent <= 3 && !pendingTitle &&
+              !pendingEvent) {
+            if (!lastEvent.teacher) lastEvent.teacher = teacherFound.name;
+          } else {
+            pendingTeacher = teacherFound.name;
+          }
+          detailSinceEvent++;
+          return;
+        }
+        pendingTeacher = teacherFound.name;
+        rest = netpareoPdfRemoveTeacher(rest, teacherFound);
+      }
       var rooms = netpareoPdfFindRooms(rest);
       var displays = rooms.map(function (r) { return r.display; });
       var remainder = netpareoPdfCleanCourseTitle(
@@ -41123,8 +41611,9 @@ function netpareoParsePdfLines(pages) {
       }
       if (pendingEvent) {
         remember(addEvent(pendingEvent.date, pendingEvent.times,
-          remainder, pendingRooms.concat(displays)));
+          remainder, pendingRooms.concat(displays), pendingTeacher));
         pendingEvent = null; pendingTitle = ""; pendingRooms = [];
+        pendingTeacher = "";
         return;
       }
       /* Suite d'intitulé sur la ligne suivante (minuscule ou
@@ -41211,11 +41700,13 @@ function netpareoParsePdfLines(pages) {
         }).filter(function (c) { return c && !netpareoPdfIsGeneric(c); });
         if (columnDates.length >= 2 && cells.length === columnDates.length && !lineDate) {
           cells.forEach(function (cell, i) {
-            var ev = addEvent(columnDates[i], times, cell, []);
+            var ev = addEvent(columnDates[i], times, cell, [],
+              pendingTeacher);
             if (ev) lastByDate[columnDates[i]] = ev;
             lastEvent = ev || lastEvent;
           });
           pendingTitle = ""; pendingRooms = []; pendingEvent = null;
+          pendingTeacher = "";
           detailSinceEvent = 0;
           return;
         }
@@ -41232,9 +41723,12 @@ function netpareoParsePdfLines(pages) {
           title = pendingTitle;
         }
         if (title) {
+          var titleTeacher = netpareoPdfFindTeacher(rest);
           remember(addEvent(evDate, times, title,
-            pendingRooms.concat(displays)));
+            pendingRooms.concat(displays),
+            pendingTeacher || (titleTeacher ? titleTeacher.name : "")));
           pendingTitle = ""; pendingRooms = []; pendingEvent = null;
+          pendingTeacher = "";
         } else {
           pendingEvent = { date: evDate, times: times };
           pendingRooms = pendingRooms.concat(displays);
@@ -41273,6 +41767,24 @@ function netpareoParsePdfLines(pages) {
           })) {
             roomCells.forEach(function (c, i) {
               attachRooms(lastByDate[columnDates[i]], c.displays);
+            });
+            detailSinceEvent++;
+            return;
+          }
+          var teacherCells = gridCells.map(function (cell) {
+            var tf = netpareoPdfFindTeacher(cell);
+            var remT = tf ? netpareoPdfCleanCourseTitle(
+              netpareoPdfRemoveTeacher(cell, tf)) : cell;
+            return { name: tf ? tf.name : "", remainder: remT };
+          });
+          if (teacherCells.every(function (c) {
+            return c.name &&
+              (netpareoPdfIsGeneric(c.remainder) ||
+               c.remainder.length < 3);
+          })) {
+            teacherCells.forEach(function (c, i) {
+              var evT = lastByDate[columnDates[i]];
+              if (evT && !evT.teacher) evT.teacher = c.name;
             });
             detailSinceEvent++;
             return;
@@ -41659,17 +42171,127 @@ function widgetShortDate(dateStr) {
     { weekday: "short", day: "numeric", month: "short" });
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
-function coursWidgetDetail(ev) {
+/* Jour en toutes lettres : « Lundi 15 décembre ». */
+function widgetLongDate(dateStr) {
+  var d = new Date(dateStr + "T12:00:00");
+  var t = d.toLocaleDateString("fr-FR",
+    { weekday: "long", day: "numeric", month: "long" });
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+/* Intervenant d'un cours déjà importé : champ dédié, sinon
+   retrouvé dans l'intitulé ou la description (« Formateur : … »
+   resté collé à un ancien import), sans réimporter. */
+function coursTeacherOf(ev) {
+  if (!ev) return "";
+  if (ev.teacher && String(ev.teacher).trim()) {
+    return String(ev.teacher).trim();
+  }
+  if (typeof netpareoPdfFindTeacher !== "function") return "";
+  var found = netpareoPdfFindTeacher(
+    [ev.description, ev.title, ev.course].filter(Boolean).join("\n"));
+  return found ? found.name : "";
+}
+/* Les trois infos du widget « Prochain cours », une par ligne,
+   dans l'ordre demandé : la salle, l'intervenant, le jour
+   (avec les horaires). Une info absente du planning est dite
+   « non indiquée », jamais inventée. */
+function coursWidgetLines(ev) {
   var ms = (typeof netpareoMatiereSalle === "function")
     ? netpareoMatiereSalle(ev)
     : { matiere: ev.title, salle: ev.location || "" };
+  var teacher = coursTeacherOf(ev);
   var horaires = ev.start
     ? String(ev.start).replace(":", " h ") +
       (ev.end ? " – " + String(ev.end).replace(":", " h ") : "")
     : "toute la journée";
-  return widgetShortDate(ev.date) + " · " + horaires +
-    " · " + (ms.salle ? "Salle " + ms.salle : "Salle non indiquée") +
-    " · " + (ev.teacher ? "👤 " + ev.teacher : "Formateur non indiqué");
+  return [
+    "📍 Salle : " + (ms.salle || "non indiquée"),
+    "👤 Intervenant : " + (teacher || "non indiqué"),
+    "📅 " + widgetLongDate(ev.date) + " · " + horaires
+  ];
+}
+function coursWidgetDetail(ev) {
+  return coursWidgetLines(ev).join(" · ");
+}
+function stageWidgetLines(ev) {
+  var lines = ["📅 Début : " + widgetLongDate(ev.date)];
+  if (ev.endDate && ev.endDate !== ev.date) {
+    lines.push("🏁 Fin : " + widgetLongDate(ev.endDate));
+  }
+  lines.push("⏳ " + stageCountdownLabel(ev) +
+    " · " + stageWeeksLabel(ev));
+  return lines;
+}
+/* Carré calendrier du widget « Début de stage » : jour de
+   semaine, numéro du jour en gros, mois, couleur de la
+   période (jaune Stage 1, orange Stage 2). */
+function stageWidgetSquare(ev) {
+  if (!ev || !ev.date) return null;
+  var d = new Date(ev.date + "T12:00:00");
+  return {
+    dow: d.toLocaleDateString("fr-FR", { weekday: "short" })
+      .replace(".", ""),
+    day: d.getDate(),
+    month: d.toLocaleDateString("fr-FR", { month: "short" })
+      .replace(".", ""),
+    color: ev.color === "orange" ? "stage-orange"
+      : ev.color === "jaune" ? "stage-jaune" : ""
+  };
+}
+/* Échéance Moodle : le jour, le nom (devoir en titre du
+   widget, matière en ligne) et les jours restants en toutes
+   lettres (« Plus que 3 jours »). */
+function moodleDaysLeftLabel(ev) {
+  var ts = new Date(ev.date + "T" + (ev.start || "23:59") +
+    ":00").getTime();
+  var diff = ts - Date.now();
+  if (diff < 0) return "échéance passée";
+  var hours = Math.floor(diff / 3600000);
+  if (hours < 1) return "plus que moins d'1 h";
+  if (hours < 24) return "plus que " + hours + " h";
+  var days = Math.floor(hours / 24);
+  if (days === 1) return "plus que 1 jour (demain)";
+  return "plus que " + days + " jours";
+}
+function moodleWidgetLines(ev, count) {
+  var when = (typeof moodleWhenText === "function")
+    ? moodleWhenText(ev) : widgetLongDate(ev.date);
+  return [
+    "📅 Jour : " + when,
+    "📚 Matière : " + (ev.course ? ev.course : "non indiquée"),
+    "⏳ " + moodleDaysLeftLabel(ev).charAt(0).toUpperCase() +
+      moodleDaysLeftLabel(ev).slice(1) +
+      (count > 1 ? " · " + count + " échéances en tout" : "")
+  ];
+}
+/* Candidatures plus détaillées : le détail par statut, en
+   lignes, seulement les statuts présents. */
+function candidatureWidgetLines(ctx) {
+  var lines = [];
+  if (ctx.attente) {
+    lines.push("⏳ " + ctx.attente + " en attente" +
+      (ctx.relancer ? " · 🔔 " + ctx.relancer + " à relancer" : ""));
+  } else if (ctx.relancer) {
+    lines.push("🔔 " + ctx.relancer + " à relancer");
+  }
+  var milieu = [];
+  if (ctx.semi) milieu.push("🟡 " + ctx.semi + " semi-positif" +
+    (ctx.semi > 1 ? "s" : ""));
+  if (ctx.entretiens) milieu.push("🤝 " + ctx.entretiens +
+    " entretien" + (ctx.entretiens > 1 ? "s" : ""));
+  if (milieu.length) lines.push(milieu.join(" · "));
+  var fin = [];
+  if (ctx.accepte) fin.push("✅ " + ctx.accepte + " accepté" +
+    (ctx.accepte > 1 ? "s" : ""));
+  if (ctx.refuse) fin.push("✕ " + ctx.refuse + " refusé" +
+    (ctx.refuse > 1 ? "s" : ""));
+  if (ctx.favoris) fin.push("⭐ " + ctx.favoris + " favori" +
+    (ctx.favoris > 1 ? "s" : ""));
+  if (fin.length) lines.push(fin.join(" · "));
+  if (!lines.length) {
+    lines.push("« J'ai postulé » sur chaque fiche pour commencer");
+  }
+  return lines;
 }
 function stageOrdinalFr(n) { return n === 1 ? "1re" : n + "e"; }
 /* Semaines du mois touchées par la période, ex. début le
@@ -46117,11 +46739,32 @@ function asstHandle(text) {
     return;
   }
   if (/photo de profil|ma photo|avatar/.test(t)) {
-    asstBot("🖼️ Je peux générer une vraie photo de profil pour ton compte, gratuitement et sans clé : décris-la en quelques mots, vois l'aperçu en rond, puis choisis « Utiliser cette photo ». Rien n'est enregistré avant ton choix.",
+    /* Lia IA image spécialisée photo de profil : la description
+       et le style écrits dans la demande sont repris tels quels
+       dans Paramètres → Compte, prêts à générer. */
+    var rawAsk = String(text || "").trim();
+    var descAsk = rawAsk
+      .replace(/^.*?(photo de profil|ma photo|avatar)\s*/i, "")
+      .replace(/^(avec|en|style|:|-|—)\s*/i, "").trim()
+      .slice(0, 180);
+    if (/^(photo de profil|ma photo|avatar)$/i.test(rawAsk)) descAsk = "";
+    var styleAsk = /realiste|photo reelle|portrait photo/.test(t)
+      ? "portrait-photo"
+      : /mascotte|peluche|mignon/.test(t) ? "mascotte"
+      : /minimaliste|simple|epure/.test(t) ? "minimaliste"
+      : /nature|plante|foret|jardin/.test(t) ? "nature"
+      : /metier|moniteur|educateur|social/.test(t) ? "metier"
+      : "dessin-doux";
+    asstBot("🖼️ Lia IA image est spécialisée photo de profil : sujet bien centré pour le rond de ton compte, fond simple, aucun texte, gratuitement et sans clé. " +
+      (descAsk ? "Je reprends ta description « " + descAsk + " » dans Paramètres → Compte : " : "Décris-la en quelques mots dans Paramètres → Compte : ") +
+      "choisis le style (dessin doux, portrait photo, mascotte, métier du social, minimaliste, nature), génère, vois l'aperçu en rond, puis « Utiliser cette photo » seulement si elle te plaît. Rien n'est enregistré avant ton choix.",
       [{ label: "✨ Générer ma photo avec Lia", primary: true, fn: function () {
         asstClose(); switchView("parametres");
         if (typeof openSettingsPanel === "function") openSettingsPanel("profilePanel");
         setTimeout(function () {
+          var d = $("avatarDesc"), st = $("avatarStyle");
+          if (d && descAsk) d.value = descAsk;
+          if (st) st.value = styleAsk;
           var b = $("avatarGenBtn");
           if (b) b.scrollIntoView({ behavior: "smooth", block: "center" });
         }, 200);
@@ -48194,6 +48837,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["Mes candidatures", "Dans Mon suivi, « Mes candidatures » liste tout avec un filtre par statut : En attente, Refusé, Entretien, Accepté, À relancer. Tes candidatures sont enregistrées dans ton navigateur, pour ton compte, sans serveur.", "bell", "Filtre"],
       ["Active l’analyse des mails", "En plus du manuel, tu peux activer « Analyser mes mails de stage automatiquement » dans Mon suivi ou les Paramètres : rien n'est lu avant ton autorisation explicite dans la fenêtre Google.", "mail", "Automatique"],
       ["Préréglages des mails de stage", "Consignes complètes, statut par statut. L'objet d'abord : il doit parler du stage (demande de stage, candidature, refus de stage, entretien) ; un objet « demande de stage » seul ne dit ni oui ni non. À contacter = aucun mail, aucun échange. Envoyé = ta demande vient de partir, date d'envoi notée. Contacté = réponse neutre, accusé de réception. Semi-positif = porte ouverte (« peut-être », « à voir plus tard », « on garde votre candidature », « on revient vers vous », en cours d'examen). En attente sans réponse = envoyé et toujours rien après 10 jours, rappel « À relancer ». Rendez-vous = date ferme de visite, de rencontre ou de rendez-vous, au Calendrier. Entretien = entretien proposé ou confirmé, date fixée ou à caler. Refusé = connotation négative (« malheureusement », « nous ne pouvons pas vous accueillir », « candidature non retenue »), et le négatif passe avant le positif. Accepté = réponse positive (« avec plaisir », « nous vous confirmons » ton stage, « votre candidature est retenue », convention à signer). Ton statut manuel n'est jamais écrasé par un retour en arrière.", "mail", "Préréglages"],
+      ["Image jointe au mail", "Souvent, la réponse de l'établissement arrive en image en pièce jointe, avec toutes les informations dedans (courrier scanné, capture, flyer). Avec Gmail autorisé, l'image est lue automatiquement sur ton appareil : son texte compte comme le texte du mail, avec les mêmes consignes par statut, et les infos de l'établissement (adresse, téléphone, e-mail, contact, dates) complètent la fiche et la note. L'image n'est jamais envoyée ni conservée, les logos de signature sont ignorés, et une image illisible est signalée sans bloquer l'analyse. Sans Gmail, touche « 🖼️ Analyser une image jointe » dans l'import manuel d'un mail et choisis l'image.", "mail", "Image jointe"],
       ["Lecture seule", "Autorise l’accès Gmail en lecture seule. Le site ne peut ni envoyer, ni supprimer, ni modifier aucun mail. Un mail analysé met à jour la candidature déjà présente, sans doublon et sans faire reculer un statut saisi à la main.", "shield", "Lecture seule"],
       ["Mail positif ou négatif = notification détaillée", "Dès qu’un mail positif ou négatif (refus) est repéré dans Gmail, une notification arrive avec un badge non lu : établissement concerné et tout ce que ça a engrangé (statut mis à jour, rendez-vous créé, relance posée ou retirée, contact, note). Tu peux ouvrir la fiche ou annuler ces mises à jour directement depuis la notification, et l'historique des lots est dans Mon suivi.", "bell", "Notification"],
       ["Début de mes stages", "Dans le Calendrier, l'encart « Début de mes stages » affiche tes périodes en format calendrier (grille du mois, jours de stage rayés jaune ou orange, début marqué 🧭), pas en liste, avec la fin si elle est connue. Le bouton « ＋ Ajouter une période de stage », bien visible dans Début de mes stages (Calendrier) et dans Paramètres → Dates de stage, déplie le formulaire début / fin sur place, enregistré sur ton compte seulement. Dans les Paramètres, juste en dessous, « Ajouter une période de stage avec PDF » lance l'analyse automatique dès le choix du PDF, avec les consignes de couleurs ; si elle échoue, « 🔍 Analyser à nouveau le PDF » la relance manuellement. C'est synchronisé avec le fond rayé du Calendrier, sans doublon, privé pour ton compte.", "calendar", "Mes stages"]
@@ -49708,6 +50352,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     var states = acc && acc.states ? acc.states : {};
     var cand = 0, attente = 0, relancer = 0;
     ctx.favoris = 0; ctx.entretiens = 0; ctx.accepte = 0;
+    ctx.refuse = 0; ctx.semi = 0;
     Object.keys(states).forEach(function (f) {
       var st = states[f] || {};
       var g = (typeof candidatureGroup === "function")
@@ -49716,6 +50361,8 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       if (st.fav) ctx.favoris++;
       if (g === "entretien") ctx.entretiens++;
       if (g === "accepte") ctx.accepte++;
+      if (g === "refuse") ctx.refuse++;
+      if (st.status === "semi_positif") ctx.semi++;
       if (g === "attente") {
         attente++;
         var since = st.appliedAt || st.statusSince || st.updatedAt || null;
@@ -49794,7 +50441,9 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       main: ctx.cand ? ctx.cand + " candidature" + (ctx.cand > 1 ? "s" : "")
         : "Aucune candidature suivie",
       sub: ctx.attente ? ctx.attente + " en attente de réponse"
-        : "« J'ai postulé » sur chaque fiche" }
+        : "« J'ai postulé » sur chaque fiche",
+      lines: (typeof candidatureWidgetLines === "function")
+        ? candidatureWidgetLines(ctx) : null }
       : { main: "Ton suivi en un toucher", sub: "Connecte-toi pour le voir ici" };
     if (id === "relancer") return acc ? {
       main: ctx.relancer
@@ -49815,13 +50464,19 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
           : "Stage en cours",
         sub: (typeof stageWidgetDetail === "function")
           ? stageWidgetDetail(ev)
-          : (ev.title || "") };
+          : (ev.title || ""),
+        lines: (typeof stageWidgetLines === "function")
+          ? stageWidgetLines(ev) : null,
+        square: (typeof stageWidgetSquare === "function")
+          ? stageWidgetSquare(ev) : null };
     }
     if (id === "prochain-cours" || id === "planning") {
       if (!acc) return { main: "Ton prochain cours",
         sub: "Connecte-toi pour le voir ici" };
       if (!ctx.nextCours) return { main: "Aucun cours à venir",
-        sub: "Importe le PDF de ton planning : matière, salle, formateur, date et heure s'afficheront ici" };
+        sub: "Importe le PDF de ton planning : matière, salle, intervenant et jour s'afficheront ici, une info par ligne",
+        lines: ["📍 Salle : —", "👤 Intervenant : —",
+          "📅 Importe le PDF de ton planning"] };
       var c = ctx.nextCours;
       var ms = (typeof netpareoMatiereSalle === "function")
         ? netpareoMatiereSalle(c) : { matiere: c.title, salle: c.location || "" };
@@ -49829,14 +50484,22 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
         main: ms.matiere || c.title,
         sub: (typeof coursWidgetDetail === "function")
           ? coursWidgetDetail(c)
-          : widgetDate(c.date) };
+          : widgetDate(c.date),
+        lines: (typeof coursWidgetLines === "function")
+          ? coursWidgetLines(c) : null };
     }
     if (id === "calendrier") {
       var today = new Date().toLocaleDateString("fr-FR",
         { weekday: "long", day: "numeric", month: "long" });
       return { main: today.charAt(0).toUpperCase() + today.slice(1),
-        sub: ctx.nextCours ? "Prochain cours : " + widgetDate(ctx.nextCours.date)
-          : "Cours, stages et échéances" };
+        sub: ctx.nextCours ? "Prochain cours : " +
+            (typeof coursWidgetDetail === "function"
+              ? coursWidgetDetail(ctx.nextCours)
+              : widgetDate(ctx.nextCours.date))
+          : "Cours, stages et échéances",
+        lines: ctx.nextCours &&
+            typeof coursWidgetLines === "function"
+          ? coursWidgetLines(ctx.nextCours) : null };
     }
     if (id === "moodle" || id === "moodle-echeances") {
       if (!acc) return { main: "Tes devoirs à rendre",
@@ -49846,7 +50509,10 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       return { main: String(ctx.nextMoodle.title).trim(),
         sub: (typeof moodleWidgetDetail === "function")
           ? moodleWidgetDetail(ctx.nextMoodle, ctx.moodleCount)
-          : "À rendre le " + widgetDate(ctx.nextMoodle.date) };
+          : "À rendre le " + widgetDate(ctx.nextMoodle.date),
+        lines: (typeof moodleWidgetLines === "function")
+          ? moodleWidgetLines(ctx.nextMoodle, ctx.moodleCount)
+          : null };
     }
     if (id === "notifications") return {
       main: ctx.unread ? ctx.unread + " non lue" + (ctx.unread > 1 ? "s" : "")
@@ -49892,7 +50558,18 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
         sub: widgetDate(ctx.nextRdv.date) +
           (ctx.nextRdv.start
             ? " · " + String(ctx.nextRdv.start).replace(":", " h ")
-            : "") };
+            : "") +
+          (ctx.nextRdv.location ? " · " + ctx.nextRdv.location : ""),
+        lines: ["📅 " + ((typeof widgetLongDate === "function")
+            ? widgetLongDate(ctx.nextRdv.date)
+            : widgetDate(ctx.nextRdv.date)) +
+            (ctx.nextRdv.start
+              ? " · " + String(ctx.nextRdv.start).replace(":", " h ") +
+                (ctx.nextRdv.end
+                  ? " – " + String(ctx.nextRdv.end).replace(":", " h ")
+                  : "")
+              : "")].concat(ctx.nextRdv.location
+            ? ["📍 " + ctx.nextRdv.location] : []) };
     }
     if (id === "semaine") {
       if (!acc) return { main: "Tes 7 prochains jours",
@@ -49923,17 +50600,29 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
        grille du mois du début, jours de stage rayés, sous le
        texte (taille moyen / grand seulement). */
     var stageCal = "";
-    if ((item.id === "mes-stages" || item.id === "debut-stage") &&
-        size !== "petit" && ctx.nextStage &&
-        typeof stageCalendarHtml === "function") {
-      stageCal = stageCalendarHtml([ctx.nextStage], { compact: true });
+    var linesHtml = "";
+    if (info.lines && info.lines.length) {
+      linesHtml = "<span class='landing-widget-lines'>" +
+        info.lines.map(function (line) {
+          return "<span class='landing-widget-line'>" +
+            escHtml(line) + "</span>";
+        }).join("") + "</span>";
     }
     return "<span class='landing-widget-ico' aria-hidden='true'>" + item.icon +
       "</span><span class='landing-widget-txt'>" +
       "<strong>" + escHtml(item.title) + "</strong>" +
       "<span class='" + mainCls + "'>" + escHtml(info.main) + "</span>" +
-      "<small>" + escHtml(info.sub) + "</small>" + stageCal + "</span>" +
-      "<span class='landing-widget-chev' aria-hidden='true'>›</span>";
+      (linesHtml || "<small>" + escHtml(info.sub) + "</small>") +
+      stageCal + "</span>" +
+      (info.square
+        ? "<span class='widget-square " + escHtml(info.square.color) +
+          "' aria-hidden='true'><span class='widget-square-dow'>" +
+          escHtml(info.square.dow) +
+          "</span><span class='widget-square-day'>" +
+          escHtml(info.square.day) +
+          "</span><span class='widget-square-month'>" +
+          escHtml(info.square.month) + "</span></span>"
+        : "<span class='landing-widget-chev' aria-hidden='true'>›</span>");
   }
 /* ===== Toute la page d'accueil personnalisable =====
      Tous les blocs de l'accueil se personnalisent comme les
@@ -51797,7 +52486,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     var ctx = { acc: acc };
     var states = acc && acc.states ? acc.states : {};
     ctx.cand = 0; ctx.attente = 0; ctx.relancer = 0; ctx.entretiens = 0;
-    ctx.favoris = 0; ctx.accepte = 0;
+    ctx.favoris = 0; ctx.accepte = 0; ctx.refuse = 0; ctx.semi = 0;
     Object.keys(states).forEach(function (f) {
       var st = states[f] || {};
       var g = typeof candidatureGroup === "function"
@@ -51814,6 +52503,8 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       if (g === "entretien") ctx.entretiens++;
       if (st.fav) ctx.favoris++;
       if (g === "accepte") ctx.accepte++;
+      if (g === "refuse") ctx.refuse++;
+      if (st.status === "semi_positif") ctx.semi++;
     });
     var net = acc && acc.netpareo ? acc.netpareo.events : [];
     var mood = acc && acc.moodle ? acc.moodle.events : [];
@@ -51858,14 +52549,18 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
   function infoOf(id, ctx) {
     if (id === "prochain-cours") {
       if (!ctx.nextCours) return { main: "Aucun cours à venir",
-        sub: "Importe le PDF de ton planning : matière, salle, formateur, date et heure s'afficheront ici" };
+        sub: "Importe le PDF de ton planning : matière, salle, intervenant et jour s'afficheront ici, une info par ligne",
+        lines: ["📍 Salle : —", "👤 Intervenant : —",
+          "📅 Importe le PDF de ton planning"] };
       var c = ctx.nextCours;
       var ms = typeof netpareoMatiereSalle === "function"
         ? netpareoMatiereSalle(c)
         : { matiere: c.title, salle: c.location || "" };
       return { main: ms.matiere || c.title,
         sub: typeof coursWidgetDetail === "function"
-          ? coursWidgetDetail(c) : dateFr(c.date) };
+          ? coursWidgetDetail(c) : dateFr(c.date),
+        lines: typeof coursWidgetLines === "function"
+          ? coursWidgetLines(c) : null };
     }
     if (id === "ajouter-cours") return { main: "Un cours à la main",
       sub: "Nom, date, heures, salle" };
@@ -51878,7 +52573,11 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       return { main: days > 0 ? "Début le " + dateFr(ev.date)
           : "Stage en cours",
         sub: typeof stageWidgetDetail === "function"
-          ? stageWidgetDetail(ev) : (ev.title || "") };
+          ? stageWidgetDetail(ev) : (ev.title || ""),
+        lines: typeof stageWidgetLines === "function"
+          ? stageWidgetLines(ev) : null,
+        square: typeof stageWidgetSquare === "function"
+          ? stageWidgetSquare(ev) : null };
     }
     if (id === "rendez-vous") {
       if (!ctx.nextRdv) return { main: "Aucun rendez-vous",
@@ -51888,7 +52587,20 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
           (ctx.nextRdv.start
             ? " · " + String(ctx.nextRdv.start).replace(":", " h ")
             : "") +
-          (ctx.rdvCount > 1 ? " · " + ctx.rdvCount + " à venir" : "") };
+          (ctx.nextRdv.location ? " · " + ctx.nextRdv.location : "") +
+          (ctx.rdvCount > 1 ? " · " + ctx.rdvCount + " à venir" : ""),
+        lines: ["📅 " + (typeof widgetLongDate === "function"
+            ? widgetLongDate(ctx.nextRdv.date)
+            : dateFr(ctx.nextRdv.date)) +
+            (ctx.nextRdv.start
+              ? " · " + String(ctx.nextRdv.start).replace(":", " h ") +
+                (ctx.nextRdv.end
+                  ? " – " + String(ctx.nextRdv.end).replace(":", " h ")
+                  : "")
+              : "")].concat(ctx.nextRdv.location
+            ? ["📍 " + ctx.nextRdv.location] : [])
+          .concat(ctx.rdvCount > 1
+            ? ["📌 " + ctx.rdvCount + " rendez-vous à venir"] : []) };
     }
     if (id === "ajouter-rdv") return { main: "Nouveau rendez-vous",
       sub: "Titre, date, heures, lieu" };
@@ -51898,7 +52610,10 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       return { main: String(ctx.nextMoodle.title).trim(),
         sub: typeof moodleWidgetDetail === "function"
           ? moodleWidgetDetail(ctx.nextMoodle, ctx.moodleCount)
-          : "À rendre le " + dateFr(ctx.nextMoodle.date) };
+          : "À rendre le " + dateFr(ctx.nextMoodle.date),
+        lines: typeof moodleWidgetLines === "function"
+          ? moodleWidgetLines(ctx.nextMoodle, ctx.moodleCount)
+          : null };
     }
     if (id === "planning-import") return { main: "Importer mon planning",
       sub: "PDF de l'école, cours et stages" };
@@ -51907,14 +52622,22 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
         { weekday: "long", day: "numeric", month: "long" });
       return { main: today.charAt(0).toUpperCase() + today.slice(1),
         sub: ctx.nextCours
-          ? "Prochain cours : " + dateFr(ctx.nextCours.date)
-          : "Cours, stages et échéances" };
+          ? "Prochain cours : " +
+            (typeof coursWidgetDetail === "function"
+              ? coursWidgetDetail(ctx.nextCours)
+              : dateFr(ctx.nextCours.date))
+          : "Cours, stages et échéances",
+        lines: ctx.nextCours &&
+            typeof coursWidgetLines === "function"
+          ? coursWidgetLines(ctx.nextCours) : null };
     }
     if (id === "candidatures") return {
       main: ctx.cand ? ctx.cand + " candidature" +
           (ctx.cand > 1 ? "s" : "") : "Aucune candidature suivie",
       sub: ctx.attente ? ctx.attente + " en attente de réponse"
-        : "« J'ai postulé » sur chaque fiche" };
+        : "« J'ai postulé » sur chaque fiche",
+      lines: typeof candidatureWidgetLines === "function"
+        ? candidatureWidgetLines(ctx) : null };
     if (id === "a-relancer") return {
       main: ctx.relancer ? ctx.relancer + " à relancer"
         : "Rien à relancer 🎉",
@@ -51964,18 +52687,30 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     var mainCls = "landing-widget-main" +
       (len > 34 ? " is-xlong" : len > 22 ? " is-long" : "");
     var stageCal = "";
-    if ((item.id === "mes-stages" || item.id === "debut-stage") &&
-        size !== "petit" && ctx.nextStage &&
-        typeof stageCalendarHtml === "function") {
-      stageCal = stageCalendarHtml([ctx.nextStage], { compact: true });
+    var linesHtml = "";
+    if (info.lines && info.lines.length) {
+      linesHtml = "<span class='landing-widget-lines'>" +
+        info.lines.map(function (line) {
+          return "<span class='landing-widget-line'>" +
+            esc(line) + "</span>";
+        }).join("") + "</span>";
     }
     return "<span class='landing-widget-ico' aria-hidden='true'>" +
       item.icon + "</span><span class='landing-widget-txt'>" +
       "<strong>" + esc(item.title) + "</strong>" +
       "<span class='" + mainCls + "'>" + esc(info.main) + "</span>" +
-      (size === "petit" ? ""
-        : "<small>" + esc(info.sub) + "</small>") + stageCal + "</span>" +
-      "<span class='landing-widget-chev' aria-hidden='true'>›</span>";
+      (linesHtml || (size === "petit" ? ""
+        : "<small>" + esc(info.sub) + "</small>")) +
+      stageCal + "</span>" +
+      (info.square
+        ? "<span class='widget-square " + esc(info.square.color) +
+          "' aria-hidden='true'><span class='widget-square-dow'>" +
+          esc(info.square.dow) +
+          "</span><span class='widget-square-day'>" +
+          esc(info.square.day) +
+          "</span><span class='widget-square-month'>" +
+          esc(info.square.month) + "</span></span>"
+        : "<span class='landing-widget-chev' aria-hidden='true'>›</span>");
   }
   function scrollToEl(el) {
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
