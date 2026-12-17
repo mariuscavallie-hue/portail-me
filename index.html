@@ -42986,6 +42986,7 @@ var CHANGELOG = [
   { date: "2026-12-16", title: "🔔 Version 2.51 : notifications du téléphone réparées, site plus léger et minimaliste sur téléphone, et même site adapté au PC",
     subtitle: "Version 2.51 — Les notifications marchent enfin sur téléphone : un bouton clair demande l'autorisation à ton navigateur, l'état est affiché (activées, pas encore demandées ou bloquées, avec quoi faire si c'est bloqué), et une notification du téléphone arrive quand le site est en arrière-plan. Sur téléphone, le site devient plus petit, plus simple et plus fluide, comme une vraie appli : icônes fines et lisibles, chips, boutons pilule, navigation du bas minimaliste dès l'accueil. Sur PC, c'est le même site que sur téléphone, adapté au grand écran : même DA liquid glass cristal, mêmes widgets, raccourcis et fonctionnalités, disposition élargie, barre du haut et onglets gardés, notifications et Patch notes en petite bulle façon Samsung en bas à droite.",
     changes: [
+      "🧭 Correctif technique, toujours en 2.51 : sur téléphone, la barre des raccourcis du bas ne saute plus quand tu slides vers le bas (le recalcul pendant le rebond du navigateur est ignoré), et un geste annulé par le système ne ferme plus un panneau par erreur. Navigation du bas et fermeture par la barre à slider inchangées, PC inchangé.",
       "📦 Correctif technique, toujours en 2.51 : le manifeste d'installation (PWA) devient un vrai fichier externe et les logos et icônes ne sont plus copiés en double dans le code, ils vivent une seule fois dans le dossier assets — le site passe d'environ 9,9 Mo à 5,9 Mo, donc plus léger à charger sur téléphone. Le fichier HTML téléchargé reste autonome : les images y sont réintégrées au moment du téléchargement, et le raccourci Bureau garde une icône valide. Rien d'autre ne change.",
       "🔧 Correctif technique, toujours en 2.51 : sur téléphone, les flous liquid glass sont allégés (même aspect cristal, navigation plus fluide sur les téléphones modestes, PC inchangé) ; le site installé s'ouvre depuis son cache sans retélécharger la page à chaque visite, la mise à jour arrivant en arrière-plan pour la visite suivante, sans jamais mettre les données de compte en cache ; le mot de passe local passe en empreinte PBKDF2 renforcée, migrée toute seule à la connexion, sans verrouiller aucun compte existant ; la couleur libre des widgets est validée avant application ; et le code est nettoyé (doublons enlevés). Aucune fonctionnalité retirée, aucune donnée modifiée.",
       "🖥️ Même site sur PC, adapté au grand écran : tout ce qui a été simplifié sur téléphone en 2.51 arrive sur PC, élargi — même DA liquid glass cristal, fond hiver, logos trait fin, mêmes widgets personnalisables, raccourcis, fiches, Suivi, Calendrier, Paramètres, Lia, voix et dates. Rien n'est retiré du téléphone, et ce n'est pas un autre site : la disposition grandit avec l'écran. La barre du haut cristal et les onglets Carte / Établissements / Mon suivi / Calendrier / Moodle que tu aimes restent, la navigation du bas du téléphone devient ces onglets du haut, sans doublon.",
@@ -52998,7 +52999,8 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
   function syncBottomPadding() {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(function () {
-      var gap = Math.max(0, Math.round(window.innerHeight - (vv.height + vv.offsetTop)));
+      if (vv.scale > 1.01 || Math.abs(vv.offsetTop) > 1) return;
+      var gap = Math.max(0, Math.round(window.innerHeight - vv.height));
       /* Écart énorme = clavier : on garde la barre à sa place. */
       if (gap > 160) gap = 0;
       /* Fluidité : n'écrire la variable que si elle change,
@@ -59096,7 +59098,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
   function endDrag(ev) {
     if (!drag || ev.pointerId !== drag.id) return;
     var panel = drag.panel, dy = drag.dy, back = drag.back;
-    var quickTap = dy < 8 && Date.now() - drag.t < 400;
+    var quickTap = ev.type !== "pointercancel" && dy < 8 && Date.now() - drag.t < 400;
     var fling = dy > 30 && drag.vy > 0.5;
     drag = null;
     if (back) back.style.backgroundColor = "";
