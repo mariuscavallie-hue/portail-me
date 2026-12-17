@@ -20177,16 +20177,23 @@ body .mini-qr.is-open.qr-hover-panel{
    tuilées en cristaux fins redeviennent bien visibles en
    second plan (la seconde avait été éteinte pour l'ancien
    effet objectif), toujours derrière les encarts. */
-.winter-snow{opacity:.52!important}
-:root[data-theme="dark"] .winter-snow{opacity:.68!important}
+/* Mode jour : flocons bien plus visibles sur le ciel clair
+   (demande Marius 17/12/2026) : opacité renforcée et liseré
+   bleu glacé en ombre portée, car le blanc seul se perd sur
+   le ciel pâle et le bas presque blanc. Nuit inchangée. */
+.winter-snow{opacity:.95!important}
+:root[data-theme="light"] .winter-snow,
+:root[data-theme="light"] body::after{
+  filter:drop-shadow(0 1px 1.5px rgba(66,118,162,.6))}
+:root[data-theme="dark"] .winter-snow{opacity:.68!important;filter:none}
 body::after{
-  opacity:.34!important;
+  opacity:.68!important;
   animation:winterSnowFine2 38s linear infinite!important}
-:root[data-theme="dark"] body::after{opacity:.46!important}
+:root[data-theme="dark"] body::after{opacity:.46!important;filter:none}
 @media (max-width:720px){
-  .winter-snow{opacity:.44!important}
+  .winter-snow{opacity:.88!important}
   :root[data-theme="dark"] .winter-snow{opacity:.58!important}
-  body::after{opacity:.26!important;
+  body::after{opacity:.58!important;
     animation-duration:46s!important}
   :root[data-theme="dark"] body::after{opacity:.36!important}
 }
@@ -24898,7 +24905,7 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
     <article class="privacy-card">
       <p class="privacy-date">Mon Stage en carte — ta région, choisie dans les Paramètres</p>
       <h1 class="font-display">Règles de <span>confidentialité</span></h1>
-      <p class="privacy-date">Dernière mise à jour : 15 décembre 2026</p>
+      <p class="privacy-date">Dernière mise à jour : 17 décembre 2026</p>
       <p>Mon Stage en carte aide les étudiants en formation dans le secteur social et médico-social à chercher un stage dans leur région : dans les Paramètres, chacun choisit ses régions (Hauts-de-France par défaut, Île-de-France disponible à générer seulement quand elle est choisie, plusieurs régions gardées ensemble avec des cases à cocher et des compteurs additionnés) et la carte, la liste et les compteurs ne montrent que les établissements des régions cochées, chargés région par région depuis l'Annuaire de l'action sociale / FINESS — aucune région n'affiche d'établissements inventés, et « Réinitialiser la carte » enlève les régions générées sans toucher aux données du compte. Carte des établissements, fiches détaillées, suivi de candidatures personnel, accès à ton Moodle (nom et adresse de ton école, modifiables dans les Paramètres ; par défaut, simplement « Moodle ») et planning de cours (par défaut, simplement « Planning », renommable par exemple « Planning de mon école »). Cette page explique simplement quelles données personnelles le site utilise, où elles sont conservées et quels sont tes droits. Elle est accessible à tout le monde, sans connexion.</p>
 
       <h2>1. Les données de ton compte</h2>
@@ -27129,6 +27136,23 @@ service cloud.firestore {
   </div>
 </div>
 
+<style id="msc-notif-samsung">
+/* Notifications façon Samsung (bloc isolé : supprimer ce bloc = retour à l'ancien style) */
+#notifPanel{border-radius:28px}
+#notifPanel .notif-list{padding:.6rem .6rem .9rem;gap:.5rem}
+#notifPanel .notif-group{margin:.2rem .3rem 0;padding:.3rem .4rem 0;font-size:.74rem;
+  font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+#notifPanel .notif-item{position:relative;border-radius:22px;padding:.85rem .95rem;gap:.75rem;
+  touch-action:pan-y;transition:transform .2s ease,opacity .2s ease;
+  -webkit-tap-highlight-color:transparent}
+#notifPanel .notif-item.is-swiping{transition:none;-webkit-user-select:none;user-select:none}
+#notifPanel .notif-item.is-unread{box-shadow:inset 3px 0 0 var(--accent)}
+#notifPanel .notif-ico{width:38px;height:38px;border-radius:50%;display:grid;
+  place-items:center;font-size:1.15rem;background:var(--accent-soft)}
+#toast.toast{display:flex;align-items:center;gap:.6rem;text-align:left;border-radius:22px;
+  touch-action:none;transition:translate .18s ease,opacity .18s ease}
+@media (pointer:coarse){#notifPanel .notif-del{width:44px;height:44px}}
+</style>
 <div class="toast hidden" id="toast" role="status"></div>
 
 <script>
@@ -28638,6 +28662,47 @@ function toast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(hideToast, notifDurationMs());
 }
+/* Bulle : on la balaie du doigt (ou de la souris) pour la fermer. */
+(function wireToastSwipe() {
+  var tt = $("toast"), g = null;
+  if (!tt) return;
+  tt.addEventListener("pointerdown", function (ev) {
+    if (ev.pointerType === "mouse" && ev.button !== 0) return;
+    if (ev.target.closest && ev.target.closest(".toast-close")) return;
+    g = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, dx: 0, dy: 0,
+      t: Date.now(), on: false };
+    clearTimeout(toastTimer);
+  });
+  tt.addEventListener("pointermove", function (ev) {
+    if (!g || ev.pointerId !== g.id) return;
+    g.dx = ev.clientX - g.x; g.dy = ev.clientY - g.y;
+    if (!g.on) {
+      if (Math.abs(g.dx) < 8 && Math.abs(g.dy) < 8) return;
+      g.on = true;
+      try { tt.setPointerCapture(ev.pointerId); } catch (e) {}
+    }
+    tt.style.transition = "none";
+    tt.style.translate = g.dx + "px " + g.dy + "px";
+    tt.style.opacity = String(Math.max(0.3,
+      1 - Math.max(Math.abs(g.dx), Math.abs(g.dy)) / 220));
+  });
+  function endToast(ev) {
+    if (!g || ev.pointerId !== g.id) return;
+    var s = g; g = null;
+    var far = Math.max(Math.abs(s.dx), Math.abs(s.dy));
+    var fast = far > 30 && far / Math.max(1, Date.now() - s.t) > 0.5;
+    tt.style.transition = "";
+    if (s.on && ev.type !== "pointercancel" && (far > 70 || fast)) {
+      hideToast();
+    } else if (!tt.classList.contains("hidden")) {
+      toastTimer = setTimeout(hideToast, notifDurationMs());
+    }
+    tt.style.translate = "";
+    tt.style.opacity = "";
+  }
+  tt.addEventListener("pointerup", endToast);
+  tt.addEventListener("pointercancel", endToast);
+})();
 function downloadFile(name, content, type) {
   var blob = new Blob([content], { type: type || "text/html;charset=utf-8" });
   var a = document.createElement("a");
@@ -35785,7 +35850,7 @@ function siteVersionLabel() {
       .match(/Version\s+(\d+\.\d+)/);
     if (m) return m[1];
   }
-  return "2.51";
+  return "2.52";
 }
 /* Adresse par défaut des deux QR codes (accueil et bandeau du haut) :
    exactement l'adresse du site, rien après — ni numéro de version,
@@ -36639,7 +36704,7 @@ document.addEventListener("keydown", function (ev) {
    par l'équivalent local : import, saisie manuelle, export. */
 /* Ancienne constante, conservee pour compatibilite : la version
    reelle vient du journal (siteVersionLabel). */
-var PORTAL_VERSION = "2.51";
+var PORTAL_VERSION = "2.52";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "blocnotes", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -36928,6 +36993,19 @@ function notifWhenText(at) {
   if (d.toDateString() === yesterday.toDateString()) return "Hier " + hour;
   return d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + " " + hour;
 }
+function notifGroupLabel(n) {
+  if (!n.read) return "Nouvelles";
+  var d = new Date(n.at), now = new Date();
+  if (d.toDateString() === now.toDateString()) return "Aujourd'hui";
+  var y = new Date(now.getTime() - 24 * 3600 * 1000);
+  if (d.toDateString() === y.toDateString()) return "Hier";
+  return "Plus ancien";
+}
+function notifGroupHead(n, prev) {
+  var lab = notifGroupLabel(n);
+  if (prev && notifGroupLabel(prev) === lab) return "";
+  return "<div class='notif-group' role='presentation'>" + esc(lab) + "</div>";
+}
 function renderNotifications() {
   var list = $("notifList");
   if (!list) return;
@@ -36948,7 +37026,8 @@ function renderNotifications() {
   list.innerHTML = items.slice().sort(function (a, b) {
     return ((a.read ? 1 : 0) - (b.read ? 1 : 0)) ||
       ((b.at || 0) - (a.at || 0));
-  }).map(function (n) {
+  }).map(function (n, idx, arr) {
+    var item = (function (n) {
     var details = Array.isArray(n.details) ? n.details.filter(Boolean) : [];
     var batch = n.batchId ? (me.mailUpdates || []).filter(function (b) {
       return b.id === n.batchId;
@@ -36983,6 +37062,8 @@ function renderNotifications() {
         "' role='button' tabindex='0' data-notif-finess='" + esc(n.finess) +
         "' data-notif-id='" + esc(n.id) + "'>" + inner + "</div>"
       : "<div class='notif-item" + (n.read ? "" : " is-unread") + "'>" + inner + "</div>";
+    })(n);
+    return notifGroupHead(n, idx ? arr[idx - 1] : null) + item;
   }).join("");
   function markNotifRead(id) {
     var n = (me.notifications || []).filter(function (x) { return x.id === id; })[0];
@@ -37084,6 +37165,68 @@ function setNotifPanel(open) {
     updateNotifBadge();
     renderNotifications();
   });
+  /* Glisser une notification sur le côté (au-delà de 90 px, ou geste
+     rapide) l'efface, comme sur Android. Le défilement vertical reste
+     natif (touch-action: pan-y). Geste annulé = la carte revient. */
+  (function swipeToDismiss() {
+    var list = $("notifList"), sw = null, suppress = false;
+    if (!list) return;
+    list.addEventListener("pointerdown", function (ev) {
+      if (ev.pointerType === "mouse" && ev.button !== 0) return;
+      if (!ev.target.closest || ev.target.closest("button, a, input, select")) return;
+      var item = ev.target.closest(".notif-item");
+      if (!item) return;
+      sw = { item: item, pid: ev.pointerId, x: ev.clientX, y: ev.clientY,
+        dx: 0, t: Date.now(), on: false };
+    });
+    list.addEventListener("pointermove", function (ev) {
+      if (!sw || ev.pointerId !== sw.pid) return;
+      var dx = ev.clientX - sw.x, dy = ev.clientY - sw.y;
+      if (!sw.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; }
+        if (Math.abs(dx) < 10) return;
+        sw.on = true;
+        sw.item.classList.add("is-swiping");
+        try { sw.item.setPointerCapture(ev.pointerId); } catch (e) {}
+      }
+      sw.dx = dx;
+      sw.item.style.transform = "translateX(" + dx + "px)";
+      sw.item.style.opacity = String(Math.max(0.25, 1 - Math.abs(dx) / 260));
+    });
+    function endSwipe(ev) {
+      if (!sw || ev.pointerId !== sw.pid) return;
+      var s = sw; sw = null;
+      if (!s.on) return;
+      suppress = true;
+      setTimeout(function () { suppress = false; }, 80);
+      s.item.classList.remove("is-swiping");
+      var fast = Math.abs(s.dx) > 40 &&
+        Math.abs(s.dx) / Math.max(1, Date.now() - s.t) > 0.5;
+      var delBtn = s.item.querySelector("[data-notif-del]");
+      if (ev.type !== "pointercancel" && delBtn && (Math.abs(s.dx) > 90 || fast)) {
+        var id = delBtn.getAttribute("data-notif-del");
+        s.item.style.transform = "translateX(" + (s.dx > 0 ? 400 : -400) + "px)";
+        s.item.style.opacity = "0";
+        setTimeout(function () {
+          if (me && Array.isArray(me.notifications)) {
+            me.notifications = me.notifications.filter(function (x) { return x.id !== id; });
+            persist();
+            updateNotifBadge();
+            renderNotifications();
+          }
+        }, 180);
+      } else {
+        s.item.style.transform = "";
+        s.item.style.opacity = "";
+      }
+    }
+    list.addEventListener("pointerup", endSwipe);
+    list.addEventListener("pointercancel", endSwipe);
+    /* Le relâchement d'un glissement ne doit pas ouvrir la fiche. */
+    list.addEventListener("click", function (ev) {
+      if (suppress) { ev.stopPropagation(); ev.preventDefault(); }
+    }, true);
+  })();
   document.addEventListener("click", function (ev) {
     if (!notifPanelOpen()) return;
     if (ev.target.closest && ev.target.closest("#notifPanel, #notifBtn")) return;
@@ -42984,9 +43127,16 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-17", title: "🔔 Version 2.52 : notifications façon Samsung et compteur d'établissements transparent",
+    subtitle: "Version 2.52 — Notifications regroupées par Nouvelles, Aujourd'hui, Hier et Plus ancien, effaçables en les glissant sur le côté, bulle qu'on balaie du doigt pour la fermer. Le widget Établissements précise « dont N ajoutés par toi » quand ton compte a ajouté des établissements.",
+    changes: [
+      "🔔 Notifications façon Samsung : regroupées par Nouvelles, Aujourd'hui, Hier et Plus ancien, effaçables en les glissant sur le côté, bulle qu'on balaie du doigt pour la fermer. Tous les réglages restent comme avant. Aucune donnée nouvelle n'est collectée.",
+      "🔢 Le widget Établissements précise « dont N ajoutés par toi » quand ton compte a ajouté des établissements."
+    ] },
   { date: "2026-12-16", title: "🔔 Version 2.51 : notifications du téléphone réparées, site plus léger et minimaliste sur téléphone, et même site adapté au PC",
     subtitle: "Version 2.51 — Les notifications marchent enfin sur téléphone : un bouton clair demande l'autorisation à ton navigateur, l'état est affiché (activées, pas encore demandées ou bloquées, avec quoi faire si c'est bloqué), et une notification du téléphone arrive quand le site est en arrière-plan. Sur téléphone, le site devient plus petit, plus simple et plus fluide, comme une vraie appli : icônes fines et lisibles, chips, boutons pilule, navigation du bas minimaliste dès l'accueil. Sur PC, c'est le même site que sur téléphone, adapté au grand écran : même DA liquid glass cristal, mêmes widgets, raccourcis et fonctionnalités, disposition élargie, barre du haut et onglets gardés, notifications et Patch notes en petite bulle façon Samsung en bas à droite.",
     changes: [
+      "❄️ Correctif technique, toujours en 2.51 : en mode jour, les flocons de neige sont plus visibles sur le ciel clair, sur téléphone et PC ; mode nuit, averses douces et lecture inchangés.",
       "🧩 Correctif technique, toujours en 2.51 : trois nouveaux widgets de bilan, Bilan candidatures et Réponses reçues sur l'accueil et Mon suivi, Aujourd'hui sur l'accueil, personnalisables comme les autres sans retirer aucun widget existant ; un geste annulé par le système ne ferme plus les panneaux Paramètres par erreur ; et les Mentions légales gagnent un paragraphe Sources et crédits (FINESS+, Annuaire de l'action sociale, OpenStreetMap, Leaflet, QR codes, non-affiliation Moodle/APRADIS/Ypareo).",
       "🧭 Correctif technique, toujours en 2.51 : sur téléphone, la barre des raccourcis du bas ne saute plus quand tu slides vers le bas (le recalcul pendant le rebond du navigateur est ignoré), et un geste annulé par le système ne ferme plus un panneau par erreur. Navigation du bas et fermeture par la barre à slider inchangées, PC inchangé.",
       "📦 Correctif technique, toujours en 2.51 : le manifeste d'installation (PWA) devient un vrai fichier externe et les logos et icônes ne sont plus copiés en double dans le code, ils vivent une seule fois dans le dossier assets — le site passe d'environ 9,9 Mo à 5,9 Mo, donc plus léger à charger sur téléphone. Le fichier HTML téléchargé reste autonome : les images y sont réintégrées au moment du téléchargement, et le raccourci Bureau garde une icône valide. Rien d'autre ne change.",
@@ -53643,7 +53793,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       ["L'accueil, sans doublons", "Sur téléphone, l'accueil n'a plus de raccourcis d'onglets en haut. En haut : Paramètres, cloche notifications, QR, aide et jour/nuit. En bas de l'accueil : Tutoriels, Suggestions, Confidentialité, Conditions générales, Personnaliser, et « Patch notes » à gauche.", "home", "Accueil"],
       ["La navigation du bas", "Carte, Établissements, Suivi et Calendrier vivent dans la barre du bas, visible dès l'accueil. Fais glisser la page vers le bas au doigt pour tout voir : le slide vertical marche partout, panneaux ouverts compris.", "devices", "Navigation"],
       ["Fermer en glissant la barre", "Chaque panneau qui s'ouvre sur téléphone a une petite barre en haut : glisse-la vers le bas pour fermer, le panneau suit ton doigt et revient en place si le geste est trop court. Tu peux aussi simplement la toucher : dans les deux cas, il descend en slide fluide vers le bas, page visible derrière, sans disparaître d'un coup. C'est pareil pour Lia et tous les panneaux. Plus de croix sur téléphone : notifications, Lia, QR, filtres, fiche, tutoriels, suggestions, patch notes, légendes, catalogue widgets… Les Filtres de la Carte s'ouvrent en petite feuille par-dessus la carte, qui reste visible derrière pendant le geste, avec le compteur d'établissements en direct. Le défilement du contenu ne ferme jamais par erreur, et le PC garde sa fermeture habituelle.", "fold", "Barre ↕"],
-      ["Notifications façon Samsung", "Touche la cloche, puis « Activer les notifications sur cet appareil » pour autoriser ton navigateur. Ensuite, les nouveautés arrivent en petite bulle en haut sur téléphone, sans gêner la navigation, effaçables une par une ou toutes d'un coup. Sur PC, même bulle, en bas à droite.", "bell", "Notifications"],
+      ["Notifications façon Samsung", "Touche la cloche, puis « Activer les notifications sur cet appareil » pour autoriser ton navigateur. Ensuite, les nouveautés arrivent en petite bulle en haut sur téléphone, sans gêner la navigation, effaçables une par une ou toutes d'un coup. Sur PC, même bulle, en bas à droite. Notifications regroupées par Nouvelles, Aujourd'hui, Hier et Plus ancien : glisse une carte sur le côté pour l'effacer, et balaie la bulle du doigt pour la fermer. Tous les réglages restent comme avant.", "bell", "Notifications"],
       ["Lia en logo rond", "Sur téléphone, Lia est juste le logo IA en bouton rond au-dessus de la navigation du bas, sans barre. Touche-le : panneau compact, suggestions qui glissent de côté, question, micro et envoi sans chevauchement, barre du haut à glisser vers le bas pour fermer. Clavier ouvert, tout reste visible au-dessus du clavier. Micro et voix seulement au toucher.", "ai", "Lia"],
       ["Widgets au doigt", "Touche Personnaliser : c'est seulement là que « Ajouter un widget » apparaît, avec le catalogue deux par deux, aperçus entiers, Petit/Moyen/Grand sous chaque aperçu. Croix pour retirer, appui prolongé pour taille et ordre, et poignée ⠿ en bas du widget pour le déplacer sans bloquer le slide de la page. Glisse la petite barre du haut du catalogue vers le bas pour le fermer.", "notes", "Widgets"],
       ["Calendrier rangé", "En haut du Calendrier : tes widgets compacts (prochain cours, rendez-vous, échéances Moodle, début de stage). Les périodes de stage et de cours surlignent les jours, sans événement affiché sur les cases : touche un jour pour le détail. La légende se replie et se rouvre par son bouton. Les jours fériés sont marqués ✦, avec leur nom au toucher, dans tous les calendriers.", "calendar", "Calendrier"],
@@ -55464,9 +55614,13 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     ctx.total = "";
     try {
       if (typeof regionEtabs === "function") {
-        ctx.total = regionEtabs().filter(function (e) {
+        var shownEtabs = regionEtabs().filter(function (e) {
           return !(typeof isHidden === "function" && isHidden(e));
-        }).length.toLocaleString("fr-FR");
+        });
+        ctx.total = shownEtabs.length.toLocaleString("fr-FR");
+        ctx.customsN = shownEtabs.filter(function (e) {
+          return e && e.custom;
+        }).length;
       }
     } catch (e) { ctx.total = ""; }
     ctx.region = (typeof regionsLabel === "function")
@@ -55571,7 +55725,9 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     if (id === "etablissements") return {
       main: ctx.total && ctx.total !== "–"
         ? ctx.total + " établissements" : "La liste complète",
-      sub: "Filtrable par champ, département, type" };
+      sub: ctx.customsN ? "dont " + ctx.customsN + " ajouté" +
+        (ctx.customsN > 1 ? "s" : "") + " par toi" :
+        "Filtrable par champ, département, type" };
     if (id === "candidatures") return acc ? {
       main: ctx.cand ? ctx.cand + " candidature" + (ctx.cand > 1 ? "s" : "")
         : "Aucune candidature suivie",
@@ -58805,31 +58961,44 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
      résolution (6 branches ramifiées, net à toute taille),
      puis tamponné pour chaque flocon : aucun point rond,
      aucune goutte, et ça reste fluide sur téléphone. */
-  var sprite = document.createElement("canvas");
-  sprite.width = 128; sprite.height = 128;
-  (function () {
-    var c = sprite.getContext("2d");
-    if (!c) return;
+  function makeSprite(day) {
+    var cv = document.createElement("canvas");
+    cv.width = 128; cv.height = 128;
+    var c = cv.getContext("2d");
+    if (!c) return cv;
     c.translate(64, 64);
-    c.strokeStyle = "#ffffff";
     c.lineCap = "round";
-    for (var k = 0; k < 6; k++) {
-      c.save();
-      c.rotate(k * Math.PI / 3);
-      c.lineWidth = 5;
-      c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -56); c.stroke();
-      c.lineWidth = 4;
-      [[-38, 20], [-24, 15]].forEach(function (b) {
-        c.beginPath();
-        c.moveTo(0, b[0]); c.lineTo(-b[1] * 0.72, b[0] - b[1] * 0.72);
-        c.moveTo(0, b[0]); c.lineTo(b[1] * 0.72, b[0] - b[1] * 0.72);
-        c.stroke();
-      });
-      c.restore();
-    }
-    c.fillStyle = "#ffffff";
-    c.beginPath(); c.arc(0, 0, 6, 0, 6.284); c.fill();
-  })();
+    /* Jour : d'abord un liseré bleu glacé un peu plus épais,
+       puis le cœur blanc par-dessus — le flocon se détache du
+       ciel clair sans devenir un flocon bleu. Nuit : blanc
+       seul, comme avant. */
+    var passes = day
+      ? [["rgba(66,118,162,.85)", 8.5, 7.5, 8],
+         ["#ffffff", 4.6, 3.6, 5.5]]
+      : [["#ffffff", 5, 4, 6]];
+    passes.forEach(function (p) {
+      c.strokeStyle = p[0];
+      for (var k = 0; k < 6; k++) {
+        c.save();
+        c.rotate(k * Math.PI / 3);
+        c.lineWidth = p[1];
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -56); c.stroke();
+        c.lineWidth = p[2];
+        [[-38, 20], [-24, 15]].forEach(function (b) {
+          c.beginPath();
+          c.moveTo(0, b[0]); c.lineTo(-b[1] * 0.72, b[0] - b[1] * 0.72);
+          c.moveTo(0, b[0]); c.lineTo(b[1] * 0.72, b[0] - b[1] * 0.72);
+          c.stroke();
+        });
+        c.restore();
+      }
+      c.fillStyle = p[0];
+      c.beginPath(); c.arc(0, 0, p[3], 0, 6.284); c.fill();
+    });
+    return cv;
+  }
+  var sprite = makeSprite(false);
+  var spriteDay = makeSprite(true);
 
   function rand(a, b) { return a + Math.random() * (b - a); }
 
@@ -58908,9 +59077,13 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       var vis = (shower - f.thr) / 0.28;
       if (vis <= 0) continue;
       if (vis > 1) vis = 1;
-      ctx.globalAlpha = f.alpha * vis * (dark ? 1 : 0.9);
-      var size = f.r * 8;
-      ctx.drawImage(sprite, x - size / 2, f.y - size / 2, size, size);
+      /* Mode jour : flocons bien plus visibles (liseré glacé,
+         opacité et taille renforcées) sur le ciel clair,
+         nuit inchangée. */
+      ctx.globalAlpha = Math.min(1, f.alpha * vis * (dark ? 1 : 1.38));
+      var size = f.r * 8 * (dark ? 1 : 1.24);
+      ctx.drawImage(dark ? sprite : spriteDay,
+        x - size / 2, f.y - size / 2, size, size);
     }
     ctx.globalAlpha = 1;
   }
