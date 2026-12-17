@@ -24970,6 +24970,7 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
       <p><strong>Éditeur du site :</strong> Mon Stage en carte est édité par <strong>le créateur du site</strong>, à titre personnel et non commercial. Aucun nom ni prénom n'est publié ici. <strong>Contact :</strong> <a href="mailto:createur.sites.support@gmail.com">createur.sites.support@gmail.com</a> pour toute question sur le site, ses règles, tes données, un contenu à signaler ou une difficulté d'accès.</p>
       <p><strong>Hébergeur :</strong> le site est hébergé par <strong>GitHub Pages</strong> (GitHub, Inc.), qui héberge les fichiers du site et les sert à ton navigateur ; l'hébergeur peut conserver des journaux techniques de connexion selon ses propres règles. Les données de ton compte ne sont pas stockées chez l'hébergeur : elles vivent sur ton appareil et, si tu te connectes, dans ton espace privé Google Firebase (section 3).</p>
       <p><strong>Contenu du site :</strong> les informations d'établissements viennent de l'Annuaire de l'action sociale et de FINESS, à titre indicatif : elles peuvent contenir des erreurs ou des retards, vérifie toujours les coordonnées sur la fiche Annuaire avant de candidater. Le site ne garantit ni l'exactitude de ces informations, ni l'obtention d'un stage. Les marques, noms d'établissements et logos cités appartiennent à leurs titulaires respectifs.</p>
+<p><strong>Sources et crédits :</strong> les données des établissements viennent de FINESS+ (Agence du Numérique en Santé, data.gouv.fr, Licence Ouverte 2.0, jeu de données du 14 décembre 2026) et de l'Annuaire de l'action sociale. Le fond de carte est © les contributeurs d'OpenStreetMap (licence ODbL). La carte utilise Leaflet (licence BSD 2 clauses) et les QR codes la bibliothèque qrcode-generator de Kazuhiko Arase (licence MIT). Mon Stage en carte n'est affilié ni à Moodle, ni à APRADIS, ni à Ypareo : ces noms et logos appartiennent à leurs titulaires.</p>
 
       <h2>14. Bases légales, destinataires et sous-traitants</h2>
       <p>Le responsable du traitement est le créateur du site, joignable à l'adresse de contact ci-dessus. Les traitements reposent sur : <strong>l'exécution du service que tu demandes</strong> (créer ton compte, afficher la carte, suivre tes candidatures, synchroniser tes appareils) ; <strong>ton consentement</strong> pour les options que tu actives toi-même (connexion Google, micro de Lia, IA gratuite en ligne, Puter, option réservée au compte du créateur du site, avis et suggestions) — tu peux retirer ce consentement à tout moment en désactivant l'option, sans effet sur ce qui a déjà été traité ; et <strong>l'intérêt légitime</strong> du créateur du site pour la sécurité du site, la correction des bugs et l'amélioration du service à partir des retours reçus.</p>
@@ -42986,6 +42987,7 @@ var CHANGELOG = [
   { date: "2026-12-16", title: "🔔 Version 2.51 : notifications du téléphone réparées, site plus léger et minimaliste sur téléphone, et même site adapté au PC",
     subtitle: "Version 2.51 — Les notifications marchent enfin sur téléphone : un bouton clair demande l'autorisation à ton navigateur, l'état est affiché (activées, pas encore demandées ou bloquées, avec quoi faire si c'est bloqué), et une notification du téléphone arrive quand le site est en arrière-plan. Sur téléphone, le site devient plus petit, plus simple et plus fluide, comme une vraie appli : icônes fines et lisibles, chips, boutons pilule, navigation du bas minimaliste dès l'accueil. Sur PC, c'est le même site que sur téléphone, adapté au grand écran : même DA liquid glass cristal, mêmes widgets, raccourcis et fonctionnalités, disposition élargie, barre du haut et onglets gardés, notifications et Patch notes en petite bulle façon Samsung en bas à droite.",
     changes: [
+      "🧩 Correctif technique, toujours en 2.51 : trois nouveaux widgets de bilan, Bilan candidatures et Réponses reçues sur l'accueil et Mon suivi, Aujourd'hui sur l'accueil, personnalisables comme les autres sans retirer aucun widget existant ; un geste annulé par le système ne ferme plus les panneaux Paramètres par erreur ; et les Mentions légales gagnent un paragraphe Sources et crédits (FINESS+, Annuaire de l'action sociale, OpenStreetMap, Leaflet, QR codes, non-affiliation Moodle/APRADIS/Ypareo).",
       "🧭 Correctif technique, toujours en 2.51 : sur téléphone, la barre des raccourcis du bas ne saute plus quand tu slides vers le bas (le recalcul pendant le rebond du navigateur est ignoré), et un geste annulé par le système ne ferme plus un panneau par erreur. Navigation du bas et fermeture par la barre à slider inchangées, PC inchangé.",
       "📦 Correctif technique, toujours en 2.51 : le manifeste d'installation (PWA) devient un vrai fichier externe et les logos et icônes ne sont plus copiés en double dans le code, ils vivent une seule fois dans le dossier assets — le site passe d'environ 9,9 Mo à 5,9 Mo, donc plus léger à charger sur téléphone. Le fichier HTML téléchargé reste autonome : les images y sont réintégrées au moment du téléchargement, et le raccourci Bureau garde une icône valide. Rien d'autre ne change.",
       "🔧 Correctif technique, toujours en 2.51 : sur téléphone, les flous liquid glass sont allégés (même aspect cristal, navigation plus fluide sur les téléphones modestes, PC inchangé) ; le site installé s'ouvre depuis son cache sans retélécharger la page à chaque visite, la mise à jour arrivant en arrière-plan pour la visite suivante, sans jamais mettre les données de compte en cache ; le mot de passe local passe en empreinte PBKDF2 renforcée, migrée toute seule à la connexion, sans verrouiller aucun compte existant ; la couleur libre des widgets est validée avant application ; et le code est nettoyé (doublons enlevés). Aucune fonctionnalité retirée, aucune donnée modifiée.",
@@ -54967,7 +54969,10 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     { id: "accepte", icon: "✅", title: "Acceptés", size: "petit" },
     { id: "rendez-vous", icon: "📌", title: "Prochain rendez-vous", size: "moyen" },
     { id: "semaine", icon: "🌤️", title: "Ma semaine", size: "moyen" },
-    { id: "moodle", icon: "🎓", title: "Moodle", size: "moyen" }
+    { id: "moodle", icon: "🎓", title: "Moodle", size: "moyen" },
+    { id: "bilan", icon: "📊", title: "Bilan candidatures", size: "moyen" },
+    { id: "reponses", icon: "💬", title: "Réponses reçues", size: "petit" },
+    { id: "aujourdhui", icon: "☀️", title: "Aujourd'hui", size: "moyen" }
   ];
   HOME_CATALOG.forEach(function (c) { c.label = c.icon + " " + c.title; });
   var HOME_DEFAULTS = [
@@ -54985,10 +54990,10 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
   var WIDGET_CATEGORIES = [
     { title: "🎯 Mon stage", ids: ["carte", "etablissements",
       "candidatures", "relancer", "mes-stages", "favoris",
-      "entretiens", "accepte"] },
+      "entretiens", "accepte", "bilan", "reponses"] },
     { title: "📅 Cours et planning", ids: ["prochain-cours",
       "calendrier", "ajouter-cours", "rendez-vous", "semaine",
-      "moodle"] },
+      "moodle", "aujourdhui"] },
     { title: "🧰 Outils", ids: ["notifications", "lia"] }
   ];
   var catalogSizes = {};
@@ -55392,6 +55397,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     } else if (id === "candidatures" || id === "relancer" ||
+        id === "bilan" || id === "reponses" ||
         id === "favoris" ||
         id === "entretiens" || id === "accepte") {
       go("suivi", function () {
@@ -55410,7 +55416,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     } else if (id === "calendrier" || id === "rendez-vous" ||
-        id === "semaine") {
+        id === "aujourdhui" || id === "semaine") {
       if (typeof openFullCalendar === "function") openFullCalendar();
       else go("calendrier");
     } else if (id === "ajouter-cours") {
@@ -55522,6 +55528,19 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
         String(b.date + " " + (b.start || "")) ? -1 : 1;
     })[0] || null;
     var weekEnd = now + 7 * 24 * 3600 * 1000;
+    var d0 = new Date(now);
+    var todayStr = d0.getFullYear() + "-" +
+      String(d0.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d0.getDate()).padStart(2, "0");
+    ctx.todayCours = upcoming(net, "cours").filter(function (ev) {
+      return ev.date === todayStr;
+    }).length;
+    ctx.todayRdv = rdvs.filter(function (r) {
+      return r && r.date === todayStr;
+    }).length;
+    ctx.todayMoodle = upcoming(mood, "").filter(function (ev) {
+      return ev.date === todayStr;
+    }).length;
     function inWeek(dateStr) {
       var t = new Date(dateStr + "T12:00:00").getTime();
       return t >= now - 12 * 3600 * 1000 && t <= weekEnd;
@@ -55686,6 +55705,37 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
                   : "")
               : "")].concat(ctx.nextRdv.location
             ? ["📍 " + ctx.nextRdv.location] : []) };
+    }
+    if (id === "bilan") {
+      if (!acc) return { main: "Ton bilan de recherche",
+        sub: "Connecte-toi pour le voir ici" };
+      if (!ctx.cand) return { main: "Aucune candidature suivie",
+        sub: "« J'ai postulé » sur chaque fiche" };
+      return { main: ctx.cand + " envoyée" + (ctx.cand > 1 ? "s" : ""),
+        sub: ctx.attente + " en attente · " + ctx.entretiens +
+          " entretien" + (ctx.entretiens > 1 ? "s" : "") + " · " +
+          ctx.accepte + " accepté" + (ctx.accepte > 1 ? "s" : "") +
+          " · " + ctx.refuse + " refus" };
+    }
+    if (id === "reponses") {
+      if (!acc) return { main: "Tes réponses reçues",
+        sub: "Connecte-toi pour les voir ici" };
+      if (!ctx.cand) return { main: "Aucune candidature suivie",
+        sub: "Le taux s'affichera ici" };
+      var rep = ctx.cand - ctx.attente;
+      return { main: Math.round(100 * rep / ctx.cand) + " % de réponses",
+        sub: rep + " sur " + ctx.cand + " candidatures" };
+    }
+    if (id === "aujourdhui") {
+      if (!acc) return { main: "Ta journée",
+        sub: "Connecte-toi pour la voir ici" };
+      var tp = [];
+      if (ctx.todayCours) tp.push(ctx.todayCours + " cours");
+      if (ctx.todayRdv) tp.push(ctx.todayRdv + " rendez-vous");
+      if (ctx.todayMoodle) tp.push(ctx.todayMoodle +
+        " échéance" + (ctx.todayMoodle > 1 ? "s" : ""));
+      return { main: tp.length ? tp.join(" · ") : "Rien de prévu 🎉",
+        sub: "Cours, rendez-vous et échéances du jour" };
     }
     if (id === "semaine") {
       if (!acc) return { main: "Tes 7 prochains jours",
@@ -57549,7 +57599,9 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
         { id: "carte", icon: "🗺️", title: "Chercher sur la carte", size: "moyen" },
         { id: "notifications", icon: "🔔", title: "Notifications", size: "petit" },
         { id: "favoris", icon: "⭐", title: "Mes favoris", size: "petit" },
-        { id: "accepte", icon: "✅", title: "Acceptés", size: "petit" }
+        { id: "accepte", icon: "✅", title: "Acceptés", size: "petit" },
+        { id: "bilan", icon: "📊", title: "Bilan candidatures", size: "moyen" },
+        { id: "reponses", icon: "💬", title: "Réponses reçues", size: "petit" }
       ]
     }
   };
@@ -57878,6 +57930,22 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
           (ctx.accepte > 1 ? "s" : "") : "Pas encore d'accepté",
       sub: ctx.accepte ? "Bravo, prépare ton arrivée 🎉"
         : "Tes réponses positives ici" };
+    if (id === "bilan") {
+      if (!ctx.cand) return { main: "Aucune candidature suivie",
+        sub: "« J'ai postulé » sur chaque fiche" };
+      return { main: ctx.cand + " envoyée" + (ctx.cand > 1 ? "s" : ""),
+        sub: ctx.attente + " en attente · " + ctx.entretiens +
+          " entretien" + (ctx.entretiens > 1 ? "s" : "") + " · " +
+          ctx.accepte + " accepté" + (ctx.accepte > 1 ? "s" : "") +
+          " · " + ctx.refuse + " refus" };
+    }
+    if (id === "reponses") {
+      if (!ctx.cand) return { main: "Aucune candidature suivie",
+        sub: "Le taux s'affichera ici" };
+      var rep = ctx.cand - ctx.attente;
+      return { main: Math.round(100 * rep / ctx.cand) + " % de réponses",
+        sub: rep + " sur " + ctx.cand + " candidatures" };
+    }
     if (id === "semaine") {
       var parts = [];
       if (ctx.weekCours) parts.push(ctx.weekCours + " cours");
@@ -57964,7 +58032,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
       if (typeof goToPage === "function") goToPage("moodle");
     } else if (id === "planning-import") {
       if (typeof openPlanning === "function") openPlanning();
-    } else if (id === "candidatures") suiviFilter("");
+    } else if (id === "candidatures" || id === "bilan" || id === "reponses") suiviFilter("");
     else if (id === "a-relancer") suiviFilter("grp:relancer");
     else if (id === "en-attente") suiviFilter("grp:attente");
     else if (id === "entretiens") suiviFilter("grp:entretien");
@@ -60101,7 +60169,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
   function endDrag(ev) {
     if (!drag || ev.pointerId !== drag.id) return;
     var panel = drag.panel, dy = drag.dy;
-    var quickTap = dy < 8 && Date.now() - drag.t < 400;
+    var quickTap = ev.type !== "pointercancel" && dy < 8 && Date.now() - drag.t < 400;
     var fling = dy > 30 && drag.vy > 0.5;
     drag = null;
     if (dy > 70 || fling || quickTap) {
@@ -61920,6 +61988,7 @@ html:root[data-falc="on"] body #landingScreen .landing-widget .landing-widget-ma
     });
   }, 200);
   var handleDrag = null;
+  document.addEventListener("pointercancel", function () { handleDrag = null; }, true);
   document.addEventListener("pointerdown", function (ev) {
     if (!isPhone() || !ev.target.closest) return;
     var handle = ev.target.closest(
