@@ -9,7 +9,14 @@
      scripts et styles seulement depuis les hébergeurs connus du site,
      aucun objet embarqué, aucune base détournée, formulaires internes.
      Les scripts du fichier restent en ligne (fichier unique) ; les
-     bibliothèques externes épinglées portent en plus une empreinte SRI. -->
+     bibliothèques externes épinglées portent en plus une empreinte SRI.
+     connect-src reste en https:/wss: à dessein (audit étapes 3-6) :
+     l'adresse du fournisseur d'IA (baseUrl) et les liens iCal
+     Moodle/Planning sont choisis par chaque compte, donc aucun
+     domaine fixe ne peut les lister sans casser ces fonctions ;
+     s'y ajoutent Firebase, Google/Gmail, Pollinations, Puter,
+     OSRM, Nominatim et api-adresse.data.gouv.fr. Resserrer
+     casserait des fonctions existantes : non appliqué. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://js.puter.com https://accounts.google.com https://unpkg.com https://www.gstatic.com https://cdnjs.cloudflare.com https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://accounts.google.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https: wss:; frame-src https://puter.com https://*.puter.com https://accounts.google.com https://*.firebaseapp.com https://www.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com https://unpkg.com; child-src blob: https://accounts.google.com; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#79bdf0">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#102f3d">
@@ -149,8 +156,10 @@
    « Installer » de la fenêtre de téléchargement, au lieu de la
    laisser passer. Le service worker n'est enregistré que sur le
    site publié (GitHub Pages / Netlify), jamais dans l'aperçu :
-   réseau d'abord, cache seulement en secours hors-ligne, aucune
-   donnée de compte en cache (voir sw.js). */
+   cache d'abord, revalidation en arrière-plan (la page ne se
+   retélécharge plus à chaque visite, la mise à jour arrive à la
+   visite suivante au plus tard), aucune donnée de compte en
+   cache, seuls les fichiers du site (voir sw.js). */
 window.__mscInstallPrompt = null;
 window.addEventListener("beforeinstallprompt", function (e) {
   e.preventDefault();
@@ -1178,7 +1187,7 @@ nav.tabs button{
 .cal-src-moodle .date-badge{background:#0284c7;color:#ffffff}
 /* Petite pop-up flottante sous le jour touché : carte en vert,
    Moodle en bleu, positionnée par positionCalDayPopup(). */
-.cal-day-popup{position:absolute;z-index:30;width:min(340px,calc(100% - 1rem));max-height:min(48dvh,430px);overflow-y:auto;overscroll-behavior:contain;padding:.85rem .95rem;border-radius:18px;text-align:left;color:var(--text);background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%)}
+.cal-day-popup{position:absolute;z-index:30;width:min(340px,calc(100% - 1rem));max-height:min(48dvh,430px);overflow-y:auto;overscroll-behavior:contain;padding:.85rem .95rem;border-radius:18px;text-align:left;color:var(--text);background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(165%);backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(165%)}
 .cal-day-popup::before{content:"";position:absolute;top:-7px;left:var(--arrow-left,50%);width:14px;height:14px;transform:translateX(-50%) rotate(45deg);background:var(--glass-strong);border-left:1px solid var(--glass-border);border-top:1px solid var(--glass-border)}
 .cal-day-popup-head{display:flex;align-items:flex-start;gap:.6rem}
 .cal-day-popup-head h3{flex:1;margin:0;font-size:1.02rem;line-height:1.3}
@@ -1328,14 +1337,14 @@ header.topbar,.panel,.subpanel,.home-card,.auth-card,.google-setup,.privacy-card
 header.topbar{
   background:linear-gradient(180deg,var(--glass-highlight),transparent 55%),var(--glass);
   border-bottom:1px solid var(--glass-line);
-  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(150%);
 }
 #fiche,.modal-card,.toast,.reminder,.legend,.filters-panel,.dev-pill{
-  -webkit-backdrop-filter:blur(20px) saturate(155%);backdrop-filter:blur(20px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(155%);
 }
 #fiche{border-radius:28px;background:linear-gradient(150deg,var(--glass-highlight),transparent 40%),var(--glass-strong)}
 .modal-card{background:linear-gradient(150deg,var(--glass-highlight),transparent 40%),var(--glass-strong)}
-.modal-back{background:rgba(4,10,24,.48);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modal-back{background:rgba(4,10,24,.48);-webkit-backdrop-filter:blur(calc(8px * var(--msc-blur-scale,1)));backdrop-filter:blur(calc(8px * var(--msc-blur-scale,1)))}
 .card{content-visibility:auto;contain-intrinsic-size:auto 190px}
 .card::before{width:5px;border-radius:99px;left:7px;top:12px;bottom:12px}
 
@@ -1522,7 +1531,7 @@ details.more>summary{display:flex;align-items:center}
     -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-strong);
   }
 }
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+@supports not ((backdrop-filter:blur(calc(1px * var(--msc-blur-scale,1)))) or (-webkit-backdrop-filter:blur(calc(1px * var(--msc-blur-scale,1))))){
   header.topbar,#fiche,.modal-card,.toast,.reminder,.legend,.filters-panel{background:var(--glass-strong)}
 }
 
@@ -1545,7 +1554,7 @@ header.topbar{
   background:linear-gradient(150deg,var(--glass-highlight),transparent 46%),var(--glass);
   border:1px solid var(--glass-line);border-radius:32px;
   box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  -webkit-backdrop-filter:blur(calc(22px * var(--msc-blur-scale,1))) saturate(160%);backdrop-filter:blur(calc(22px * var(--msc-blur-scale,1))) saturate(160%);
   padding:1.1rem 1.3rem 1.2rem;
 }
 nav.tabs{
@@ -1554,7 +1563,7 @@ nav.tabs{
   border:1px solid var(--glass-line);border-radius:26px;
   box-shadow:inset 0 1px 0 var(--glass-highlight),inset 0 -1px 0 rgba(120,160,220,.14);
   padding:6px;gap:6px;
-  -webkit-backdrop-filter:blur(18px) saturate(155%);backdrop-filter:blur(18px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(155%);
 }
 .tab-indicator{
   position:absolute;z-index:0;left:6px;top:6px;width:0;height:0;opacity:0;
@@ -1597,7 +1606,7 @@ nav.tabs button:active{transform:scale(.97)}
   background:linear-gradient(150deg,var(--glass-highlight),transparent 42%),var(--glass-strong) !important;
   border:1px solid var(--glass-line);border-radius:28px;
   box-shadow:0 28px 65px rgba(0,0,0,.42),inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter:blur(22px) saturate(155%);backdrop-filter:blur(22px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(22px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(22px * var(--msc-blur-scale,1))) saturate(155%);
 }
 :root[data-theme="light"] .tour-bubble{
   background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.72) 45%),rgba(255,255,255,.92) !important;
@@ -1640,11 +1649,11 @@ nav.tabs button:active{transform:scale(.97)}
 #map3d{position:absolute;inset:0;z-index:1;background:var(--surface2)}
 #map3d.hidden{display:none}
 .map-shell.map3d-on #map{visibility:hidden}
-.map-dim-toggle{position:absolute;top:4.35rem;right:.7rem;z-index:850;display:flex;gap:2px;padding:4px;border-radius:999px;background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass-strong);border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+.map-dim-toggle{position:absolute;top:4.35rem;right:.7rem;z-index:850;display:flex;gap:2px;padding:4px;border-radius:999px;background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass-strong);border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(150%)}
 .map-dim-toggle button{border:none;background:transparent;color:var(--dim);font:inherit;font-weight:800;font-size:.88rem;padding:.5rem 1rem;border-radius:999px;cursor:pointer;min-height:44px;white-space:nowrap;transition:background .35s cubic-bezier(.34,1.56,.64,1),color .25s}
 .map-dim-toggle button[aria-pressed="true"]{background:var(--btn);color:#ffffff}
 .map-dim-toggle button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.map3d-note{position:absolute;left:.7rem;top:.7rem;z-index:840;max-width:min(70vw,340px);padding:.55rem .8rem;border-radius:16px;font-size:.85rem;font-weight:700;background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass-strong);border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+.map3d-note{position:absolute;left:.7rem;top:.7rem;z-index:840;max-width:min(70vw,340px);padding:.55rem .8rem;border-radius:16px;font-size:.85rem;font-weight:700;background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass-strong);border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(150%)}
 #map3d .maplibregl-ctrl-group{border-radius:14px;overflow:hidden}
 @media (max-width:720px){.map-dim-toggle{top:4.1rem;right:.6rem}.map3d-note{display:none}}
 
@@ -1660,7 +1669,7 @@ nav.tabs button:active{transform:scale(.97)}
     linear-gradient(135deg,#4f9cf9 0%,#2563eb 55%,#7c3aed 130%);
   border:1px solid rgba(255,255,255,.5);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 18px 42px rgba(37,99,235,.42);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(160%);backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(160%);
   transition:transform .26s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease;
 }
 #aiFab:hover{transform:translateY(-2px)}
@@ -1674,7 +1683,7 @@ nav.tabs button:active{transform:scale(.97)}
   display:flex;flex-direction:column;overflow:hidden;border-radius:30px;
   background:linear-gradient(150deg,var(--glass-highlight),transparent 42%),var(--glass-strong);
   border:1px solid var(--glass-line);box-shadow:0 30px 70px rgba(0,0,0,.38),inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(24px) saturate(165%);
+  -webkit-backdrop-filter:blur(calc(24px * var(--msc-blur-scale,1))) saturate(165%);backdrop-filter:blur(calc(24px * var(--msc-blur-scale,1))) saturate(165%);
   animation:aiIn .34s cubic-bezier(.34,1.3,.64,1) both;
 }
 @keyframes aiIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
@@ -1769,7 +1778,7 @@ nav.tabs button:active{transform:scale(.97)}
   gap:1.2rem 1rem;padding:1.35rem 1.4rem;border-radius:28px;position:relative;z-index:30;
   background:linear-gradient(145deg,var(--glass-highlight),transparent 44%),var(--glass);
   border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%);
+  -webkit-backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(165%);backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(165%);
 }
 .settings-title{display:flex;align-items:center;gap:1rem;flex:1 1 260px;min-width:0}
 .settings-logo{
@@ -1838,7 +1847,7 @@ nav.tabs button:active{transform:scale(.97)}
   background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.82) 55%,rgba(237,244,252,.92));
   color:#17233b;border:1px solid rgba(148,176,214,.55);border-radius:999px;
   box-shadow:inset 0 1px 0 #ffffff,0 14px 32px rgba(20,50,110,.18);
-  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(150%);
 }
 .g-btn svg{flex:none;display:block}
 #googleBtnBox,#landingGoogleBtnBox{
@@ -1913,8 +1922,8 @@ header.topbar .topbar-in,nav.tabs,#fiche,.modal-card,.filters-panel,.legend,
     linear-gradient(335deg,transparent 62%,rgba(167,139,250,.16)),var(--glass);
   border:1px solid var(--glass-line);
   box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(28px) saturate(185%) brightness(1.06);
-  backdrop-filter:blur(28px) saturate(185%) brightness(1.06);
+  -webkit-backdrop-filter:blur(calc(28px * var(--msc-blur-scale,1))) saturate(185%) brightness(1.06);
+  backdrop-filter:blur(calc(28px * var(--msc-blur-scale,1))) saturate(185%) brightness(1.06);
 }
 #fiche,.modal-card,.tour-bubble,#asstPanel{
   background:linear-gradient(155deg,var(--glass-highlight),transparent 36%),
@@ -2048,7 +2057,7 @@ header.topbar .topbar-in,nav.tabs,#fiche,.modal-card,.filters-panel,.legend,
   font:inherit;font-size:1.05rem;font-weight:800;line-height:1;color:var(--text);
   background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass-strong);
   border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(150%);
 }
 .map-fs-btn:active{transform:scale(.95)}
 .map-fs-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -2122,7 +2131,7 @@ body.map-is-expanded #fiche{z-index:3150}
   min-height:140px;padding:1.45rem 1.6rem;border-radius:32px;cursor:pointer;
   font:inherit;color:#ffffff;
   border:1px solid rgba(255,255,255,.55);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(160%);backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(160%);
   transition:transform .2s cubic-bezier(.34,1.56,.64,1);
 }
 .landing-entry-portal{
@@ -2278,7 +2287,7 @@ body.map-is-expanded #fiche{z-index:3150}
     radial-gradient(520px 300px at 88% 8%,rgba(124,58,237,.22),transparent 65%),
     linear-gradient(150deg,var(--glass-highlight),transparent 45%),var(--glass);
   border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(20px) saturate(155%);backdrop-filter:blur(20px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(155%);
 }
 .moodle-hero h1{margin:0 0 .2rem;font-size:clamp(1.55rem,5vw,2.1rem);line-height:1.1}
 .moodle-hero h1 span{color:#0284c7}
@@ -2293,7 +2302,7 @@ body.map-is-expanded #fiche{z-index:3150}
   padding:1.15rem .9rem .8rem;border-radius:6px 22px 22px 22px;cursor:pointer;font:inherit;color:var(--text);
   background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass);
   border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(18px) saturate(155%);backdrop-filter:blur(18px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(155%);
   transition:transform .2s cubic-bezier(.34,1.56,.64,1);
   text-decoration:none;
 }
@@ -2487,8 +2496,8 @@ header.topbar .topbar-in,nav.tabs,#fiche,.modal-card,.filters-panel,.legend,
   background:linear-gradient(155deg,var(--glass-highlight),transparent 42%),var(--glass);
   border:1px solid var(--glass-line);
   box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(24px) saturate(165%);
-  backdrop-filter:blur(24px) saturate(165%);
+  -webkit-backdrop-filter:blur(calc(24px * var(--msc-blur-scale,1))) saturate(165%);
+  backdrop-filter:blur(calc(24px * var(--msc-blur-scale,1))) saturate(165%);
 }
 #fiche,.modal-card,#asstPanel,.privacy-card,.auth-card{
   background:linear-gradient(155deg,var(--glass-highlight),transparent 38%),var(--glass-strong);
@@ -2498,7 +2507,7 @@ header.topbar .topbar-in,nav.tabs,#fiche,.modal-card,.filters-panel,.legend,
   background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass-strong);
   border:1px solid var(--glass-line);color:var(--text);
   box-shadow:inset 0 1px 0 var(--glass-highlight),0 8px 22px rgba(30,60,80,.12);
-  -webkit-backdrop-filter:blur(16px) saturate(155%);backdrop-filter:blur(16px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(155%);
 }
 /* Actions principales : verre teinté pin d'hiver, jamais bleu/violet plein */
 .btn-primary,.landing-login-btn,.excel-import-btn,.rdv-add-btn,.share-btn,
@@ -2574,8 +2583,8 @@ details.moodle-course>summary .mc-count{background:var(--pine)}
   border:1px solid var(--glass-border);
   border-radius:34px;
   box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(28px) saturate(175%) brightness(1.05);
-  backdrop-filter:blur(28px) saturate(175%) brightness(1.05);
+  -webkit-backdrop-filter:blur(calc(28px * var(--msc-blur-scale,1))) saturate(175%) brightness(1.05);
+  backdrop-filter:blur(calc(28px * var(--msc-blur-scale,1))) saturate(175%) brightness(1.05);
 }
 .landing-entry-icon{
   width:68px;height:68px;border-radius:50%;color:var(--pine);
@@ -2605,7 +2614,7 @@ details.moodle-course>summary .mc-count{background:var(--pine)}
   text-align:center;border-radius:24px;color:var(--text);
   background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass);
   border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(160%);backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(160%);
 }
 .landing-qr.hidden{display:none}
 .landing-qr-box{background:#ffffff;border-radius:14px;padding:8px;width:132px;margin:0 auto;box-shadow:0 8px 22px rgba(0,0,0,.22)}
@@ -2619,7 +2628,7 @@ details.moodle-course>summary .mc-count{background:var(--pine)}
   display:inline-block;padding:.5rem 1rem;border-radius:999px;font-weight:700;text-decoration:none;
   color:var(--text);background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass);
   border:1px solid var(--glass-line);
-  -webkit-backdrop-filter:blur(16px) saturate(155%);backdrop-filter:blur(16px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(155%);
 }
 /* ---------- Version du site : en bas à droite de l'écran d'accueil ---------- */
 .landing-version{
@@ -2628,7 +2637,7 @@ details.moodle-course>summary .mc-count{background:var(--pine)}
   padding:.34rem .75rem;border-radius:999px;font-size:.8rem;font-weight:700;
   color:var(--text);background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass);
   border:1px solid var(--glass-line);
-  -webkit-backdrop-filter:blur(16px) saturate(155%);backdrop-filter:blur(16px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(155%);
 }
 /* ---------- Règles de confidentialité : même design que l'accueil ---------- */
 #privacyScreen{position:relative;min-height:100dvh;overflow:hidden}
@@ -2643,15 +2652,15 @@ details.moodle-course>summary .mc-count{background:var(--pine)}
     linear-gradient(335deg,transparent 68%,rgba(255,255,255,.28)),var(--entry-glass);
   border:1px solid var(--glass-border);
   box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(28px) saturate(175%) brightness(1.05);
-  backdrop-filter:blur(28px) saturate(175%) brightness(1.05);
+  -webkit-backdrop-filter:blur(calc(28px * var(--msc-blur-scale,1))) saturate(175%) brightness(1.05);
+  backdrop-filter:blur(calc(28px * var(--msc-blur-scale,1))) saturate(175%) brightness(1.05);
 }
 .privacy-card .privacy-date:first-child{
   display:inline-block;margin:0;padding:.42rem .95rem;border-radius:999px;
   font-size:.86rem;font-weight:800;color:var(--text);
   background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass);
   border:1px solid var(--glass-line);
-  -webkit-backdrop-filter:blur(16px) saturate(155%);backdrop-filter:blur(16px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(155%);
 }
 .privacy-card h1{
   font-size:clamp(2.15rem,6.5vw,3.3rem);letter-spacing:-.03em;line-height:1.04;margin:.9rem 0 .35rem;
@@ -2800,7 +2809,7 @@ body::after{opacity:.4}
   width:62px;padding:.42rem;border-radius:20px;cursor:pointer;
   background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
   border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%);
+  -webkit-backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(165%);backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(165%);
   transition:width .32s cubic-bezier(.34,1.4,.64,1),border-radius .32s ease,padding .32s ease;
 }
 .landing-qr-box{width:44px;padding:4px;border-radius:10px;margin:0 auto;transition:width .32s cubic-bezier(.34,1.4,.64,1)}
@@ -2821,7 +2830,7 @@ body::after{opacity:.4}
   width:fit-content;max-width:calc(100vw - 1.8rem);border-radius:999px;
   background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
   border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%);
+  -webkit-backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(165%);backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(165%);
   transition:border-radius .3s ease;
 }
 .landing-patch.is-open{width:min(384px,calc(100vw - 1.8rem));border-radius:24px}
@@ -2839,7 +2848,7 @@ body::after{opacity:.4}
 .landing-patch.is-open .landing-patch-chev{transform:rotate(180deg)}
 .landing-patch-body{display:none;padding:0 1rem .9rem;max-height:min(64dvh,580px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .landing-patch.is-open .landing-patch-body{display:block}
-.landing-patch-hint{position:sticky;top:0;z-index:1;margin:0 -1rem .35rem;padding:.45rem 1rem .5rem;color:var(--dim);font-size:.82rem;font-weight:700;line-height:1.4;background:var(--glass-strong);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+.landing-patch-hint{position:sticky;top:0;z-index:1;margin:0 -1rem .35rem;padding:.45rem 1rem .5rem;color:var(--dim);font-size:.82rem;font-weight:700;line-height:1.4;background:var(--glass-strong);-webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%)}
 .landing-patch-entry{padding:.7rem 0 .15rem}
 .landing-patch-entry + .landing-patch-entry{border-top:1px solid var(--glass-border);margin-top:.55rem}
 .landing-patch-date{margin:.1rem 0 0;color:var(--accent);font-weight:800;font-size:.82rem}
@@ -2872,7 +2881,7 @@ details.more.is-latest>summary{font-size:1.35rem;line-height:1.25}
   display:flex;align-items:center;justify-content:center;color:var(--text);cursor:pointer;
   background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
   border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%);
+  -webkit-backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(165%);backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(165%);
   transition:transform .18s ease;
 }
 .landing-theme-btn svg{width:27px;height:27px;flex:none}
@@ -3015,7 +3024,7 @@ body::before{
   align-items:center;justify-content:center;color:var(--text);
   background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
   border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
 }
 .landing-qr-close svg{width:15px;height:15px;flex:none}
 .landing-qr-close:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -3054,8 +3063,8 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.card,.list-row,.counter,
     linear-gradient(335deg,transparent 68%,rgba(255,255,255,.22)),var(--entry-glass,var(--glass));
   border:1px solid var(--glass-border);
   box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(24px) saturate(165%) brightness(1.04);
-  backdrop-filter:blur(24px) saturate(165%) brightness(1.04);
+  -webkit-backdrop-filter:blur(calc(24px * var(--msc-blur-scale,1))) saturate(165%) brightness(1.04);
+  backdrop-filter:blur(calc(24px * var(--msc-blur-scale,1))) saturate(165%) brightness(1.04);
 }
 #fiche,.modal-card,#asstPanel,.privacy-card,.auth-card,.toast,.reminder{
   background:linear-gradient(155deg,var(--glass-highlight),transparent 40%),var(--glass-strong);
@@ -3070,7 +3079,7 @@ footer.site{
   background:linear-gradient(155deg,var(--glass-highlight),transparent 45%),var(--glass);
   border:1px solid var(--glass-border);border-radius:24px;
   box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(160%);backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(160%);
 }
 .map-shell{
   padding:10px;border-radius:30px;
@@ -3078,8 +3087,8 @@ footer.site{
     linear-gradient(335deg,transparent 68%,rgba(255,255,255,.25)),var(--entry-glass,var(--glass));
   border:1px solid var(--glass-border);
   box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(24px) saturate(165%) brightness(1.04);
-  backdrop-filter:blur(24px) saturate(165%) brightness(1.04);
+  -webkit-backdrop-filter:blur(calc(24px * var(--msc-blur-scale,1))) saturate(165%) brightness(1.04);
+  backdrop-filter:blur(calc(24px * var(--msc-blur-scale,1))) saturate(165%) brightness(1.04);
 }
 .map-shell #map,.map-shell #map3d{border-radius:21px;overflow:hidden}
 .map-shell:fullscreen,.map-shell:-webkit-full-screen,.map-shell.map-expanded{padding:0}
@@ -3146,7 +3155,7 @@ footer.site{
   width:62px;padding:.42rem;border-radius:20px;cursor:pointer;text-align:center;color:var(--text);
   background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
   border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%);
+  -webkit-backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(165%);backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(165%);
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;
   transition:width .32s cubic-bezier(.34,1.4,.64,1),border-radius .32s ease,padding .32s ease;
 }
@@ -3179,7 +3188,7 @@ footer.site{
   align-items:center;justify-content:center;color:var(--text);
   background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
   border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;
 }
 .mini-qr-close svg{width:16px;height:16px;flex:none;pointer-events:none}
@@ -3237,13 +3246,13 @@ footer.site{
      jour/nuit — et les flous liquid glass sont allégés. */
   body::after,.winter-snow{animation:none}
   .landing-entry,.landing-entry-portal,.landing-entry-moodle{
-    -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+    -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);
   }
   .landing-qr,.landing-patch,.landing-theme-btn,.landing-qr-close{
-    -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);
+    -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%);
   }
   header.topbar .topbar-in,nav.tabs,.panel,.card,.list-row,.map-shell{
-    -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+    -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);
   }
 }
 /* ---------- Réglages de voix de l'assistant : repliés par défaut ---------- */
@@ -3281,7 +3290,7 @@ footer.site{
   border-radius:999px;font:inherit;font-weight:900;cursor:pointer;color:var(--text);
   background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
   border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(16px) saturate(155%);backdrop-filter:blur(16px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(155%);
 }
 .landing-tutorials-btn:active{transform:scale(.97)}
 /* Petit bouton « Tutoriel » à côté de chaque fonctionnalité :
@@ -3296,7 +3305,7 @@ footer.site{
   font-weight:900;line-height:1.15;cursor:pointer;color:var(--text);white-space:nowrap;
   background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
   border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);
 }
 .tut-link:active{transform:scale(.97)}
 .tut-link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -3443,7 +3452,7 @@ footer.site{
   color:var(--text);border:1px solid rgba(180,83,9,.28);
   background:linear-gradient(155deg,var(--glass-highlight),transparent 42%),linear-gradient(160deg,var(--note-a),var(--note-b));
   box-shadow:inset 0 1px 0 var(--glass-highlight),0 14px 30px rgba(120,53,15,.16);
-  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);
   overflow-wrap:break-word;
 }
 .suggestion-note:nth-child(3n+2){--note-a:rgba(255,190,130,.55);--note-b:rgba(244,164,96,.40)}
@@ -3949,7 +3958,7 @@ nav.tabs button{
   margin:.6rem 0 .2rem;padding:.85rem 1rem;border-radius:22px;font-weight:700;line-height:1.5;
   background:linear-gradient(150deg,var(--glass-highlight),transparent 44%),var(--glass-strong);
   border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(160%);backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(160%);
 }
 .region-banner.hidden{display:none}
 .region-banner span{flex:1 1 240px;min-width:0}
@@ -4102,8 +4111,8 @@ label.btn.is-busy{opacity:.65;pointer-events:none}
     background:linear-gradient(155deg,var(--glass-highlight),transparent 44%),
       linear-gradient(335deg,transparent 68%,rgba(255,255,255,.24)),var(--entry-glass,var(--glass-strong));
     border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
-    -webkit-backdrop-filter:blur(20px) saturate(165%) brightness(1.04);
-    backdrop-filter:blur(20px) saturate(165%) brightness(1.04);
+    -webkit-backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(165%) brightness(1.04);
+    backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(165%) brightness(1.04);
   }
   .mobile-bottom-nav button{
     min-height:58px;min-width:0;padding:.35rem .08rem;border:none;border-radius:18px;
@@ -4410,18 +4419,18 @@ header.topbar .topbar-in,nav.tabs,.panel,.subpanel,.home-card,.auth-card,
 .moodle-hero,.moodle-folder,details.moodle-course,.auth-hero,.home-hero,
 .google-setup,.settings-panel,details.more,.mail-box,
 .mobile-bottom-nav,footer.site,#asstPanel,.tour-bubble,.region-banner{
-  -webkit-backdrop-filter:blur(12px) saturate(145%);
-  backdrop-filter:blur(12px) saturate(145%);
+  -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(145%);
+  backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(145%);
 }
 .btn,.chip,.toggle-btn,.icon-btn,.settings-btn,.home-btn,.filters-toggle,
 .tut-link,.landing-tutorials-btn,.landing-patch-btn,.cal-day-popup,
 .map-view-toggle,.map-dim-toggle,.map3d-note,.mini-qr-close{
-  -webkit-backdrop-filter:blur(10px) saturate(140%);
-  backdrop-filter:blur(10px) saturate(140%);
+  -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(140%);
+  backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(140%);
 }
 .map-shell{
-  -webkit-backdrop-filter:blur(10px) saturate(140%);
-  backdrop-filter:blur(10px) saturate(140%);
+  -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(140%);
+  backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(140%);
 }
 :root[data-theme="light"] .leaflet-tile.plan-tiles{filter:none}
 .mini-qr,.landing-qr{
@@ -4658,8 +4667,8 @@ header.topbar .topbar-in,nav.tabs,.landing-entry,.landing-qr,.mini-qr,
   background:linear-gradient(150deg,var(--glass-highlight),transparent 44%),var(--glass)!important;
   border:1px solid var(--glass-line)!important;
   box-shadow:var(--glass-shadow)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(152%);
-  backdrop-filter:blur(18px) saturate(152%);
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(152%);
+  backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(152%);
 }
 /* Fenêtres et fiches : un voile de plus pour rester lisibles */
 .modal-card,.confirm-card,#fiche,.tour-bubble,#asstPanel,.cal-day-popup,.toast{
@@ -4702,8 +4711,8 @@ nav.tabs button,.auth-tabs button,.mobile-bottom-nav button,
   background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass)!important;
   border:1px solid var(--glass-line)!important;color:var(--text)!important;
   box-shadow:inset 0 1px 0 var(--glass-highlight),0 8px 20px rgba(70,45,25,.10)!important;
-  -webkit-backdrop-filter:blur(12px) saturate(148%);
-  backdrop-filter:blur(12px) saturate(148%);
+  -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(148%);
+  backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(148%);
 }
 .btn,.tut-link,.tut-back,.filters-toggle,.landing-tutorials-btn,
 .suggestion-report,.cal-today,.home-btn,.settings-btn{
@@ -4725,8 +4734,8 @@ nav.tabs button,.auth-tabs button,.mobile-bottom-nav button,
   background:linear-gradient(145deg,rgba(255,255,255,.38),transparent 46%),rgba(13,107,95,.78)!important;
   border:1px solid rgba(255,255,255,.55)!important;color:#ffffff!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 28px rgba(11,84,74,.26)!important;
-  -webkit-backdrop-filter:blur(14px) saturate(155%);
-  backdrop-filter:blur(14px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(155%);
+  backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(155%);
 }
 :root[data-theme="dark"] .btn-primary,:root[data-theme="dark"] .tour-next,
 :root[data-theme="dark"] nav.tabs button[aria-selected="true"],
@@ -4743,7 +4752,7 @@ nav.tabs button,.auth-tabs button,.mobile-bottom-nav button,
   background:linear-gradient(145deg,rgba(255,255,255,.5),transparent 48%),rgba(18,122,108,.42)!important;
   border:1px solid var(--glass-line)!important;color:var(--text)!important;
   box-shadow:inset 0 1px 0 var(--glass-highlight),0 8px 20px rgba(70,45,25,.12)!important;
-  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);
+  -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%);
 }
 .landing-patch-badge{background:linear-gradient(145deg,rgba(255,255,255,.36),transparent 46%),rgba(13,107,95,.72)!important;color:#fff!important;border:1px solid rgba(255,255,255,.5)}
 /* Tutoriel guidé : fini la bulle opaque, verre lisible jour et nuit */
@@ -4758,16 +4767,16 @@ nav.tabs button,.auth-tabs button,.mobile-bottom-nav button,
   background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass-strong)!important;
   border:1px solid var(--glass-line)!important;color:var(--text)!important;
   box-shadow:var(--glass-shadow)!important;
-  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);
 }
 .leaflet-popup-tip{background:var(--glass-strong)!important}
 .leaflet-control-attribution{background:var(--glass)!important;color:var(--dim)!important;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1)));backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1)))}
 /* Code (Paramètres) : verre fumé lisible, pas de noir plein */
 .code-view,.firebase-rules,.setup pre{
   background:linear-gradient(150deg,rgba(255,255,255,.14),transparent 48%),rgba(28,20,18,.78)!important;
   border:1px solid var(--glass-line)!important;color:#fdf3e7!important;
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1)));backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1)));
 }
 /* Messages de Lia : bulles de verre, la mienne teintée */
 .ai-msg.bot{background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass)!important;border:1px solid var(--glass-line)!important;color:var(--text)!important}
@@ -4780,7 +4789,7 @@ nav.tabs button,.auth-tabs button,.mobile-bottom-nav button,
   background:linear-gradient(145deg,var(--glass-highlight),transparent 46%),var(--glass)!important;
   border:1px solid var(--glass-line)!important;
   box-shadow:inset 0 1px 0 var(--glass-highlight),inset 0 -1px 0 rgba(120,90,60,.14),0 16px 38px rgba(70,45,25,.20)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(158%);backdrop-filter:blur(18px) saturate(158%);
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(158%);backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(158%);
   transition:transform .22s ease,background-color .22s ease,box-shadow .22s ease;
 }
 #aiFab:hover{background:linear-gradient(145deg,var(--glass-highlight),transparent 40%),var(--glass-strong)!important;transform:translateY(-1px)}
@@ -4808,7 +4817,7 @@ body:has(.modal-back:not(.hidden)) #aiFab,body:has(#fiche:not(.hidden)) #aiFab{d
   background:linear-gradient(145deg,var(--glass-highlight),transparent 46%),var(--glass);
   border:1px solid var(--glass-line);
   box-shadow:inset 0 1px 0 var(--glass-highlight),0 10px 24px rgba(70,45,25,.14);
-  -webkit-backdrop-filter:blur(14px) saturate(155%);backdrop-filter:blur(14px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(155%);
   transition:transform .2s ease,background-color .2s ease;
 }
 #aiMicBtn svg{width:21px;height:21px;flex:none}
@@ -4828,7 +4837,7 @@ body:has(.modal-back:not(.hidden)) #aiFab,body:has(#fiche:not(.hidden)) #aiFab{d
   background:linear-gradient(145deg,var(--glass-highlight),transparent 46%),rgba(18,122,108,.30)!important;
   border:1px solid var(--glass-line)!important;
   box-shadow:inset 0 1px 0 var(--glass-highlight),0 10px 24px rgba(70,45,25,.16)!important;
-  -webkit-backdrop-filter:blur(14px) saturate(155%);backdrop-filter:blur(14px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(155%);
 }
 
 /* Couleurs des encarts en verre teinté : codes couleur gardés,
@@ -4853,20 +4862,20 @@ body:has(.modal-back:not(.hidden)) #aiFab,body:has(#fiche:not(.hidden)) #aiFab{d
   background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 46%),rgba(109,40,217,.82)!important;
   color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px rgba(109,40,217,.24)!important;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1)));backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1)));
 }
 .cal-entry.cal-src-moodle .date-badge,.cal-src-moodle .cal-src-tag,.chip-moodle{
   background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 46%),rgba(3,105,161,.82)!important;
   color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px rgba(3,105,161,.24)!important;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1)));backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1)));
 }
 .cal-entry.cal-src-carte .date-badge,.cal-src-carte .cal-src-tag,
 .chip-rdv,.chip-stage,.chip-relance{
   background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 46%),rgba(22,101,52,.82)!important;
   color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px rgba(22,101,52,.24)!important;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1)));backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1)));
 }
 /* Dossiers et cours Moodle : teinte du dossier en verre */
 .moodle-folder{background:linear-gradient(150deg,rgba(255,255,255,.5),transparent 48%),color-mix(in srgb,var(--folder-c,#0284c7) 17%,transparent)!important}
@@ -4875,7 +4884,7 @@ body:has(.modal-back:not(.hidden)) #aiFab,body:has(#fiche:not(.hidden)) #aiFab{d
 .moodle-folder .mf-count,details.moodle-course>summary .mc-count{
   background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 46%),color-mix(in srgb,var(--folder-c,#0284c7) 78%,transparent)!important;
   color:#fff!important;border:1px solid rgba(255,255,255,.45);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1)));backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1)));
 }
 details.moodle-course{background:linear-gradient(150deg,rgba(255,255,255,.45),transparent 48%),rgba(2,132,199,.13)!important}
 :root[data-theme="dark"] details.moodle-course{background:linear-gradient(150deg,rgba(255,255,255,.13),transparent 48%),rgba(2,132,199,.2)!important}
@@ -4888,7 +4897,7 @@ details.moodle-course{background:linear-gradient(150deg,rgba(255,255,255,.45),tr
   background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 46%),color-mix(in srgb,var(--status,#64748b) 80%,transparent)!important;
   color:#fff!important;border:1px solid rgba(255,255,255,.45);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1)));backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1)));
 }
 .tag,.tag.prio,.tag.loop{background:linear-gradient(145deg,var(--glass-highlight),transparent 48%),var(--glass)!important;border:1px solid var(--glass-line);color:var(--text)}
 .step-picker .step-dot{background:linear-gradient(145deg,rgba(255,255,255,.45),transparent 48%),color-mix(in srgb,var(--step,#94a3b8) 80%,transparent)!important;border:1px solid rgba(255,255,255,.55)}
@@ -5036,7 +5045,7 @@ nav.tabs button[aria-selected="true"],.filters-toggle[aria-expanded="true"],
     linear-gradient(150deg,var(--glass-highlight),transparent 46%),var(--glass)!important;
   border:1px solid var(--glass-line)!important;
   box-shadow:inset 0 1px 0 var(--glass-highlight),0 10px 24px rgba(70,45,25,.16)!important;
-  -webkit-backdrop-filter:blur(14px) saturate(155%);backdrop-filter:blur(14px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(155%);
   transition:transform .18s ease,background-color .18s ease;
 }
 #aiMicRoundBtn svg{width:23px;height:23px;display:block}
@@ -5082,7 +5091,7 @@ nav.tabs button[aria-selected="true"],.filters-toggle[aria-expanded="true"],
     linear-gradient(150deg,var(--glass-highlight),transparent 46%),var(--glass)!important;
   border:1px solid var(--glass-line)!important;
   box-shadow:inset 0 1px 0 var(--glass-highlight),0 8px 20px rgba(70,45,25,.14)!important;
-  -webkit-backdrop-filter:blur(12px) saturate(155%);backdrop-filter:blur(12px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(155%);
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
 #aiVoicePreview:active{transform:scale(.96)}
@@ -5129,8 +5138,8 @@ header.topbar .topbar-in,.landing-qr,.mini-qr,.landing-patch,
     var(--veil)!important;
   border:1px solid var(--glass-line)!important;
   box-shadow:var(--glass-shadow)!important;
-  -webkit-backdrop-filter:blur(12px) saturate(148%);
-  backdrop-filter:blur(12px) saturate(148%);
+  -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(148%);
+  backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(148%);
 }
 :root[data-theme="dark"] header.topbar .topbar-in,
 :root[data-theme="dark"] .landing-qr,:root[data-theme="dark"] .mini-qr,
@@ -5208,8 +5217,8 @@ details.more>summary{padding-left:.35rem}
 .panel,.subpanel,.auth-card,.privacy-card,.moodle-hero,.filters-panel,
 .legend,.cal-panel,.feedback-card,.patch-card,.tutorials-card,
 .map-shell,footer.site,.landing-entry{
-  -webkit-backdrop-filter:blur(12px) saturate(145%);
-  backdrop-filter:blur(12px) saturate(145%);
+  -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(145%);
+  backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(145%);
 }
 .card,.list-row,.counter,.cal-day,.cal-entry,.tut-card,.tut-step,
 .moodle-folder,details.moodle-course,.moodle-cal-day,.dep-row,
@@ -5246,8 +5255,8 @@ details.more>summary{padding-left:.35rem}
     var(--entry-glass);
   border:1px solid var(--glass-border);
   box-shadow:var(--glass-shadow),inset 0 0 0 1px rgba(255,255,255,.28);
-  -webkit-backdrop-filter:blur(14px) saturate(150%);
-  backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);
+  backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);
 }
 .landing-brand::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.8;
@@ -5403,8 +5412,8 @@ details.more>summary{padding-left:.35rem}
     var(--veil-strong)!important;
   border:1px solid var(--glass-border)!important;
   box-shadow:0 30px 72px rgba(70,40,18,.34),inset 0 1px 0 var(--glass-highlight),inset 0 -18px 34px rgba(217,123,47,.08)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(152%);
-  backdrop-filter:blur(16px) saturate(152%);
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(152%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(152%);
 }
 :root[data-theme="dark"] #asstPanel{
   background:
@@ -6003,7 +6012,7 @@ details.more>summary{padding-left:.35rem}
   background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
   border:1px solid var(--glass-line);
   box-shadow:0 8px 22px rgba(70,45,25,.2),inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter:blur(16px) saturate(155%);backdrop-filter:blur(16px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(155%);
 }
 :root[data-theme="dark"] .site-version{
   box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 1px 0 var(--glass-highlight);
@@ -6113,7 +6122,7 @@ body:has(#landingScreen:not(.hidden)) .site-version{display:none}
     radial-gradient(120% 90% at 22% 8%,rgba(255,255,255,.5),transparent 52%),
     linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
   border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);
   transition:transform .18s ease;
 }
 .landing-settings-btn svg{width:29px;height:29px;flex:none;transition:transform .35s ease}
@@ -6523,8 +6532,8 @@ img,canvas,svg,video{max-width:100%}
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   }
   .panel,.subpanel,.card,.landing-entry{
-    -webkit-backdrop-filter:blur(8px) saturate(140%);
-    backdrop-filter:blur(8px) saturate(140%);
+    -webkit-backdrop-filter:blur(calc(8px * var(--msc-blur-scale,1))) saturate(140%);
+    backdrop-filter:blur(calc(8px * var(--msc-blur-scale,1))) saturate(140%);
   }
 }
 @media (prefers-reduced-transparency:reduce){
@@ -6660,8 +6669,8 @@ img,canvas,svg,video{max-width:100%}
   color:var(--lia-ink)!important;border:1px solid rgba(255,255,255,.72)!important;
   background:linear-gradient(165deg,var(--lia-card-a),var(--lia-card-b) 58%,rgba(198,210,232,.62))!important;
   box-shadow:var(--lia-shadow),inset 0 1px 0 rgba(255,255,255,.85)!important;
-  -webkit-backdrop-filter:blur(30px) saturate(145%);
-  backdrop-filter:blur(30px) saturate(145%);
+  -webkit-backdrop-filter:blur(calc(30px * var(--msc-blur-scale,1))) saturate(145%);
+  backdrop-filter:blur(calc(30px * var(--msc-blur-scale,1))) saturate(145%);
 }
 :root[data-theme="dark"] #asstPanel{
   --lia-ink:#f4f6fb;--lia-muted:#c2c9d6;--lia-line:rgba(205,216,238,.18);
@@ -6825,7 +6834,7 @@ img,canvas,svg,video{max-width:100%}
   color:#20242d;background:linear-gradient(160deg,rgba(248,250,253,.90),rgba(218,226,240,.82));
   border:1px solid rgba(255,255,255,.75);
   box-shadow:0 18px 42px rgba(50,62,92,.30),inset 0 1px 0 rgba(255,255,255,.9);
-  -webkit-backdrop-filter:blur(24px) saturate(145%);backdrop-filter:blur(24px) saturate(145%);
+  -webkit-backdrop-filter:blur(calc(24px * var(--msc-blur-scale,1))) saturate(145%);backdrop-filter:blur(calc(24px * var(--msc-blur-scale,1))) saturate(145%);
 }
 :root[data-theme="dark"] #aiFab{
   color:#f4f6fb;background:linear-gradient(160deg,rgba(88,96,116,.88),rgba(42,48,64,.92));
@@ -7770,7 +7779,7 @@ main h2.section{padding-right:0!important;max-width:100%;overflow-wrap:anywhere}
   color:var(--lia-ink)!important;border:1px solid var(--lia-line)!important;
   background:var(--lia-card)!important;border-radius:24px!important;
   box-shadow:var(--lia-shadow)!important;
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1)));backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1)));
   right:1rem;bottom:calc(6.4rem + var(--safe-bottom,0px));top:auto!important;
   width:min(402px,calc(100vw - 1.5rem))!important;
   height:min(648px,calc(100dvh - 8.6rem))!important;
@@ -8080,7 +8089,7 @@ body:has(#fiche:not(.hidden)) #aiFab{display:none!important}
   color:var(--text);background:linear-gradient(150deg,var(--glass-highlight),transparent 50%),var(--glass-strong);
   border:1px solid var(--glass-line);
   box-shadow:0 8px 22px rgba(70,45,25,.16),inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);
 }
 .notif-btn:hover,.notif-btn:focus-visible{outline:2px solid var(--glass-line)}
 .notif-badge{
@@ -8096,7 +8105,7 @@ body:has(#fiche:not(.hidden)) #aiFab{display:none!important}
   color:var(--text);background:linear-gradient(150deg,var(--glass-highlight),transparent 46%),var(--glass-strong);
   border:1px solid var(--glass-line);
   box-shadow:0 24px 56px rgba(70,45,25,.28),inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter:blur(20px) saturate(155%);backdrop-filter:blur(20px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(155%);backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(155%);
 }
 .notif-head{
   display:flex;align-items:center;gap:.6rem;padding:.8rem .95rem .65rem;
@@ -8191,7 +8200,7 @@ input::placeholder,textarea::placeholder{opacity:1;color:var(--dim)}
 .session-lock{
   position:fixed;inset:0;z-index:4000;display:flex;align-items:center;justify-content:center;
   padding:1rem;padding-bottom:max(1rem,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  background:rgba(10,18,30,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(10,18,30,.62);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1)));-webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1)));
 }
 .session-lock.hidden{display:none!important}
 .session-lock-card{
@@ -8229,8 +8238,8 @@ input::placeholder,textarea::placeholder{opacity:1;color:var(--dim)}
   background:var(--glass-strong,rgba(255,255,255,.82));
   border:1px solid var(--glass-border,var(--border));
   box-shadow:var(--shadow);
-  -webkit-backdrop-filter:blur(14px) saturate(150%);
-  backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);
+  backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);
 }
 @media (max-width:720px){
   .map-fallback{margin-top:9.5rem!important;padding:1rem 1.05rem!important}
@@ -8330,7 +8339,7 @@ header.topbar .topbar-in,.landing-patch,.mini-qr,.notif-panel{
   box-shadow:var(--crystal-shadow),var(--crystal-edge);
 }
 header.topbar .topbar-in,.landing-patch.is-open,.modal-card,#fiche,.toast,.notif-panel{
-  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(170%);backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(170%);
 }
 .btn,.chip,.tut-link,.landing-tutorials-btn,.filters-toggle{
   background-image:var(--crystal-sheen);
@@ -8379,7 +8388,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:3px s
   border:1px solid var(--glass-border);cursor:pointer;color:var(--dim);
   background:var(--crystal-sheen),var(--glass);
   box-shadow:0 4px 12px rgba(38,74,96,.10),var(--crystal-edge);
-  -webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);
+  -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(150%);
   font-size:.82rem;font-weight:800;line-height:1;letter-spacing:-.02em;
   opacity:.62;transition:opacity .2s ease,transform .18s ease,color .2s ease;
 }
@@ -8394,7 +8403,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:3px s
   background:var(--crystal-sheen),var(--glass-strong);
   border:1px solid var(--glass-border);
   box-shadow:var(--crystal-shadow),var(--crystal-edge);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
   max-width:0;opacity:0;visibility:hidden;overflow:hidden;pointer-events:none;
   transform:translateX(-6px) scale(.96);transform-origin:left center;
   transition:max-width .28s ease,opacity .22s ease,transform .28s ease,visibility 0s linear .28s;
@@ -8600,7 +8609,7 @@ body{overscroll-behavior-y:auto;-webkit-tap-highlight-color:transparent}
     border-radius:26px;
   }
   header.topbar .topbar-in,.mobile-bottom-nav{
-    -webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);
+    -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(150%);
     border-radius:26px;
   }
   .map-shell{border-radius:28px}
@@ -8654,8 +8663,8 @@ header.topbar .topbar-in,.mobile-bottom-nav,.map-shell{
 }
 @media (max-width:720px){
   .landing-entry,.landing-brand,.mini-qr,.landing-patch,.modal-card,#fiche{
-    -webkit-backdrop-filter:blur(10px) saturate(165%)!important;
-    backdrop-filter:blur(10px) saturate(165%)!important;
+    -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(165%)!important;
+    backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(165%)!important;
   }
 }
 
@@ -8693,15 +8702,15 @@ img.landing-brand-logo{object-fit:contain;background:transparent;border:0;box-sh
 .ui-module,.cal-entry,.list-row,.card,.region-banner,.reminder,.toast,
 .landing-brand,.landing-patch,.mini-qr,.notif-panel,.tut-card,.feedback-note,
 header.topbar .topbar-in,.mobile-bottom-nav{
-  -webkit-backdrop-filter:blur(16px) saturate(170%)!important;
-  backdrop-filter:blur(16px) saturate(170%)!important;
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(170%)!important;
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(170%)!important;
 }
 @media (max-width:720px){
   .panel,.subpanel,.landing-entry,.modal-card,#fiche,.filters-panel,
   .auth-card,.privacy-card,.moodle-hero,.moodle-folder,details.moodle-course,
   .ui-module,.cal-entry,.list-row,.card,.landing-brand,.mini-qr,.landing-patch{
-    -webkit-backdrop-filter:blur(14px) saturate(165%)!important;
-    backdrop-filter:blur(14px) saturate(165%)!important;
+    -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(165%)!important;
+    backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(165%)!important;
   }
 }
 @media (prefers-reduced-transparency:reduce){
@@ -8754,7 +8763,7 @@ header.topbar .topbar-in,.mobile-bottom-nav{
   border:1px solid var(--glass-border);color:var(--text);font-weight:900;font-size:.88rem;
   background:var(--crystal-sheen),var(--glass-strong);
   box-shadow:var(--crystal-shadow),var(--crystal-edge);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
 }
 .map-recenter-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 /* 5. Couleur des événements = couleur de leur module, partout :
@@ -9106,7 +9115,7 @@ html{transition:font-size .25s ease}
   background:var(--glass-strong)!important;box-shadow:var(--glass-shadow);margin-bottom:6px}
 .map-recenter-btn{border-radius:999px}
 .map-zoom-controls{position:absolute;top:12px;left:12px;z-index:850;display:flex;flex-direction:column;gap:6px}
-.map-zoom-controls button{width:44px;height:44px;border-radius:50%;border:1px solid var(--glass-border);background:var(--glass-strong);color:var(--text);box-shadow:var(--glass-shadow);font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.map-zoom-controls button{width:44px;height:44px;border-radius:50%;border:1px solid var(--glass-border);background:var(--glass-strong);color:var(--text);box-shadow:var(--glass-shadow);font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(1.4);-webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(1.4)}
 @media (max-width:720px){.map-zoom-controls{display:none!important}}
 .map-fs-btn{
   width:42px;height:42px;min-width:42px;min-height:42px;padding:0;
@@ -9502,8 +9511,8 @@ body:has(.mini-qr.is-open) .site-version{display:none!important}
     background-position:0 0,100% 0;
     border:2px solid var(--edge-line);
     box-shadow:0 10px 24px rgba(70,45,25,.22);
-    -webkit-backdrop-filter:blur(12px) saturate(150%);
-    backdrop-filter:blur(12px) saturate(150%);
+    -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%);
+    backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%);
   }
   :root[data-theme="dark"] .topbar-theme-btn{background-position:0 0,0% 0}
   .topbar-theme-btn::before,.topbar-theme-btn::after{
@@ -9602,7 +9611,7 @@ body:has(.mini-qr.is-open) .site-version{display:none!important}
    pastille « Légende » se touche pour la rouvrir. */
 .legend>summary{justify-content:space-between;gap:.7rem}
 details.legend>summary::before,details.legend[open]>summary::before{content:none}
-.legend-close{flex:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1.5px solid color-mix(in srgb,currentColor 40%,transparent);background:linear-gradient(150deg,var(--glass-highlight),transparent 55%),color-mix(in srgb,currentColor 10%,transparent);box-shadow:inset 0 1px 0 var(--glass-highlight),0 4px 12px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(8px) saturate(150%);backdrop-filter:blur(8px) saturate(150%)}
+.legend-close{flex:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1.5px solid color-mix(in srgb,currentColor 40%,transparent);background:linear-gradient(150deg,var(--glass-highlight),transparent 55%),color-mix(in srgb,currentColor 10%,transparent);box-shadow:inset 0 1px 0 var(--glass-highlight),0 4px 12px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(calc(8px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(8px * var(--msc-blur-scale,1))) saturate(150%)}
 .legend-close svg{width:18px;height:18px}
 .legend>summary:active .legend-close{transform:scale(.92)}
 @media (max-width:720px){
@@ -9649,7 +9658,7 @@ details.legend>summary::before,details.legend[open]>summary::before{content:none
   border:1px solid var(--glass-line);
   background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass);
   box-shadow:inset 0 1px 0 var(--glass-highlight),0 10px 26px rgba(30,60,80,.10);
-  -webkit-backdrop-filter:blur(14px) saturate(165%);backdrop-filter:blur(14px) saturate(165%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(165%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(165%);
   transition:transform .16s ease,border-color .16s ease;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
@@ -9672,7 +9681,7 @@ details.legend>summary::before,details.legend[open]>summary::before{content:none
   color:var(--text);border:1px solid var(--glass-line);
   background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass-strong);
   box-shadow:inset 0 1px 0 var(--glass-highlight),0 10px 26px rgba(30,60,80,.12);
-  -webkit-backdrop-filter:blur(14px) saturate(165%);backdrop-filter:blur(14px) saturate(165%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(165%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(165%);
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
 .what-open-btn:active{transform:scale(.98)}
@@ -9869,7 +9878,7 @@ details.legend>summary::before,details.legend[open]>summary::before{content:none
 .stage-pdf-btn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .stage-pdf-legend{display:flex;flex-wrap:wrap;gap:.45rem .9rem;margin:.65rem 0 0;font-weight:800}
 @media (max-width:640px){.stage-pdf-btn{display:flex;width:100%;box-sizing:border-box}}
-.landing-shortcuts{margin:.9rem 0 0;padding:.85rem;border-radius:24px;background:var(--crystal-sheen),rgba(255,255,255,.28);border:1.5px solid var(--edge-line-soft,rgba(255,255,255,.6));backdrop-filter:blur(14px)}
+.landing-shortcuts{margin:.9rem 0 0;padding:.85rem;border-radius:24px;background:var(--crystal-sheen),rgba(255,255,255,.28);border:1.5px solid var(--edge-line-soft,rgba(255,255,255,.6));backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1)))}
 .landing-shortcuts-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
 .landing-shortcuts-head strong{font-size:1.05rem}
 .landing-shortcuts-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem}
@@ -10349,8 +10358,8 @@ details.legend>summary::before,details.legend[open]>summary::before{content:none
   border:1px solid var(--glass-border);
   background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--glass-strong);
   box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter:blur(16px) saturate(165%);
-  backdrop-filter:blur(16px) saturate(165%)}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(165%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(165%)}
 .landing-search-ico{flex:none;font-size:1.05rem;line-height:1}
 .landing-search input{
   flex:1 1 auto;min-width:0;min-height:48px;border:0;background:transparent;
@@ -10392,8 +10401,8 @@ details.legend>summary::before,details.legend[open]>summary::before{content:none
   background:linear-gradient(150deg,var(--glass-highlight),transparent 48%),
     var(--glass-strong);
   box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter:blur(16px) saturate(165%);
-  backdrop-filter:blur(16px) saturate(165%);
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(165%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(165%);
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   transition:transform .16s ease}
 .landing-widget:active{transform:scale(.98)}
@@ -10543,8 +10552,8 @@ header.topbar .topbar-in,.mobile-bottom-nav,#asstPanel,.legend,
     inset 0 1px 0 var(--glass-highlight),
     inset 0 -1px 0 color-mix(in srgb,var(--glass-border) 55%,transparent),
     0 18px 44px rgba(30,45,70,.20)!important;
-  -webkit-backdrop-filter:blur(20px) saturate(185%)!important;
-  backdrop-filter:blur(20px) saturate(185%)!important}
+  -webkit-backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(185%)!important;
+  backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(185%)!important}
 .btn,.chip,.tag,.landing-search,.landing-shortcut-btn,.ai-shortcut-row,
 .what-card button,.mini-qr,.landing-qr,.legend-close,.modal-close,
 input,select,textarea{
@@ -10553,8 +10562,8 @@ input,select,textarea{
     var(--glass)!important;
   border:1px solid var(--glass-border)!important;
   box-shadow:inset 0 1px 0 var(--glass-highlight),0 8px 22px rgba(30,45,70,.14)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(180%)!important;
-  backdrop-filter:blur(16px) saturate(180%)!important}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(180%)!important;
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(180%)!important}
 .btn-primary,.mini-qr-share-main,.landing-search-btn{
   background:var(--crystal-sheen),var(--btn)!important;color:var(--btn-text,#fff)!important}
 .mini-qr-box,.landing-qr-box,.qr-box{background:#ffffff!important}
@@ -10858,8 +10867,8 @@ button:focus-visible,a:focus-visible,.btn:focus-visible,
     radial-gradient(130% 95% at 16% -10%,var(--glass-highlight),transparent 46%),
     linear-gradient(150deg,var(--glass-highlight),transparent 48%),
     var(--bubble-strong)!important;
-  -webkit-backdrop-filter:blur(22px) saturate(185%)!important;
-  backdrop-filter:blur(22px) saturate(185%)!important}
+  -webkit-backdrop-filter:blur(calc(22px * var(--msc-blur-scale,1))) saturate(185%)!important;
+  backdrop-filter:blur(calc(22px * var(--msc-blur-scale,1))) saturate(185%)!important}
 .panel,.subpanel,.landing-widget,.landing-shortcuts,.shortcuts-editor,
 header.topbar .topbar-in,.mobile-bottom-nav,.etab-card,.cards>*,
 .list-rows>*,.settings-head,.settings-panel,.home-card,.card,
@@ -10870,8 +10879,8 @@ header.topbar .topbar-in,.mobile-bottom-nav,.etab-card,.cards>*,
     radial-gradient(130% 95% at 16% -10%,var(--glass-highlight),transparent 46%),
     linear-gradient(150deg,var(--glass-highlight),transparent 48%),
     var(--bubble)!important;
-  -webkit-backdrop-filter:blur(20px) saturate(185%)!important;
-  backdrop-filter:blur(20px) saturate(185%)!important}
+  -webkit-backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(185%)!important;
+  backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(185%)!important}
 .what-item,.landing-shortcut-btn,.ai-shortcut-row,.notif-item,
 #asstPanel .ai-msg,#asstPanel #asstForm,.widget-catalog-item .landing-widget{
   background:
@@ -10928,8 +10937,8 @@ header.topbar .topbar-in,.mobile-bottom-nav,.etab-card,.cards>*,
     background-position:0 0,100% 0;
     border:1px solid var(--glass-border);
     box-shadow:var(--sh-1),var(--sh-edge);
-    -webkit-backdrop-filter:blur(12px) saturate(150%);
-    backdrop-filter:blur(12px) saturate(150%)}
+    -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%);
+    backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%)}
   :root[data-theme="dark"] .topbar-in .topbar-theme-btn{
     background-position:0 0,0% 0}
   .topbar-in .topbar-theme-btn .theme-knob{
@@ -11125,8 +11134,8 @@ header.topbar .topbar-in,.mobile-bottom-nav,.etab-card,.cards>*,
   /* Navigation basse de l'application : simple, toujours
      visible au slide, libellés jamais coupés. */
   .mobile-bottom-nav{left:.5rem;right:.5rem;padding:.35rem;gap:.2rem;
-    -webkit-backdrop-filter:blur(12px) saturate(155%)!important;
-    backdrop-filter:blur(12px) saturate(155%)!important}
+    -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(155%)!important;
+    backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(155%)!important}
   .mobile-bottom-nav button{min-height:54px;min-width:0;
     padding:.3rem .05rem;font-size:.67rem;white-space:nowrap}
   .mobile-bottom-nav .mbn-icon{font-size:1.14rem}
@@ -11141,8 +11150,8 @@ header.topbar .topbar-in,.mobile-bottom-nav,.etab-card,.cards>*,
       var(--bubble)!important}
   .landing-brand,.landing-entry,.landing-widget,.landing-shortcuts,
   .landing-search,.landing-tutorials-btn,#landingQr:not(.is-open){
-    -webkit-backdrop-filter:blur(10px) saturate(155%)!important;
-    backdrop-filter:blur(10px) saturate(155%)!important}
+    -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(155%)!important;
+    backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(155%)!important}
 }
 /* Petit téléphone : encore plus compact, recherche et
    encarts visibles sans grand slide, rien d'écrasé. */
@@ -11234,16 +11243,16 @@ header.topbar .topbar-in,.mobile-bottom-nav,.etab-card,.cards>*,
 .tutorials-card,.widget-edit-row,.landing-patch,#aiFab,.landing-brand,
 .landing-tutorials-btn,.btn,.chip,.tag,.landing-shortcut-btn,
 .ai-shortcut-row,input,select,textarea{
-  -webkit-backdrop-filter:blur(12px) saturate(160%)!important;
-  backdrop-filter:blur(12px) saturate(160%)!important}
+  -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(160%)!important;
+  backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(160%)!important}
 .notif-panel,.landing-patch.is-open,.patch-card,.what-card,.modal-card,
 .legend,.fiche-card,#fiche,#asstPanel,.toast,.reminder,.cal-day-popup,
 .moodle-day-popup,#moodleDayPopup,.landing-size-panel,.tut-card,
 .auth-card,.confirm-card,.session-lock-card,.addr-suggest,.tour-bubble,
 .mini-qr.is-open,#asstPanel .ai-shortcuts{
-  -webkit-backdrop-filter:blur(16px) saturate(170%)!important;
-  backdrop-filter:blur(16px) saturate(170%)!important}
-.modal-back{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(170%)!important;
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(170%)!important}
+.modal-back{-webkit-backdrop-filter:blur(calc(4px * var(--msc-blur-scale,1)));backdrop-filter:blur(calc(4px * var(--msc-blur-scale,1)))}
 .autumn-leaf:nth-child(n+9){display:none!important}
 .winter-snow,body::after{animation:none!important}
 .etab-card,.cards>*,.tut-card{
@@ -11303,8 +11312,8 @@ header.topbar .topbar-in,.mobile-bottom-nav,.etab-card,.cards>*,
   .notif-panel,#asstPanel,#fiche,.legend,.landing-patch.is-open,
   .landing-size-panel,.toast,.reminder,.cal-day-popup,
   .moodle-day-popup,#moodleDayPopup,.mini-qr.is-open,.tour-bubble{
-    -webkit-backdrop-filter:blur(10px) saturate(160%)!important;
-    backdrop-filter:blur(10px) saturate(160%)!important}
+    -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(160%)!important;
+    backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(160%)!important}
   .modal-back{-webkit-backdrop-filter:none;backdrop-filter:none}
   .modal-card,.what-card,#fiche,.notif-list,#aiMessages,
   .landing-patch-body,.tutorials-card,.legend,.cal-day-popup-scroll{
@@ -11582,8 +11591,8 @@ header.topbar .topbar-in,.mobile-bottom-nav,.etab-card,.cards>*,
     var(--bubble-soft)!important;
   border:1px solid var(--glass-border)!important;border-radius:999px!important;
   box-shadow:var(--sh-edge)!important;padding:.38rem .75rem;
-  -webkit-backdrop-filter:blur(10px) saturate(160%);
-  backdrop-filter:blur(10px) saturate(160%)}
+  -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(160%)}
 #authScreen .auth-wrap{
   padding:.9rem 1rem calc(2.2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
 #authScreen .auth-card{
@@ -11595,8 +11604,8 @@ header.topbar .topbar-in,.mobile-bottom-nav,.etab-card,.cards>*,
     var(--bubble-strong)!important;
   border:1px solid var(--glass-border)!important;
   box-shadow:var(--sh-3),var(--sh-edge)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(170%)!important;
-  backdrop-filter:blur(16px) saturate(170%)!important}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(170%)!important;
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(170%)!important}
 #authScreen .auth-back-row{margin:0 0 .8rem;text-align:left}
 #authScreen #authBackHome{
   display:inline-flex;align-items:center;min-height:48px;
@@ -11817,8 +11826,8 @@ header.topbar .topbar-in,.mobile-bottom-nav,.etab-card,.cards>*,
     var(--glass-strong);
   box-shadow:var(--sh-1,0 3px 10px -6px rgba(0,0,0,.3)),
     inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter:blur(10px) saturate(160%);
-  backdrop-filter:blur(10px) saturate(160%);
+  -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(160%);
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   transition:transform .14s ease}
 .widget-remove svg{width:20px;height:20px;display:block}
@@ -11875,8 +11884,8 @@ body.home-editing .landing-patch{display:none!important}
   background:linear-gradient(150deg,var(--glass-highlight),transparent 52%),
     color-mix(in srgb,var(--glass) 55%,transparent);
   box-shadow:inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter:blur(10px) saturate(155%);
-  backdrop-filter:blur(10px) saturate(155%);
+  -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(155%);
+  backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(155%);
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   transition:transform .16s ease}
 .landing-widget-add:active{transform:scale(.98)}
@@ -11977,8 +11986,8 @@ body.home-editing .widget-catalog-item .landing-widget{outline:none}
     var(--glass-strong);
   box-shadow:var(--sh-3,0 20px 48px -18px rgba(0,0,0,.45)),
     inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter:blur(16px) saturate(165%);
-  backdrop-filter:blur(16px) saturate(165%)}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(165%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(165%)}
 .widget-menu.hidden{display:none}
 .widget-menu-head{
   display:flex;align-items:center;gap:.5rem;margin:0 0 .55rem}
@@ -12049,8 +12058,8 @@ nav.tabs,.map-view-toggle,.map-dim-toggle{
     linear-gradient(150deg,var(--glass-highlight),transparent 48%),
     var(--bubble)!important;
   border:1px solid var(--glass-border)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(175%)!important;
-  backdrop-filter:blur(18px) saturate(175%)!important}
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(175%)!important;
+  backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(175%)!important}
 /* Onglets inactifs : pilule de verre translucide réglable. */
 nav.tabs button,.mobile-bottom-nav button,
 .auth-tabs button,#authScreen .auth-tabs button,
@@ -12441,7 +12450,7 @@ body.home-editing .home-block-add,.home-block-add.is-alone{display:flex}
   background:radial-gradient(130% 95% at 16% -10%,var(--glass-highlight),transparent 46%),
     linear-gradient(150deg,var(--glass-highlight),transparent 48%),var(--bubble-strong)!important;
   box-shadow:var(--sh-2,0 10px 30px -12px rgba(0,0,0,.35)),inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter:blur(16px) saturate(165%);backdrop-filter:blur(16px) saturate(165%)}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(165%);backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(165%)}
 body.home-editing .home-edit-bar{display:flex}
 .home-edit-bar strong{flex:1 1 auto;min-width:0;font-size:.95rem;font-weight:900}
 .home-edit-bar .btn{min-height:48px;border-radius:999px;font-weight:900;flex:none}
@@ -13490,8 +13499,8 @@ body.home-editing #landingShortcutsEditBtn{display:none}
   #view-carte .legend,#view-carte .map-view-toggle,
   #view-carte .map-dim-toggle,.home-edit-bar,
   .landing-patch.is-open,.tour-bubble,.confirm-card{
-    -webkit-backdrop-filter:blur(12px) saturate(150%)!important;
-    backdrop-filter:blur(12px) saturate(150%)!important}
+    -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%)!important;
+    backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%)!important}
   .autumn-trees{filter:none}
   /* Longues listes (Établissements, suivi, notifications) :
      le navigateur ne dessine que ce qui est à l'écran. */
@@ -14537,8 +14546,8 @@ body.home-editing .landing-widget-wrap
   border:1px solid var(--glass-border);
   box-shadow:var(--da-shadow-soft),
     inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter:blur(16px) saturate(160%);
-  backdrop-filter:blur(16px) saturate(160%)}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%)}
 .landing-help-row .help-entry{
   display:flex;align-items:center;gap:.7rem;width:100%;
   min-width:0;min-height:54px;padding:.55rem .8rem;
@@ -14635,8 +14644,8 @@ body.home-editing .landing-help-row.home-block-aide{
   border:1px solid var(--glass-border);
   box-shadow:var(--da-shadow-soft),
     inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter:blur(16px) saturate(160%);
-  backdrop-filter:blur(16px) saturate(160%)}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%)}
 .home-block-qr-aa{justify-self:center}
 body.home-editing .home-block-qr-aa{padding-top:3.1rem}
 .landing-qr-aa-row #landingQr:not(.is-open),
@@ -14751,8 +14760,8 @@ body.home-editing .home-block-qr-aa{padding-top:3.1rem}
   border:1px solid var(--glass-border);
   box-shadow:var(--da-shadow-soft),
     inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter:blur(16px) saturate(160%);
-  backdrop-filter:blur(16px) saturate(160%)}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%)}
 .page-widgets-head{
   display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .page-widgets-head strong{
@@ -14805,8 +14814,8 @@ body.page-widget-editing .page-widget-editor:not(.hidden){
     transparent 52%),var(--bubble-strong)!important;
   border:1px solid var(--glass-border);
   box-shadow:0 -18px 50px rgba(15,23,42,.35);
-  -webkit-backdrop-filter:blur(18px) saturate(165%);
-  backdrop-filter:blur(18px) saturate(165%);
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(165%);
+  backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(165%);
   animation:catalogSheetUp .38s cubic-bezier(.32,1.25,.45,1)}
 body.page-widget-editing .page-widget-editor:not(.hidden)::before{
   content:"";display:block;width:52px;height:5px;
@@ -15105,8 +15114,8 @@ body.home-editing .widget-catalog-head,
 body.page-widget-editing .widget-catalog-head{
   position:sticky;top:-.55rem;z-index:5;
   padding-top:.7rem;
-  -webkit-backdrop-filter:blur(14px) saturate(160%);
-  backdrop-filter:blur(14px) saturate(160%)}
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%)}
 @media (min-width:1024px){
   body.home-editing .home-editor,
   body.page-widget-editing .page-widget-editor:not(.hidden){
@@ -15315,8 +15324,8 @@ body.page-widget-editing .widget-catalog-head{
     bottom:calc(.85rem + max(env(safe-area-inset-bottom,0px),
       var(--bottom-padding,0px)))!important;
     padding:.4rem .45rem;border-radius:28px;gap:.2rem;
-    -webkit-backdrop-filter:blur(12px) saturate(155%)!important;
-    backdrop-filter:blur(12px) saturate(155%)!important}
+    -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(155%)!important;
+    backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(155%)!important}
   .mobile-bottom-nav button{
     min-height:56px;border-radius:20px;
     transition:transform .15s ease,
@@ -15395,8 +15404,8 @@ body.home-editing #landingScreen .landing-qr-aa-row{
   border:1px solid var(--glass-border)!important;
   box-shadow:var(--da-shadow-soft),
     inset 0 1px 0 var(--glass-highlight)!important;
-  -webkit-backdrop-filter:blur(14px) saturate(160%);
-  backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
   cursor:pointer;touch-action:manipulation;
   -webkit-tap-highlight-color:transparent}
 #landingScreen #landingQr:not(.is-open):hover,
@@ -15547,8 +15556,8 @@ body.home-editing .home-block-qr-aa{min-height:54px!important}
   border:1px solid rgba(255,255,255,.9)!important;
   box-shadow:0 24px 54px -18px rgba(60,36,10,.45),
     inset 0 1px 0 rgba(255,255,255,.95)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(1.25);
-  backdrop-filter:blur(18px) saturate(1.25);
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(1.25);
+  backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(1.25);
   font-family:Arial,"Helvetica Neue",Helvetica,sans-serif}
 :root[data-theme="dark"] .widget-menu{
   color:#14213a!important;
@@ -15724,8 +15733,8 @@ body.home-editing #landingScreen .landing-help-row
   border:1px solid var(--glass-border)!important;
   box-shadow:var(--da-shadow-soft),
     inset 0 1px 0 var(--glass-highlight)!important;
-  -webkit-backdrop-filter:blur(14px) saturate(160%);
-  backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
   touch-action:manipulation;
   -webkit-tap-highlight-color:transparent}
 #landingScreen .landing-info-btn:focus-visible{
@@ -15758,8 +15767,8 @@ body.home-editing #landingScreen .landing-help-row
     border:1px solid var(--glass-border);
     box-shadow:var(--da-shadow-soft),
       inset 0 1px 0 var(--glass-highlight);
-    -webkit-backdrop-filter:blur(16px) saturate(160%);
-    backdrop-filter:blur(16px) saturate(160%)}
+    -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%);
+    backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%)}
   #app .side-brand{
     order:1;display:flex;align-items:center;gap:.6rem;
     flex:none;padding:0 .4rem 0 .15rem;margin-right:auto;
@@ -16434,8 +16443,8 @@ input,select,textarea{
     border:1px solid var(--glass-border)!important;
     box-shadow:var(--da-shadow),
       inset 0 1px 0 var(--glass-highlight)!important;
-    -webkit-backdrop-filter:blur(16px) saturate(160%);
-    backdrop-filter:blur(16px) saturate(160%)}
+    -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%);
+    backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%)}
 }
 /* PC optimisé : encarts info alignés, aide centrée. */
 @media (min-width:721px){
@@ -16599,8 +16608,8 @@ input,select,textarea{
   color:var(--text)!important;
   box-shadow:var(--da-shadow),
     inset 0 1px 0 var(--glass-highlight)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(160%);
-  backdrop-filter:blur(16px) saturate(160%)}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%)}
 /* Badge version : au-dessus de la navigation, sans recouvrir. */
 .site-version{z-index:1200}
 @media (max-width:720px){
@@ -17660,8 +17669,8 @@ body::before,:root[data-theme="dark"] body::before{
   padding:.5rem 1.2rem .5rem .55rem;
   border-radius:999px!important;
   text-align:left;justify-content:flex-start;
-  -webkit-backdrop-filter:blur(14px) saturate(160%);
-  backdrop-filter:blur(14px) saturate(160%)}
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%)}
 #landingScreen .landing-brand::before,
 #landingScreen .landing-brand::after{
   content:none!important;display:none!important}
@@ -18272,8 +18281,8 @@ body.home-editing #landingScreen .landing-personalize-bottom{
   box-shadow:0 14px 32px -12px rgba(15,42,66,.4),
     inset 0 1.5px 0 var(--drop-edge),
     inset 0 -1px 0 var(--drop-shade)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(180%);
-  backdrop-filter:blur(16px) saturate(180%)}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(180%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(180%)}
 /* Pilules et bulles dans la barre du haut : gouttelettes. */
 #app .topbar-in .home-btn,
 #app .topbar-in nav.tabs button:not([aria-selected="true"]),
@@ -18309,8 +18318,8 @@ body.home-editing #landingScreen .landing-personalize-bottom{
   box-shadow:0 12px 28px -10px rgba(15,42,66,.4),
     inset 0 1.5px 0 var(--drop-edge),
     inset 0 -1px 0 var(--drop-shade)!important;
-  -webkit-backdrop-filter:blur(15px) saturate(180%);
-  backdrop-filter:blur(15px) saturate(180%);
+  -webkit-backdrop-filter:blur(calc(15px * var(--msc-blur-scale,1))) saturate(180%);
+  backdrop-filter:blur(calc(15px * var(--msc-blur-scale,1))) saturate(180%);
   color:var(--text)!important;
   text-shadow:var(--drop-text-shadow)}
 /* Légende ouverte : un peu plus présente pour lire la liste,
@@ -18372,8 +18381,8 @@ body.home-editing #landingScreen .landing-personalize-bottom{
   #view-carte .map-recenter-btn,
   #view-carte .map-fs-btn,
   #app .filters-toggle{
-    -webkit-backdrop-filter:blur(13px) saturate(175%)!important;
-    backdrop-filter:blur(13px) saturate(175%)!important}
+    -webkit-backdrop-filter:blur(calc(13px * var(--msc-blur-scale,1))) saturate(175%)!important;
+    backdrop-filter:blur(calc(13px * var(--msc-blur-scale,1))) saturate(175%)!important}
 }
 @media (prefers-reduced-transparency:reduce){
   #app header.topbar .topbar-in,
@@ -18477,8 +18486,8 @@ body.home-editing #landingScreen .landing-personalize-bottom{
     border-right:none!important;
     box-shadow:inset 0 1px 0 var(--drop-edge),
       inset 0 -1px 0 var(--drop-shade)!important;
-    -webkit-backdrop-filter:blur(14px) saturate(175%);
-    backdrop-filter:blur(14px) saturate(175%)}
+    -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(175%);
+    backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(175%)}
   #app .topbar-in nav.tabs button{
     min-height:38px;padding:.42rem .8rem}
   #app .topbar-in #sideMoodleBtn{
@@ -18495,8 +18504,8 @@ body.home-editing #landingScreen .landing-personalize-bottom{
     border-left:none!important;
     box-shadow:inset 0 1px 0 var(--drop-edge),
       inset 0 -1px 0 var(--drop-shade)!important;
-    -webkit-backdrop-filter:blur(14px) saturate(175%);
-    backdrop-filter:blur(14px) saturate(175%);
+    -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(175%);
+    backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(175%);
     text-shadow:var(--drop-text-shadow)}
   #app .topbar-in .notif-btn{margin-left:auto}
 }
@@ -18902,8 +18911,8 @@ body::after{
       !important;
     box-shadow:0 20px 40px -18px rgba(2,80,110,.5),
       inset 0 -1px 0 rgba(255,255,255,.7)!important;
-    -webkit-backdrop-filter:blur(18px) saturate(175%);
-    backdrop-filter:blur(18px) saturate(175%)}
+    -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(175%);
+    backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(175%)}
   :root[data-theme="dark"] #app header.topbar .topbar-in{
     border-bottom-color:rgba(160,220,250,.45)!important;
     background:
@@ -19085,8 +19094,8 @@ body::after{
   box-shadow:0 18px 38px -16px rgba(2,80,110,.45),
     inset 0 1.5px 0 rgba(255,255,255,.95),
     inset 0 -1px 0 rgba(90,140,180,.25)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(175%);
-  backdrop-filter:blur(18px) saturate(175%)}
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(175%);
+  backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(175%)}
 :root[data-theme="dark"] #app header.topbar .topbar-in{
   border-color:rgba(200,232,248,.5)!important;
   background:
@@ -20208,8 +20217,8 @@ body::after{
   background:var(--crystal-sheen),var(--glass-strong);
   border:1px solid var(--glass-border);
   box-shadow:0 14px 34px -18px rgba(2,80,110,.4),var(--crystal-edge);
-  -webkit-backdrop-filter:blur(16px) saturate(160%);
-  backdrop-filter:blur(16px) saturate(160%)}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%)}
 .settings-search{
   display:flex;align-items:center;gap:.55rem;
   min-height:56px;padding:.35rem .5rem .35rem .95rem;
@@ -20310,8 +20319,8 @@ body::after{
   background:var(--crystal-sheen),var(--glass-strong);
   border:1px solid var(--glass-border);
   box-shadow:0 14px 34px -18px rgba(2,80,110,.4),var(--crystal-edge);
-  -webkit-backdrop-filter:blur(16px) saturate(160%);
-  backdrop-filter:blur(16px) saturate(160%)}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%)}
 .settings-side-widget b{font-size:.95rem}
 .settings-side-widget p{margin:0;font-size:.86rem;line-height:1.45;
   color:var(--dim);font-weight:650}
@@ -20452,7 +20461,7 @@ body::after{
 @media (max-width:720px){.region-checks{grid-template-columns:1fr 1fr}.region-check{min-height:60px;padding:.5rem .55rem}}
 #view-carte .map-recenter-btn{min-width:56px;min-height:56px;padding:.55rem .8rem;display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
 #view-carte .map-recenter-btn svg{width:30px;height:30px;flex:none;display:block;margin:auto}
-#view-carte .map-reset-btn{min-height:52px;border-radius:999px;border:1px solid var(--glass-border,rgba(120,140,160,.4));background:var(--glass-strong,rgba(255,255,255,.75));color:var(--text);font-weight:800;font-family:inherit;padding:.5rem .85rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;cursor:pointer;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+#view-carte .map-reset-btn{min-height:52px;border-radius:999px;border:1px solid var(--glass-border,rgba(120,140,160,.4));background:var(--glass-strong,rgba(255,255,255,.75));color:var(--text);font-weight:800;font-family:inherit;padding:.5rem .85rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;cursor:pointer;backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(1.4);-webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(1.4)}
 #view-carte .map-reset-btn span[aria-hidden="true"]{font-size:1.25rem;line-height:1}
 @media (max-width:720px){#view-carte .map-reset-label{display:none}#view-carte .map-reset-btn{min-width:52px;padding:.5rem}}
 /* Conditions générales + confidentialité à la première connexion */
@@ -20486,7 +20495,7 @@ footer.site{display:flex;flex-wrap:wrap;justify-content:center;align-items:cente
   background:var(--glass-strong,rgba(255,255,255,.6));
   border:1px solid var(--glass-border,rgba(120,140,160,.35));
   box-shadow:0 10px 26px -16px rgba(2,80,110,.45);
-  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%);backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(150%)}
 /* Cloche Notifications : centrée, balancement léger et discret,
    plus visible quand une nouvelle notification arrive. */
 #notifBtn .notif-ico{display:inline-flex;align-items:center;justify-content:center;
@@ -20633,8 +20642,8 @@ footer.site{display:flex;flex-wrap:wrap;justify-content:center;align-items:cente
   box-shadow:0 14px 32px -12px rgba(15,42,66,.4),
     inset 0 1.5px 0 var(--drop-edge,var(--glass-border)),
     inset 0 -1px 0 var(--drop-shade,rgba(90,140,180,.28))!important;
-  -webkit-backdrop-filter:blur(16px) saturate(180%);
-  backdrop-filter:blur(16px) saturate(180%)}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(180%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(180%)}
 #moodleScreen .moodle-topbar .btn{
   display:inline-flex;align-items:center;justify-content:center;
   min-height:44px;padding:.55rem 1rem;border-radius:999px!important;
@@ -20709,8 +20718,8 @@ footer.site{display:flex;flex-wrap:wrap;justify-content:center;align-items:cente
 @media (max-width:720px){
   #moodleScreen .moodle-topbar{
     padding:.45rem .5rem;border-radius:22px;gap:.45rem;
-    -webkit-backdrop-filter:blur(13px) saturate(175%);
-    backdrop-filter:blur(13px) saturate(175%)}
+    -webkit-backdrop-filter:blur(calc(13px * var(--msc-blur-scale,1))) saturate(175%);
+    backdrop-filter:blur(calc(13px * var(--msc-blur-scale,1))) saturate(175%)}
   #moodleScreen .moodle-topbar .btn{
     flex:1 1 0;min-width:0;min-height:48px;
     padding:.5rem .45rem;font-size:.9rem;
@@ -20815,8 +20824,8 @@ footer.site{display:flex;flex-wrap:wrap;justify-content:center;align-items:cente
   box-shadow:0 12px 28px -12px rgba(15,42,66,.4),
     inset 0 1.5px 0 var(--drop-edge,var(--glass-border)),
     inset 0 -1px 0 var(--drop-shade,rgba(90,140,180,.28))!important;
-  -webkit-backdrop-filter:blur(16px) saturate(180%);
-  backdrop-filter:blur(16px) saturate(180%)}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(180%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(180%)}
 #landingScreen .landing-settings-btn,
 #landingScreen .landing-info-btn{
   transition:transform .18s ease,background .18s ease,
@@ -20877,8 +20886,8 @@ footer.site{display:flex;flex-wrap:wrap;justify-content:center;align-items:cente
   box-shadow:0 12px 28px -12px rgba(15,42,66,.4),
     inset 0 1.5px 0 var(--drop-edge,var(--glass-border)),
     inset 0 -1px 0 var(--drop-shade,rgba(90,140,180,.28))!important;
-  -webkit-backdrop-filter:blur(16px) saturate(180%);
-  backdrop-filter:blur(16px) saturate(180%);
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(180%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(180%);
   transition:transform .22s cubic-bezier(.34,1.4,.64,1),
     background .18s ease,box-shadow .22s ease,
     border-color .18s ease,filter .18s ease!important}
@@ -21314,8 +21323,8 @@ body.page-widget-editing .page-widget-editor:not(.hidden),
       calc(20% + var(--interface-alpha,1)*30%),transparent)!important;
   border:1px solid var(--glass-border)!important;
   box-shadow:var(--da-shadow-soft),inset 0 1px 0 var(--glass-highlight)!important;
-  -webkit-backdrop-filter:blur(22px) saturate(175%) brightness(1.04)!important;
-  backdrop-filter:blur(22px) saturate(175%) brightness(1.04)!important;
+  -webkit-backdrop-filter:blur(calc(22px * var(--msc-blur-scale,1))) saturate(175%) brightness(1.04)!important;
+  backdrop-filter:blur(calc(22px * var(--msc-blur-scale,1))) saturate(175%) brightness(1.04)!important;
   color:var(--text)!important}
 :root[data-theme="dark"] body.home-editing .home-editor,
 :root[data-theme="dark"] body.page-widget-editing .page-widget-editor:not(.hidden),
@@ -21609,8 +21618,8 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
   border:1px solid var(--glass-border)!important;
   box-shadow:var(--da-shadow-soft),
     inset 0 1px 0 var(--glass-highlight)!important;
-  -webkit-backdrop-filter:blur(14px) saturate(160%);
-  backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   transition:transform .18s ease}
 #landingScreen .landing-download-btn svg{width:26px;height:26px;display:block}
@@ -21636,8 +21645,8 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
   border:1px solid var(--glass-border);
   box-shadow:var(--da-shadow-soft),
     inset 0 1px 0 var(--glass-highlight);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);
-  backdrop-filter:blur(14px) saturate(160%)}
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%)}
 #app .topbar-in .topbar-download-btn svg{width:25px;height:25px;display:block}
 #app .topbar-in .topbar-download-btn:focus-visible{
   outline:3px solid var(--accent);outline-offset:2px}
@@ -21743,8 +21752,8 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
     background:var(--glass-strong);border:none;
     border-top:1px solid var(--glass-border);
     box-shadow:0 -4px 18px rgba(20,40,80,.08);
-    backdrop-filter:blur(16px) saturate(150%);
-    -webkit-backdrop-filter:blur(16px) saturate(150%);
+    backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(150%);
+    -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(150%);
     padding:.3rem .4rem calc(.3rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .mobile-bottom-nav button{
     background:transparent!important;border:none!important;
@@ -22105,8 +22114,8 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
     background:var(--glass-strong);border:none;
     border-top:1px solid var(--glass-border);border-radius:0;
     box-shadow:0 -4px 18px rgba(20,40,80,.10);
-    -webkit-backdrop-filter:blur(16px) saturate(150%);
-    backdrop-filter:blur(16px) saturate(150%)}
+    -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(150%);
+    backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(150%)}
   .mobile-bottom-nav button{
     min-height:50px!important;min-width:0;padding:.25rem .1rem!important;
     gap:.12rem;font-size:.66rem!important;font-weight:700;
@@ -22253,8 +22262,8 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
   border:1px solid var(--glass-border)!important;color:var(--text);
   font-size:.9rem;font-weight:700;line-height:1.4;text-align:left;
   box-shadow:0 10px 32px rgba(10,25,55,.28)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(160%);
-  backdrop-filter:blur(16px) saturate(160%)}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%)}
 #toast>span,.toast>span{min-width:0;overflow-wrap:anywhere}
 .toast-close{
   flex:none;width:34px;height:34px;margin:0;border-radius:50%;
@@ -22544,8 +22553,8 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
     border:1px solid var(--glass-border)!important;
     box-shadow:var(--da-shadow-soft),
       inset 0 1px 0 var(--glass-highlight)!important;
-    -webkit-backdrop-filter:blur(14px) saturate(160%);
-    backdrop-filter:blur(14px) saturate(160%);
+    -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
+    backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
     touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   #landingScreen .landing-notif-btn svg{
     width:20px;height:20px;display:block;margin:auto}
@@ -22572,8 +22581,8 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
     border:1px solid var(--glass-border)!important;
     box-shadow:0 6px 18px rgba(15,42,66,.20),
       inset 0 1px 0 var(--glass-highlight)!important;
-    -webkit-backdrop-filter:blur(14px) saturate(160%);
-    backdrop-filter:blur(14px) saturate(160%);
+    -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
+    backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
     touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   .panel-close-x:active{transform:scale(.94)}
   .panel-close-x:focus-visible{
@@ -22830,8 +22839,8 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
     padding:.3rem;border-radius:999px;
     background:var(--glass-strong);
     border:1px solid var(--glass-border);
-    -webkit-backdrop-filter:blur(16px) saturate(155%);
-    backdrop-filter:blur(16px) saturate(155%)}
+    -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(155%);
+    backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(155%)}
   #filtersPanel{
     max-height:calc(100dvh - 9.5rem);overflow-y:auto;
     overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
@@ -24056,7 +24065,7 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
   color:var(--text);background:linear-gradient(150deg,var(--glass-highlight,rgba(255,255,255,.5)),transparent 55%),var(--glass-strong,rgba(255,255,255,.85));
   border:1px solid var(--glass-border,rgba(120,150,180,.4));
   box-shadow:0 14px 36px rgba(15,40,70,.28);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(160%);backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(160%)}
 .patch-bubble .pb-ico{font-size:1.15rem;flex:none}
 .patch-bubble .pb-txt{flex:1;min-width:0;font-size:.86rem;line-height:1.35}
 .patch-bubble .pb-txt b{display:block;font-size:.92rem}
@@ -24093,8 +24102,8 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
     padding:.3rem .65rem .65rem!important;border-radius:24px!important;
     background:linear-gradient(150deg,var(--glass-highlight),
       transparent 52%),var(--glass-strong)!important;
-    -webkit-backdrop-filter:blur(22px) saturate(165%);
-    backdrop-filter:blur(22px) saturate(165%);
+    -webkit-backdrop-filter:blur(calc(22px * var(--msc-blur-scale,1))) saturate(165%);
+    backdrop-filter:blur(calc(22px * var(--msc-blur-scale,1))) saturate(165%);
     box-shadow:0 18px 44px rgba(10,28,48,.34),
       inset 0 1px 0 var(--glass-highlight);
     animation:filtersSheetIn .22s ease}
@@ -24367,8 +24376,8 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
     max-height:min(70dvh,calc(100dvh - 13.5rem))!important;
     background:linear-gradient(150deg,var(--glass-highlight),
       transparent 52%),var(--glass-strong)!important;
-    -webkit-backdrop-filter:blur(22px) saturate(165%);
-    backdrop-filter:blur(22px) saturate(165%);
+    -webkit-backdrop-filter:blur(calc(22px * var(--msc-blur-scale,1))) saturate(165%);
+    backdrop-filter:blur(calc(22px * var(--msc-blur-scale,1))) saturate(165%);
     overflow-y:auto;overflow-x:hidden;
     overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
     touch-action:pan-y pinch-zoom}
@@ -24801,6 +24810,16 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
   :root[data-falc="on"] label{font-size:1.05rem;line-height:1.5}
   :root[data-falc="on"] small,:root[data-falc="on"] .hint,:root[data-falc="on"] .muted{font-size:.95rem;line-height:1.55}
 }
+<style>
+/* Étapes 3-6 (audit) : flous liquid glass allégés sur téléphone.
+   Chaque backdrop-filter du site multiplie son rayon par
+   --msc-blur-scale : 1 sur PC (DA inchangée), 0,45 sur téléphone
+   (rayon moyen ~15,4 px -> ~6,9 px, max 30 -> 13,5 px), donc
+   beaucoup moins de calcul par image sur mobile d'entrée de
+   gamme, même aspect cristal, fonds inchangés (aucun blanc sur
+   blanc créé : seuls les rayons de flou baissent). */
+:root{--msc-blur-scale:1}
+@media (max-width:720px){:root{--msc-blur-scale:.45}}
 </style>
 </head>
 <body>
@@ -24958,9 +24977,9 @@ html[data-boot-connected="preview"] .landing-google{display:none!important}
       <p>Certains de ces services peuvent traiter des données hors de l'Union européenne, selon leurs propres règles et garanties : en les utilisant, tu acceptes ce fonctionnement. Tu peux limiter ces envois en n'activant pas les options concernées : sans connexion Google ni cloud, tes données restent sur ton appareil ; sans question générale à Lia, rien ne part vers l'IA en ligne.</p>
 
       <h2>15. Cookies et stockage local</h2>
-      <p>Mon Stage en carte n'utilise <strong>aucun cookie publicitaire, aucun traceur de mesure d'audience et aucun suivi entre sites</strong>. Le site utilise le <strong>stockage local de ton navigateur</strong> (localStorage, et sessionStorage pour l'état verrouillé de ta session dans l'onglet) uniquement pour ce qui est nécessaire au fonctionnement que tu demandes : ton compte et ton suivi sur cet appareil, ta session, ton thème, tes réglages, tes sauvegardes locales. Ces stockages nécessaires ne servent ni à te profiler ni à te suivre ailleurs. Les services externes que tu utilises (Google, Firebase, Puter si activé) peuvent déposer leurs propres cookies ou stockages selon leurs règles, pour ta connexion chez eux. Tu peux effacer le stockage local du site à tout moment dans les réglages de ton navigateur : tes données locales seront alors perdues si elles ne sont pas synchronisées dans le cloud ou exportées.</p>
+      <p>Mon Stage en carte n'utilise <strong>aucun cookie publicitaire, aucun traceur de mesure d'audience et aucun suivi entre sites</strong>. Le site utilise le <strong>stockage local de ton navigateur</strong> (localStorage, et sessionStorage pour l'état verrouillé de ta session dans l'onglet) uniquement pour ce qui est nécessaire au fonctionnement que tu demandes : ton compte et ton suivi sur cet appareil, ta session, ton thème, tes réglages, tes sauvegardes locales. Ces stockages nécessaires ne servent ni à te profiler ni à te suivre ailleurs. Les services externes que tu utilises (Google, Firebase, Puter si activé) peuvent déposer leurs propres cookies ou stockages selon leurs règles, pour ta connexion chez eux. Tu peux effacer le stockage local du site à tout moment dans les réglages de ton navigateur : tes données locales seront alors perdues si elles ne sont pas synchronisées dans le cloud ou exportées. Ton mot de passe local n'est jamais enregistré en clair : quand ton navigateur le permet, seule une empreinte PBKDF2 avec sel aléatoire (210 000 itérations) est gardée sur cet appareil pour vérifier ta saisie ; les anciennes empreintes sont remplacées par ce format après une connexion réussie, et un format de repli peut subsister sur les navigateurs incompatibles. Cette empreinte n'est pas synchronisée dans le cloud.</p>
 
-      <p><strong>Télécharger le site, l'installer, raccourci Bureau.</strong> Le bouton ⬇ en haut à droite propose d'installer Mon Stage en carte comme application sur ton PC ou ton téléphone, ou de télécharger un petit fichier raccourci à poser sur ton Bureau (fichier .url pour Windows, .webloc pour Mac, ou page HTML de lancement). Ces fichiers sont fabriqués sur ton appareil et ne contiennent que l'adresse du site : aucune donnée de compte, aucun suivi, rien n'est envoyé ailleurs. Si tu installes l'application, le navigateur garde en cache les seuls fichiers du site (page, logo, icônes) pour l'ouvrir plus vite et en secours hors-ligne ; tes données de compte ne sont pas mises dans ce cache.</p>
+      <p><strong>Télécharger le site, l'installer, raccourci Bureau.</strong> Le bouton ⬇ en haut à droite propose d'installer Mon Stage en carte comme application sur ton PC ou ton téléphone, ou de télécharger un petit fichier raccourci à poser sur ton Bureau (fichier .url pour Windows, .webloc pour Mac, ou page HTML de lancement). Ces fichiers sont fabriqués sur ton appareil et ne contiennent que l'adresse du site : aucune donnée de compte, aucun suivi, rien n'est envoyé ailleurs. Si tu installes l'application, le navigateur garde en cache les seuls fichiers du site (page, logo, icônes) : le site s'ouvre depuis ce cache, sans retélécharger la page à chaque visite, et la version à jour est récupérée en arrière-plan pour la visite suivante (secours hors-ligne aussi) ; tes données de compte ne sont jamais mises dans ce cache, et les services extérieurs (carte, Google, cloud) passent toujours par le réseau direct.</p>
 
       <h2>16. Transparence sur l'intelligence artificielle</h2>
       <p><strong>Lia est une IA</strong> : quand tu discutes avec elle, tu sais que tu parles à un système automatisé, pas à une personne. Ses réponses, brouillons de mail et résumés sont des contenus générés par IA : ils peuvent être inexacts, incomplets ou inventés, et doivent être <strong>relus, corrigés et vérifiés auprès des sources</strong> (Annuaire de l'action sociale, FINESS, Legifrance, service-public.fr, site de l'établissement, ton école) avant tout envoi, dépôt ou décision. Lia est spécialisée dans le social et le médico-social par son prompt, mais elle ne remplace ni un formateur, ni un référent de stage, ni un avis juridique, médical ou social. Ne lui écris aucune donnée nominative d'usager, d'enfant ou de famille. Les actions qu'elle effectue dans le site (statut, rendez-vous, suppression de doublon) ne sont appliquées qu'après ta confirmation quand elles modifient ton suivi.</p>
@@ -28272,6 +28291,90 @@ function upgradePassHash(acc, pass) {
     acc.passHash = hashPassV2(pass, acc.salt);
   }
 }
+/* Étapes 3-6 (audit) : mot de passe local en PBKDF2 (Web Crypto),
+   format v3:itérations:sel:empreinte, sel aléatoire de 16 octets,
+   210 000 itérations SHA-256, empreinte de 256 bits. Les anciens
+   formats (sans préfixe et v2:) restent acceptés à la connexion
+   et au déverrouillage, puis sont migrés tout seuls en v3 après
+   une vérification réussie : aucun compte existant n'est
+   verrouillé. Si Web Crypto est indisponible (contexte non
+   sécurisé, vieux navigateur), on garde l'ancien vérificateur
+   au lieu de bloquer. Firebase reste la vérification principale
+   quand le cloud est configuré ; passHash/salt ne sont jamais
+   synchronisés (voir la copie cloud). */
+var PASS_V3_ITERATIONS = 210000;
+function passCrypto() {
+  try {
+    var c = window.crypto;
+    return (c && c.subtle && c.getRandomValues) ? c : null;
+  } catch (e) { return null; }
+}
+function passBytesToB64(bytes) {
+  var bin = "";
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function passB64ToBytes(b64) {
+  var bin = atob(String(b64 || ""));
+  var out = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function hashPassV3(pass) {
+  var c = passCrypto();
+  if (!c) return null;
+  try {
+    var salt = new Uint8Array(16);
+    c.getRandomValues(salt);
+    var key = await c.subtle.importKey("raw",
+      new TextEncoder().encode(String(pass)), "PBKDF2", false, ["deriveBits"]);
+    var bits = await c.subtle.deriveBits(
+      { name: "PBKDF2", salt: salt, iterations: PASS_V3_ITERATIONS, hash: "SHA-256" },
+      key, 256);
+    return "v3:" + PASS_V3_ITERATIONS + ":" + passBytesToB64(salt) +
+      ":" + passBytesToB64(new Uint8Array(bits));
+  } catch (e) { return null; }
+}
+async function verifyPassAsync(pass, salt, stored) {
+  if (!stored) return false;
+  if (String(stored).indexOf("v3:") !== 0) return verifyPass(pass, salt, stored);
+  var c = passCrypto();
+  if (!c) return false; /* v3 créé seulement là où Web Crypto existe */
+  try {
+    var parts = String(stored).split(":");
+    if (parts.length !== 4) return false;
+    var iterations = parseInt(parts[1], 10);
+    if (!(iterations >= 10000 && iterations <= 2000000)) return false;
+    var saltBytes = passB64ToBytes(parts[2]);
+    var expected = passB64ToBytes(parts[3]);
+    if (!saltBytes.length || !expected.length) return false;
+    var key = await c.subtle.importKey("raw",
+      new TextEncoder().encode(String(pass)), "PBKDF2", false, ["deriveBits"]);
+    var bits = await c.subtle.deriveBits(
+      { name: "PBKDF2", salt: saltBytes, iterations: iterations, hash: "SHA-256" },
+      key, expected.length * 8);
+    var got = new Uint8Array(bits);
+    var diff = got.length ^ expected.length;
+    for (var i = 0; i < got.length && i < expected.length; i++) {
+      diff |= got[i] ^ expected[i];
+    }
+    return diff === 0;
+  } catch (e) { return false; }
+}
+async function upgradePassHashAsync(acc, pass) {
+  if (!acc || !acc.passHash) return false;
+  if (String(acc.passHash).indexOf("v3:") === 0) return false;
+  var v3 = await hashPassV3(pass);
+  if (v3) { acc.passHash = v3; return true; }
+  upgradePassHash(acc, pass); /* repli : ancien vérificateur gardé */
+  return false;
+}
+async function setPassHashAsync(acc, pass) {
+  var v3 = await hashPassV3(pass);
+  if (v3) { acc.passHash = v3; return; }
+  acc.salt = uid();
+  acc.passHash = hashPassV2(pass, acc.salt);
+}
 /* Nom affiché du Moodle, propre à chaque compte : par défaut,
    simplement « Moodle » pour tout le monde. Chacun peut mettre
    celui de son école (ex. « Moodle de mon école »)
@@ -30943,7 +31046,6 @@ function planTileUrl(theme) {
 function makeBaseLayers() {
   if (planLayer || typeof L === "undefined") return;
   planLayer = L.tileLayer(planTileUrl(me ? me.theme : "light"), {
-      className: "plan-tiles",
     maxZoom: 19, className: "plan-tiles",
     attribution: "&copy; <a href='https://www.openstreetmap.org/copyright' target='_blank' rel='noopener'>contributeurs OpenStreetMap</a>"
   });
@@ -32613,7 +32715,7 @@ function isParasiticEtabName(name) {
     medico: 1, educatif: 1, educative: 1, etablissement: 1, etablissements: 1,
     service: 1, services: 1, centre: 1, centres: 1, adapei: 1, apajh: 1,
     apei: 1, association: 1, associations: 1, residence: 1, residences: 1,
-    lieu: 1, lieux: 1, structure: 1, structures: 1, accueil: 1,
+    lieu: 1, lieux: 1, structure: 1, structures: 1,
     jour: 1, nuit: 1, temporaire: 1, medicalise: 1, medicalisee: 1,
     specialise: 1, specialisee: 1, travail: 1, aide: 1, soins: 1,
     domicile: 1, autonomie: 1, personnes: 1, agees: 1, dependantes: 1,
@@ -34729,7 +34831,7 @@ $("sessionUnlockForm").addEventListener("submit", async function (ev) {
   ev.preventDefault();
   if (!me || !me.passHash) return;
   var pass = $("sessionUnlockPass").value;
-  var localOk = verifyPass(pass, me.salt, me.passHash);
+  var localOk = await verifyPassAsync(pass, me.salt, me.passHash);
   var cloudOk = false;
   if (cloudConfigured()) {
     try { await cloudSignInEmailForLogin(me.email, pass); cloudOk = true; }
@@ -34742,10 +34844,9 @@ $("sessionUnlockForm").addEventListener("submit", async function (ev) {
     return;
   }
   if (cloudOk && !localOk) {
-    me.salt = uid();
-    me.passHash = hashPassV2(pass, me.salt);
+    await setPassHashAsync(me, pass);
     persist();
-  } else if (localOk) { upgradePassHash(me, pass); persist(); }
+  } else if (localOk) { await upgradePassHashAsync(me, pass); persist(); }
   cloudPendingPassword = pass;
   unlockSession();
   cloudConnectAfterLogin();
@@ -35141,7 +35242,7 @@ $("loginForm").addEventListener("submit", async function (ev) {
      contrôle local ne sert que de secours hors ligne / migration
      d'un compte créé avant le cloud, jamais à contourner un refus
      Firebase quand le mot de passe local est aussi faux. */
-  var localOk = verifyPass(pass, acc.salt, acc.passHash);
+  var localOk = await verifyPassAsync(pass, acc.salt, acc.passHash);
   var cloudOk = false, cloudCode = "";
   if (cloudConfigured()) {
     try { await cloudSignInEmailForLogin(email, pass); cloudOk = true; }
@@ -35157,10 +35258,9 @@ $("loginForm").addEventListener("submit", async function (ev) {
   if (!cloudConfigured() && !localOk) { authError("Mot de passe incorrect."); return; }
   if (cloudOk && !localOk) {
     /* Mot de passe réinitialisé depuis un autre appareil. */
-    acc.salt = uid();
-    acc.passHash = hashPassV2(pass, acc.salt);
+    await setPassHashAsync(acc, pass);
   } else if (localOk) {
-    upgradePassHash(acc, pass);
+    await upgradePassHashAsync(acc, pass);
   }
   if (me && me.id !== acc.id) {
     cloudDisconnectBeforeLogout();
@@ -35224,6 +35324,8 @@ $("registerForm").addEventListener("submit", async function (ev) {
   }
   var acc = newAccount(name, email, pass);
   store.accounts.push(acc);
+  /* Empreinte PBKDF2 v3 dès la création (repli v2 sans Web Crypto). */
+  await upgradePassHashAsync(acc, pass);
   if (me && me.id !== acc.id) {
     cloudDisconnectBeforeLogout();
     clearAccountIdentityDom();
@@ -42885,6 +42987,7 @@ var CHANGELOG = [
     subtitle: "Version 2.51 — Les notifications marchent enfin sur téléphone : un bouton clair demande l'autorisation à ton navigateur, l'état est affiché (activées, pas encore demandées ou bloquées, avec quoi faire si c'est bloqué), et une notification du téléphone arrive quand le site est en arrière-plan. Sur téléphone, le site devient plus petit, plus simple et plus fluide, comme une vraie appli : icônes fines et lisibles, chips, boutons pilule, navigation du bas minimaliste dès l'accueil. Sur PC, c'est le même site que sur téléphone, adapté au grand écran : même DA liquid glass cristal, mêmes widgets, raccourcis et fonctionnalités, disposition élargie, barre du haut et onglets gardés, notifications et Patch notes en petite bulle façon Samsung en bas à droite.",
     changes: [
       "📦 Correctif technique, toujours en 2.51 : le manifeste d'installation (PWA) devient un vrai fichier externe et les logos et icônes ne sont plus copiés en double dans le code, ils vivent une seule fois dans le dossier assets — le site passe d'environ 9,9 Mo à 5,9 Mo, donc plus léger à charger sur téléphone. Le fichier HTML téléchargé reste autonome : les images y sont réintégrées au moment du téléchargement, et le raccourci Bureau garde une icône valide. Rien d'autre ne change.",
+      "🔧 Correctif technique, toujours en 2.51 : sur téléphone, les flous liquid glass sont allégés (même aspect cristal, navigation plus fluide sur les téléphones modestes, PC inchangé) ; le site installé s'ouvre depuis son cache sans retélécharger la page à chaque visite, la mise à jour arrivant en arrière-plan pour la visite suivante, sans jamais mettre les données de compte en cache ; le mot de passe local passe en empreinte PBKDF2 renforcée, migrée toute seule à la connexion, sans verrouiller aucun compte existant ; la couleur libre des widgets est validée avant application ; et le code est nettoyé (doublons enlevés). Aucune fonctionnalité retirée, aucune donnée modifiée.",
       "🖥️ Même site sur PC, adapté au grand écran : tout ce qui a été simplifié sur téléphone en 2.51 arrive sur PC, élargi — même DA liquid glass cristal, fond hiver, logos trait fin, mêmes widgets personnalisables, raccourcis, fiches, Suivi, Calendrier, Paramètres, Lia, voix et dates. Rien n'est retiré du téléphone, et ce n'est pas un autre site : la disposition grandit avec l'écran. La barre du haut cristal et les onglets Carte / Établissements / Mon suivi / Calendrier / Moodle que tu aimes restent, la navigation du bas du téléphone devient ces onglets du haut, sans doublon.",
       "🖥️ Accueil PC comme l'accueil téléphone, en grand : Paramètres, QR et cloche notifications resserrés en haut à gauche à la même taille, téléchargement, aide et jour/nuit à droite, mêmes logos Mon compte / Planning / Moodle au trait fin, widgets et raccourcis en grille grand écran (Petit un quart, Moyen moitié, Grand pleine largeur), aide en rangée lisible, Personnaliser discret et Patch notes à gauche.",
       "🖥️ Établissements, Mon suivi et Calendrier adaptés au PC : fiches en grille lisible (trois par rangée sur grand écran), textes à gauche, un seul gros Contacter transparent centré ; Mon suivi met les widgets, rendez-vous et relances en haut comme sur téléphone, rendez-vous et relances côte à côte ; Calendrier garde ses widgets d'infos importantes en haut, grille remplie sans grands vides, Personnaliser discret et « Ajouter un widget » seulement en Personnaliser.",
@@ -58943,7 +59046,7 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     }
     if (panel.id === "aiShortcuts") {
       panel.classList.add("hidden");
-      var btn = document.getElementById("aiShortcutsBtn");
+      btn = document.getElementById("aiShortcutsBtn");
       if (btn) btn.setAttribute("aria-expanded", "false");
       return;
     }
@@ -59586,8 +59689,8 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     background:linear-gradient(150deg,var(--glass-highlight),
       transparent 52%),
       color-mix(in srgb,var(--glass-strong) 94%,#dfeef8)!important;
-    -webkit-backdrop-filter:blur(26px) saturate(165%)!important;
-    backdrop-filter:blur(26px) saturate(165%)!important;
+    -webkit-backdrop-filter:blur(calc(26px * var(--msc-blur-scale,1))) saturate(165%)!important;
+    backdrop-filter:blur(calc(26px * var(--msc-blur-scale,1))) saturate(165%)!important;
     box-shadow:0 18px 44px rgba(10,28,48,.34),
       inset 0 1px 0 var(--glass-highlight);
     animation:settingsSheetIn .22s ease}
@@ -59658,8 +59761,8 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
   .toast,.patch-bubble,.what-card,.confirm-card{
     background:linear-gradient(150deg,var(--glass-highlight),
       transparent 52%),var(--bubble-strong)!important;
-    -webkit-backdrop-filter:blur(24px) saturate(170%)!important;
-    backdrop-filter:blur(24px) saturate(170%)!important;
+    -webkit-backdrop-filter:blur(calc(24px * var(--msc-blur-scale,1))) saturate(170%)!important;
+    backdrop-filter:blur(calc(24px * var(--msc-blur-scale,1))) saturate(170%)!important;
     color:var(--text)}
   /* Curseur transparence touchable au doigt */
   #view-parametres .ui-alpha-row input[type="range"]{
@@ -59684,8 +59787,8 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     border:1.5px solid var(--glass-border)!important;
     box-shadow:0 14px 32px -14px rgba(10,28,48,.4),
       inset 0 1px 0 var(--glass-highlight);
-    -webkit-backdrop-filter:blur(20px) saturate(170%);
-    backdrop-filter:blur(20px) saturate(170%);
+    -webkit-backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(170%);
+    backdrop-filter:blur(calc(20px * var(--msc-blur-scale,1))) saturate(170%);
     touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   #view-carte .map-list>summary::before{
     content:"🏫";flex:none;width:42px;height:42px;
@@ -60186,8 +60289,8 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
     color:var(--text);
     background:linear-gradient(150deg,var(--glass-highlight),
       transparent 52%),var(--bubble-strong)!important;
-    -webkit-backdrop-filter:blur(24px) saturate(170%)!important;
-    backdrop-filter:blur(24px) saturate(170%)!important;
+    -webkit-backdrop-filter:blur(calc(24px * var(--msc-blur-scale,1))) saturate(170%)!important;
+    backdrop-filter:blur(calc(24px * var(--msc-blur-scale,1))) saturate(170%)!important;
     border:1.5px solid var(--glass-border);
     box-shadow:0 18px 44px rgba(10,28,48,.34),
       inset 0 1px 0 var(--glass-highlight);
@@ -60726,8 +60829,8 @@ body #app .topbar-in #sideMoodleBtn:focus-visible:focus-visible{
   color:#16263c!important;
   box-shadow:0 16px 36px -16px rgba(15,45,75,.38),
     inset 0 1px 0 rgba(255,255,255,.85)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(150%);
-  backdrop-filter:blur(18px) saturate(150%)}
+  -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(150%);
+  backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(150%)}
 body .landing-widget.shape-petit,body .landing-widget.shape-grand,
 body .landing-widget.shape-moyen,
 body #app .landing-widget.shape-petit,
@@ -61291,21 +61394,34 @@ html:root[data-falc="on"] body #landingScreen .landing-widget .landing-widget-ma
     var anchor = elsForKey(key)[0];
     var preset = anchor ? anchor.getAttribute("data-tint") : "";
     var value = custom || PRESET_HEX[preset] || "#0e7a78";
+    /* Étapes 3-6 (audit) : seule une couleur #rrggbb validée
+       passe, sinon valeur par défaut ; le champ est construit
+       en DOM (aucune valeur injectée en innerHTML). */
+    if (!isHex(value)) value = "#0e7a78";
     var label = document.createElement("label");
     label.className = "widget-custom-color";
-    label.innerHTML = "<input type='color' value='" + value +
-      "' aria-label='Couleur libre du widget'>" +
-      "<span class='wcc-txt'>Couleur libre" +
-      "<small>Choisis ta propre couleur</small></span>";
+    var input = document.createElement("input");
+    input.type = "color";
+    input.value = value.toLowerCase();
+    input.setAttribute("aria-label", "Couleur libre du widget");
+    var txt = document.createElement("span");
+    txt.className = "wcc-txt";
+    txt.textContent = "Couleur libre";
+    var small = document.createElement("small");
+    small.textContent = "Choisis ta propre couleur";
+    txt.appendChild(small);
+    label.appendChild(input);
+    label.appendChild(txt);
     tintRow.insertAdjacentElement("afterend", label);
-    var input = label.querySelector("input");
     input.addEventListener("input", function () {
+      if (!isHex(input.value)) return;
       elsForKey(key).forEach(function (el) {
         el.style.setProperty("--wc", input.value);
         el.setAttribute("data-custom-color", input.value);
       });
     });
     input.addEventListener("change", function () {
+      if (!isHex(input.value)) { elsForKey(key).forEach(applyStyle); return; }
       if (setCustomColor(key, input.value)) {
         if (typeof toast === "function") {
           toast("Couleur du widget enregistrée ✓");
@@ -61443,8 +61559,8 @@ html:root[data-falc="on"] body #landingScreen .landing-widget .landing-widget-ma
     box-shadow:
       inset 0 1px 0 rgba(255,255,255,.9),
       0 14px 32px rgba(20,50,100,.22)!important;
-    -webkit-backdrop-filter:blur(16px) saturate(170%);
-    backdrop-filter:blur(16px) saturate(170%);
+    -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(170%);
+    backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(170%);
     touch-action:manipulation}
   #aiFab.hidden{display:none!important}
   #aiFab .ai-fab-open{
@@ -61866,8 +61982,8 @@ body #app .topbar-in #notifBtn[aria-expanded="true"]{
   border:1px solid var(--glass-border)!important;
   box-shadow:var(--da-shadow-soft),
     inset 0 1px 0 var(--glass-highlight)!important;
-  -webkit-backdrop-filter:blur(14px) saturate(160%)!important;
-  backdrop-filter:blur(14px) saturate(160%)!important}
+  -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%)!important;
+  backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%)!important}
 body #app .topbar-in #notifBtn:focus-visible{
   outline:3px solid var(--accent)!important;outline-offset:2px}
 body #app .topbar-in #notifBtn .notif-ico svg{
@@ -62183,16 +62299,16 @@ footer.site,.tour-bubble,.region-banner,.map-shell,
 #devSidePanel,.landing-size-panel,.patch-bubble,.what-card,
 .confirm-card,.landing-widget,#aiFab,.dev-pill,#notifPanel,
 .map-view-toggle,.map-dim-toggle{
-  -webkit-backdrop-filter:blur(12px) saturate(148%)!important;
-  backdrop-filter:blur(12px) saturate(148%)!important}
+  -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(148%)!important;
+  backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(148%)!important}
 .modal-back{
-  -webkit-backdrop-filter:blur(5px)!important;
-  backdrop-filter:blur(5px)!important}
+  -webkit-backdrop-filter:blur(calc(5px * var(--msc-blur-scale,1)))!important;
+  backdrop-filter:blur(calc(5px * var(--msc-blur-scale,1)))!important}
 /* 3. Cartes : cristal garde, flou leger */
 .card,.etab-card,.home-card,.figure,.list-row,.cal-entry,
 .counter,.dep-row,.group-item,.empty,.mode-banner,.moodle-folder{
-  -webkit-backdrop-filter:blur(8px) saturate(145%)!important;
-  backdrop-filter:blur(8px) saturate(145%)!important}
+  -webkit-backdrop-filter:blur(calc(8px * var(--msc-blur-scale,1))) saturate(145%)!important;
+  backdrop-filter:blur(calc(8px * var(--msc-blur-scale,1))) saturate(145%)!important}
 /* 2. Petits elements imbriques : pas de second flou */
 .btn,.chip,.toggle-btn,.icon-btn,.settings-btn,.home-btn,
 .filters-toggle,.tuto-btn,.tut-link,.landing-tutorials-btn,
@@ -62238,13 +62354,13 @@ body #app .topbar-in #notifBtn{
   #devSidePanel,.landing-size-panel,.patch-bubble,.what-card,
   .confirm-card,.landing-widget,#aiFab,.dev-pill,#notifPanel,
   .map-view-toggle,.map-dim-toggle{
-    -webkit-backdrop-filter:blur(10px) saturate(145%)!important;
-    backdrop-filter:blur(10px) saturate(145%)!important}
+    -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(145%)!important;
+    backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(145%)!important}
   .card,.etab-card,.home-card,.figure,.list-row,.cal-entry,
   .counter,.dep-row,.group-item,.empty,.mode-banner,
   .moodle-folder{
-    -webkit-backdrop-filter:blur(6px) saturate(140%)!important;
-    backdrop-filter:blur(6px) saturate(140%)!important}
+    -webkit-backdrop-filter:blur(calc(6px * var(--msc-blur-scale,1))) saturate(140%)!important;
+    backdrop-filter:blur(calc(6px * var(--msc-blur-scale,1))) saturate(140%)!important}
   :root{
     --glass-shadow:0 10px 24px rgba(64,104,124,.14),
       inset 0 1px 0 rgba(255,255,255,.95),
@@ -62265,8 +62381,8 @@ body header.topbar{
 body .topbar-in,body #app .topbar-in,body .legend,
 body #mapLegend,body .map-view-toggle,body .map-dim-toggle,
 body #filtersToggle{
-  -webkit-backdrop-filter:blur(12px) saturate(148%)!important;
-  backdrop-filter:blur(12px) saturate(148%)!important}
+  -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(148%)!important;
+  backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(148%)!important}
 body .map-shell,body .mini-qr,body #landingQr,body #topbarQr,
 body .landing-entry-icon,body .landing-patch,
 body .landing-theme-btn,body .landing-settings-btn,
@@ -62275,21 +62391,21 @@ body .map-recenter-btn,body .map-fs-btn{
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important}
 body footer.site{
-  -webkit-backdrop-filter:blur(8px) saturate(140%)!important;
-  backdrop-filter:blur(8px) saturate(140%)!important}
+  -webkit-backdrop-filter:blur(calc(8px * var(--msc-blur-scale,1))) saturate(140%)!important;
+  backdrop-filter:blur(calc(8px * var(--msc-blur-scale,1))) saturate(140%)!important}
 @media (max-width:820px){
   body .topbar-in,body #app .topbar-in,body .legend,
   body #mapLegend,body .map-view-toggle,body .map-dim-toggle,
   body #filtersToggle{
-    -webkit-backdrop-filter:blur(10px) saturate(145%)!important;
-    backdrop-filter:blur(10px) saturate(145%)!important}
+    -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(145%)!important;
+    backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(145%)!important}
 }
 body #app header.topbar .topbar-in,body #view-carte .map-view-toggle,
 body #view-carte .map-dim-toggle,body #view-carte .legend,
 body #app .filters-toggle,body .landing-brand,
 body .landing-shortcuts,body .landing-search{
-  -webkit-backdrop-filter:blur(12px) saturate(148%)!important;
-  backdrop-filter:blur(12px) saturate(148%)!important}
+  -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(148%)!important;
+  backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(148%)!important}
 body #landingQr:not(.is-open),body #view-carte .map-recenter-btn,
 body #view-carte .map-fs-btn,
 body #view-carte .map-zoom-controls button{
@@ -62301,8 +62417,8 @@ body #view-carte .map-zoom-controls button{
   body #view-carte .map-dim-toggle,body #view-carte .legend,
   body #app .filters-toggle,body .landing-brand,
   body .landing-shortcuts,body .landing-search{
-    -webkit-backdrop-filter:blur(10px) saturate(145%)!important;
-    backdrop-filter:blur(10px) saturate(145%)!important}
+    -webkit-backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(145%)!important;
+    backdrop-filter:blur(calc(10px * var(--msc-blur-scale,1))) saturate(145%)!important}
 }
 @media (prefers-reduced-motion:reduce){
   .winter-snow,body::after{animation:none!important}
@@ -62575,8 +62691,8 @@ body.home-editing .landing-widget-add{
   background:rgba(255,255,255,.22)!important;
   border:1px solid rgba(120,150,180,.35)!important;
   box-shadow:none!important;
-  -webkit-backdrop-filter:blur(12px) saturate(150%);
-  backdrop-filter:blur(12px) saturate(150%)}
+  -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%);
+  backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%)}
 :root[data-theme="dark"] #view-calendrier [data-add-rdv-date],
 :root[data-theme="dark"] #view-calendrier [data-add-cours-date],
 :root[data-theme="dark"] #calendarRdvPanel [data-add-rdv],
@@ -62611,8 +62727,8 @@ body.home-editing .landing-widget-add{
     background:rgba(255,255,255,.22)!important;
     border:1px solid rgba(120,150,180,.35)!important;
     box-shadow:none!important;
-    -webkit-backdrop-filter:blur(12px) saturate(150%);
-    backdrop-filter:blur(12px) saturate(150%)}
+    -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%);
+    backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%)}
   :root[data-theme="dark"] #view-calendrier [data-add-rdv-date],
   :root[data-theme="dark"] #view-calendrier [data-add-cours-date],
   :root[data-theme="dark"] #calendarRdvPanel [data-add-rdv],
@@ -62631,8 +62747,8 @@ body.home-editing .landing-widget-add{
       rgba(255,255,255,.68))!important;
     box-shadow:0 16px 36px -18px rgba(15,45,75,.38),
       inset 0 1px 0 rgba(255,255,255,.9)!important;
-    -webkit-backdrop-filter:blur(18px) saturate(150%);
-    backdrop-filter:blur(18px) saturate(150%)}
+    -webkit-backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(150%);
+    backdrop-filter:blur(calc(18px * var(--msc-blur-scale,1))) saturate(150%)}
   #view-calendrier #calendarStageEcolePanel{
     background:linear-gradient(160deg,
       rgba(255,255,255,.92),
@@ -62688,8 +62804,8 @@ body.home-editing .landing-widget-add{
     color:#43566e;
     background:rgba(255,255,255,.55);
     border:1px solid rgba(255,255,255,.75);
-    -webkit-backdrop-filter:blur(12px) saturate(150%);
-    backdrop-filter:blur(12px) saturate(150%)}
+    -webkit-backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%);
+    backdrop-filter:blur(calc(12px * var(--msc-blur-scale,1))) saturate(150%)}
   :root[data-theme="dark"] #view-calendrier>.section-sub{
     color:#b9c9dc;background:rgba(27,48,73,.72);
     border-color:rgba(255,255,255,.18)}
@@ -63054,8 +63170,8 @@ body #app .topbar-in .settings-btn[aria-current="page"]{
   border:1px solid var(--glass-border)!important;
   box-shadow:0 22px 54px rgba(10,28,48,.36),
     inset 0 1px 0 var(--glass-highlight)!important;
-  -webkit-backdrop-filter:blur(22px) saturate(165%);
-  backdrop-filter:blur(22px) saturate(165%)}
+  -webkit-backdrop-filter:blur(calc(22px * var(--msc-blur-scale,1))) saturate(165%);
+  backdrop-filter:blur(calc(22px * var(--msc-blur-scale,1))) saturate(165%)}
 #landingPatch.is-open .landing-patch-body{
   display:block!important;flex:1 1 auto!important;min-height:0!important;
   overflow-y:auto!important;overscroll-behavior:contain;
@@ -63471,8 +63587,8 @@ body #fiche .fiche-quick .qa.contact-btn{
   border:1px solid var(--glass-line)!important;
   box-shadow:inset 0 1px 0 var(--glass-highlight),
     0 6px 18px rgba(20,50,100,.14)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(160%);
-  backdrop-filter:blur(16px) saturate(160%)}
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%)}
 body #app .btn.contact-btn .qa-ico,
 body #fiche .btn.contact-btn .qa-ico{
   background:rgba(255,255,255,.28)!important;
@@ -63557,8 +63673,8 @@ body #app .btn.contact-btn svg,body #fiche .btn.contact-btn svg{
     background:linear-gradient(150deg,var(--glass-highlight),
       transparent 52%),var(--bubble-strong,var(--glass-strong))!important;
     border-radius:999px;
-    -webkit-backdrop-filter:blur(14px) saturate(160%);
-    backdrop-filter:blur(14px) saturate(160%)}
+    -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
+    backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%)}
   #asstPanel{min-height:0}
   #asstPanel #aiShortcuts{min-height:0;touch-action:pan-y!important}
   #asstPanel .ai-voice-details>summary{touch-action:pan-y;
@@ -63774,8 +63890,8 @@ body #app .btn.contact-btn svg{flex:none!important;
   border:1px solid var(--glass-line)!important;
   box-shadow:inset 0 1px 0 var(--glass-highlight),
     0 6px 18px rgba(20,50,100,.14)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(160%);
-  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%);
+  backdrop-filter:blur(calc(16px * var(--msc-blur-scale,1))) saturate(160%);
   cursor:pointer;touch-action:manipulation}
 #fiche .fiche-quick .qa-ico{
   display:inline-flex!important;align-items:center!important;
@@ -64461,8 +64577,8 @@ body #app .topbar-in .topbar-theme-btn .theme-knob{
     border:1px solid var(--glass-border)!important;
     box-shadow:var(--da-shadow-soft),
       inset 0 1px 0 var(--glass-highlight)!important;
-    -webkit-backdrop-filter:blur(14px) saturate(160%);
-    backdrop-filter:blur(14px) saturate(160%)}
+    -webkit-backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%);
+    backdrop-filter:blur(calc(14px * var(--msc-blur-scale,1))) saturate(160%)}
   body #landingScreen .landing-notif-btn svg{
     width:24px;height:24px;display:block;margin:auto}
   body #landingScreen .landing-notif-badge{
