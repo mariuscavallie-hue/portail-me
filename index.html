@@ -35850,7 +35850,7 @@ function siteVersionLabel() {
       .match(/Version\s+(\d+\.\d+)/);
     if (m) return m[1];
   }
-  return "2.52";
+  return "2.53";
 }
 /* Adresse par défaut des deux QR codes (accueil et bandeau du haut) :
    exactement l'adresse du site, rien après — ni numéro de version,
@@ -36704,7 +36704,7 @@ document.addEventListener("keydown", function (ev) {
    par l'équivalent local : import, saisie manuelle, export. */
 /* Ancienne constante, conservee pour compatibilite : la version
    reelle vient du journal (siteVersionLabel). */
-var PORTAL_VERSION = "2.52";
+var PORTAL_VERSION = "2.53";
 var VIEWS = ["carte", "etablissements", "hautsdefrance", "suivi", "refus", "calendrier", "blocnotes", "parametres"];
 var DEPTS = [["02", "Aisne"], ["59", "Nord"], ["60", "Oise"], ["62", "Pas-de-Calais"], ["80", "Somme"]];
 
@@ -43127,6 +43127,13 @@ function renderBackups() {
 
 /* ---- Mises à jour : patch notes + pop-up des nouveautés ---- */
 var CHANGELOG = [
+  { date: "2026-12-19", title: "🧭 Version 2.53 : barre du bas stable, notifications nettes, accueil PC plus fin",
+    subtitle: "Version 2.53 — Barre du bas plus stable, panneau de notifications plus net et accueil ordinateur plus fin.",
+    changes: [
+      "🧭 Barre du bas plus stable quand on fait défiler, et plus lisible (le contenu ne transparaît plus à travers).",
+      "🔔 Panneau de notifications plus net : boutons affinés, en-tête réorganisé.",
+      "🖥️ Accueil sur ordinateur : mise en page plus fine et centrée sur les grands écrans."
+    ] },
   { date: "2026-12-17", title: "🔔 Version 2.52 : notifications façon Samsung et compteur d'établissements transparent",
     subtitle: "Version 2.52 — Notifications regroupées par Nouvelles, Aujourd'hui, Hier et Plus ancien, effaçables en les glissant sur le côté, bulle qu'on balaie du doigt pour la fermer. Le widget Établissements précise « dont N ajoutés par toi » quand ton compte a ajouté des établissements.",
     changes: [
@@ -53147,21 +53154,31 @@ setTimeout(function () { document.documentElement.classList.add("sky-anim"); }, 
 (function () {
   var vv = window.visualViewport;
   if (!vv) return;
-  var raf = 0, lastGap = -1;
-  function syncBottomPadding() {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(function () {
-      if (vv.scale > 1.01 || Math.abs(vv.offsetTop) > 1) return;
-      var gap = Math.max(0, Math.round(window.innerHeight - vv.height));
-      /* Écart énorme = clavier : on garde la barre à sa place. */
-      if (gap > 160) gap = 0;
-      /* Fluidité : n'écrire la variable que si elle change,
-         sinon chaque slide force un recalcul de la page. */
-      if (gap === lastGap) return;
-      lastGap = gap;
-      document.documentElement.style.setProperty("--bottom-padding", gap + "px");
-    });
+  var quiet = 0, lastGap = -1, touching = false, touchSince = 0;
+  /* L'écart n'est appliqué qu'une fois le geste terminé (350 ms de calme,
+     2 s maximum) : pendant un toucher ou un slide, la page ne bouge pas. */
+  function applyGap() {
+    quiet = 0;
+    if (vv.scale > 1.01 || Math.abs(vv.offsetTop) > 1) return;
+    var gap = Math.max(0, Math.round(window.innerHeight - vv.height));
+    /* Écart énorme = clavier : on garde la barre à sa place. */
+    if (gap > 160) gap = 0;
+    if (gap === lastGap) return;
+    lastGap = gap;
+    document.documentElement.style.setProperty("--bottom-padding", gap + "px");
   }
+  function syncBottomPadding() {
+    /* Jamais pendant le geste (sauf si le doigt reste posé plus de 2 s). */
+    if (touching && Date.now() - touchSince < 2000) return;
+    /* Clavier qui se ferme : appliquer tout de suite. */
+    var gapNow = Math.max(0, Math.round(window.innerHeight - vv.height));
+    if (lastGap !== -1 && gapNow <= 160 && lastGap === 0 && gapNow > 0) { applyGap(); return; }
+    clearTimeout(quiet);
+    quiet = setTimeout(applyGap, 350);
+  }
+  window.addEventListener("touchstart", function () { touching = true; touchSince = Date.now(); }, { passive: true });
+  window.addEventListener("touchend", function () { touching = false; syncBottomPadding(); }, { passive: true });
+  window.addEventListener("touchcancel", function () { touching = false; syncBottomPadding(); }, { passive: true });
   vv.addEventListener("resize", syncBottomPadding, { passive: true });
   vv.addEventListener("scroll", syncBottomPadding, { passive: true });
   window.addEventListener("orientationchange", syncBottomPadding);
@@ -65049,6 +65066,61 @@ body #app .topbar-in .topbar-theme-btn .theme-knob{
   body #landingScreen .landing-notif-btn:hover,
   body #app nav.tabs button:hover,body #app .side-extra:hover{
     transform:none}
+}
+</style>
+<style id="msc-253">
+/* 2.53 — accueil PC plus fin, notifications plus nettes, barre du bas stable.
+   A) Accueil PC ≥1000px : colonne centrée 1080px, échelle typographique
+      resserrée, cartes plus fines. Téléphone inchangé.
+   B) Notifications : en-tête sur deux lignes, boutons fins, croix 44×44.
+   C) Barre du bas : fond de renfort (fantôme), plus de flou dans le flou.
+   Retour arrière : supprimer ce bloc. */
+/* A — Accueil PC */
+@media (min-width:1000px){
+  html body #landingScreen{max-width:1080px;margin:0 auto}
+  html body #landingScreen .landing-tagline{font-size:13px;margin:14px 0 10px}
+  html body #landingScreen .landing-main{font-size:clamp(36px,3.4vw,50px);line-height:1.07}
+  html body #landingScreen .landing-sub{font-size:15.5px;line-height:1.5;max-width:620px;margin:14px auto 24px}
+  html body #landingScreen .landing-search-wrap{max-width:560px;margin:0 auto}
+  html body #landingScreen #landingSearchInput{padding:12px 44px 12px 42px;font-size:15px;border-radius:14px}
+  html body #landingScreen .landing-cta-row{gap:12px;max-width:760px;margin:22px auto 26px}
+  html body #landingScreen .landing-cta-card{padding:18px;border-radius:18px}
+  html body #landingScreen .landing-cta-icon{font-size:20px}
+  html body #landingScreen .landing-cta-title{font-size:15.5px}
+  html body #landingScreen .landing-cta-sub{font-size:12.5px;line-height:1.45}
+  html body #landingScreen .landing-section{max-width:900px;margin:26px auto 0}
+  html body #landingScreen .landing-section-title{font-size:13px}
+  html body #landingScreen .landing-card{padding:16px;border-radius:16px}
+  html body #landingScreen .landing-card-title{font-size:15px}
+  html body #landingScreen .landing-card-sub{font-size:12.5px;line-height:1.45}
+  html body #landingScreen .landing-card-cta{font-size:13px}
+  html body #landingScreen .landing-how{max-width:900px;margin:30px auto 0}
+  html body #landingScreen .landing-how-step{padding:16px;border-radius:16px}
+  html body #landingScreen .landing-how-step .n{font-size:18px}
+  html body #landingScreen .landing-how-step .t{font-size:14px}
+  html body #landingScreen .landing-how-step .s{font-size:12.5px;line-height:1.45}
+  html body #landingScreen .landing-download-btn{padding:10px 18px;font-size:14px}
+  html body #landingScreen .landing-personalize-bottom{margin-left:max(0px,calc((100% - 1080px) / 2))}
+}
+/* B — Notifications : en-tête deux lignes, boutons fins, croix 44 */
+html body #notifPanel .notif-panel-header{flex-wrap:wrap;align-items:center;row-gap:8px}
+html body #notifPanel .notif-panel-actions{order:3;flex-basis:100%;justify-content:flex-end;gap:6px}
+html body #notifPanel .notif-panel-actions .notif-mini-btn{padding:5px 12px;font-size:12px;border-radius:999px}
+html body #notifPanel .notif-item{padding-right:64px}
+html body #notifPanel .notif-item .notif-del{width:44px;height:44px;min-width:44px;min-height:44px;right:10px;top:14px}
+html body #notifPanel .notif-actions .notif-mini-btn{padding:5px 12px;font-size:12px;border-radius:999px}
+html body #notifPanel .notif-footer .notif-mini-btn{padding:5px 12px;font-size:12px;border-radius:999px}
+html body #notifPanel #notifEnableBtn{padding:8px 14px;font-size:13px;border-radius:12px}
+@media (hover:hover){
+  html body #notifPanel .notif-item .notif-del{opacity:0}
+  html body #notifPanel .notif-item:hover .notif-del,
+  html body #notifPanel .notif-item:focus-within .notif-del{opacity:1}
+}
+/* C — Barre du bas : fond de renfort, plus de flou dans le flou */
+@media (max-width:767px){
+  html body .bottom-nav::before{content:"";position:absolute;inset:0;background:inherit;border-radius:inherit;opacity:.55;pointer-events:none;z-index:-1}
+  html body .bottom-nav .nav-btn{backdrop-filter:none;-webkit-backdrop-filter:none;will-change:auto}
+  html body .bottom-nav{will-change:auto}
 }
 </style>
 <!-- pc-meme-site-251 -->
